@@ -212,3 +212,10 @@ gn AI Shougi 3 (Japan)
   cd Show the picture at 16:9: more is seen at the sides. Found by Joey64's widescreen finder; play-tested: board and menus
   81134EA6 3FE3
   81134EAA 8E39
+
+crc 1DF3C374-B2AE5447-C:45
+gn Simpson Kart 64 (World) (Aftermarket) (Pirate)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by Joey64's widescreen finder; play-tested 2026-11-29 on the Retroid Pocket Flip: title and three minutes of attract races, wider view, runs on
+  81150148 3FE3
+  8115014A 8E39
