@@ -344,3 +344,92 @@ gn Tecto (World) (v1.0) (N64brew Game Jam 2020) (Aftermarket) (Unl)
   cd Show the picture at 16:9: more is seen at the sides. Ported from Tecto (World) (v1.1) (Aftermarket) (Unl) (our code) by matching its code bytes; play-tested on the Odin 3 Portal 2026-11-29 from power-on (menus, play, 3 min, alive)
   81009C1C 3FE3
   81009C1E 8E39
+
+crc 0414CA61-2E57B8AA-C:50
+gn GoldenEye 007 (Europe)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Ported from GoldenEye 007 (USA) (our code) by matching its code bytes; play-tested on the Odin 2 Portal 2026-11-29 from power-on (menus, play, 3 min, alive)
+  810037D4 3C07
+  810037D6 3FE3
+
+crc A24F4CF1-A82327BA-C:4A
+gn GoldenEye 007 (Japan) (Switch Online)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Ported from GoldenEye 007 (USA) (our code) by matching its code bytes; play-tested on the RG477M 2026-11-29 from power-on (menus, play, 3 min, alive)
+  81003D84 3C07
+  81003D86 3FE3
+
+crc A24F4CF1-A82327BA-C:4A
+gn GoldenEye 007 (Japan)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Ported from GoldenEye 007 (USA) (our code) by matching its code bytes; play-tested on the Retroid Pocket Flip 2026-11-29 from power-on (menus, play, 3 min, alive)
+  81003D84 3C07
+  81003D86 3FE3
+
+crc FF44EDC4-1AAE9213-C:50
+gn Mortal Kombat Mythologies - Sub-Zero (Europe)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Ported from Mortal Kombat Mythologies - Sub-Zero (USA) (project64 list) by matching its code bytes; play-tested on the Pocket Block 2026-11-29 from power-on (menus, play, 3 min, alive)
+  8101AEDE 00D6
+  8101AEE6 FF2A
+  8101B68A FF2B
+  8101B6F2 00D5
+  8101B95A C355
+  8101BA6E 4355
+  8105CC74 0004
+  8105CC76 2080
+  8105CC78 241B
+  8105CC7A 0300
+  8105CC7C 009B
+  8105CC7E 001B
+  8105CC80 0000
+  8105CC82 9012
+  8105CCA2 FF5E
+  8105D87C 0003
+  8105D87E 1880
+  8105D880 241B
+  8105D882 0300
+  8105D884 007B
+  8105D886 001B
+  8105D888 0000
+  8105D88A 9012
+  8105D8AA FF5F
+  810643C6 FF2B
+  8106440A 00D5
+  81064442 00D5
+  81064492 FF2B
+  81074446 FF40
+  810744BE FF96
+  81074526 FF40
+  810745BE FF40
+  81074636 FF96
+  8107469E FF40
+  810748D4 0003
+  810748D6 1880
+  810748D8 241B
+  810748DA 0300
+  810748DC 007B
+  810748DE 001B
+  810748E0 0000
+  810748E2 8812
+  81074916 FF38
+  81074AD8 0004
+  81074ADA 2080
+  81074ADC 241B
+  81074ADE 0300
+  81074AE4 009B
+  81074AE6 001B
+  81074AE8 0000
+  81074AEA A812
+  81074B4A FF39
+  8109F93C FFFF
+  8109F93E FFCB
+  8109F946 0079
+  8109F956 007A
+
+crc D85C4E29-88E276AF-C:50
+gn Bomberman Hero (Europe)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Ported from Bomberman Hero (USA) (libretro list) by matching its code bytes; play-tested on the RG353P 2026-11-29 from power-on (menus, play, 3 min, alive)
+  81036EA4 3C07
+  81036EA6 3FE3
