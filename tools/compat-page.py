@@ -10,7 +10,10 @@ Inputs (all read-only):
   --gamedb   joey64/gamedb/games.json (per-game settings and issues)
   --app      the joey64 checkout (per-game lists in the app's code: own 16:9 modes, Expansion Pak)
 Kept in this repo: compat/notes.tsv (hand-written status and notes, by No-Intro name), tools/mupen64plus.ini
-(players, save type, paks by MD5), dist/ and joey64/widescreen.txt (widescreen and 60 fps codes).
+(players, save type, paks by MD5), dist/ and joey64/widescreen.txt (widescreen and 60 fps codes). The Widescreen
+and 60 fps columns come from dist/index.json's extras flags, the same ones the app's Has widescreen / Has 60 fps
+filters and Picture rows use (queue 5aa, 2026-11-28; they were found by cheat names before, which found 4 of the
+index's 24 60 fps games).
 
 Statuses: runs (passed the scripted in-game check, or a 3D scene was seen), starts (draws, no 3D seen yet),
 broken (crashes, hangs or draws wrong), notyet (not run yet), notgame (in the set but not a game: BIOS dumps, the
@@ -56,8 +59,6 @@ REGIONS = ['USA', 'Europe', 'Japan', 'World', 'Germany', 'France', 'Spain', 'Ita
            'China', 'Netherlands', 'Sweden', 'Canada', 'Asia', 'UK', 'Scandinavia']
 CHEAT_CARTS = re.compile(r'GameShark|Game Shark|Action Replay|GameBooster|Game Booster|Xplorer|Equalizer|Game Buster|'
                          r'Datel|Code Breaker|Gamebuster', re.I)
-WS_NAME = re.compile(r'wide ?screen|16[:x/]9', re.I)
-FPS_NAME = re.compile(r'\b60 ?fps\b|\b60fps|\b60 ?hz\b', re.I)
 
 
 def tsv(path):
@@ -144,14 +145,8 @@ def load_ini(path):
 
 def load_cheats():
     idx = json.load(open(os.path.join(HERE, 'dist', 'index.json'), encoding='utf-8'))['games']
-    names = {}
-    for key, g in idx.items():
-        n = []
-        for src in g['sources']:
-            p = os.path.join(HERE, 'dist', src, key + '.json')
-            if os.path.exists(p):
-                n += [c.get('name', '') for c in json.load(open(p, encoding='utf-8')).get('cheats', [])]
-        names[key.upper()] = n
+    # Each key's extras ("widescreen", "60fps"): flags on codes the app can run, as the app reads them.
+    extras = {key.upper(): set(g.get('extras', [])) for key, g in idx.items()}
     ours = set()
     wsf = os.path.join(HERE, 'joey64', 'widescreen.txt')
     if os.path.exists(wsf):
@@ -159,7 +154,7 @@ def load_cheats():
             m = re.match(r'^crc ([0-9A-F]{8})-([0-9A-F]{8})', line.strip(), re.I)
             if m:
                 ours.add((m.group(1).upper(), m.group(2).upper()))
-    return names, ours
+    return extras, ours
 
 
 def app_lists(app):
@@ -253,12 +248,12 @@ def main():
             g['paks'] = [p for p, k in (('Controller Pak', 'Mempak'), ('Rumble Pak', 'Rumble'), ('Transfer Pak', 'Transferpak'))
                          if e.get(k, '').lower() == 'yes']
             key = '%s-%s-%02X' % (info['crc1'], info['crc2'], info['cc'])
-            cn = cheats.get(key) or cheats.get('%s-%s' % (info['crc1'], info['crc2'])) or []
-            ws = any(WS_NAME.search(x) for x in cn) or (info['crc1'], info['crc2']) in ours
+            ex = cheats.get(key) or cheats.get('%s-%s' % (info['crc1'], info['crc2'])) or set()
+            ws = 'widescreen' in ex or (info['crc1'], info['crc2']) in ours
             g['ws'] = 'own' if gid in own16 else ('code' if ws else '')
             if gid in own16 and own16[gid]:
                 g['wsWhere'] = own16[gid].split(', ', 1)[-1]
-            g['f60'] = any(FPS_NAME.search(x) for x in cn)
+            g['f60'] = '60fps' in ex
             g['exp'] = gid in exppak
             if info['md5'] in wanted:
                 g['want'] = wanted[info['md5']]['need']
