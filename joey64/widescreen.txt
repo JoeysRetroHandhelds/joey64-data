@@ -353,16 +353,9 @@ gn GoldenEye 007 (Europe)
   810037D6 3FE3
 
 crc A24F4CF1-A82327BA-C:4A
-gn GoldenEye 007 (Japan) (Switch Online)
- cn Widescreen 16:9
-  cd Show the picture at 16:9: more is seen at the sides. Ported from GoldenEye 007 (USA) (our code) by matching its code bytes; play-tested on the RG477M 2026-11-29 from power-on (menus, play, 3 min, alive)
-  81003D84 3C07
-  81003D86 3FE3
-
-crc A24F4CF1-A82327BA-C:4A
 gn GoldenEye 007 (Japan)
  cn Widescreen 16:9
-  cd Show the picture at 16:9: more is seen at the sides. Ported from GoldenEye 007 (USA) (our code) by matching its code bytes; play-tested on the Retroid Pocket Flip 2026-11-29 from power-on (menus, play, 3 min, alive)
+  cd Show the picture at 16:9: more is seen at the sides. Ported from GoldenEye 007 (USA) (our code) by matching its code bytes; play-tested 2026-11-29 from power-on (menus, play, 3 min, alive) on the Retroid Pocket Flip (Japan) and the RG477M (Japan Switch Online, the same ROM header)
   81003D84 3C07
   81003D86 3FE3
 
