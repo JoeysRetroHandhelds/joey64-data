@@ -1,6 +1,7 @@
 # Joey64's own covers (boxart/README.md), written by tools/boxart-index.py.
 # rom md5	picture md5	game; each picture is boxart/<rom md5>.png
 001352fc58616208daf49b1b6c0f8be8	d82fb523ad6d234da0e61c2b1e4d8107	Diddy Kong Racing - Secret Characters [60 FPS]
+032366b116ce1567ad79af1a1378ecfe	fcff964cc9bb865d6711a1983a8362f4	Water Star Adventure
 06d86eb307223a1fb4466d36a26f89fb	f856a00cce315e544c4598d74b7fe4c7	Speed Star Adventure
 098b55574e8c1352497db7f5c24ae6f8	cdf770383f0a9c33a6d7a28243b01f4c	Guitar Hero 64
 0fc8cfd8cc7e18723eafd340900c4613	3efab3a2aad44ebf0cdef4b55b54927c	WWF WarZone - Badd Blood
@@ -11,12 +12,17 @@
 1a0db745b64db5fb5c839e19cd03ef81	5f0d43ed24cd9fe9e4cdeae53f37c4f1	Super Mario 64 - Halloween Mayhem
 1b61e2d31b6c00fcc4985db449549d7f	7e03ca647c40b685372bb501ab3b495d	Star Revenge 6.25 - Luigi's Adventure DX
 1c894bf04d7a8c6bebcaace3166808e5	90a920668b7b1412c2515f082f3baf7f	WCW Saturday Night
+1da874009671af1edce5759d9f5b2856	3a87603f00761c014e85251f5028a335	Lucy's Levitation
 1e7dcb28d213f2ab2b925479402b147b	1647d3f9962c84e4c65d594c35bf57a5	Yoshi's Racing Story
 2108070502156dfbc4217ca1ff99b7cf	aaa14322b3558704f5356167aab55543	Zelda 64 Dawn & Dusk
 242ed99ad75270d4a9a3f2eb4ed331ff	1fb05614ddf3aee7ef288da6bbedfb9e	La Fin Du Tour - Virtual Pro Wrestling Alpha
+26087e0750fc6da0f3de2a431e34bddf	1166ea05a1229e29f9c5cefad3e985a2	Randnet Disk
 28bd449bf83aac83fa529f2626639762	fedeca0664e8a4ecd20b96f03b79648b	WWF Wrestlemania X 64
+28d0bb4d4e3a339c96fe8b19056f3983	b50a8779d1330c159a43519a616e533e	All Star Adventure Extreme Edition
 2de4d0f0788871cc4bb6d30b60f72184	6ea76efcffa362830c9f72cf5dfccbc4	The Legend of Zelda Ocarina of Time Master Quest
 33273fb052fa8ea94410352a6ce52f8f	56f0ad6bcdd2a32d4ef0a358173f9fd0	Legend of Zelda, The - Sands of Time
+33cbc59786063285dc3c090e0ed312e3	1166ea05a1229e29f9c5cefad3e985a2	Randnet Disk (Rev 1)
+35f95e8e14b4edff7440c7c5d6c8bb24	951aca20c7cb2d83df0340cc68bac197	Star Revenge 11 - Star Adventure
 48551a360ac3fc5527cee51a7092cb7a	0509d9a6ccbb2d80af5653e4dbe58bcb	Mario Kart 64 - Amped Up
 48e3d77e5bc954e06703f7e0c77f35d5	3194194be6378ee064dd014327959141	Doki Doki Mario 64
 4aa811cf67bba152ca6f2505fe2dbcf3	3e0c329a3089bd27580e013caca5edfe	WWF No Mercy Plus V3
@@ -32,19 +38,26 @@
 688d9e956cd406fade6cbe21bc033392	b5e88121ccc0206300eb0d20bd0014a3	The Legend of Zelda - Master of Time
 6c80e13ad5d7815194a13a718fa5f8c4	c92b5f68f2842614fdd53a0570810e47	WCW-nWo Revenge Starrcade 2.0
 6ff84514a871a1bdffd017a5f431d83d	1941e4c010d6cda5bbcb102ad6f9f1b6	The Legend of Zelda - The Missing Link
+7000a0951b6869635acd2db75a53ff68	863d052d44c1b9c36b4c76b4778a6dc3	Super Mario Rainbow Road
 70059d4d7ba7ac0f0741b44aec8b44dc	210a098805bf42296731602d3ff1f960	SM64 Last Impact
 732556723f46102eaa62958da4995af4	979b73790b92798866261648ad3892e3	Super Donkey Kong 64
 7906333f41184f6cfda9d364a6f8d565	488a28250567299675933f694c14ddcf	Shotgun Mario 64 (v1.0.4)
 7939c1c9c7d6e1ad9bb1867f4bf3c1fa	f5659923b80243c5e943a6fc021e7b9c	Super Mario 64 - The Missing Stars
 7971ef2d40d786d5f4aa45950e6131d1	0e7d97dafe94e4688b66c03d29bc72cc	SUMMIT - Virtual Pro Wrestling Gamma
+7ac72f3b1350d5d57ee6b2cce0317207	12d680193a0b08c078678b8663107ae1	Another Boss Battle Test
+7e1f0cbc68f12b7ea679af5108fbb7d5	169025119d09318d8c35b6538808e6c0	Mario and the Mystic Purple Stars
 8104e427f3a37d6dfb901b02ca4e0aab	c07a0a3bdc6f8615f86163defb468a3b	ECW House Party Mixtape
 848d65e7d58492aefc585ce7f201381e	aaa14322b3558704f5356167aab55543	Zelda 64 Dawn & Dusk
+8b473fe01d0450fe5d74a318ecf01f14	d4001f1f9c30d76678aa70a6d56e6938	Breaking the Barrier - Mario Build
+96d2a961c1b245f6b60e2029886e04cf	0ff676847c38aa81224d64ba322c087e	Lug's Delightful Dioramas
+9a1eac3d6af50e642f7b8ea028ba7690	e3ca4aef237c7252c9adfa589e0b2a21	Pokemon Snap - Custom Levels
 9feee5da895fb2e115bb15d1c4a9f906	1b894ae01a260c15232a987c5cc27f9a	Super Mario Land 64 v1.1
 a49ecbe187d499b5788f5116628db02b	703d46bc96c27f214b6ba39df5975522	Banjo-Kazooie NightBear Before Christmas
 aa1502731d411b59af3f96e11499ca2c	58d496906bcf2282928a4ff437ab8e6c	Super Mario 64 - Peach's Memory
 adae9361e00f24c8684bb750194b18cf	ec9d0beea6bcf44ae0b1678c2e39f1d9	Super Mario 64 - The Slideverse
 b5490ac87a3467b11baa2b586a310f4d	bb99b30f8e16b10fd5c01fd13ac93063	Super Mario 64 - Ocarina of Time
 b87b4ff48d645782ff1e6f568c7d3b61	1941e4c010d6cda5bbcb102ad6f9f1b6	The Legend of Zelda - The Missing Link
+b991902fad60ca703b73b5e8a0c30d5b	68ca355eb2cb5cc6a5c352c8fd484c09	Roblox 64
 ba8862c71765e716c4e3adf31b71a8ae	6267038d3328348c5c94c6f85c0b9b81	Escape from the Jail Definitive Edition
 be66ce406e5c07633c3cdf4b8ca43152	d02537f9e8eb42942ae924e4bcd5b996	WCW vs. nWo - 9 Underground
 c28970e06c56ed8cf6a04a2fd629422c	ecb4e480c2458fb6a80c0e49375d6c1a	WWF Backlash
@@ -52,6 +65,7 @@ c2cc0c75209e5606380ce55902f69d5e	804fe77c021d73d0f4090f106e26e693	Super Mario an
 c5e05a0cc2c2fc231006e64e6c232565	dbbdaae39ac128459b1e7625573563e8	WWF Project Outsider Plus
 c65d67dd5b61ebc1f58d7202dde78bbe	50ed72e8e8f2634c718ce2cc8ee70b81	Sealed Palace
 c7a9bd2e782e7e0b3ca0826e0be3289b	62daab12f1f21678bb00a7caf8bc02aa	ECW Born to be Wired
+ce841337fefb5f7bd85d21435cd97b57	d4001f1f9c30d76678aa70a6d56e6938	Breaking the Barrier - Luigi Build
 d18eb3dcdf403b53c750cc95d5a6beef	f5c27d926d887513ab6e9bf43ae78040	Sunshine Secret Book 64
 dc25c74081244916a31472092d78a64d	f87f858ad3e67c2c81fcc90f9666d1a5	Super Mario Star Road 1.01
 dfbe9b84c87f918b6024ee5f22f33fae	b6b6f89d499e97f2e7249891359d3741	Super Mario 64 - The Green Stars
