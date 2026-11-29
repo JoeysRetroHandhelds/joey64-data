@@ -426,3 +426,12 @@ gn Bomberman Hero (Europe)
   cd Show the picture at 16:9: more is seen at the sides. Ported from Bomberman Hero (USA) (libretro list) by matching its code bytes; play-tested on the RG353P 2026-11-29 from power-on (menus, play, 3 min, alive)
   81036EA4 3C07
   81036EA6 3FE3
+
+crc A1B64A61-D014940B-C:50
+gn Beetle Adventure Racing! (Europe) (En,Fr,De)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Ported from Beetle Adventure Racing! (USA) (En,Fr,De) (libretro list) by matching its code bytes; play-tested on the Odin 3 Portal 2026-11-29 from power-on (menus, play, 3 min, alive)
+  D1178E86 3F00
+  81178E86 3F1B
+  D1178EA6 3F00
+  81178EA6 3F1B
