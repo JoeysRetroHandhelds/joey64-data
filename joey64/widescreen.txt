@@ -219,3 +219,10 @@ gn Simpson Kart 64 (World) (Aftermarket) (Pirate)
   cd Show the picture at 16:9: more is seen at the sides. Found by Joey64's widescreen finder; play-tested 2026-11-29 on the Retroid Pocket Flip: title and three minutes of attract races, wider view, runs on
   81150148 3FE3
   8115014A 8E39
+
+crc 7EC22587-EF1AE323-C:45
+gn Olympic Hockey Nagano 98 (USA)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more of the rink is seen at the sides. Found by Joey64's widescreen finder; play-tested 2026-11-29 on the Retroid Pocket Flip (title, menus, attract) and the Odin 2 Portal (a match from the menus): HUD and records screens right
+  810A9368 3FD6
+  810A936A FBAC
