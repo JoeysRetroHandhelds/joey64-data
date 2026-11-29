@@ -226,3 +226,17 @@ gn Olympic Hockey Nagano 98 (USA)
   cd Show the picture at 16:9: more of the rink is seen at the sides. Found by Joey64's widescreen finder; play-tested 2026-11-29 on the Retroid Pocket Flip (title, menus, attract) and the Odin 2 Portal (a match from the menus): HUD and records screens right
   810A9368 3FD6
   810A936A FBAC
+
+crc AE2D3A35-24F0D41A-C:50
+gn Olympic Hockey Nagano 98 (Europe)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more of the rink is seen at the sides. Ported from the USA code (the same value at the same place in the boot segment); play-tested 2026-11-29 on the Odin 2 Portal: a match and the pause menu
+  810A8FB0 3FD6
+  810A8FB2 FBAC
+
+crc 90F43037-5C5370F5-C:4A
+gn Olympic Hockey Nagano 98 (Japan)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more of the rink is seen at the sides. Ported from the USA code (the same value at the same place in the boot segment); play-tested 2026-11-29 on the Odin 2 Portal: two minutes of a match
+  810B2CF0 3FD6
+  810B2CF2 FBAC
