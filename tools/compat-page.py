@@ -177,6 +177,24 @@ def app_lists(app):
     return own, exp
 
 
+def notes_only(notes, seen):
+    """Rows for notes.tsv names no run or map row has: games checked by hand (a player's romhack, 2026-11-29: "we
+    should be marking all games and romhacks as we come across them"). Columns: name, status, note, and optionally
+    the device keys it was checked on (comma-separated, as DEVICES)."""
+    rows = []
+    for stem, nt in notes.items():
+        if stem in seen:
+            continue
+        nm = parse_name(stem)
+        on = [d for d in (nt[2].split(',') if len(nt) > 2 else []) if d in DEVICES]
+        rows.append({'name': stem, 'title': nm['title'], 'region': nm['region'], 'tags': nm['tags'], 'langs': nm['langs'],
+                     'type': nm['type'], 'bad': nm['bad'], 'on': on, 'set': [], 'iss': [], 'players': '', 'save': '',
+                     'paks': [], 'ws': '', 'f60': False, 'exp': False, 'status': nt[0] or 'notyet',
+                     'ev': 'Checked by hand on ' + ', '.join(DEVICES[d]['name'] for d in on) + '.' if on else 'Checked by hand.',
+                     **({'note': nt[1]} if len(nt) > 1 and nt[1] else {})})
+    return rows
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--results', required=True)
@@ -305,6 +323,7 @@ def main():
             g['type'] = g['type'] if g['type'] != 'Retail' else 'Hack'
         games.append(g)
 
+    games += notes_only(notes, seen)
     games.sort(key=lambda g: (re.sub(r'^the ', '', g['title'].lower()), g['region'], g['name']))
     out = {'generated': datetime.date.today().isoformat(), 'build': a.build, 'devices': DEVICES,
            'counts': {s: sum(1 for g in games if g['status'] == s) for s in ('runs', 'starts', 'broken', 'notyet', 'notgame')},

@@ -1,5 +1,6 @@
 # compat/notes.tsv: hand-written status and notes for the compatibility page, by No-Intro name. Tab-separated:
-# name, status (runs, starts, broken, notyet; empty keeps what the results say), note. tools/compat-page.py reads it.
+# name, status (runs, starts, broken, notyet; empty keeps what the results say), note, and for a game no test run has
+# (checked by hand, e.g. a romhack) the device keys it was checked on. tools/compat-page.py reads it.
 Blast Corps (USA)	runs	Froze on the Rareware logo about 2 s in on Mali with asynchronous drawing. Fixed 2026-11-11: all copies now use synchronous drawing. Checked on the Retroid Pocket Flip (116 fps uncapped) and the Retroid Pocket Duo (283 fps).
 3D Model RGB Test Program (USA) (Test Program)	starts	Closed about 17 s in: an audio DMA bug in the core, fixed in core rel1. Rerun 2026-11-12 on the bundled core (Retroid Pocket Flip): runs for the whole 150 s check, no close.
 Bug Game (World) (Demo) (N64brew Game Jam 2021) (Aftermarket) (Unl)	starts	Closed about 17 s in: an audio DMA bug in the core, fixed in core rel1. Rerun 2026-11-12 on the bundled core (Retroid Pocket Flip): runs for the whole 150 s check, no close.
@@ -45,3 +46,5 @@ Turok 3 - Shadow of Oblivion (Europe) (Beta) (2000-06-06) [b]	broken	A bad dump 
 [BIOS] Nintendo 64 - PIF (Europe)	notgame	Not a game: a dump of the console's PIF boot ROM, not a cartridge. Joey64 doesn't need it.
 [BIOS] Nintendo 64 - PIF (Japan, USA)	notgame	Not a game: a dump of the console's PIF boot ROM, not a cartridge. Joey64 doesn't need it.
 Onegai Monsters (Japan)		On Mali GPUs (Retroid Pocket Flip) 0.2.2 and earlier show a black screen at 0.2 fps. Fixed in 0.2.3: the game runs on GLideN64 by default (parallel-RDP draws junk blocks over its rooms on every GPU; GLideN64 is clean at 60 fps on the Odin 2 Portal and the Flip).
+WWF Monday Night Raw 1.1 (USA) (Hack)	runs	A WrestleMania 2000 hack (game ID NWXE, 32 KB save). Checked by hand 2026-11-28 on 0.2.8: boots and plays into a match at full speed from the .z64 and from the .zip on the Anbernic RG 476H (stock Android), and at 4x on the Odin 3 Portal; no fix needed. Saves not checked yet. A player reports it won't start on an RG 476H running GammaOS: waiting on their Share logs.	476,o3p
+WWF Hulkamania 64 (USA) (Beta 1 Bugfix) (Full Save) (Hack)	runs	A WrestleMania 2000 hack (game ID NWXE, 32 KB save, 64 MB ROM). Checked by hand 2026-11-28 on 0.2.8: boots and plays into a match at full speed from the .z64 and from the .zip on the Anbernic RG 476H (stock Android), and at 4x on the Odin 3 Portal; no fix needed. Saves not checked yet. A player reports it won't start on an RG 476H running GammaOS: waiting on their Share logs.	476,o3p
