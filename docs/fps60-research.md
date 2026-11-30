@@ -440,5 +440,9 @@ the stats overlay cut off): Turok 2 (USA) (Rev 1) gave 30 without and 60 with th
 None of this says a game keeps real-time speed. Joey 2026-11-30: 60 fps is experimental, so players can test
 them. `joey64/60fps.txt` now holds the 30 finder codes (ours, GPL-3.0-or-later) that raised the rate, one a game
 (South Park (USA)'s divider code 800C2867 0001 is left out; its pacing code went in), each marked "Experimental, not
-play-tested". The 25 forum and GameHacking.org codes that raised it have no licence (Joey decides), and the 11
-Project64 ports stay out like the widescreen ports (GPL-2.0-only, Joey's widescreen decision 2026-11-29).
+play-tested". The 25 forum and GameHacking.org codes that raised it went into `joey64/60fps-community.txt` on Joey's
+word 2026-11-30 ("add them, it's fine"): no licence stated, so they sit apart from our GPL files, each credited to its
+poster and post, with the source's own notes kept (Donkey Kong 64, Majora's Mask and Star Fox 64 are noted "too fast",
+Conker "audio desync, some missions break"). The 11 Project64 ports stay out like the widescreen ports (GPL-2.0-only,
+Joey's widescreen decision 2026-11-29). `convert.py` used to keep only the last joey64 file's codes for a game in two
+files; it now keeps both (Star Fox 64 (J) and two 60 fps games had lost one to `widescreen.txt`).
