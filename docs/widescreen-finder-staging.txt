@@ -538,105 +538,7 @@ gn NFL Quarterback Club 98 (Europe)
 
 // Ports 2026-11-29 to hacks and other copies, checked against Joey's own gameplay states (X: Joey64 / RetroArch / M64Plus FZ
 // states; scratch portx.py): the parent's code words and the RAM around them found in the target's state, original words the same.
-// Not play-tested. Codes from Project64's list are GPL-2.0-only: Joey decides whether ports of them may go in joey64/ (GPL-3.0-or-later).
-
-crc DC493C8D-E033E6F2-C:45
-gn SM64 Last Impact
- cn Widescreen 16:9
-  cd Show the picture at 16:9. Ported 2026-11-29 from Super Mario 64 (USA), Project64 16:9 (GPL-2.0-only (Project64)): same address; same address in Joey's own gameplay state. Not play-tested on this game
-  8127D6A0 1000
-  8127D6D4 1000
-  81325034 3C07
-  81325036 3FE3
-
-crc 21E236F4-B36AC735-C:45
-gn Super Mario 64 - The Missing Stars
- cn Widescreen 16:9
-  cd Show the picture at 16:9. Ported 2026-11-29 from Super Mario 64 (USA), Project64 16:9 (GPL-2.0-only (Project64)): same address; same address in Joey's own gameplay state. Not play-tested on this game
-  8127D6A0 1000
-  8127D6D4 1000
-  81325034 3C07
-  81325036 3FE3
-
-crc 4246E6B0-F112A468-C:45
-gn Super Mario Land 64 v1.1 (Super Mario 64 Hack)
- cn Widescreen 16:9
-  cd Show the picture at 16:9. Ported 2026-11-29 from Super Mario 64 (USA), Project64 16:9 (GPL-2.0-only (Project64)): same address; same address in Joey's own gameplay state. Not play-tested on this game
-  8127D6A0 1000
-  8127D6D4 1000
-  81325034 3C07
-  81325036 3FE3
-
-crc 9CC44345-D6DF4426-C:45
-gn Super Mario Star Road Final - Deluxe Edition (Hack by Skelux)
- cn Widescreen 16:9
-  cd Show the picture at 16:9. Ported 2026-11-29 from Super Mario 64 (USA), Project64 16:9 (GPL-2.0-only (Project64)): same address; same address in Joey's own gameplay state. Not play-tested on this game
-  8127D6A0 1000
-  8127D6D4 1000
-  81325034 3C07
-  81325036 3FE3
-
-crc DC493C8D-E033E6F2-C:45
-gn SM64 Last Impact
- cn Widescreen 21:9
-  cd Show the picture at 21:9. Ported 2026-11-29 from Super Mario 64 (USA), Project64 21:9 (GPL-2.0-only (Project64)): same address; same address in Joey's own gameplay state. Not play-tested on this game
-  8127D6A0 1000
-  8127D6D4 1000
-  81325034 3C07
-  81325036 4018
-
-crc 21E236F4-B36AC735-C:45
-gn Super Mario 64 - The Missing Stars
- cn Widescreen 21:9
-  cd Show the picture at 21:9. Ported 2026-11-29 from Super Mario 64 (USA), Project64 21:9 (GPL-2.0-only (Project64)): same address; same address in Joey's own gameplay state. Not play-tested on this game
-  8127D6A0 1000
-  8127D6D4 1000
-  81325034 3C07
-  81325036 4018
-
-crc 4246E6B0-F112A468-C:45
-gn Super Mario Land 64 v1.1 (Super Mario 64 Hack)
- cn Widescreen 21:9
-  cd Show the picture at 21:9. Ported 2026-11-29 from Super Mario 64 (USA), Project64 21:9 (GPL-2.0-only (Project64)): same address; same address in Joey's own gameplay state. Not play-tested on this game
-  8127D6A0 1000
-  8127D6D4 1000
-  81325034 3C07
-  81325036 4018
-
-crc 9CC44345-D6DF4426-C:45
-gn Super Mario Star Road Final - Deluxe Edition (Hack by Skelux)
- cn Widescreen 21:9
-  cd Show the picture at 21:9. Ported 2026-11-29 from Super Mario 64 (USA), Project64 21:9 (GPL-2.0-only (Project64)): same address; same address in Joey's own gameplay state. Not play-tested on this game
-  8127D6A0 1000
-  8127D6D4 1000
-  81325034 3C07
-  81325036 4018
-
-crc 959AB84A-25C7039F-C:45
-gn Legend of Banjo-Kazooie, The - The Jiggies of Time (v1.3) (Markus Kurko) (Hack)
- cn Widescreen 16:9
-  cd Show the picture at 16:9. Ported 2026-11-29 from Banjo-Kazooie (USA) 1.0, Project64 16:9 (GPL-2.0-only (Project64)): moved, fuzzy 22/24; same address in Joey's own gameplay state. Not play-tested on this game
-  81275D24 3FE6
-  81277A0C 4334
-  81277A10 4334
-
-crc 959AB84A-25C7039F-C:45
-gn Legend of Banjo-Kazooie, The - The Jiggies of Time (v1.3) (Markus Kurko) (Hack)
- cn Widescreen 21:9
-  cd Show the picture at 21:9. Ported 2026-11-29 from Banjo-Kazooie (USA) 1.0, Project64 21:9 (GPL-2.0-only (Project64)): moved, fuzzy 22/24; same address in Joey's own gameplay state. Not play-tested on this game
-  81275D24 4019
-  81277A0C 4334
-  81277A10 4334
-
-crc FB816989-6F442541-C:45
-gn SmashRemix1.1.0
- cn Widescreen 16:9
-  cd Show the picture at 16:9. Ported 2026-11-29 from Super Smash Bros. (USA), Project64 (GPL-2.0-only (Project64)): moved, fuzzy 24/24; same address; same address in Joey's own gameplay state. Not play-tested on this game
-  8103B884 3FE3
-  810D0F64 3C07
-  810D0F66 3FE8
-  8110D288 3C07
-  8110D28A 3FE8
+// Not play-tested. Ports of Project64 codes (GPL-2.0-only) were taken out on 2026-11-30 (Joey: "Leave them out"): see docs/widescreen-research.md.
 
 crc 8CDD7051-8FE39E38-C:45
 gn The Legend of Zelda - The Missing Link
@@ -665,24 +567,6 @@ gn New Tetris, The (USA)
   cd Show the picture at 16:9. Ported 2026-11-29 from New Tetris (Europe), finder (pass 11-22) (ours): moved, fuzzy 24/24 in Joey's own gameplay state. Not play-tested on this game
   810A5CA8 3C07
   810A5CAA 3FE3
-
-crc F099270C-B3639549-C:45
-gn The Legend of Zelda - Master of Time
- cn Widescreen 16:9
-  cd Show the picture at 16:9. Ported 2026-11-29 from Ocarina of Time (USA) 1.0, Project64 16:9 (GPL-2.0-only (Project64)): same address; same address in Joey's own gameplay state. Not play-tested on this game
-  81024A18 1000
-  81024A1A 0023
-  810920D8 3C07
-  810920DA 3FE3
-
-crc 05F2807D-615555AA-C:45
-gn Zelda 64 Dawn & Dusk
- cn Widescreen 16:9
-  cd Show the picture at 16:9. Ported 2026-11-29 from Ocarina of Time (USA) 1.0, Project64 16:9 (GPL-2.0-only (Project64)): same address; same address in Joey's own gameplay state. Not play-tested on this game
-  81024A18 1000
-  81024A1A 0023
-  810920D8 3C07
-  810920DA 3FE3
 
 // Screened 2026-11-29 (Joey: "Yes, screen them"): finder lead from Joey's own TTYD64 state (scratch jfind.tsv, compat/js-run.sh on
 // the Retroid Pocket 5, 16:9): in the shot the town shows more at both sides and Mario keeps his 4:3 size (Hor+), game alive. Ours.

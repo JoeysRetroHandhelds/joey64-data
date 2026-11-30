@@ -17,9 +17,15 @@ This page lists what we have, what the public code lists hold, and what is worth
   read by `convert.py`.
 - **Ports of those codes:** moved to 27 more copies of the same games (other regions and revisions) by matching their
   bytes in each copy's attract state (2026-11-29). Also staged; these copies are not play-tested yet.
-- **Joey's own gameplay states:** 17 more codes for 12 games (mostly ROM hacks: four Super Mario 64 hacks, Jiggies of
-  Time, Smash Remix, three Zelda hacks, plus WCW vs. nWo World Tour, Pokemon Stadium 2 USA and The New Tetris USA),
-  ported the same way; staged, not play-tested. 566 finder candidates in 29 more games are listed as untested leads.
+- **Joey's own gameplay states (2026-11-29):** 17 codes ported into hacks and other copies. 13 of those are ports of
+  Project64 codes (GPL-2.0-only) and were left out on Joey's word ("Leave them out"); 4 ports of our own codes stay staged.
+  Finder leads screened from those states gave Paper Mario - TTYD64.
+- **Mashing run:** in-play states for 22 games; screening their leads gave Super Mario 64 - Peach's Fury and WWF War Zone.
+- **New candidate kind, the x0.75 projection hook (2026-11-30):** the way of Project64's Kirby 64 / F-Zero X codes, now in
+  `tools/widescreen-finder.py`. Over the full run's attract states it gave 11 more: four F-1 World Grand Prix copies,
+  five Kirby 64 copies (Japan x4, USA LodgeNet), Star Wars Episode I: Racer (aftermarket) and Rush 2 (LodgeNet).
+- **Staged now: 94 codes**, all in `docs/widescreen-finder-staging.txt`, all waiting for one play-test batch at the end on
+  16:9 devices (Joey: "find as many widescreen codes as possible then one big batch of testing at the end").
 - **Name matching:** `convert.py` flags a cheat as widescreen when its name has `wide ?screen`, `anamorphic` or
   `16[-:x]9`. A sweep of every cheat in `dist/` for "wide", "aspect", "stretch", "letterbox", "field of view", "fov",
   "4:3" and "21:9" found no real widescreen code that it misses (details below).
@@ -348,9 +354,13 @@ whose ROM is in `devtools/testdata/roms/compat` (hacks and retail) have a known 
 then looked for in the hack's or other copy's state the same way as above (scratch `portx.py`, `portx.tsv`): the
 parent's RAM around the code words found in the target's RAM, and the target's original words the same as the parent's.
 
-17 codes for 12 games ported; all are staged at the end of `docs/widescreen-finder-staging.txt` and none is play-tested.
-Ports of Project64 codes (Super Mario 64, Banjo-Kazooie, Super Smash Bros., Ocarina of Time 1.0) keep Project64's
-GPL-2.0-only licence, so they can't go in `joey64/widescreen.txt` (GPL-3.0-or-later) without Joey's decision.
+17 codes for 12 games ported, none play-tested. **13 of them are ports of Project64 codes** (Super Mario 64, Banjo-Kazooie,
+Super Smash Bros., Ocarina of Time 1.0) and keep Project64's GPL-2.0-only licence, which `joey64/widescreen.txt`
+(GPL-3.0-or-later) can't take. Joey's decision 2026-11-30: "Leave them out". They are listed below for the record only
+and are not in the staging file: SM64 Last Impact, The Missing Stars, Super Mario Land 64 v1.1 and Star Road Final
+Deluxe (16:9 and 21:9 each), Jiggies of Time (16:9 and 21:9), Smash Remix, Master of Time and Dawn & Dusk. The other 4
+(The Missing Link, WCW vs. nWo World Tour, Pokemon Stadium 2 USA, The New Tetris USA) are ports of our own finder codes
+and stay staged.
 
 | Game | Key | Code | From | In data | Notes |
 |---|---|---|---|---|---|
