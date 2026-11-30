@@ -459,3 +459,17 @@ and without the candidate) before any goes into the final play-test batch.
 | South Park - Chef's Luv Shack (USA) | `C00CA948-8E60D34B-45` | 7 | 7 | 0 |
 | Tony Hawk's Pro Skater 2 (USA) | `99150E18-1266E6A5-45` | 11 | 5 | 0 |
 | WWF WrestleMania 2000 (USA) | `90A59003-31089864-45` | 9 | 3 | 0 |
+
+**Screening (2026-11-29, Joey: "Yes, screen them"):** the 535 leads never tried before ran on three 16:9 devices (Odin 2
+Portal, Retroid Pocket 5, RG 55G1; `compat/js-run.sh`, shots in `compat/results/js`, sort in scratch `jssort.py`). Each
+try loaded the state, applied its cheat and kept running. One hit: **Paper Mario - TTYD64**, `8102D5C8 3C07` +
+`8102D5CA 3FE3` (call site 8002D5CC): the town shows more at both sides and Mario keeps his 4:3 size. It is staged at
+the end of `docs/widescreen-finder-staging.txt`, still to be play-tested.
+
+Why so few: 24 of the 29 states are not in play. Most are Joey64 `.state.auto` files saved during a quick launch, so
+they sit on a logo, licence, Expansion Pak, rumble or file-select screen (Glover, Bomberman 2nd Attack, Harvest Moon,
+Mario Party 3, Ogre Battle, Toy Story 2, Turok Rage Wars, the wrestling games, Spider-Man, THPS 2 and 3, and others),
+where a 3D widescreen code can't show. Only Cruis'n USA, TTYD64, THPS 1, Wipeout 64 and the Earthworm Jim 3D title were
+in 3D, and none of those leads (apart from TTYD64) looked like Hor+. Other states that may be in play were not used:
+Body Harvest's four FZ autosaves, and RetroArch states for Cruis'n Exotica, Cruis'n World, THPS 1 and Wipeout 64.
+

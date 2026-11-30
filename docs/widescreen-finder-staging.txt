@@ -683,3 +683,13 @@ gn Zelda 64 Dawn & Dusk
   81024A1A 0023
   810920D8 3C07
   810920DA 3FE3
+
+// Screened 2026-11-29 (Joey: "Yes, screen them"): finder lead from Joey's own TTYD64 state (scratch jfind.tsv, compat/js-run.sh on
+// the Retroid Pocket 5, 16:9): in the shot the town shows more at both sides and Mario keeps his 4:3 size (Hor+), game alive. Ours.
+// One screenshot only: needs the end-of-hunt play test.
+crc C1711384-22415038-C:45
+gn Paper Mario - TTYD64
+ cn Widescreen 16:9
+  cd Show the picture at 16:9. Found 2026-11-29 by the widescreen finder in Joey's own gameplay state (lui call site 8002D5CC); screened, not play-tested
+  8102D5C8 3C07
+  8102D5CA 3FE3
