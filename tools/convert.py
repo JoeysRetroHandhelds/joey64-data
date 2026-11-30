@@ -80,6 +80,36 @@ def cheat(name, codes, options=None, note=None):
     return c
 
 
+# A widescreen / 60 fps code a list splits into numbered parts ("Sixty Frames - fps1" to "- fps5", "Sixty
+# Frames pt1" to "pt4") is one code: every part must be on (Banjo-Tooie's part 1 jumps into a routine the
+# others write). Joey64 offers each flagged cheat as a version on its own, so the parts are joined into one
+# cheat named without the number (Joey, 2026-11-29).
+PART = re.compile(r"^(.*?)\s*(?:-\s*fps|\bpt|\bpart\s*)(\d+)$", re.I)
+
+
+def join_parts(cheats):
+    groups = {}
+    for i, c in enumerate(cheats):
+        m = PART.match(c["name"])
+        if m and {"widescreen", "60fps"} & set(c.get("flags", [])) and not c.get("options"):
+            groups.setdefault(m.group(1).strip(), []).append((int(m.group(2)), i))
+    drop, put = set(), {}
+    for stem, parts in groups.items():
+        nums = sorted(n for n, _ in parts)
+        if len(parts) < 2 or nums != list(range(1, len(parts) + 1)):
+            continue
+        parts.sort()
+        codes = [code for _, i in parts for code in cheats[i]["codes"]]
+        notes = []
+        for _, i in parts:
+            n = cheats[i].get("note")
+            if n and n not in notes:
+                notes.append(n)
+        put[min(i for _, i in parts)] = cheat(stem, codes, None, " ".join(notes) or None)
+        drop |= {i for _, i in parts}
+    return [put[i] if i in put else c for i, c in enumerate(cheats) if i in put or i not in drop]
+
+
 def parse_pj64(text):
     """Project64 / RMG .cht: [CRC1-CRC2-C:CC], Name=, then $Folder\\Name, codes, 'XX Label' options, Note=."""
     games = {}
@@ -382,6 +412,7 @@ def main():
         for k, g in sorted(games.items()):
             if not g["cheats"]:
                 continue
+            g["cheats"] = join_parts(g["cheats"])
             out = {"source": src, "license": SOURCES[src], "key": k, "game": g["name"], "cheats": g["cheats"]}
             if g.get("left_out"):
                 out["left_out"] = g["left_out"]

@@ -68,6 +68,10 @@ It can also have:
 - **`widescreen`, `60fps`:** codes that make the picture wide or run the game at 60 fps (50 for PAL games), matched by name. Most come from Project64's Enhancements, where only these are taken: its other enhancements are fixes for its own plugins, mostly on by default there. "Always off" codes are left out: they turn a game's own widescreen off. These belong in their own menu spots, not Cheats (Joey, 2026-11-06), so Joey64 keeps them off the Cheats page. `index.json` lists them per game in `"extras"`.
 - **`needs_value`:** a `?` or `X` value with no options to pick from. Joey64 hides these for now.
 
+**Parts.** A widescreen or 60 fps code that a list splits into numbered parts ("Sixty Frames - fps1" to "- fps5",
+"Sixty Frames pt1" to "pt4") is joined into one cheat named without the number, codes in part order: every part
+must be on, and Joey64 offers each of these cheats as a version on its own (Banjo-Tooie (U), Joey 2026-11-29).
+
 **Bulk lists.** libretro's bulk lists are left out and counted in `left_out`. A bulk list is more
 than 40 cheats whose names differ only in their numbers, for example Turok's 30,911 "Soldier #42"
 spawn codes.

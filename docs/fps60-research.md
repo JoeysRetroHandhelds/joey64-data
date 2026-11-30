@@ -50,8 +50,10 @@ or a dev option sets it). Hardcore turns 60 fps off. The row says "50 fps" for P
 "- fps5", each one part of one routine (fps1 has the hook `810145EC 0C10 / 810145EE 0000`, a jump
 into 0x80400000; fps2-5 write the rest of the routine there). The app offers them as five separate
 versions; any one alone jumps into a half-written routine. (libretro's "Sixty Frames pt1-pt4" has the
-same shape but never shows, as Project64 comes first.) Fix options, for Joey: join "- fpsN" / "ptN"
-parts into one cheat in `convert.py`, or make the app join same-named parts. retroben's one-cheat
+same shape but never shows, as Project64 comes first.) **Fixed 2026-11-29 (Joey: "Yes, join them"):**
+`convert.py` now joins numbered widescreen / 60 fps parts ("- fpsN", "ptN", "part N", numbered 1..N)
+into one cheat, codes in part order; Banjo-Tooie (U) is the only game it changes (Project64: one
+418-line "Sixty Frames", libretro: one 376-line one). Not yet on the `release` branch. retroben's one-cheat
 version in `fz-retroben` ("60 FPS", 10 lines) would be offered if the Project64 parts weren't flagged.
 Both hook codes write into 0x80400000, so they need the Expansion Pak (Joey64 always has one).
 
@@ -282,8 +284,8 @@ Super Mario 64 "Smoother Graphics" (a glitch code), Tony Hawk 2 "Smooth" (the in
 
 ## 8. Worth adding first
 
-1. **Fix Banjo-Tooie (U)'s five-part code** (section 1): it's live today and any one part alone
-   should crash. Smallest fix: join the parts in `convert.py` (needs Joey's OK to touch `tools/`).
+1. **Banjo-Tooie (U)'s five-part code** (section 1): joined in `convert.py` 2026-11-29; needs a
+   play-test of the joined code and then the `release` branch moved (Joey's go).
 2. **Play-test the region ports of codes with no "too fast" note** and move the passes into
    `joey64/60fps.txt`: Turok (USA Rev 1/2, Europe, Europe Rev 1/2, Japan), Turok 2 (Europe
    En,Fr,Es,It, Germany, Japan), Turok 3 (Europe), Mario Kart 64 (Europe, Europe Rev 1, Japan;
