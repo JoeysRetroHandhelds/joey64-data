@@ -3,6 +3,57 @@
 // where its licence allows ("no licence stated" ones wait on Joey). Codes we made (ports, fps-finder) are
 // GPL-3.0-or-later. Keys are read from our ROMs' headers. Each entry's first cd line says where it is from.
 
+crc 2DC4FFCC-C8FF5A21-C:50
+gn Aidyn Chronicles - The First Mage (Europe)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D109B53C 2402
+  8009B53F 0001
+
+crc D0E29F11-E029063F-C:50
+gn Aidyn Chronicles - The First Mage (Europe) (Beta) (2001-03-02)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D109B46C 2402
+  8009B46F 0001
+
+crc 8825E18B-3297746B-C:50
+gn Aidyn Chronicles - The First Mage (Europe) (Beta) (2001-04-10)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D109B50C 2402
+  8009B50F 0001
+
+crc E6A95A4F-BAD2EA23-C:45
+gn Aidyn Chronicles - The First Mage (USA)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D109B2CC 2402
+  8009B2CF 0001
+
+crc FC8BED44-D640D904-C:00
+gn Aidyn Chronicles - The First Mage (USA) (Beta) (2000-05-09)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10B8C38 2402
+  800B8C3B 0001
+
+crc 8EAA1A2C-61C09930-C:00
+gn Aidyn Chronicles - The First Mage (USA) (Beta) (2000-12-05)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1005B98 2402
+  80005B9B 0001
+  D109570C 2402
+  8009570F 0001
+
+crc 112051D2-68BEF8AC-C:45
+gn Aidyn Chronicles - The First Mage (USA) (Rev 1)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D109B2BC 2402
+  8009B2BF 0001
+
 crc B6951A94-63C849AF-C:4A
 gn Akumajou Dracula Mokushiroku - Real Action Adventure (Japan)
  cn 60 FPS
@@ -45,6 +96,62 @@ gn Banjo-Tooie (Europe) (En,Fr,De,Es)
   cd From old Project64 forum, no licence stated (t-3885 p2 #59). Steadier, maybe not 60. Not play-tested.
   80083557 0001
 
+crc 75A4E247-6008963D-C:45
+gn BattleTanx - Global Assault (USA)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10E978C 2402
+  800E978F 0001
+
+crc 55D4C4CE-7753C78A-C:45
+gn Battlezone - Rise of the Black Dogs (USA)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10340D0 2402
+  800340D3 0001
+
+crc A1B64A61-D014940B-C:50
+gn Beetle Adventure Racing! (Europe) (En,Fr,De)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1162CA0 2401
+  80162CA3 0001
+
+crc 9C7318D2-24AE0DC1-C:4A
+gn Beetle Adventure Racing! (Japan)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D11608CC 2401
+  801608CF 0001
+
+crc EDF419A8-BF1904CC-C:45
+gn Beetle Adventure Racing! (USA) (En,Fr,De)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1162A10 2401
+  80162A13 0001
+
+crc 7C64E6DB-55B924DB-C:50
+gn Blast Corps (Europe) (En,De)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D11EE568 2409
+  801EE56B 0001
+
+crc 7C647C25-D9D901E6-C:45
+gn Blast Corps (USA)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D11E9AD8 2409
+  801E9ADB 0001
+
+crc 65234451-EBD3346F-C:4A
+gn Blastdozer (Japan)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D11E9B6C 2409
+  801E9B6F 0001
+
 crc 0B58B8CD-B7B291D2-C:50
 gn Body Harvest (Europe) (En,Fr,De)
  cn 60 FPS
@@ -54,6 +161,41 @@ gn Body Harvest (Europe) (En,Fr,De)
   8001B4CF 0004
   8001B4D7 0004
   8001B4DF 0004
+
+crc D5B2339C-CABCCAED-C:50
+gn Buck Bumble (Europe) (En,Fr,De,Es,It)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D106CB18 2405
+  8006CB1B 0001
+
+crc D7C762B6-F83D9642-C:4A
+gn Buck Bumble (Japan)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D106A818 2405
+  8006A81B 0001
+
+crc 85AE781A-C756F05D-C:45
+gn Buck Bumble (USA)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D106A478 2405
+  8006A47B 0001
+
+crc CA2A7444-71DAB71C-C:50
+gn California Speed (Europe) (Proto)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10A0F98 2403
+  800A0F9B 0001
+
+crc AC16400E-CF5D071A-C:45
+gn California Speed (USA)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10A1198 2403
+  800A119B 0001
 
 crc 64F1B7CA-71A23755-C:50
 gn Castlevania (Europe) (En,Fr,De)
@@ -115,6 +257,24 @@ gn Chameleon Twist (USA) (Rev 1)
   81105CC2 0001
   81105CF2 0001
 
+crc FB3C48D0-8D28F69F-C:50
+gn Charlie Blast's Territory (Europe)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10007A4 2C42
+  800007A7 0001
+  D10007B8 2C42
+  800007BB 0001
+
+crc 1E0E96E8-4E28826B-C:45
+gn Charlie Blast's Territory (USA)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10007C8 2C42
+  800007CB 0001
+  D10007DC 2C42
+  800007DF 0001
+
 crc 373F5889-9A6CA80A-C:50
 gn Conker's Bad Fur Day (Europe)
  cn 60 FPS
@@ -128,6 +288,29 @@ gn Conker's Bad Fur Day (USA)
   cd From old Project64 forum, no licence stated (retrobenny, mupen64plus-core issue 626). Audio desync, some missions break. Not play-tested.
   80004FB7 0001
   8103B238 0000
+
+crc 46A3F7AF-0F7591D0-C:45
+gn Cruis'n Exotica (USA)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1015DA8 2842
+  80015DAB 0001
+  D1015DD4 2842
+  80015DD7 0001
+
+crc DEE584A2-0F161187-C:45
+gn Destruction Derby 64 (USA)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1041D90 2402
+  80041D93 0001
+
+crc 8979169C-F189F6A0-C:4A
+gn Dezaemon 3D (Japan)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1245090 2C42
+  80245093 0001
 
 crc D0F6A741-7D57761E-C:45
 gn Dinosaur Planet (USA) (Proto) (2000-12-01)
@@ -191,6 +374,22 @@ gn Doom 64 (USA) (Rev 1)
   810220AA 8000
   810220AE FFFF
 
+crc 40DFEDA0-3AA09CB2-C:50
+gn Dragon Sword 64 (Europe) (Proto)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D105087C 2842
+  8005087F 0001
+
+crc AE6B1E11-B7CBD69E-C:00
+gn Dragon Sword 64 (USA) (Proto) (1999-08-25)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10554D4 2842
+  800554D7 0001
+  D1055BD0 2842
+  80055BD3 0001
+
 crc DC36626A-3F3770CB-C:50
 gn Duke Nukem - Zero Hour (Europe)
  cn 60 FPS
@@ -209,11 +408,174 @@ gn Duke Nukem - Zero Hour (USA)
   cd From old Project64 forum, no licence stated (theboy181, t-5208 #117). Pacing code needed. Not play-tested.
   810032A6 0002
 
+crc 16F6D326-271D113F-C:45
+gn Duke Nukem - Zero Hour (USA) (Beta)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1024818 2410
+  8002481B 0001
+  D10A2B84 2411
+  800A2B87 0001
+
+crc 0DED0568-1502515E-C:4A
+gn Eikou no Saint Andrews (Japan)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D102F48C 2411
+  8002F48F 0001
+
+crc 202A8EE4-83F88B89-C:50
+gn Excitebike 64 (Europe)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1042B78 2405
+  80042B7B 0001
+  D1042C34 2405
+  80042C37 0001
+  D1042D00 2405
+  80042D03 0001
+
+crc 861C3519-F6091CE5-C:4A
+gn Excitebike 64 (Japan)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1046288 2405
+  8004628B 0001
+  D1046344 2405
+  80046347 0001
+  D1046410 2405
+  80046413 0001
+
+crc AF754F7B-1DD17381-C:45
+gn Excitebike 64 (USA) (Demo) (Kiosk)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1043008 2405
+  8004300B 0001
+  D10430C4 2405
+  800430C7 0001
+  D1043190 2405
+  80043193 0001
+
+crc EC0214A9-D430D27F-C:47
+gn Excitebike 64 (USA) (LodgeNet)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1042D08 2405
+  80042D0B 0001
+  D1042DC4 2405
+  80042DC7 0001
+  D1042E90 2405
+  80042E93 0001
+
+crc F9D411E3-7CB29BC0-C:45
+gn Excitebike 64 (USA) (Rev 1)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1042C58 2405
+  80042C5B 0001
+  D1042D14 2405
+  80042D17 0001
+  D1042DE0 2405
+  80042DE3 0001
+
+crc 8E9D834E-1E8B29A9-C:50
+gn Extreme-G (Europe) (En,Fr,De,Es,It)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10540C4 2842
+  800540C7 0001
+
+crc C006E3C0-A67B4BBB-C:50
+gn F-1 World Grand Prix (Europe)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D115287C 2401
+  8015287F 0001
+
+crc CC3CC8B3-0EC405A4-C:50
+gn F-1 World Grand Prix (Europe) (Beta)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1155B14 2401
+  80155B17 0001
+
+crc B70BAEE5-3A5005A8-C:46
+gn F-1 World Grand Prix (France)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D11994B0 2401
+  801994B3 0001
+
+crc 38442634-66B3F060-C:44
+gn F-1 World Grand Prix (Germany)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D119B77C 2401
+  8019B77F 0001
+
+crc 64BF47C4-F4BD22BA-C:4A
+gn F-1 World Grand Prix (Japan)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D114E9C0 2401
+  8014E9C3 0001
+
+crc CC3CC8B3-0EC405A4-C:45
+gn F-1 World Grand Prix (USA)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1155754 2401
+  80155757 0001
+
 crc FDD248B2-569A020E-C:50
 gn F1 Pole Position 64 (Europe) (En,Fr,De)
  cn 60 FPS
   cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from F1 Pole Position 64 (USA) (En,Fr,De). Source note: too fast. Not play-tested.
   800B0857 0001
+
+crc CB1ACDDE-CF291DF2-C:45
+gn FIFA - Road to World Cup 98 (USA) (En,Fr,De,Es,It,Nl,Sv)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10A0A84 2402
+  800A0A87 0001
+
+crc F5733C67-17A3973A-C:4A
+gn FIFA - Road to World Cup 98 - World Cup e no Michi (Japan)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10A18F4 2402
+  800A18F7 0001
+
+crc 0198A651-FC219D84-C:50
+gn FIFA 99 (Europe) (En,Fr,De,Es,It,Nl,Pt,Sv)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1074270 2404
+  80074273 0001
+  D107427C 2404
+  8007427F 0001
+  D1108350 2404
+  80108353 0001
+
+crc 7613A630-3ED696F3-C:45
+gn FIFA 99 (USA) (En,Fr,De,Es,It,Nl,Pt,Sv)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10741B8 2404
+  800741BB 0001
+  D10741C4 2404
+  800741C7 0001
+  D1107DA8 2404
+  80107DAB 0001
+
+crc AEEF2F45-F97E30F1-C:45
+gn Fighter Destiny 2 (USA)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1000684 2C42
+  80000687 0001
 
 crc A92D52E5-1D26B655-C:45
 gn Flying Dragon (USA)
@@ -239,6 +601,22 @@ gn Fox Sports College Hoops '99 (USA)
  cn 60 FPS
   cd From old Project64 forum, no licence stated (t-6004). Too fast. Not play-tested.
   8008E1CF 0000
+
+crc F774EAEE-F0D8B13E-C:4A
+gn Fushigi no Dungeon - Fuurai no Shiren 2 - Oni Shuurai! Shiren Jou! (Japan)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D11148B4 2404
+  801148B7 0001
+
+crc 68FCF726-49658CBC-C:50
+gn G.A.S.P!! Fighters' NEXTream (Europe)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1303908 2401
+  8030390B 0001
+  D1303E44 2401
+  80303E47 0001
 
 crc 457B9CD9-09C55352-C:4A
 gn Ganbare Goemon - Dero Dero Douchuu Obake Tenkomori (Japan)
@@ -276,11 +654,43 @@ gn Glover (USA)
   cd From old Project64 forum, no licence stated (retroben, t-4188 #194). 20 to 30 fps. Not play-tested.
   801EFC92 0002
 
+crc 396ABCEC-FA51C746-C:45
+gn Glover (USA) (1998-09-04) (Beta)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D118B778 2402
+  8018B77B 0001
+
+crc 869A5D37-3E64510B-C:45
+gn Glover (USA) (En,Fr,De) (Aftermarket) (Unl)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D118CF38 2402
+  8018CF3B 0001
+
+crc B7F40BCF-553556A5-C:45
+gn Glover 2 (USA) (Proto 2)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D114DA24 2406
+  8014DA27 0001
+  D1184B48 2402
+  80184B4B 0001
+  D12ABF40 2406
+  802ABF43 0001
+
 crc 4252A5AD-AE6FBF4E-C:45
 gn Goemon's Great Adventure (USA)
  cn 60 FPS
   cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from Mystical Ninja 2 Starring Goemon (Europe) (En,Fr,De). Source note: too fast. Not play-tested.
   800881E4 0001
+
+crc 72611D7D-9919BDD2-C:58
+gn HSV Adventure Racing! (Australia)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1161AAC 2401
+  80161AAF 0001
 
 crc 95A80114-E0B72A7F-C:4A
 gn Hamster Monogatari 64 (Japan)
@@ -288,6 +698,13 @@ gn Hamster Monogatari 64 (Japan)
   cd From tools/fps-finder.py lead (ours) (retraceCount 2,2). Untested lead; may run too fast. Not play-tested.
   810761F2 0001
   81076222 0001
+
+crc 09AE57B1-182A5637-C:4A
+gn Harukanaru Augusta - Masters '98 (Japan)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10009B4 2C42
+  800009B7 0001
 
 crc 3E70E866-4438BAE8-C:4A
 gn Heiwa Pachinko World 64 (Japan)
@@ -303,12 +720,97 @@ gn Hiryuu no Ken Twin (Japan)
   810E6F52 0001
   810E6F82 0001
 
+crc E7D20193-C1158E93-C:50
+gn Hot Wheels - Turbo Racing (Europe) (En,Fr,De)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D107FD68 2402
+  8007FD6B 0001
+
+crc C7C98F8E-42145DDE-C:45
+gn Hot Wheels - Turbo Racing (USA)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D107FB78 2402
+  8007FB7B 0001
+
 crc 77DA3B8D-162B0D7C-C:4A
 gn Ide Yosuke no Mahjong Juku (Japan)
  cn 60 FPS
   cd From tools/fps-finder.py lead (ours) (retraceCount 2,2). Untested lead; may run too fast. Not play-tested.
   81063412 0001
   81063442 0001
+
+crc D692CC5E-EC58D072-C:50
+gn Iggy's Reckin' Balls (Europe)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1022E30 2402
+  80022E33 0001
+  D10915E8 2402
+  800915EB 0001
+
+crc E616B5BC-C9658B88-C:45
+gn Iggy's Reckin' Balls (USA)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1022E50 2402
+  80022E53 0001
+  D1085FA0 2402
+  80085FA3 0001
+  D1091560 2402
+  80091563 0001
+
+crc 69458B9E-FC95F936-C:4A
+gn Iggy-kun no Bura Bura Poyon (Japan)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10230C8 2402
+  800230CB 0001
+  D1091640 2402
+  80091643 0001
+
+crc F41B6343-C10661E6-C:50
+gn International Superstar Soccer '98 (Europe)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1044408 2402
+  8004440B 0001
+
+crc 7F0FDA09-6061CE0B-C:45
+gn International Superstar Soccer '98 (USA)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10449B8 2402
+  800449BB 0001
+
+crc 336364A0-06C8D5BF-C:58
+gn International Superstar Soccer 2000 (Europe) (En,De)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D103C878 2402
+  8003C87B 0001
+
+crc BAE8E871-35FF944E-C:59
+gn International Superstar Soccer 2000 (Europe) (Fr,It)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D103C898 2402
+  8003C89B 0001
+
+crc 8E835437-CD5748B4-C:45
+gn International Superstar Soccer 2000 (USA) (En,Es)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D103C1F8 2402
+  8003C1FB 0001
+
+crc 96816CCD-0272EA8C-C:45
+gn International Superstar Soccer 2000 (USA) (En,Es) (Rev 1)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D103C1F8 2402
+  8003C1FB 0001
 
 crc 8A6009B6-94ACE150-C:45
 gn Jet Force Gemini (USA)
@@ -318,6 +820,61 @@ gn Jet Force Gemini (USA)
   81045288 2404
   8104528A 0001
 
+crc 63112A53-A29FA88F-C:4A
+gn Jikkyou J.League 1999 - Perfect Striker 2 (Japan)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D103D7A8 2402
+  8003D7AB 0001
+
+crc 6309FC17-1D4F5EF3-C:4A
+gn Jikkyou J.League 1999 - Perfect Striker 2 (Japan) (Rev 1)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D103D7A8 2402
+  8003D7AB 0001
+
+crc 6EDD4766-A93E9BA8-C:4A
+gn Jikkyou Powerful Pro Yakyuu - Basic Ban 2001 (Japan)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D127906C 2404
+  8027906F 0001
+
+crc B00E3829-29F232D1-C:4A
+gn Jikkyou Powerful Pro Yakyuu - Basic Ban 2001 (Japan) (Rev 1)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D12732C8 2404
+  802732CB 0001
+
+crc 3FEA5620-7456DB40-C:4A
+gn Jikkyou World Soccer - World Cup France '98 (Japan)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1045028 2402
+  8004502B 0001
+  D12B8B54 2410
+  802B8B57 0001
+
+crc C954B38C-6F62BEB3-C:4A
+gn Jikkyou World Soccer - World Cup France '98 (Japan) (Rev 1)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1045058 2402
+  8004505B 0001
+  D12B8B54 2410
+  802B8B57 0001
+
+crc E1C7ABD6-4E707F28-C:4A
+gn Jikkyou World Soccer - World Cup France '98 (Japan) (Rev 2)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1045058 2402
+  8004505B 0001
+  D12B8B54 2410
+  802B8B57 0001
+
 crc 916AE6B8-8817AB22-C:4A
 gn Jikuu Senshi Turok (Japan)
  cn 60 FPS
@@ -325,6 +882,20 @@ gn Jikuu Senshi Turok (Japan)
   8000A13F 0001
   8000A2FF 0001
   8000A68F 0001
+
+crc 4F29474F-30CB707A-C:4A
+gn Kakutou Denshou - F-Cup Maniax (Japan)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1000678 2C42
+  8000067B 0001
+
+crc 979B263E-F8470004-C:50
+gn Killer Instinct Gold (Europe)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D11B28A8 2403
+  801B28AB 0001
 
 crc 7F304099-52CF5276-C:4A
 gn Last Legion UX (Japan)
@@ -412,6 +983,229 @@ gn Mike Piazza's Strike Zone (USA)
   810E0E82 0001
   810E0EB2 0001
 
+crc 73036F3B-CE0D69E9-C:50
+gn Mortal Kombat 4 (Europe)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D11561A8 2842
+  801561AB 0001
+  D11D16C8 2EA2
+  801D16CB 0001
+
+crc 417DD4F4-1B482FE2-C:45
+gn Mortal Kombat 4 (USA)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D11561A8 2842
+  801561AB 0001
+  D11D1708 2EA2
+  801D170B 0001
+
+crc EB9C669D-5400AACB-C:47
+gn Mortal Kombat 4 (USA) (LodgeNet)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1156424 2842
+  80156427 0001
+  D11D1978 2EA2
+  801D197B 0001
+
+crc 3FFE80F4-A7C15F7E-C:45
+gn NBA Showtime - NBA on NBC (USA)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1204EFC 2403
+  80204EFF 0001
+  D1204FAC 2403
+  80204FAF 0001
+
+crc B3054F9F-96B69EB5-C:50
+gn NBA in the Zone 2000 (Europe)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D123FA18 2402
+  8023FA1B 0001
+
+crc 8DF95B18-ECDA497B-C:45
+gn NBA in the Zone 2000 (USA)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D123FCB8 2402
+  8023FCBB 0001
+
+crc 30EAD54F-31620BF6-C:45
+gn NFL Blitz - Special Edition (USA)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1142474 2404
+  80142477 0001
+
+crc 15A00969-34E5A285-C:45
+gn NFL Blitz 2000 (USA)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10EB058 2404
+  800EB05B 0001
+  D12FD808 2404
+  802FD80B 0001
+
+crc 5B755842-6CA39C7A-C:45
+gn NFL Blitz 2000 (USA) (Rev 1)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10EB288 2404
+  800EB28B 0001
+  D12FD9A8 2404
+  802FD9AB 0001
+
+crc 36FA35EB-E85E2E36-C:45
+gn NFL Blitz 2001 (USA)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1142584 2404
+  80142587 0001
+
+crc 287D601E-ABF4F8AE-C:50
+gn NHL 99 (Europe) (En,De,Sv,Fi)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10F8BC8 2402
+  800F8BCB 0001
+
+crc 29CE7692-71C58579-C:50
+gn NHL Breakaway 98 (Europe)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10FCD2C 2C42
+  800FCD2F 0001
+
+crc 6DFDCDC3-4DE701C8-C:45
+gn NHL Breakaway 98 (USA)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10FCCEC 2C42
+  800FCCEF 0001
+
+crc 441768D0-7D73F24F-C:45
+gn NHL Breakaway 99 (USA)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10FA7E0 2C42
+  800FA7E3 0001
+
+crc 8A97A197-272DF6C1-C:50
+gn Nuclear Strike 64 (Europe) (En,Fr)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10346C4 2402
+  800346C7 0001
+
+crc 8F50B845-D729D22F-C:44
+gn Nuclear Strike 64 (Germany)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1034664 2402
+  80034667 0001
+
+crc 4998DDBB-F7B7AEBC-C:45
+gn Nuclear Strike 64 (USA)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10324C4 2402
+  800324C7 0001
+
+crc C5BEDE87-88A21FAC-C:00
+gn Nuclear Strike 64 (USA) (1999-09-21) (Beta)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1031904 2402
+  80031907 0001
+
+crc 7A222A3B-032CFF25-C:00
+gn Nuclear Strike 64 (USA) (Beta) (Earlier)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D104E450 2402
+  8004E453 0001
+
+crc 5B9B1618-1B43C649-C:4A
+gn Nushi Zuri 64 - Shiokaze ni Notte (Japan)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10F8D40 2410
+  800F8D43 0001
+
+crc E86415A6-98395B53-C:50
+gn O.D.T. (Europe) (En,Fr,De,Es,It) (Proto)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1041F14 2403
+  80041F17 0001
+  D1041FF0 2403
+  80041FF3 0001
+  D106AF28 2402
+  8006AF2B 0001
+
+crc 2655BB70-667D9925-C:45
+gn O.D.T. (USA) (En,Fr,Es) (Proto)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1041F14 2403
+  80041F17 0001
+  D1041FF0 2403
+  80041FF3 0001
+  D106AF28 2402
+  8006AF2B 0001
+
+crc AE2D3A35-24F0D41A-C:50
+gn Olympic Hockey 98 (Europe) (En,Fr,De,Es)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10259C0 2403
+  800259C3 0001
+
+crc 90F43037-5C5370F5-C:4A
+gn Olympic Hockey 98 (Japan)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1026950 2403
+  80026953 0001
+
+crc 7EC22587-EF1AE323-C:45
+gn Olympic Hockey 98 (USA)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1025A80 2403
+  80025A83 0001
+
+crc D5898CAF-6007B65B-C:50
+gn Operation WinBack (Europe) (En,Fr,De,Es,It)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D107CB28 2406
+  8007CB2B 0001
+
+crc B54CE881-BCCB6126-C:45
+gn PGA European Tour (USA)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10370D8 2842
+  800370DB 0001
+
+crc C9732859-AE1644A8-C:50
+gn PGA European Tour Golf (Europe) (En,De) (Version B.29) (Beta)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1035474 2842
+  80035477 0001
+
+crc EE08C602-6BC2D5A6-C:50
+gn PGA European Tour Golf (Europe) (En,Fr,De,Es,It)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10371FC 2842
+  800371FF 0001
+
 crc 19AB29AF-C71BCD28-C:50
 gn Paper Mario (Europe) (En,Fr,De,Es)
  cn 60 FPS
@@ -429,6 +1223,20 @@ gn Paper Mario (USA) (LodgeNet)
  cn 60 FPS
   cd From old Project64 forum, no licence stated (retroben, t-4542 p3), ported from Paper Mario (USA). Unlimited, too fast. Not play-tested.
   810603F8 2400
+
+crc F9864452-890A5EA3-C:50
+gn Perfect Dark (Europe) (2000-04-26) (Debug)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D131B5E4 2401
+  8031B5E7 0001
+
+crc E4B08007-A602FF33-C:50
+gn Perfect Dark (Europe) (En,Fr,De,Es,It)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D131B7CC 2401
+  8031B7CF 0001
 
 crc 7BB18D40-83138559-C:55
 gn Pokemon Snap (Australia)
@@ -448,6 +1256,55 @@ gn Pokemon Snap (USA) (LodgeNet)
   cd From old Project64 forum, no licence stated (retroben, t-4188 p2), ported from Pokemon Snap (USA). May be 30 in practice. Not play-tested.
   8004985B 0001
 
+crc 84077275-57315B9C-C:50
+gn Pokemon Stadium (Europe)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D116E41C 2404
+  8016E41F 0001
+
+crc 91C9E05D-AD3AAFB9-C:50
+gn Pokemon Stadium (Europe) (Rev 1)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D116E55C 2404
+  8016E55F 0001
+
+crc A23553A3-42BF2D39-C:46
+gn Pokemon Stadium (France)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D116EAFC 2404
+  8016EAFF 0001
+
+crc 42011E1B-E3552DB5-C:44
+gn Pokemon Stadium (Germany)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D116E9CC 2404
+  8016E9CF 0001
+
+crc A53FA82D-DAE2C15D-C:49
+gn Pokemon Stadium (Italy)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D116EAFC 2404
+  8016EAFF 0001
+
+crc B6E549CE-DC8134C0-C:53
+gn Pokemon Stadium (Spain)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D116EAFC 2404
+  8016EAFF 0001
+
+crc 41380792-A167E045-C:45
+gn Polaris SnoCross (USA)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1047A94 2415
+  80047A97 0001
+
 crc D7A6DCFA-CCFEB6B7-C:4A
 gn Power League 64 (Japan)
  cn 60 FPS
@@ -455,12 +1312,110 @@ gn Power League 64 (Japan)
   81130932 0001
   81130962 0001
 
+crc 39F60C11-AB2EBA7D-C:50
+gn Power Rangers - Lightspeed Rescue (Europe)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10080D0 2402
+  800080D3 0001
+
+crc CF8957AD-96D57EA9-C:45
+gn Power Rangers - Lightspeed Rescue (USA)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1008094 2402
+  80008097 0001
+
+crc 1BDCB30F-A132D876-C:4A
+gn Pro Mahjong Tsuwamono 64 - Jansou Battle ni Chousen (Japan)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D11C39F8 2405
+  801C39FB 0001
+
 crc 9F5BF79C-D2FE08A0-C:45
 gn Quake (USA)
  cn 60 FPS
   cd From GameHacking.org, no licence stated (Josh_7774, game/20784). Not play-tested.
   81049304 2DE1
   81049306 0001
+
+crc 35D9BA0C-DF485586-C:4A
+gn Rally '99 (Japan)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D107A340 2C42
+  8007A343 0001
+
+crc 73A88E3D-3AC5C571-C:45
+gn Rally Challenge 2000 (USA)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D107A8C8 2C42
+  8007A8CB 0001
+
+crc 20FD0BF1-F5CF1D87-C:50
+gn Rat Attack (Europe) (En,Fr,De,Es,It,Nl)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1042198 2411
+  8004219B 0001
+
+crc 0304C48E-AC4001B8-C:45
+gn Rat Attack! (USA)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1042268 2411
+  8004226B 0001
+
+crc 02D8366A-6CABEF9C-C:50
+gn Road Rash 64 (Europe)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D101BCFC 2410
+  8001BCFF 0001
+
+crc 82F19ACA-9B30D27B-C:50
+gn Road Rash 64 (Europe) (Beta) (1999-10-12)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D101BCFC 2410
+  8001BCFF 0001
+
+crc F050746C-247B820B-C:45
+gn Road Rash 64 (USA)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D101BCBC 2410
+  8001BCBF 0001
+
+crc A7501E4F-28F539E5-C:45
+gn Road Rash 64 (USA) (Beta 2)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D101BCBC 2410
+  8001BCBF 0001
+
+crc B7CF2136-FA0AA715-C:50
+gn Rush 2 - Extreme Racing USA (Europe) (En,Fr,De,Es,It,Nl)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1064C1C 2406
+  80064C1F 0001
+
+crc EDD6E031-68136013-C:45
+gn Rush 2 - Extreme Racing USA (USA)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10644CC 2406
+  800644CF 0001
+
+crc B1C889CC-E8AED4C1-C:47
+gn Rush 2 - Extreme Racing USA (USA) (LodgeNet)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1064C1C 2406
+  80064C1F 0001
 
 crc 918E2D60-F865683E-C:50
 gn S.C.A.R.S. (Europe) (En,Fr,De)
@@ -475,6 +1430,27 @@ gn SD Hiryuu no Ken Densetsu (Japan)
   cd From tools/fps-finder.py lead (ours) (retraceCount 2,2). Untested lead; may run too fast. Not play-tested.
   8112DB12 0001
   8112DB42 0001
+
+crc 61D116B0-FA24D60C-C:50
+gn San Francisco Rush - Extreme Racing (Europe) (En,Fr,De)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1071474 2406
+  80071477 0001
+
+crc 2A6B1820-6ABCF466-C:45
+gn San Francisco Rush - Extreme Racing (USA) (En,Fr,De)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1071474 2406
+  80071477 0001
+
+crc AC9F7DA7-A8C029D8-C:45
+gn San Francisco Rush - Extreme Racing (USA) (En,Fr,De) (Rev 1)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1071174 2406
+  80071177 0001
 
 crc EF703CA4-4D4A9AC9-C:4A
 gn Shin Nihon Pro Wrestling Toukon Road - Brave Spirits (Japan)
@@ -497,6 +1473,39 @@ gn SimCopter 64 (USA) (Proto) (E3 1997)
   81086062 0001
   81086092 0001
 
+crc 20B53662-7B61899F-C:50
+gn South Park (Europe) (En,Fr,Es)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10076E4 2403
+  800076E7 0001
+  D10077B8 2402
+  800077BB 0001
+  D1007884 2402
+  80007887 0001
+
+crc 91B66D42-16AC4E46-C:44
+gn South Park (Germany)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10076F4 2403
+  800076F7 0001
+  D10077C8 2402
+  800077CB 0001
+  D1007894 2402
+  80007897 0001
+
+crc 7ECBE939-3C331795-C:45
+gn South Park (USA)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10076C4 2403
+  800076C7 0001
+  D1007798 2402
+  8000779B 0001
+  D1007864 2402
+  80007867 0001
+
 crc FC70E272-08FFE7AA-C:50
 gn SpaceStation Silicon Valley (Europe) (En,Fr,De,Es,It,Nl,Pt)
  cn 60 FPS
@@ -514,6 +1523,15 @@ gn SpaceStation Silicon Valley (USA) (Rev 1)
  cn 60 FPS
   cd From old Project64 forum, no licence stated (retroben, t-5208 #67), ported from SpaceStation Silicon Valley (USA). Way too fast. Not play-tested.
   802042B1 0001
+
+crc A60ED171-3D85D06E-C:45
+gn Spider-Man (USA)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D108986C 2402
+  8008986F 0001
+  D1089938 2402
+  8008993B 0001
 
 crc E584FE34-9D91B1E2-C:00
 gn Sporting Clays (World) (Demo) (Unl)
@@ -546,6 +1564,13 @@ gn Star Fox 64 (USA) (Rev 1)
   cd From old Project64 forum, no licence stated (retroben, t-5208 #52), ported from Star Fox 64 (USA). Too fast. Not play-tested.
   80137E78 0000
 
+crc F4646B69-C5751095-C:4A
+gn Super B-Daman - Battle Phoenix 64 (Japan)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1084044 2862
+  80084047 0001
+
 crc 635A2BFF-8B022326-C:45
 gn Super Mario 64 (USA)
  cn 60 FPS
@@ -565,6 +1590,89 @@ gn Tecto (World) (v1.1) (Aftermarket) (Unl)
   cd From tools/fps-finder.py lead (ours) (retraceCount 2,2). Untested lead; may run too fast. Not play-tested.
   81013F72 0001
   81013FA2 0001
+
+crc 204EC022-B119D185-C:45
+gn Tony Hawk's Pro Skater (USA)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1067570 2402
+  80067573 0001
+  D106763C 2402
+  8006763F 0001
+
+crc 1762C9FF-E221BFE3-C:45
+gn Tony Hawk's Pro Skater (USA) (Beta)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1067280 2402
+  80067283 0001
+  D106734C 2402
+  8006734F 0001
+
+crc E0144180-650B78C9-C:45
+gn Tony Hawk's Pro Skater (USA) (Rev 1)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1067D90 2402
+  80067D93 0001
+  D1067E5C 2402
+  80067E5F 0001
+
+crc 84EAB557-C88A190F-C:50
+gn Tony Hawk's Pro Skater 2 (Europe)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10948D0 2402
+  800948D3 0001
+  D109499C 2402
+  8009499F 0001
+
+crc 99150E18-1266E6A5-C:45
+gn Tony Hawk's Pro Skater 2 (USA)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10948A0 2402
+  800948A3 0001
+  D109496C 2402
+  8009496F 0001
+
+crc E7641245-DB045341-C:00
+gn Tony Hawk's Pro Skater 2 (USA) (Beta) (2001-04-20)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10CCCE0 2402
+  800CCCE3 0001
+  D10CCDAC 2402
+  800CCDAF 0001
+  D110D224 2402
+  8010D227 0001
+
+crc 404E8D71-7A07DD64-C:00
+gn Tony Hawk's Pro Skater 2 (USA) (v012) (Beta) (2001-06-04)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1094D20 2402
+  80094D23 0001
+  D1094DEC 2402
+  80094DEF 0001
+
+crc 1A7F70B5-00B7B9FD-C:45
+gn Tony Hawk's Pro Skater 3 (USA)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1098550 2402
+  80098553 0001
+  D109861C 2402
+  8009861F 0001
+
+crc 9F8926A5-0587B409-C:50
+gn Tony Hawk's Skateboarding (Europe)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1067D90 2402
+  80067D93 0001
+  D1067E5C 2402
+  80067E5F 0001
 
 crc D09BA538-1C1A5489-C:50
 gn Top Gear Overdrive (Europe)
@@ -586,6 +1694,55 @@ gn Top Gear Overdrive (USA)
   cd From GameHacking.org, no licence stated (Chassey Blue, game/20942). Frame skip removed. Not play-tested.
   81051EC4 0000
   81051EC6 0000
+
+crc BEBAB677-51B0B5E4-C:50
+gn Top Gear Rally 2 (Europe)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D100B588 2402
+  8000B58B 0001
+
+crc EFDF9140-A4168D6B-C:00
+gn Top Gear Rally 2 (Europe) (Beta) (1999-08-31)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D100AAE8 2402
+  8000AAEB 0001
+
+crc CFEF2CD6-C9E973E6-C:4A
+gn Top Gear Rally 2 (Japan)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D100B618 2402
+  8000B61B 0001
+
+crc BE5973E0-89B0EDB8-C:45
+gn Top Gear Rally 2 (USA)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D100B4C8 2402
+  8000B4CB 0001
+
+crc BC2CC9A6-4D328C18-C:45
+gn Top Gear Rally 2 (USA) (Beta)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D100B4C8 2402
+  8000B4CB 0001
+
+crc 91691C3D-F4AC5B4D-C:4A
+gn Transformers - Beast Wars Metals 64 (Japan)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1099FF8 240E
+  80099FFB 0001
+
+crc 4D79D316-E8501B33-C:45
+gn Transformers - Beast Wars Transmetals (USA)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D109A1DC 240E
+  8009A1DF 0001
 
 crc B6BC0FB0-E3812198-C:4A
 gn Tsumi to Batsu - Hoshi no Keishousha (Japan)
@@ -618,6 +1775,95 @@ gn Turok - Dinosaur Hunter (USA) (Rev 1)
   8000A2FF 0001
   8000A68F 0001
 
+crc 66E4FA0F-DE88C7D0-C:44
+gn Turok - Legenden des Verlorenen Landes (Germany)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1092B20 2402
+  80092B23 0001
+  D1092BA4 2402
+  80092BA7 0001
+  D1092CA0 2402
+  80092CA3 0001
+  D1092D24 2402
+  80092D27 0001
+
+crc 1EA26214-E790900F-C:50
+gn Turok - Rage Wars (Europe)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1092C60 2402
+  80092C63 0001
+  D1092CE4 2402
+  80092CE7 0001
+  D1092DE0 2402
+  80092DE3 0001
+  D1092E64 2402
+  80092E67 0001
+
+crc B6BE20A5-FACAF66D-C:58
+gn Turok - Rage Wars (Europe) (En,Fr,It)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1092C90 2402
+  80092C93 0001
+  D1092D14 2402
+  80092D17 0001
+  D1092E10 2402
+  80092E13 0001
+  D1092E94 2402
+  80092E97 0001
+
+crc ADB9498B-DAF28F55-C:45
+gn Turok - Rage Wars (USA)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1092A38 2402
+  80092A3B 0001
+  D1092ABC 2402
+  80092ABF 0001
+  D1092BB8 2402
+  80092BBB 0001
+  D1092C3C 2402
+  80092C3F 0001
+
+crc 2388984C-DA7B3CC5-C:45
+gn Turok - Rage Wars (USA) (Rev 1)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1092B30 2402
+  80092B33 0001
+  D1092BB4 2402
+  80092BB7 0001
+  D1092CB0 2402
+  80092CB3 0001
+  D1092D34 2402
+  80092D37 0001
+
+crc E0B92B94-80E87CBD-C:50
+gn Turok 2 - Seeds of Evil (Europe)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1089D74 2402
+  80089D77 0001
+  D1089DF8 2403
+  80089DFB 0001
+  D1089EC8 2402
+  80089ECB 0001
+  D1089FC4 2402
+  80089FC7 0001
+  D108A048 2402
+  8008A04B 0001
+
+crc E8C95AFC-35D121DA-C:50
+gn Turok 2 - Seeds of Evil (Europe) (Demo) (Kiosk)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10999D0 2402
+  800999D3 0001
+  D1099A9C 2402
+  80099A9F 0001
+
 crc 2E0E7749-B8B49D59-C:58
 gn Turok 2 - Seeds of Evil (Europe) (En,Fr,Es,It)
  cn 60 FPS
@@ -638,11 +1884,35 @@ gn Turok 2 - Seeds of Evil (Germany)
   8008A01F 0001
   8008A0A3 0001
 
+crc E0B92B94-B9A7E025-C:45
+gn Turok 2 - Seeds of Evil (USA) (Rev 1)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1089D74 2402
+  80089D77 0001
+  D1089DF8 2403
+  80089DFB 0001
+  D1089EC8 2402
+  80089ECB 0001
+  D1089FC4 2402
+  80089FC7 0001
+  D108A048 2402
+  8008A04B 0001
+
 crc 6A162FF2-2093704C-C:50
 gn Turok 3 - Shadow of Oblivion (Europe)
  cn 60 FPS
   cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from Turok 3 - Shadow of Oblivion (USA). Not play-tested.
   80085903 0001
+  800859CF 0001
+
+crc 723E85ED-4CF633F7-C:44
+gn Turok 3 - Shadow of Oblivion (Europe) (Beta) (2000-07-18)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1085900 2402
+  80085903 0001
+  D10859CC 2402
   800859CF 0001
 
 crc 28D5562D-E4D5AE50-C:4A
@@ -651,6 +1921,34 @@ gn Utchan Nanchan no Hono no Challenger - Denryuu Ira Ira Bou (Japan)
   cd From tools/fps-finder.py lead (ours) (retraceCount 2,2). Untested lead; may run too fast. Not play-tested.
   810D40D2 0001
   810D4102 0001
+
+crc 636E6B19-E57DDC5F-C:50
+gn V-Rally Edition 99 (Europe) (En,Fr,De)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1037F40 2402
+  80037F43 0001
+
+crc 4D0224A5-1BEB5794-C:4A
+gn V-Rally Edition 99 (Japan)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1037ED4 2402
+  80037ED7 0001
+
+crc 3C059038-C8BF2182-C:45
+gn V-Rally Edition 99 (USA)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1037EE4 2402
+  80037EE7 0001
+
+crc 5D40ED2C-10D6ABCF-C:00
+gn Viewpoint 2064 (Japan) (Proto)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D128C1F8 2402
+  8028C1FB 0001
 
 crc 60006C98-2605A381-C:4A
 gn Violence Killer - Turok New Generation (Japan)
@@ -667,6 +1965,34 @@ gn WWF War Zone (USA)
  cn 60 FPS
   cd From old Project64 forum, no licence stated (retroben, t-5208 #63). Too fast. Not play-tested.
   8011969B 0001
+
+crc 93053075-261E0F43-C:50
+gn Waialae Country Club - True Golf Classics (Europe)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1000904 2C42
+  80000907 0001
+
+crc 0C5057AD-046E126E-C:50
+gn Waialae Country Club - True Golf Classics (Europe) (Rev 1)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1000904 2C42
+  80000907 0001
+
+crc 8066D58A-C3DECAC1-C:45
+gn Waialae Country Club - True Golf Classics (USA)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1000838 2C42
+  8000083B 0001
+
+crc DD318CE2-B73798BA-C:45
+gn Waialae Country Club - True Golf Classics (USA) (Rev 1)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1000930 2C42
+  80000933 0001
 
 crc 650EFA96-30DDF9A7-C:50
 gn Wave Race 64 - Kawasaki Jet Ski (Europe) (En,De)
@@ -704,12 +2030,87 @@ gn Wave Race 64 - Kawasaki Jet Ski (USA) (Rev 1)
   cd From old Project64 forum, no licence stated (retroben, t-4188 #111). 20 to 30 fps. Not play-tested.
   800D461F 0002
 
+crc 661B45F3-9ED6266D-C:50
+gn Wayne Gretzky's 3D Hockey '98 (Europe) (En,Fr,De,Es)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D105B138 2842
+  8005B13B 0001
+  D105B160 2842
+  8005B163 0001
+  D105B18C 2842
+  8005B18F 0001
+  D10A85FC 2C42
+  800A85FF 0001
+
+crc 5A9D3859-97AAE710-C:45
+gn Wayne Gretzky's 3D Hockey '98 (USA)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1057B24 2842
+  80057B27 0001
+  D1057B4C 2842
+  80057B4F 0001
+  D1057B78 2842
+  80057B7B 0001
+  D10A5A98 2C42
+  800A5A9B 0001
+
+crc 2209094B-2C9559AF-C:50
+gn Wayne Gretzky's 3D Hockey (Europe) (En,Fr,De,Es)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10338CC 2403
+  800338CF 0001
+
+crc F1301043-FD80541A-C:4A
+gn Wayne Gretzky's 3D Hockey (Japan)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1019FD4 2403
+  80019FD7 0001
+
+crc 6B45223F-F00E5C56-C:45
+gn Wayne Gretzky's 3D Hockey (USA)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D103320C 2403
+  8003320F 0001
+
+crc DC3BAA59-0ABB456A-C:45
+gn Wayne Gretzky's 3D Hockey (USA) (Rev 1)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D103398C 2403
+  8003398F 0001
+
 crc 99DEEFD1-3F86CD83-C:00
 gn Whack 'n' Roll (USA) (v0.8.2) (Beta) (1998-02-05)
  cn 60 FPS
   cd From tools/fps-finder.py lead (ours) (retraceCount 3,3). Untested lead; may run too fast. Not play-tested.
   8121A852 0001
   8121A882 0001
+
+crc 1FA056E0-A4B9946A-C:4A
+gn WinBack (Japan)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D107C428 2406
+  8007C42B 0001
+
+crc C52E0BC6-56BC6556-C:4A
+gn WinBack (Japan) (Rev 1)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D107C448 2406
+  8007C44B 0001
+
+crc ED98957E-8242DCAC-C:45
+gn WinBack - Covert Operations (USA)
+ cn 60 FPS
+  cd From pacing-finder lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D107C478 2406
+  8007C47B 0001
 
 crc 2337D8E8-6B8E7CEC-C:45
 gn Yoshi's Story (USA) (En,Ja)

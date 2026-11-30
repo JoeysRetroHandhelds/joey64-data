@@ -247,6 +247,40 @@ Where the two libultra contexts are already 1 and only a third struct holds 2 (m
 game paces itself elsewhere; the third is likely a different message queue, so expect little.
 Kirby 64, Yoshi's Story and Conker (Europe), from Joey's FZ states, are all retraceCount 1: no lead.
 
+## 5b. Pacing finder: games that pace themselves (untested leads)
+
+Joey 2026-11-29 ("Yes, build it"): a second finder for the 944 states whose retraceCount is already
+1. These games get a frame message on every refresh and then decide in their own code how many
+refreshes one game frame takes. The known codes for such games change one of two code shapes, and
+the finder looks for those shapes in each state's RDRAM (code from 0x80000400 to 0x80400000):
+
+- **gate:** a global counter, loaded and then `sltiu/slti r,r,N` (N = 2 to 4) with a branch on the
+  result. The counter must be bumped by 1 inside a main loop (a backward `j` or `b`) that also holds
+  the compare. This is the shape of Gex 64 (`8003B8FB`) and Gex 3 (`80031D27`).
+- **clamp:** elapsed time turned into frames (a subtraction, then a multiply or divide whose
+  `mfhi/mflo` is read just before), compared with N, and then `addiu r,zero,N` after the branch (the
+  minimum frame step). This is Turok's shape (`8000A13F`, `8000A2FF`, `8000A68F`), Turok 2's (all five
+  lines) and Turok 3's (both lines).
+
+The lead sets each found N to 1. Checks: on those five games it finds every line of the known codes
+and little else (Turok 1 gets two more lines, Gex 64 and Gex 3 exactly one each). It does not find
+the codes that change a data word or a message call (Forsaken, Armorines, S.C.A.R.S., Mario Kart 64,
+F-1, NHL 99, Excitebike, Iggy); for some of those it finds a different site that is worth a test.
+
+Because the addresses come from RAM and may sit in an overlay that gets swapped out, every staged line
+is guarded: `D1aaaaaa hhhh` (the instruction's upper half, which the code does not change) before
+`80aaaaaa+3 0001`. When other code is loaded there, the write is skipped.
+
+Over all states, 207 gave a lead; of the 175 games staged, 147 are clamp leads and 28 gate leads. Not staged: games
+that already have a 60 fps code or another staged candidate, the bc-flip test states (no ROM name),
+and Hamster Monogatari 64's 85-site hit (too wide to mean anything). **175 new games**, all in
+`docs/fps60-staging.txt` with "pacing-finder lead". Many are sports, racing and Acclaim / Iguana games
+(Turok Rage Wars, Armorines' engine, NFL Blitz, NHL Breakaway, Wayne Gretzky, South Park, Tony Hawk,
+Top Gear Rally 2, Rush, V-Rally, Excitebike's other copies, Perfect Dark Europe, Pokemon Stadium Europe).
+Expect many to do nothing or to double the game's speed; it's a list to try, not a list of codes. The
+finder is the scratch script `pacefind.py` from this research, not yet in `tools/` (Joey decides).
+Codes we made, so GPL-3.0-or-later.
+
 ## 6. ROM patches (not codes; listed apart)
 
 romhacking.net was behind a Cloudflare check and the Wayback Machine was down, so its entries come
@@ -304,7 +338,7 @@ Europe/Japan. A port of a code with no licence stated carries that code's status
 ## 8. Worth adding first
 
 Joey 2026-11-29: find as many as possible, then play-test them all in one batch at the end. So
-everything found is in `docs/fps60-staging.txt` (101 keys, mupencheat format, not read by
+everything found is in `docs/fps60-staging.txt` (276 keys, mupencheat format, not read by
 `convert.py`); the order below is for that batch.
 
 1. **Banjo-Tooie (U)'s five-part code** (section 1): joined in `convert.py` 2026-11-29; needs a
@@ -321,5 +355,8 @@ everything found is in `docs/fps60-staging.txt` (101 keys, mupencheat format, no
 4. **Play-test the strongest fps-finder leads:** Chameleon Twist (4 copies), Flying Dragon / Hiryuu
    no Ken Twin, All Star Tennis 99, Mike Piazza's Strike Zone, Toukon Road 1/2. Expect some to run
    too fast.
-5. Re-check the "too fast" codes already in the row (Body Harvest, F-1, Gex 3, Gex 64, Goemon 2,
+5. **Pacing-finder leads (section 5b), 175 games:** try the ones from Turok's engine first (Turok
+   Rage Wars, Turok 2 Rev 1 and Europe), since that shape is proven, then the rest in one pass. Each
+   is a quick look: does the rate change, does the game keep real-time speed.
+6. Re-check the "too fast" codes already in the row (Body Harvest, F-1, Gex 3, Gex 64, Goemon 2,
    NHL 99, S.C.A.R.S.). If the game logic doubles, the row may be better without them.
