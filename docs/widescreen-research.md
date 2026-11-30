@@ -513,7 +513,7 @@ Project64's Kirby 64 and F-Zero X codes, written so the finder can place it in a
 1. The 19 mashed in-play games: 114 hooks, none Hor+.
 2. The full run's 771 attract states, for the 629 copies with no code in `dist/` and none staged: 546 hooks in 198
    games, 942 tries (`compat/hk-run.sh` on the RG 55G1 and Odin 2 Portal, `compat/results/hk`, sort in scratch `hksort.py`).
-   None died; 248 changed the picture. Looked at by eye: the best 22 games by score (ratio under 1.0), with every hook of the Kirby, F-Zero X, Pilotwings and Smash copies among them.
+   None died; 248 changed the picture. Looked at by eye: every try with a score under 1.0 (71 tries), plus every hook of the Kirby, F-1 World Grand Prix, F-Zero X, Pilotwings, Pokemon Stadium and Smash copies among them.
 
 **Hits**, staged at the end of `docs/widescreen-finder-staging.txt`, not play-tested:
 
@@ -527,8 +527,11 @@ Project64's Kirby 64 and F-Zero X codes, written so the finder can place it in a
 | Hoshi no Kirby 64 (Japan) | `C1D702BD-6D416547-4A` | 8001AC98 | the same |
 | Kirby 64 - The Crystal Shards (USA) (LodgeNet) | `E628AABE-AB1B7AAB-47` | 8001B1E8 | the same |
 | Rush 2 - Extreme Racing USA (USA) (LodgeNet) | `B1C889CC-E8AED4C1-47` | 800B03BC | the cars keep their size, more street at the sides |
+| F-1 World Grand Prix (Europe) (Beta) | `CC3CC8B3-0EC405A4-50` | 80074068 | the cockpit keeps its size, more track at the sides |
+| F-1 World Grand Prix (Europe) | `C006E3C0-A67B4BBB-50` | 80074168 | the cockpit keeps its size, more track at the sides |
+| F-1 World Grand Prix (USA) | `CC3CC8B3-0EC405A4-45` | 80074068 | the cockpit keeps its size, more track at the sides |
 
-F-Zero X (Europe), Pilotwings 64 (Europe) and Super Smash Bros. (LodgeNet) had hooks that only stretched. Turok 2
+F-Zero X (Europe, Japan, LodgeNet), Pilotwings 64, Pokemon Stadium (Europe, France, Spain), Super Smash Bros. (LodgeNet), Perfect Dark, Fighters Destiny and others had hooks that only stretched. Turok 2
 (Europe) went black. Doubutsu Banchou's state is a white screen. The hook needs a 3D scene in the state, so the 449
 games with no 3D attract state are still out of reach.
 

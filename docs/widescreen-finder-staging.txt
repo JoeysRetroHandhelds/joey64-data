@@ -867,3 +867,60 @@ gn Rush 2 - Extreme Racing USA (USA) (LodgeNet)
   810003B6 0000
   810B03BC 0800
   810B03BE 00E8
+
+crc CC3CC8B3-0EC405A4-C:50
+gn F-1 World Grand Prix (Europe) (Beta)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9. Found 2026-11-30 by the widescreen finder's projection hook (80074068), screened from the attract state; not play-tested
+  810003A0 3C1B
+  810003A2 3F40
+  810003A4 449B
+  810003A6 2000
+  810003A8 0000
+  810003AA 0000
+  810003AC 4604
+  810003AE 3182
+  810003B0 0801
+  810003B2 D01C
+  810003B4 E486
+  810003B6 0000
+  81074068 0800
+  8107406A 00E8
+
+crc C006E3C0-A67B4BBB-C:50
+gn F-1 World Grand Prix (Europe)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9. Found 2026-11-30 by the widescreen finder's projection hook (80074168), screened from the attract state; not play-tested
+  810003A0 3C1B
+  810003A2 3F40
+  810003A4 449B
+  810003A6 2000
+  810003A8 0000
+  810003AA 0000
+  810003AC 4604
+  810003AE 3182
+  810003B0 0801
+  810003B2 D05C
+  810003B4 E486
+  810003B6 0000
+  81074168 0800
+  8107416A 00E8
+
+crc CC3CC8B3-0EC405A4-C:45
+gn F-1 World Grand Prix (USA)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9. Found 2026-11-30 by the widescreen finder's projection hook (80074068), screened from the attract state; not play-tested
+  810003A0 3C1B
+  810003A2 3F40
+  810003A4 449B
+  810003A6 2000
+  810003A8 0000
+  810003AA 0000
+  810003AC 4604
+  810003AE 3182
+  810003B0 0801
+  810003B2 D01C
+  810003B4 E486
+  810003B6 0000
+  81074068 0800
+  8107406A 00E8
