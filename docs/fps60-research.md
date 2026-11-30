@@ -315,6 +315,11 @@ Scavenger Hunt (four copies), Knockout Kings 2000 (USA, Europe), World Cup 98 (U
 Kombat Mythologies (USA, Europe), Bust-A-Move 2 (USA, Europe), Bottom of the 9th, and some Japanese,
 homebrew and test ROMs. Codes we made, so GPL-3.0-or-later.
 
+**Every state, not just the latest** (Joey 2026-11-29, "Yes, run it"): both finders were run again over
+all 1,302 state files, with each game's leads merged across its states. Only 87 of the 938 state ids have
+more than one state, and none of their earlier states showed a lead the latest one missed (one bc-flip test
+state did, but it has no ROM name). The staging file came out the same, line for line.
+
 ## 6. ROM patches (not codes; listed apart)
 
 romhacking.net was behind a Cloudflare check and the Wayback Machine was down, so its entries come
