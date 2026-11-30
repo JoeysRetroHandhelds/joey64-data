@@ -1,4 +1,12 @@
-# joey64-data
+<p align="center">
+  <img alt="Joey64" src="https://raw.githubusercontent.com/JoeysRetroHandhelds/Joey64/main/branding/joey64/out/joey64-icon-512.png" width="128">
+</p>
+
+<h1 align="center">joey64-data</h1>
+
+<p align="center">
+  <a href="https://joeysrh.link/discord"><img src="https://img.shields.io/badge/Discord-Join%20us-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Join the Discord"></a>
+</p>
 
 Data that [Joey64](https://github.com/JoeysRetroHandhelds/joey64) downloads: cheat lists, its own box art for games
 ScreenScraper has none for, and the game compatibility page. The app ships with none of it. When you open Cheats
