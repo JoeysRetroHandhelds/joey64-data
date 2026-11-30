@@ -419,3 +419,26 @@ everything found is in `docs/fps60-staging.txt` (355 keys and 391 versions, mupe
    people would most want at 60), then the rest in the same pass.
 7. Re-check the "too fast" codes already in the row (Body Harvest, F-1, Gex 3, Gex 64, Goemon 2,
    NHL 99, S.C.A.R.S.). If the game logic doubles, the row may be better without them.
+
+## 9. Batch test (2026-11-30) and what went in
+
+Joey's go 2026-11-29 ("Yes, start it"). All 391 versions ran on the Odin 3 Portal and the RP5, each from its newest
+save state (or a ROM boot when it had none) for 15 s without the code and 15 s with it, at 1x with
+mupen64plus-CountPerOp=1 (what Settings > 60 fps adds). The app's own fps counts refreshes, not new game frames
+(Turok 2 reads 60 either way), so new frames a second were counted from a 4 s screen recording (ffmpeg mpdecimate,
+the stats overlay cut off): Turok 2 (USA) (Rev 1) gave 30 without and 60 with the code.
+
+| result | versions |
+|---|---|
+| frame rate raised (at least 1.4x and 6 more) | 67 (21 forum, 11 Project64 ports, 4 GameHacking.org, 19 fps-finder, 10 pacing-finder, 2 divider-finder) |
+| no change | 237 (45 of them already at 45+ in that state) |
+| lower | 4 (Goemon's Great Adventure (USA), a Turok 3 beta, Wayne Gretzky's 3D Hockey '98 E/U) |
+| picture froze | 11 (Paper Mario U/E, Mario Story, Fighter Destiny 2, Rally Challenge 2000, Rally '99, Rugrats, Bakushou Jinsei 64, F-Cup Maniax, Gex 64 (E), Beast Wars Metals 64) |
+| didn't run either way | 2 (ROM boots of two betas) |
+| still screen, can't judge | 70 (64 ROMs; they need in-play states) |
+
+None of this says a game keeps real-time speed. Joey 2026-11-30: 60 fps is experimental, so players can test
+them. `joey64/60fps.txt` now holds the 30 finder codes (ours, GPL-3.0-or-later) that raised the rate, one a game
+(South Park (USA)'s divider code 800C2867 0001 is left out; its pacing code went in), each marked "Experimental, not
+play-tested". The 25 forum and GameHacking.org codes that raised it have no licence (Joey decides), and the 11
+Project64 ports stay out like the widescreen ports (GPL-2.0-only, Joey's widescreen decision 2026-11-29).
