@@ -1,0 +1,300 @@
+# 60 fps codes: research (2026-11-29)
+
+Goal: more games under Settings › Video › Picture › 60 fps. This page lists what we have, what the
+public sources hold, what our own tools found, and what is worth adding first. Nothing here has been
+play-tested yet; no device was used.
+
+**In short**
+
+| | Games (header keys) |
+|---|---|
+| Have a 60 fps code today (`dist/index.json` extras) | 24 |
+| New keys from porting our codes to other regions/revisions (byte-matched, untested) | 25 |
+| New games with a public code (old Project64 forum, no licence) | 22 |
+| New keys with only an fps-finder lead (untested lead) | 31 (about 20 of them worth a look; plus GoldenEye, S.C.A.R.S., Tsumi to Batsu, Asteroids, which are covered or have a public code) |
+| New games with a GameHacking.org code (no licence) | 3 (Doom 64, Quake, Top Gear Overdrive) |
+| ROM patches (not codes) | 6 games, listed apart |
+
+## 1. How a code becomes a 60 fps code
+
+**joey64-data** (`tools/convert.py`). A cheat gets the `60fps` flag when the *last part* of its name
+(after the last `\`) matches
+
+    \b60 ?fps\b | \bsixty (frames|hack) | \bfifty frames | \b60 ?frames      (any case)
+
+So it catches "60FPS", "60 fps", "60fps", "Sixty Frames", "Sixty Hack", "Fifty Frames",
+"60 Frames". It does **not** catch "Framerate", "frame rate", "30->60", "50 fps", "FPS" alone, or
+these names already in Project64's Enhancements (all in `sources/project64/enhancements/`):
+
+| Name not flagged | Game | What it is | Should it be in the 60 fps row? |
+|---|---|---|---|
+| Fast Sixty | Iggy's Reckin' Balls (U) | 60 fps, "Too fast" | No as it is: game logic runs at double speed |
+| WTF? Sixty?!? | Mega Man 64 (U) | the game runs at half speed by default; this doubles it; audio cut short | No as it is (too fast) |
+| Double Frames | Monopoly (U) | 15 → 30 fps | Maybe: it raises the rate but isn't 60 |
+| No Frameskip / No Frameskip (ASM) | Snowboard Kids (U) | multiplayer 15 → 30 | Maybe, same |
+| No Frame Skip MP | Snowboard Kids 2 (U) | 15 → 30 | Maybe, same |
+| Lagfix (several) | Aidyn, Big Mountain 2000, Bomberman Hero, Dual Heroes, Forsaken, Nightmare Creatures | holds the game's own rate (or shortens loads); not a higher rate | No |
+| Framerate speed fix | Automobili Lamborghini (E/U), Super Speed Race 64 (J) | OnByDefault speed fix for Project64 | No |
+
+The regex is right not to match "framerate" (GoldenEye's "Low Framerate" joke codes, Lamborghini's
+fix) or bare "fps" (Paper Mario's "Infinite FPs" = flower points). `50 ?fps` would be a safe
+addition for PAL names; nothing uses it yet. No change made to `tools/` (Joey's call).
+
+**The app** (`video/GameExtras.kt`, `cheats/Cheats.kt`). For each kind, the first source in
+`SOURCES = joey64, project64, rmg-custom, fz-retroben, libretro` that has any flagged cheat wins
+*alone*: its flagged cheats become the versions offered. So a `joey64/` 60 fps code for a game hides
+Project64's for that game. With 60 fps on, the app sets `mupen64plus-CountPerOp=1` (unless Overclock
+or a dev option sets it). Hardcore turns 60 fps off. The row says "50 fps" for PAL keys.
+
+**Bug found: Banjo-Tooie (U).** Project64's code comes as five cheats, "Sixty Frames - fps1" to
+"- fps5", each one part of one routine (fps1 has the hook `810145EC 0C10 / 810145EE 0000`, a jump
+into 0x80400000; fps2-5 write the rest of the routine there). The app offers them as five separate
+versions; any one alone jumps into a half-written routine. (libretro's "Sixty Frames pt1-pt4" has the
+same shape but never shows, as Project64 comes first.) Fix options, for Joey: join "- fpsN" / "ptN"
+parts into one cheat in `convert.py`, or make the app join same-named parts. retroben's one-cheat
+version in `fz-retroben` ("60 FPS", 10 lines) would be offered if the Project64 parts weren't flagged.
+Both hook codes write into 0x80400000, so they need the Expansion Pak (Joey64 always has one).
+
+## 2. What we have (24 keys)
+
+All from Project64's Enhancements (`sources/project64/enhancements/*.enh`, GPL-2.0-only), plus
+retroben's in `fz-retroben` for the two Banjo games. "Notes" are the list's own notes.
+
+| Game | Key | Code name(s) | Notes |
+|---|---|---|---|
+| Armorines (U) | 1FB5D932-3BA9481B-45 | Sixty Hack | |
+| Banjo-Kazooie (U) (V1.0) | A4BF9306-BF0CDFD1-45 | Dynamic Sixty Frames (PJ64, 63 lines); 60 FPS (retroben) | |
+| Banjo-Tooie (U) | C2E9AA9A-475D70AA-45 | Sixty Frames - fps1..fps5 (PJ64); 60 FPS (retroben); pt1-4 (libretro) | parts bug above |
+| Body Harvest (U) | 5326696F-FE9A99C3-45 | Sixty Frames WIP | "Too fast" |
+| Diddy Kong Racing (U) V1.0 / V1.1 | 53D440E7-7519B011-45 / E402430D-D2FCFC9D-45 | Sixty Frames, Alt Sixty Frames | "May freeze", slope physics |
+| Diddy Kong Racing (E) V1.0 / V1.1 | FD73F775-9724755A-50 / 596E145B-F7D9879F-50 | Fifty Frames | |
+| Diddy Kong Racing (J) | 7435C9BB-39763CF4-4A | Sixty Frames | |
+| Excitebike 64 (U) (V1.0) | 07861842-A12EBC9F-45 | Sixty Frames | |
+| F-1 Pole Position 64 (U) | AE82687A-9A3F388D-45 | Sixty Frames | "Too fast" |
+| Forsaken 64 (U) | 9E330C01-8C0314BA-45 | Sixty Frames | |
+| Gex 3 (U) | 3EDC7E12-E26C1CC9-45 | Sixty Frames | "too fast" |
+| Gex 64 (U) | 89FED774-CAAFE21B-45 | Sixty Frames | "too fast" |
+| Killer Instinct Gold (U) (V1.0) | 9E8FE2BA-8B270770-45 | Always 60fps | |
+| Madden Football 64 (U) | 13836389-265B3C76-45 | Sixty Frames | animations still choppy |
+| Mario Kart 64 (U) | 3E5055B6-2E92DA52-45 | Sixty Frames (1P Mode); WIP 60 FPS hack | |
+| Mario Kart 64 (J) (V1.1) | C9C3A987-5810344C-4A | Sixty Frames | 1 player only |
+| Mystical Ninja 2 Goemon (E) | 7F9345D3-841ECADE-50 | Fifty Frames; Fifty Frames (ASM) | "Too fast" |
+| NHL 99 (U) | 591A806E-A5E6921D-45 | Sixty Frames | "too fast possibly?" |
+| S.C.A.R.S. (U) | 769147F3-2033C10E-45 | Sixty Frames (odd again) | "Too fast" |
+| Turok (U) (V1.0) | 2F70F10D-5C4187FF-45 | Sixty Frames | |
+| Turok 2 (U) (V1.0) | 49088A11-6494957E-45 | Sixty Frames | |
+| Turok 3 (U) | 89A579F1-667E97EF-45 | Sixty Frames | |
+
+Already in the 60 fps row with "too fast" notes: Body Harvest, F-1, Gex 3, Gex 64, Goemon 2, NHL 99,
+S.C.A.R.S. Worth a play-test each; a code that doubles game speed may be worse than none.
+
+Every upstream source is current: Project64 c2c0dcb (2026-11-19) is its head; RMG d16e254 is its
+head; FZ 33bf702 is its head; mupen64plus-core's own `mupencheat.txt` has no frame-rate cheats;
+libretro-database has one newer commit (2026-11-28) but no N64 cheat change since our copy.
+
+## 3. Ports to other regions (ours, untested): 25 new keys
+
+Made with a scratch script (port.py, in this session's scratchpad) that moves an address from one ROM
+to another three ways and keeps a port only when they agree: (a) the address's bytes in the boot
+segment looked for in the other ROM, three windows agreeing on one shift; (b) the instructions
+around it with jump targets and address immediates masked, the word itself unchanged; (c) the code
+that builds the address (lui + low half), masked, found once in the other ROM. When (c) finds code
+it decides (an address in BSS has unrelated ROM bytes at its image place). Checks: ported to Mario
+Kart 64 (J) (Rev 1), it gives Project64's own Japan code line for line; Diddy Kong Racing (Rare,
+compressed code) gives nothing rather than a guess. These are codes we made by matching code bytes,
+as the widescreen ports were (`joey64/widescreen.txt`), so they can go in `joey64/60fps.txt`
+(GPL-3.0-or-later) **once play-tested**; each inherits its source code's notes (too fast etc.).
+PAL ports run at 50 fps.
+
+| Game (No-Intro) | Key | Code | Ported from | Already | Needs / side effects |
+|---|---|---|---|---|---|
+| Turok - Dinosaur Hunter (USA) (Rev 1) and (Rev 2) (one header) | 2F700DCD-176CC5C9-45 | `8000A13F 0001` `8000A2FF 0001` `8000A68F 0001` | Turok (USA) | no 60 fps | same addresses |
+| Turok - Dinosaur Hunter (Europe) | 2F7009DD-FC3BAC53-50 | same 3 lines | Turok (USA) | no | 50 fps |
+| Turok - Dinosaur Hunter (Europe) (Rev 1) and (Rev 2) | 2F700DCD-176CC5C9-50 | same 3 lines | Turok (USA) | no | 50 fps |
+| Jikuu Senshi Turok (Japan) | 916AE6B8-8817AB22-4A | same 3 lines | Turok (USA) | no | |
+| Mario Kart 64 (Europe) | C3B6DE9D-65D2DE76-50 | `80000FC3 0000` `800014AF 0001` | MK64 (USA) "Sixty Frames (1P Mode)" | widescreen only | 1 player; 50 fps |
+| Mario Kart 64 (Europe) (Rev 1) | 2577C7D4-D18FAAAE-50 | same | MK64 (USA) | no | 1 player; 50 fps |
+| Mario Kart 64 (Japan) | 6BFF4758-E5FF5D5E-4A | same | MK64 (USA) | no | 1 player |
+| Gex 3 (Europe) (En,Es,It) | 99179359-2FE7EBC3-50 | `8003292F 0001` | Gex 3 (USA) | no | too fast |
+| Gex 3 (Europe) (Fr,De) | 874733A4-A823745A-58 | `8003297F 0001` | Gex 3 (USA) | no cheats at all | too fast |
+| Turok 2 (Europe) (En,Fr,Es,It) | 2E0E7749-B8B49D59-58 | `8008A7CF 0001` `8008A853 0001` `8008A923 0001` `8008AA1F 0001` `8008AAA3 0001` | Turok 2 (USA) | no | 50 fps |
+| Turok 2 (Germany) | FE05840B-9393320C-44 | `80089DCF 0001` `80089E53 0001` `80089F23 0001` `8008A01F 0001` `8008A0A3 0001` | Turok 2 (USA) | no cheats at all | 50 fps |
+| Violence Killer - Turok New Generation (Japan) | 60006C98-2605A381-4A | `8008A9E7 0001` `8008AA6B 0001` `8008AB3B 0001` `8008AC37 0001` `8008ACBB 0001` | Turok 2 (USA) | no | |
+| Body Harvest (Europe) (En,Fr,De) | 0B58B8CD-B7B291D2-50 | `8001B4BF 0004` `8001B4C7 0004` `8001B4CF 0004` `8001B4D7 0004` `8001B4DF 0004` | Body Harvest (USA) | no | too fast, WIP |
+| NHL 99 (Europe) | 287D601E-ABF4F8AE-50 | `80019127 0002` | NHL 99 (USA) | no cheats at all | too fast? |
+| S.C.A.R.S. (Europe) | 918E2D60-F865683E-50 | `802AE06B 0001` `802AE09B 0001` | S.C.A.R.S. (USA) | no | too fast |
+| Goemon's Great Adventure (USA) | 4252A5AD-AE6FBF4E-45 | `800881E4 0001` | Goemon 2 (Europe) "Fifty Frames" | no | too fast |
+| Ganbare Goemon - Dero Dero Douchuu Obake Tenkomori (Japan) | 457B9CD9-09C55352-4A | `80085FA4 0001` | Goemon 2 (Europe) | no cheats at all | too fast |
+| Turok 3 (Europe) | 6A162FF2-2093704C-50 | `80085903 0001` `800859CF 0001` | Turok 3 (USA) | no | 50 fps |
+| Gex 64 (Europe) | E68A000E-639166DD-50 | `8003B8B3 0001` | Gex 64 (USA) | no | too fast |
+| Forsaken (Europe) (En,Fr,Es,It) | 142A17AA-13028D96-50 | `80023493 0001` | Forsaken 64 (USA) | no | 50 fps |
+| Forsaken (Germany) | C3CD76FF-9B9DCBDE-44 | `80023493 0001` | Forsaken 64 (USA) | no | 50 fps |
+| Killer Instinct Gold (USA) (Rev 1) | 9E8FCDFA-49F5652B-45 | `D029571F 0002` `8029571F 0001` | KI Gold (USA) | no | |
+| Killer Instinct Gold (USA) (Rev 2) | F908CA4C-36464327-45 | `D029570F 0002` `8029570F 0001` | KI Gold (USA) | no | |
+| Killer Instinct Gold (Europe) | 979B263E-F8470004-50 | `D029572F 0002` `8029572F 0001` | KI Gold (USA) | no | 50 fps |
+| F1 Pole Position 64 (Europe) | FDD248B2-569A020E-50 | `800B0857 0001` | F-1 PP 64 (USA) | no cheats at all | too fast |
+
+Not placed (no two methods agreed; left alone): Excitebike 64 (USA Rev 1, Europe, Japan, LodgeNet),
+Madden 64 (Europe), Armorines (Europe, Germany: 1 of 3 lines), Turok (Germany, all three),
+Mario Kart 64 (USA LodgeNet), Turok 2 (USA Rev 1, Europe), Goemon 2's ASM version, every Rare game
+(compressed code: Banjo, Diddy Kong Racing).
+
+## 4. Public codes for new games
+
+**Source:** the old Project64 forum (forum.pj64-emu.com, offline; read through the Wayback Machine,
+`https://web.archive.org/web/2023id_/<url>`), threads:
+P1 "60fps cheat codes list" `archive/index.php/t-5208.html` (2015-20),
+P2 "My 60fps Compendium" `t-6004.html` (2016-21), P3 "retroben's random new gs code topic cont."
+`t-4542.html` + `-p-2`..`-p-5`, P4 retroben's requests `t-4188.html`, P5 Banjo-Tooie no frameskip
+`t-3885.html`, P6 OoT 30 FPS `t-5217.html`, P7 `t-4332.html`, P8 MM codes `t-4353.html`.
+Also mupen64plus-core issue 626 (Conker) and GLideN64 issue 1074 (DK64), and the Calinou gist
+(Dinosaur Planet). Mostly retroben and theboy181 (who also made most of Project64's Enhancements).
+
+**Licence: none stated** on any of these (forum posts; GitHub issue text is under GitHub's terms, not
+a repo licence; the gist has none). As with the widescreen page, they are recorded here and **not
+added**; adding them is Joey's call (or ask the authors). Code lines were copied by script from the
+archived pages (scratchpad `web/`), not retyped. "Too fast" = game logic runs at double speed.
+Nearly all want CountPerOp 1 (the app sets it) and many an overclock or a higher VI rate.
+
+| Game | Key | Code | Author, where | In our data | Needs / side effects |
+|---|---|---|---|---|---|
+| Ocarina of Time (USA) 1.0 | EC7011B7-7616D72B-45 | `D11C8680 0000` `801C6F2D 009C` `D11C8680 0000` `801C6FA1 0003` `D31C8680 0000` `801C6F2D 00D8` `D31C8680 0000` `801C6FA1 0001` (+ draw distance `8010A711 0099`) | HyperLamer (speed), retroben (jump/crawl fix); P1/P3, Emulation General wiki | widescreen only | animations fast, crawl holes stick, Deku nuts explode at once (a required scrub game can't be passed) |
+| Ocarina of Time (USA) 1.2 | 693BA2AE-B7F14E9F-45 | 30 fps: `801C7861 0002`, gravity `811DB35C BF40`, subscreen fix `801DAE8B 0001` (values disputed) | Marcelo_20xx, P6; darkludx's 19-line auto-20 version P6 #10 | widescreen only | 30 fps, not 60; crawl/hookshot issues |
+| Majora's Mask (USA) | 5354631C-03A2DEF0-45 | `801F8109 0001` `801F8125 0001` `801F8141 0001` (+ lagfix `8009B252 000D`) | retroben, P3 p3 | widescreen only | too fast |
+| Donkey Kong 64 (USA) | EC58EABF-AD7C7169-45 | Alt 60fps Hack: `8060F777 0001` `8074447B 0002` `8176AF00 0001` `8176AF02 0001` `8176AF04 0001` `8176AF06 0001` `8176AF08 0001` `8176AF0A 0001` `8176AF0C 0001` `8176AF0E 0001` | retroben, P3 p3 | widescreen only | too fast, timers fast; "Turbo" version breaks the DK Rap |
+| Conker's Bad Fur Day (USA) | 30C7AC50-7704072D-45 | `80004FB7 0001` `8103B238 0000` | retrobenny, mupen64plus-core #626 (2019) | no | audio desync, some missions (Rock Solid, Mrs. Bee) break, a softlock |
+| Star Fox 64 (USA) 1.0 | A7D015F8-2289AA43-45 | `80133488 0000` | retroben, P1 #52 | widescreen only | too fast; theboy181 later: "hard-coded" |
+| Yoshi's Story (USA) | 2337D8E8-6B8E7CEC-45 | `800A8520 0001` | retroben, P1 #52 | no | menus faster |
+| Pokemon Snap (USA) | CA12B547-71FA4EE4-45 | `8004979B 0001` (pace `80049799 0002`) | retroben, P4 p2 | widescreen only | with pacing, really 30 |
+| Wave Race 64 (USA) (Rev 1) | 492F4B61-04E5146A-45 | `800D461F 0002` | retroben, P4 #111 | no 60 fps | 20 → 30 fps; 0001 = 60 but too fast |
+| Glover (USA) | 8E6E01FF-CCB4F948-45 | `801EFC92 0002` | retroben, P4 #194 | no | 20 → 30 "kinda alright"; 00/01 = 60, too fast |
+| Super Mario 64 (USA) | 635A2BFF-8B022326-45 | `A024810C 0000` | retroben | widescreen only | double speed |
+| Paper Mario (USA) | 65EEE53A-ED7D733C-45 | `81060298 2400` | retroben, P3 p3 | widescreen only | unlimited, too fast |
+| Jet Force Gemini (USA) | 8A6009B6-94ACE150-45 | `80002237 0004` `81045288 2404` `8104528A 0001` | retroben, P1 #124 | widescreen only | needs 200% emulation speed; enemies too fast |
+| Duke Nukem - Zero Hour (USA) | 04DAF07F-0D18E688-45 | `810032A6 0002` | theboy181, P1 #117 | no | "pacing code needed" |
+| WWF War Zone (USA) | CD5BEC0F-86FD1008-45 | `8011969B 0001` | retroben, P1 #63 | no | too fast |
+| SpaceStation Silicon Valley (USA) (which revision not said) | BFE23884-EF48EAAF-45 / FC70E272-08FFE7AA-45 | `80204291 0001` | retroben, P1 #67 | no | way too fast |
+| Castlevania (USA) (Rev 2) | 4BCDFF47-AAA3AF8F-45 | `810153BE 6002` `810166D0 240A` `810166D2 0001` | retroben, P1 #137 | no | "60 fps in a strange way" |
+| Mickey's Speedway USA (USA) | FA8C4571-BBE7F9C0-45 | `8003137F 0004` `800D2F9C 0001` | P2 #33 | no | interpreter core to avoid crashes |
+| Tsumi to Batsu (Japan) | B6BC0FB0-E3812198-4A | `80060C03 0001` `80060C33 0001` | P2 #84 | no | too fast (our fps-finder found the same two places) |
+| Asteroids Hyper 64 (USA) | D1F7D8AB-293B0446-45 | `80081FD3 0001` `80082003 0001` | P2 | no | too fast (fps-finder found the same) |
+| Fox Sports College Hoops '99 (USA) | 3261D479-ED0DBC25-45 | `8008E1CF 0000` | P2 | no | too fast |
+| Dinosaur Planet (USA) (Proto) (2000-12-01) | D0F6A741-7D57761E-45 | `D103C3DA 0001` `8103C3DA 0002` | theboy181; gist.github.com/Calinou/477bc38e6c7b70231eb19ca5f9969d57 | no cheats at all | patched ROM in the guide; overclock; cutscene black screens, double-speed sections |
+
+Not 60 fps, so not for the row: GoldenEye "Half Frames" (`80027FE3`/`80028013 0002` *halves* the
+rate; theboy181 and retroben: no working 60 code, it runs far too fast); Super Smash Bros. (natively
+60; lag fix only); lag-fix-only codes for Superman, Vigilante 8, Castlevania 1.0 / Legacy of
+Darkness, Mario Kart 64.
+
+**Other regions / alternatives for games we have**
+
+| Game | Key | Code | Where | Note |
+|---|---|---|---|---|
+| Banjo-Tooie (Europe) | C9176D39-EA4779D1-50 | No Frameskip `80083557 0001` | P5 p2 #59 | new key; "no frameskip" = steadier, not necessarily 60 |
+| Banjo-Kazooie (USA) (Rev 1) | CD7559AC-B26CF5AE-45 | `80274A92 000D` `8027F71F 0001` (Fixed Physics adds `80378181 009A` `803781A9 0081`) | P3 | new key (we have only V1.0) |
+| Banjo-Kazooie (USA) V1.0 | A4BF9306-BF0CDFD1-45 | "Physics Repaired" 11 lines; a long Dec 2020 Dynamic Sixty set (P2 #103) | P2/P3 | alternatives |
+| Banjo-Tooie (USA) | C2E9AA9A-475D70AA-45 | "100%-able" long ASM versions (P3 p4 #238; P2 #104-108, confirmed with 2x-4x overclock) | P2/P3 | alternatives; Expansion Pak |
+| Diddy Kong Racing V1.0 / V1.1 | | "Always Smooth Pace" 5 lines each; "Smooth Framerates" (V1.1) | P2/P3 | alternatives |
+
+## 5. fps-finder over our own states (untested leads)
+
+`tools/fps-finder.py` was run over every attract-pass state of the full-library run (1,287 states:
+`fullattract`, `attract3`, `duo-attract1`, `demo1` in the main session's compat results): 944 already
+ask for every refresh (retraceCount 1; their rate is set elsewhere, so the finder can't help), 288
+had no VI context found, 55 states (41 game/code pairs) gave a candidate. Each is a lead, not a code
+(the finder's docstring): many games then run their logic twice as fast. Codes we made, so
+GPL-3.0-or-later. "rc" = the retraceCounts found (2 = 30 fps, 3 = 20, 4 = 15).
+
+Three leads are checks on the finder: S.C.A.R.S. (USA) `812ADD4A 0001 / 812ADD7A 0001` is
+Project64's code word for word; Tsumi to Batsu and Asteroids Hyper 64 are retroben's forum codes.
+
+| Game | Key | Lead (all `0001`) | rc | Note |
+|---|---|---|---|---|
+| All Star Tennis 99 (USA) | E185E291-4E50766D-45 | `81134582` `811345B2` | 2,2 | |
+| Chameleon Twist (USA) | 6420535A-50028062-45 | `811151C2` `811151F2` | 2,2 | |
+| Chameleon Twist (USA) (Rev 1) | D81963C7-4271A3AA-45 | `81105CC2` `81105CF2` | 2,2 | |
+| Chameleon Twist (Europe) | B9AF8CC6-DEC9F19F-50 | `81115242` `81115272` | 2,2 | |
+| Chameleon Twist (Japan) | A4F2F521-F0EB168E-4A | `81109E32` `81109E62` | 2,2 | |
+| Flying Dragon (USA) | A92D52E5-1D26B655-45 | `81134352` `81134382` | 2,2 | |
+| Hiryuu no Ken Twin (Japan) | 35FF8F1A-6E79E3BE-4A | `810E6F52` `810E6F82` | 2,2 | Flying Dragon's Japan version |
+| SD Hiryuu no Ken Densetsu (Japan) | EBF5F6B7-C956D739-4A | `8112DB12` `8112DB42` | 2,2 | |
+| Mike Piazza's Strike Zone (USA) | 09D53E16-3AB268B9-45 | `810E0E82` `810E0EB2` | 2,2 | |
+| Power League 64 (Japan) | D7A6DCFA-CCFEB6B7-4A | `81130932` `81130962` | 2,2 | |
+| Shin Nihon Pro Wrestling Toukon Road (Japan) | EF703CA4-4D4A9AC9-4A | `810DE9D2` `810DEA02` | 2,2 | |
+| Shin Nihon Pro Wrestling Toukon Road 2 (Japan) | 551C7F43-9149831C-4A | `810AE8A2` `810AE8D2` | 2,2 | |
+| Last Legion UX (Japan) | 7F304099-52CF5276-4A | `810A50D2` `810A5102` | 2,2 | |
+| Hamster Monogatari 64 (Japan) | 95A80114-E0B72A7F-4A | `810761F2` `81076222` | 2,2 | |
+| Heiwa Pachinko World 64 (Japan) | 3E70E866-4438BAE8-4A | `8107A3E2` `8107A412` | 2,2 | pachinko: little to gain |
+| Ide Yosuke no Mahjong Juku (Japan) | 77DA3B8D-162B0D7C-4A | `81063412` `81063442` | 2,2 | mahjong: little to gain |
+| Utchan Nanchan no Hono no Challenger (Japan) | 28D5562D-E4D5AE50-4A | `810D40D2` `810D4102` | 2,2 | |
+| Cruis'n Exotica (USA) | 46A3F7AF-0F7591D0-45 | `8105D342` (or `8105D29A`+`8105D32A`, `8105D38A`: differs by state) | 1,1,2 | a third context moves between states: weak |
+| Perfect Dark (USA) and (USA) (Rev 1) | DDF460CC-3CA634C0-45 / 41F2B98F-B458B466-45 | `8108DD5E` | 1,1,2 | the two main contexts are already 1: weak |
+| Perfect Dark (Japan) | 96747EB4-104BB243-4A | `8108E3CE` | 1,1,2 | weak |
+| Tonic Trouble (USA) (Rev 1) | EF9E9714-C03B2C7D-45 | `8113A9A6` | 1,1,2 | weak |
+| GoldenEye 007 (USA) / (Europe) / (Japan) | DCBC50D1-09FD1AA3-45 / 0414CA61-2E57B8AA-50 / A24F4CF1-A82327BA-4A | `8105DBDE` / `81051F9E` / `8105DC1E` | 1,1,2 | weak; forum: GoldenEye has no working 60 code |
+| Conker's Bad Fur Day betas (2000-08-26, 2000-10-25) | A08D0F77-6F82E38C-45 / 8BC3A47A-74221294-45 | `8106941A`+`8117A57A` / `8105B5DA` | 1,1,2(,2) | betas; the retail game has a forum code |
+| SimCopter 64 (Proto), Sporting Clays (Demo), Whack 'n' Roll (Beta) | | see scratch fpsleads.tsv | 4 / 2 / 3 | protos and demos: low value |
+| Tecto (v1.0, v1.1) (homebrew) | 9BF7486D-F686C269-45 / 61B31599-C5C01857-45 | `81013F32` `81013F62` / `81013F72` `81013FA2` | 2,2 | homebrew |
+
+Where the two libultra contexts are already 1 and only a third struct holds 2 (marked weak), the
+game paces itself elsewhere; the third is likely a different message queue, so expect little.
+Kirby 64, Yoshi's Story and Conker (Europe), from Joey's FZ states, are all retraceCount 1: no lead.
+
+## 6. ROM patches (not codes; listed apart)
+
+romhacking.net was behind a Cloudflare check and the Wayback Machine was down, so its entries come
+from search snippets. Nothing was downloaded.
+
+| Game | Patch | Base ROM | Needs / side effects | Licence |
+|---|---|---|---|---|
+| Super Mario 64 | sm64-lightning v1.0 (lulebo), github.com/lulebo/sm64-lightning | USA z64, SHA-1 9bef1128717f958171a4afac3ed78ee2bb4e86ce | 30 Hz logic + an interpolated frame (no speed-up); no Expansion Pak; console edition drops AA/filters; emulators untried | CC0-1.0 |
+| Super Mario 64 | Kaze Emanuar 60 FPS Patch v2, sm64romhacks.com/hacks/60-fps-patch | USA | Expansion Pak; camera and intro demo issues | none stated |
+| Ocarina of Time | OoT HFR v0.6.0 (64-bites), github.com/64-bites/oot-hfr | USA 1.0, MD5 5bd1fe107bf8106b2ab6650abecd54d6 | 20 Hz logic, interpolated up to 60; Expansion Pak; meant for overclocked hardware | MIT covers scripts, not the patch |
+| Ocarina of Time / Majora's Mask | Redux "30 FPS (Experimental)" in Patcher64+ | USA Rev 0 | tool warns the game can't be finished | GPL-3.0 (tool) |
+| Mario Kart 64 | Patcher64+ "60 FPS" (5 byte edits, Admentus / retroben) | USA | menus sped up | GPL-3.0 (tool) |
+| Banjo-Tooie | Patcher64+ 60_fps.bps (retroben) | USA | as the codes | GPL-3.0 (tool) |
+| Diddy Kong Racing | DKR Performance Patch (FazanaJ), github.com/FazanaJ/Diddy-Kong-Racing | USA 1.0 (not Rev 1) | v1.0 targets 60, v1.1 caps 30, v1.2 adds a video menu; SRAM save | CC0-1.0 |
+
+PC ports and recompilations (Zelda64Recomp, Ship of Harkinian, Perfect Dark port, sm64ex, Starship,
+Banjo Recompiled, GoldenEye ports and others) are not N64 ROMs. TASVideos' Mario Kart 64 "tempo"
+codes (tasvideos.org/GameResources/N64/MarioKart64/Patches) need 200% emulation speed (music double
+speed); its 30 fps multiplayer codes may interest us later (2-4 players at a steady 30).
+
+## 7. GameHacking.org
+
+Read in the built-in browser (WebFetch gets 403), by each game page's own name filter: all 822 N64
+versions with codes (about 220,500 codes) filtered for `fps`, `sixty`, `frame`, `uncap`, and the
+priority titles also for `60`, `lag`, `smooth`. Very few frame-rate codes there.
+
+**Licence: none stated.** The only legal text is "Layout and graphics ©1999-2026 GameHacking.org";
+/terms, /about, /faq and the wiki's Copyrights page are empty or 404. Each code carries its author's
+credit. Recorded here, not added.
+
+| Game | Key | Code | Author, page | In our data | Note |
+|---|---|---|---|---|---|
+| Doom 64 (USA) | A83E101A-E937B69D-45 | `810058D0 2F21` `810058D2 0001` `81021FF8 2401` `81021FFA 8000` `81021FFE FFFF` | Josh_7774, gamehacking.org/game/20365 ("60 FPS") | no 60 fps | no note; game speed unknown |
+| Quake (USA) | 9F5BF79C-D2FE08A0-45 | `81049304 2DE1` `81049306 0001` | Josh_7774, gamehacking.org/game/20784 ("60 FPS") | no | no note |
+| Top Gear Overdrive (USA) | D741CD80-ACA9B912-45 | `81051EC4 0000` `81051EC6 0000` | Chassey Blue, gamehacking.org/game/20942 ("Zero Frame Skip") | no | no note; a frame-skip removal, may not be 60 |
+| Banjo-Tooie (USA) | C2E9AA9A-475D70AA-45 | "Sixty Frames pt1-pt4", 376 lines | retroben, gamehacking.org/game/20243 | yes | same start and end lines as libretro's pt1-pt4; pt1 note: needs the Expansion Pak, "you must use all 4 parts" (confirms the parts bug) |
+
+Not frame-rate raises: GoldenEye's "Ultimate Bad Framerate Code" and intro low-framerate codes,
+Super Mario 64 "Smoother Graphics" (a glitch code), Tony Hawk 2 "Smooth" (the in-game cheat).
+
+## 8. Worth adding first
+
+1. **Fix Banjo-Tooie (U)'s five-part code** (section 1): it's live today and any one part alone
+   should crash. Smallest fix: join the parts in `convert.py` (needs Joey's OK to touch `tools/`).
+2. **Play-test the region ports of codes with no "too fast" note** and move the passes into
+   `joey64/60fps.txt`: Turok (USA Rev 1/2, Europe, Europe Rev 1/2, Japan), Turok 2 (Europe
+   En,Fr,Es,It, Germany, Japan), Turok 3 (Europe), Mario Kart 64 (Europe, Europe Rev 1, Japan;
+   1 player), Forsaken (Europe, Germany), Killer Instinct Gold (USA Rev 1, Rev 2, Europe). 17 keys,
+   one short test each (does the rate double, does the game keep real-time speed).
+3. **Ask Joey about the forum and GameHacking.org codes.** The best are Doom 64 (USA) and Quake (USA)
+   (GameHacking.org, "60 FPS", no speed note), Conker (USA), DK64 Alt, Wave Race 64 (20 → 30),
+   Glover (20 → 30), Banjo-Kazooie (USA) (Rev 1). They have no licence, so Joey decides
+   whether to add them (or ask retroben). Each needs a play-test.
+4. **Play-test the strongest fps-finder leads:** Chameleon Twist (4 copies), Flying Dragon / Hiryuu
+   no Ken Twin, All Star Tennis 99, Mike Piazza's Strike Zone, Toukon Road 1/2. Expect some to run
+   too fast.
+5. Re-check the "too fast" codes already in the row (Body Harvest, F-1, Gex 3, Gex 64, Goemon 2,
+   NHL 99, S.C.A.R.S.). If the game logic doubles, the row may be better without them.
