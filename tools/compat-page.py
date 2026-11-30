@@ -36,6 +36,8 @@ DEVICES = {
     '476': {'name': 'Anbernic RG 476H', 'gpu': 'Mali-G57', 'family': 'Mali'},
     '353': {'name': 'Anbernic RG353P', 'gpu': 'Mali-G52', 'family': 'Mali'},
     'kb': {'name': 'KONKR Pocket Block', 'gpu': 'Mali-G52', 'family': 'Mali'},
+    # 2026-11-29: GammaOS Next Lite, checked by hand (games launched through GammaOS Nano's app handoff)
+    'duol': {'name': 'Retroid Pocket Duo Lite (GammaOS Next Lite)', 'gpu': 'Adreno 610', 'family': 'Adreno 6xx'},
 }
 # The 82-game compat runs that count, per device (later runs of a device win per game).
 COMPAT_RUNS = [
