@@ -346,14 +346,6 @@
    "enough": 5
   },
   {
-   "md5": "3b8585ed03e8ddb89d7de456317545e7",
-   "title": "Body Harvest",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
-   "why": "widescreen",
-   "enough": 5
-  },
-  {
    "md5": "1cf31e7f6e0deb2c18c39ddd4eed9e51",
    "title": "Bokujou Monogatari 2",
    "kind": "gameplay",
@@ -392,14 +384,6 @@
    "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
    "why": "compat",
    "enough": 3
-  },
-  {
-   "md5": "aec1fdb0f1caad86c9f457989a4ce482",
-   "title": "Bomberman 64 - The Second Attack! (USA)",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level (not a menu or a cut scene)",
-   "why": "widescreen",
-   "enough": 5
   },
   {
    "md5": "ef2453bff7ad0c4bfa9ab0bd6324ebf3",
@@ -658,22 +642,6 @@
    "enough": 5
   },
   {
-   "md5": "db7a03b77d44db81b8a3fcdfc4b72d8c",
-   "title": "Cruis'n Exotica (USA)",
-   "kind": "gameplay",
-   "need": "A save state in a race, partway round any track",
-   "why": "widescreen",
-   "enough": 5
-  },
-  {
-   "md5": "00a3e885f8d899646228a21d946b2102",
-   "title": "Cruis'n USA",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
-   "why": "widescreen",
-   "enough": 5
-  },
-  {
    "md5": "2838a9018ad2bcb8b7f6161c746a1b71",
    "title": "Cruis'n USA",
    "kind": "gameplay",
@@ -704,14 +672,6 @@
    "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
    "why": "compat",
    "enough": 3
-  },
-  {
-   "md5": "aada4cbd938e58a447b399a1d46f03e6",
-   "title": "Cruis'n World",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
-   "why": "widescreen",
-   "enough": 5
   },
   {
    "md5": "115118dd5e0f02d82ba1bf070a7b78f1",
@@ -831,14 +791,6 @@
    "kind": "gameplay",
    "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
    "why": "codes",
-   "enough": 5
-  },
-  {
-   "md5": "980dfb38ad9a883119de135f45b7db36",
-   "title": "Earthworm Jim 3D",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
-   "why": "widescreen",
    "enough": 5
   },
   {
@@ -1200,14 +1152,6 @@
    "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
    "why": "compat",
    "enough": 3
-  },
-  {
-   "md5": "87aa5740dff79291ee97832da1f86205",
-   "title": "Glover",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
-   "why": "widescreen",
-   "enough": 5
   },
   {
    "md5": "70c525880240c1e838b8b1be35666c3b",
@@ -2234,14 +2178,6 @@
    "enough": 3
   },
   {
-   "md5": "f666e020218392e52662fddfa1ea4f21",
-   "title": "Ogre Battle 64 - Person of Lordly Caliber",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
-   "why": "widescreen",
-   "enough": 5
-  },
-  {
    "md5": "9c99c6d9ea98a960056c531cb78eb35b",
    "title": "Olympic Hockey 98",
    "kind": "gameplay",
@@ -2263,22 +2199,6 @@
    "kind": "gameplay",
    "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
    "why": "codes",
-   "enough": 5
-  },
-  {
-   "md5": "8310f2c30486d07c0cd5c40eadcae428",
-   "title": "Paper Mario - Black Pit",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
-   "why": "widescreen",
-   "enough": 5
-  },
-  {
-   "md5": "15a3b3f671c2161ee8c9ab18adf37eb0",
-   "title": "Paper Mario - TTYD64",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
-   "why": "widescreen",
    "enough": 5
   },
   {
@@ -2650,14 +2570,6 @@
    "enough": 5
   },
   {
-   "md5": "7906333f41184f6cfda9d364a6f8d565",
-   "title": "Shotgun Mario 64",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
-   "why": "widescreen",
-   "enough": 5
-  },
-  {
    "md5": "bcc16f61792b6fc0acfac6471b2930b2",
    "title": "Shrunk in the Wash",
    "kind": "gameplay",
@@ -2736,14 +2648,6 @@
    "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
    "why": "compat",
    "enough": 3
-  },
-  {
-   "md5": "1c494719032ff99382b167c43fb11762",
-   "title": "South Park Rally",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
-   "why": "widescreen",
-   "enough": 5
   },
   {
    "md5": "a5b3b1d07af3c0bb51091e68304cce18",
@@ -2962,14 +2866,6 @@
    "enough": 5
   },
   {
-   "md5": "605c74e34d0302707723b191ea30ae44",
-   "title": "Super Mario 64 - Peach's Fury",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
-   "why": "widescreen",
-   "enough": 5
-  },
-  {
    "md5": "f7c52568a31aadf26e14dc2b6416b2ed",
    "title": "Super Smash Bros.",
    "kind": "gameplay",
@@ -3170,30 +3066,6 @@
    "enough": 3
   },
   {
-   "md5": "aff424a1883dc7bb92c7b2ebe9342f85",
-   "title": "Tony Hawk's Pro Skater",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
-   "why": "widescreen",
-   "enough": 5
-  },
-  {
-   "md5": "29974692808c112b306fbd259273dc96",
-   "title": "Tony Hawk's Pro Skater 2",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
-   "why": "widescreen",
-   "enough": 5
-  },
-  {
-   "md5": "9d4891bf26881c4541171b0235015fd4",
-   "title": "Tony Hawk's Pro Skater 3",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
-   "why": "widescreen",
-   "enough": 5
-  },
-  {
    "md5": "1fa409fcac007ddeccc4cf439a0d8dae",
    "title": "Top Gear Rally 2",
    "kind": "gameplay",
@@ -3231,14 +3103,6 @@
    "kind": "gameplay",
    "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
    "why": "codes",
-   "enough": 5
-  },
-  {
-   "md5": "b44e9c2d9d2f2de3af4793b824ccf936",
-   "title": "Toy Story 2 - Buzz Lightyear to the Rescue!",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
-   "why": "widescreen",
    "enough": 5
   },
   {
@@ -3530,14 +3394,6 @@
    "enough": 5
   },
   {
-   "md5": "c1384f3637d7a381b29341fed3ef3ceb",
-   "title": "WCW-nWo Revenge (USA)",
-   "kind": "gameplay",
-   "need": "A save state during a match, with the players on screen",
-   "why": "widescreen",
-   "enough": 5
-  },
-  {
    "md5": "1708e096772201a5cd6e085c79cb194c",
    "title": "Wide-Boy64 AGB",
    "kind": "gameplay",
@@ -3592,14 +3448,6 @@
    "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
    "why": "compat",
    "enough": 3
-  },
-  {
-   "md5": "73c6d87dbe50f73f3b44e0f237a546d7",
-   "title": "Wipeout 64",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
-   "why": "widescreen",
-   "enough": 5
   },
   {
    "md5": "431de8f6611a8131b536f0ede1f330d9",
@@ -3674,36 +3522,12 @@
    "enough": 5
   },
   {
-   "md5": "66b8ec24557a50514a814f15429bd559",
-   "title": "WWF No Mercy",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
-   "why": "widescreen",
-   "enough": 5
-  },
-  {
    "md5": "ebc0cf55fc58845c6ee86cf8b2d87303",
    "title": "WWF War Zone",
    "kind": "gameplay",
    "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
    "why": "compat",
    "enough": 3
-  },
-  {
-   "md5": "2322da2b9e7dc74678cd683b7a246b49",
-   "title": "WWF War Zone (USA)",
-   "kind": "gameplay",
-   "need": "A save state during a match, with the players on screen",
-   "why": "widescreen",
-   "enough": 5
-  },
-  {
-   "md5": "d9030ca30e4d1af805acce1bfed988cc",
-   "title": "WWF WrestleMania 2000 (USA)",
-   "kind": "gameplay",
-   "need": "A save state during a match, with the players on screen",
-   "why": "widescreen",
-   "enough": 5
   },
   {
    "md5": "ec2bcb1b7fc7d068be1f39e79e49a842",
