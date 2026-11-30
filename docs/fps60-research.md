@@ -278,7 +278,7 @@ and Hamster Monogatari 64's 85-site hit (too wide to mean anything). **175 new g
 (Turok Rage Wars, Armorines' engine, NFL Blitz, NHL Breakaway, Wayne Gretzky, South Park, Tony Hawk,
 Top Gear Rally 2, Rush, V-Rally, Excitebike's other copies, Perfect Dark Europe, Pokemon Stadium Europe).
 Expect many to do nothing or to double the game's speed; it's a list to try, not a list of codes. The
-finder is the scratch script `pacefind.py` from this research, not yet in `tools/` (Joey decides).
+finder is `tools/pacing-finder.py` (added on Joey's go, 2026-11-29; it prints the guarded lines).
 Codes we made, so GPL-3.0-or-later.
 
 ## 6. ROM patches (not codes; listed apart)
