@@ -1,0 +1,1 @@
+{"source":"joey64","license":"GPL-3.0-or-later","key":"9F5BF79C-D2FE08A0-45","game":"Quake (USA)","cheats":[{"name":"60 FPS","codes":["81049304 2DE1","81049306 0001"],"note":"Experimental, not play-tested. From GameHacking.org, no licence stated (Josh_7774, game/20784). In an automatic test the game drew 30.1 new frames a second with it, 15.2 without.","flags":["60fps"]}]}
