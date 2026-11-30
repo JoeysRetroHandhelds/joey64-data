@@ -1,0 +1,3025 @@
+// Staging only, NOT read by convert.py: every 60 fps / frame-rate candidate from docs/fps60-research.md
+// (2026-11-29), for one batch play test. Move an entry to joey64/60fps.txt only after it passes, and only
+// where its licence allows ("no licence stated" ones wait on Joey). Codes we made (ports, fps-finder) are
+// GPL-3.0-or-later. Keys are read from our ROMs' headers. Each entry's first cd line says where it is from.
+
+crc 449F60CC-32080C16-C:45
+gn 3D Model RGB Test Program (USA) (Test Program)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1), read from the ROM's boot code (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1216B38 2E42
+  80216B3B 0001
+
+crc 2DC4FFCC-C8FF5A21-C:50
+gn Aidyn Chronicles - The First Mage (Europe)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D109B53C 2402
+  8009B53F 0001
+
+crc D0E29F11-E029063F-C:50
+gn Aidyn Chronicles - The First Mage (Europe) (Beta) (2001-03-02)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D109B46C 2402
+  8009B46F 0001
+
+crc 8825E18B-3297746B-C:50
+gn Aidyn Chronicles - The First Mage (Europe) (Beta) (2001-04-10)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D109B50C 2402
+  8009B50F 0001
+
+crc E6A95A4F-BAD2EA23-C:45
+gn Aidyn Chronicles - The First Mage (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D109B2CC 2402
+  8009B2CF 0001
+
+crc FC8BED44-D640D904-C:00
+gn Aidyn Chronicles - The First Mage (USA) (Beta) (2000-05-09)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10B8C38 2402
+  800B8C3B 0001
+
+crc 8EAA1A2C-61C09930-C:00
+gn Aidyn Chronicles - The First Mage (USA) (Beta) (2000-12-05)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1005B98 2402
+  80005B9B 0001
+  D109570C 2402
+  8009570F 0001
+
+crc 112051D2-68BEF8AC-C:45
+gn Aidyn Chronicles - The First Mage (USA) (Rev 1)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D109B2BC 2402
+  8009B2BF 0001
+
+crc B6951A94-63C849AF-C:4A
+gn Akumajou Dracula Mokushiroku - Real Action Adventure (Japan)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-5208 #137), ported from Castlevania (USA) (Rev 2). 60 fps in a strange way. Not play-tested.
+  810153DE 6002
+  810166F0 240A
+  810166F2 0001
+
+crc DFD784AD-AE426603-C:50
+gn All Star Tennis '99 (Europe) (En,Fr,De,Es,It)
+ cn 60 FPS
+  cd From tools/fps-finder.py lead (ours), ported from All Star Tennis 99 (USA). Untested lead. Not play-tested.
+  81133442 0001
+  81133472 0001
+
+crc E185E291-4E50766D-C:45
+gn All Star Tennis 99 (USA)
+ cn 60 FPS
+  cd From tools/fps-finder.py lead (ours) (retraceCount 2,2). Untested lead; may run too fast. Not play-tested.
+  81134582 0001
+  811345B2 0001
+
+crc 3CC77150-21CDB987-C:50
+gn Armorines - Project S.W.A.R.M. (Europe)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D108D2A4 2402
+  8008D2A7 0001
+  D108D328 2403
+  8008D32B 0001
+  D108D3F8 2402
+  8008D3FB 0001
+  D108D4F4 2402
+  8008D4F7 0001
+  D108D578 2402
+  8008D57B 0001
+
+crc C0F6DB17-80E0D532-C:44
+gn Armorines - Project S.W.A.R.M. (Germany)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D108CD44 2402
+  8008CD47 0001
+  D108CDC8 2403
+  8008CDCB 0001
+  D108CE98 2402
+  8008CE9B 0001
+  D108CF94 2402
+  8008CF97 0001
+  D108D018 2402
+  8008D01B 0001
+
+crc D1F7D8AB-293B0446-C:45
+gn Asteroids Hyper 64 (USA)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (t-6004); fps-finder found the same. Too fast. Not play-tested.
+  80081FD3 0001
+  80082003 0001
+
+crc 88CF980A-8ED52EB5-C:4A
+gn Bakushou Jinsei 64 - Mezase! Resort Ou (Japan)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1002C78 2882
+  80002C7B 0001
+  D1080E30 2A02
+  80080E33 0001
+  D129CB00 2A82
+  8029CB03 0001
+
+crc CD7559AC-B26CF5AE-C:45
+gn Banjo-Kazooie (USA) (Rev 1)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-4542). Not play-tested.
+  80274A92 000D
+  8027F71F 0001
+
+crc C9176D39-EA4779D1-C:50
+gn Banjo-Tooie (Europe) (En,Fr,De,Es)
+ cn No Frameskip
+  cd From old Project64 forum, no licence stated (t-3885 p2 #59). Steadier, maybe not 60. Not play-tested.
+  80083557 0001
+
+crc 75A4E247-6008963D-C:45
+gn BattleTanx - Global Assault (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10E978C 2402
+  800E978F 0001
+
+crc 55D4C4CE-7753C78A-C:45
+gn Battlezone - Rise of the Black Dogs (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10340D0 2402
+  800340D3 0001
+
+crc A1B64A61-D014940B-C:50
+gn Beetle Adventure Racing! (Europe) (En,Fr,De)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1162CA0 2401
+  80162CA3 0001
+
+crc 9C7318D2-24AE0DC1-C:4A
+gn Beetle Adventure Racing! (Japan)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D11608CC 2401
+  801608CF 0001
+
+crc EDF419A8-BF1904CC-C:45
+gn Beetle Adventure Racing! (USA) (En,Fr,De)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1162A10 2401
+  80162A13 0001
+
+crc 7C64E6DB-55B924DB-C:50
+gn Blast Corps (Europe) (En,De)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D11EE568 2409
+  801EE56B 0001
+
+crc 7C647C25-D9D901E6-C:45
+gn Blast Corps (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D11E9AD8 2409
+  801E9ADB 0001
+
+crc 65234451-EBD3346F-C:4A
+gn Blastdozer (Japan)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D11E9B6C 2409
+  801E9B6F 0001
+
+crc 0B58B8CD-B7B291D2-C:50
+gn Body Harvest (Europe) (En,Fr,De)
+ cn 60 FPS
+  cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from Body Harvest (USA). Source note: too fast, WIP. Not play-tested.
+  8001B4BF 0004
+  8001B4C7 0004
+  8001B4CF 0004
+  8001B4D7 0004
+  8001B4DF 0004
+
+crc D72FD14D-1FED32C4-C:45
+gn Bottom of the 9th (USA)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1), read from the ROM's boot code (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10A8A80 2A22
+  800A8A83 0001
+  D10A8CBC 2A22
+  800A8CBF 0001
+  D10AD210 2A22
+  800AD213 0001
+
+crc A02BA3E3-38C8D511-C:00
+gn Brew Volley (World) (Demo) (N64brew Game Jam 2023) (Aftermarket) (Unl)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1012A58 2405
+  80012A5B 0001
+
+crc D5B2339C-CABCCAED-C:50
+gn Buck Bumble (Europe) (En,Fr,De,Es,It)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D106CB18 2405
+  8006CB1B 0001
+
+crc D7C762B6-F83D9642-C:4A
+gn Buck Bumble (Japan)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D106A818 2405
+  8006A81B 0001
+
+crc 85AE781A-C756F05D-C:45
+gn Buck Bumble (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D106A478 2405
+  8006A47B 0001
+
+crc CEDCDE1E-513A0502-C:50
+gn Bust-A-Move 2 - Arcade Edition (Europe)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1), read from the ROM's boot code (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D104F298 2A22
+  8004F29B 0001
+  D104F2E0 2A22
+  8004F2E3 0001
+  D104F37C 2A22
+  8004F37F 0001
+
+crc 8A86F073-CD45E54B-C:45
+gn Bust-A-Move 2 - Arcade Edition (USA)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1), read from the ROM's boot code (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D104F298 2A22
+  8004F29B 0001
+  D104F2E0 2A22
+  8004F2E3 0001
+  D104F37C 2A22
+  8004F37F 0001
+
+crc CA2A7444-71DAB71C-C:50
+gn California Speed (Europe) (Proto)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10A0F98 2403
+  800A0F9B 0001
+
+crc AC16400E-CF5D071A-C:45
+gn California Speed (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10A1198 2403
+  800A119B 0001
+
+crc 64F1B7CA-71A23755-C:50
+gn Castlevania (Europe) (En,Fr,De)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-5208 #137), ported from Castlevania (USA) (Rev 2). 60 fps in a strange way. Not play-tested.
+  81015402 6002
+  81016730 240A
+  81016732 0001
+
+crc F35D5F95-8AFE3D69-C:45
+gn Castlevania (USA)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-5208 #137), ported from Castlevania (USA) (Rev 2). 60 fps in a strange way. Not play-tested.
+  810153BE 6002
+  810166D0 240A
+  810166D2 0001
+
+crc F35D5335-B7667CB7-C:45
+gn Castlevania (USA) (Rev 1)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-5208 #137), ported from Castlevania (USA) (Rev 2). 60 fps in a strange way. Not play-tested.
+  810153BE 6002
+  810166D0 240A
+  810166D2 0001
+
+crc 4BCDFF47-AAA3AF8F-C:45
+gn Castlevania (USA) (Rev 2)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-5208 #137). 60 fps in a strange way. Not play-tested.
+  810153BE 6002
+  810166D0 240A
+  810166D2 0001
+
+crc B9AF8CC6-DEC9F19F-C:50
+gn Chameleon Twist (Europe)
+ cn 60 FPS
+  cd From tools/fps-finder.py lead (ours) (retraceCount 2,2). Untested lead; may run too fast. Not play-tested.
+  81115242 0001
+  81115272 0001
+
+crc A4F2F521-F0EB168E-C:4A
+gn Chameleon Twist (Japan)
+ cn 60 FPS
+  cd From tools/fps-finder.py lead (ours) (retraceCount 2,2). Untested lead; may run too fast. Not play-tested.
+  81109E32 0001
+  81109E62 0001
+
+crc 6420535A-50028062-C:45
+gn Chameleon Twist (USA)
+ cn 60 FPS
+  cd From tools/fps-finder.py lead (ours) (retraceCount 2,2). Untested lead; may run too fast. Not play-tested.
+  811151C2 0001
+  811151F2 0001
+
+crc D81963C7-4271A3AA-C:45
+gn Chameleon Twist (USA) (Rev 1)
+ cn 60 FPS
+  cd From tools/fps-finder.py lead (ours) (retraceCount 2,2). Untested lead; may run too fast. Not play-tested.
+  81105CC2 0001
+  81105CF2 0001
+
+crc FB3C48D0-8D28F69F-C:50
+gn Charlie Blast's Territory (Europe)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10007A4 2C42
+  800007A7 0001
+  D10007B8 2C42
+  800007BB 0001
+
+crc FB3C48D0-8D28F69F-C:50
+gn Charlie Blast's Territory (Europe)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10045A4 2A22
+  800045A7 0001
+  D1004640 2A22
+  80004643 0001
+  D10046B0 2A22
+  800046B3 0001
+
+crc 1E0E96E8-4E28826B-C:45
+gn Charlie Blast's Territory (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10007C8 2C42
+  800007CB 0001
+  D10007DC 2C42
+  800007DF 0001
+
+crc 1E0E96E8-4E28826B-C:45
+gn Charlie Blast's Territory (USA)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10045C4 2A22
+  800045C7 0001
+  D1004660 2A22
+  80004663 0001
+  D10046D0 2A22
+  800046D3 0001
+
+crc 26CD0F54-53EBEFE0-C:4A
+gn Choro Q 64 2 - Hacha Mecha Grand Prix Race (Japan)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D109E528 2E42
+  8009E52B 0001
+  D109E8D8 2E62
+  8009E8DB 0001
+  D109EC24 2E42
+  8009EC27 0001
+
+crc AE5B9465-C54D6576-C:50
+gn Command & Conquer (Europe) (En,Fr)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D103FB50 2404
+  8003FB53 0001
+
+crc B5025BAD-D32675FD-C:44
+gn Command & Conquer (Germany)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D103FAD0 2404
+  8003FAD3 0001
+
+crc 95286EB4-B76AD58F-C:45
+gn Command & Conquer (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D103F940 2404
+  8003F943 0001
+
+crc 373F5889-9A6CA80A-C:50
+gn Conker's Bad Fur Day (Europe)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retrobenny, mupen64plus-core issue 626), ported from Conker's Bad Fur Day (USA). Audio desync, some missions break. Not play-tested.
+  80005267 0001
+  8103B598 0000
+
+crc 30C7AC50-7704072D-C:45
+gn Conker's Bad Fur Day (USA)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retrobenny, mupen64plus-core issue 626). Audio desync, some missions break. Not play-tested.
+  80004FB7 0001
+  8103B238 0000
+
+crc 46A3F7AF-0F7591D0-C:45
+gn Cruis'n Exotica (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1015DA8 2842
+  80015DAB 0001
+  D1015DD4 2842
+  80015DD7 0001
+
+crc 630AA37D-896BD7DB-C:50
+gn Destruction Derby 64 (Europe) (En,Fr,De)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10432B8 2402
+  800432BB 0001
+
+crc DEE584A2-0F161187-C:45
+gn Destruction Derby 64 (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1041D90 2402
+  80041D93 0001
+
+crc 76712159-35666812-C:00
+gn Dexanoid (World) (Unl)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D12267A0 2E42
+  802267A3 0001
+
+crc 8979169C-F189F6A0-C:4A
+gn Dezaemon 3D (Japan)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1245090 2C42
+  80245093 0001
+
+crc D0F6A741-7D57761E-C:45
+gn Dinosaur Planet (USA) (Proto) (2000-12-01)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (theboy181; gist Calinou 477bc38e). Guide uses a patched ROM and overclock. Not play-tested.
+  D103C3DA 0001
+  8103C3DA 0002
+
+crc EC58EABF-AD7C7169-C:45
+gn Donkey Kong 64 (USA)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, Alt 60fps Hack, t-4542 p3). Too fast, timers fast. Not play-tested.
+  8060F777 0001
+  8074447B 0002
+  8176AF00 0001
+  8176AF02 0001
+  8176AF04 0001
+  8176AF06 0001
+  8176AF08 0001
+  8176AF0A 0001
+  8176AF0C 0001
+  8176AF0E 0001
+
+crc 2C739EAC-9EF77726-C:50
+gn Doom 64 (Europe)
+ cn 60 FPS
+  cd From GameHacking.org, no licence stated (Josh_7774, game/20365), ported from Doom 64 (USA). Not play-tested.
+  810058D0 2F21
+  810058D2 0001
+  810220D8 2401
+  810220DA 8000
+  810220DE FFFF
+
+crc 7AA65B36-FDCEE5AD-C:4A
+gn Doom 64 (Japan)
+ cn 60 FPS
+  cd From GameHacking.org, no licence stated (Josh_7774, game/20365), ported from Doom 64 (USA). Not play-tested.
+  81005900 2F21
+  81005902 0001
+  81022088 2401
+  8102208A 8000
+  8102208E FFFF
+
+crc A83E101A-E937B69D-C:45
+gn Doom 64 (USA)
+ cn 60 FPS
+  cd From GameHacking.org, no licence stated (Josh_7774, game/20365). Not play-tested.
+  810058D0 2F21
+  810058D2 0001
+  81021FF8 2401
+  81021FFA 8000
+  81021FFE FFFF
+
+crc 423E96F4-CE88F05B-C:45
+gn Doom 64 (USA) (Rev 1)
+ cn 60 FPS
+  cd From GameHacking.org, no licence stated (Josh_7774, game/20365), ported from Doom 64 (USA). Not play-tested.
+  810058D0 2F21
+  810058D2 0001
+  810220A8 2401
+  810220AA 8000
+  810220AE FFFF
+
+crc 40DFEDA0-3AA09CB2-C:50
+gn Dragon Sword 64 (Europe) (Proto)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D105087C 2842
+  8005087F 0001
+
+crc AE6B1E11-B7CBD69E-C:00
+gn Dragon Sword 64 (USA) (Proto) (1999-08-25)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10554D4 2842
+  800554D7 0001
+  D1055BD0 2842
+  80055BD3 0001
+
+crc DC36626A-3F3770CB-C:50
+gn Duke Nukem - Zero Hour (Europe)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (theboy181, t-5208 #117), ported from Duke Nukem - Zero Hour (USA). Pacing code needed. Not play-tested.
+  810032A2 0002
+
+crc 32CA974B-B2C29C50-C:46
+gn Duke Nukem - Zero Hour (France)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (theboy181, t-5208 #117), ported from Duke Nukem - Zero Hour (USA). Pacing code needed. Not play-tested.
+  810032A2 0002
+
+crc 04DAF07F-0D18E688-C:45
+gn Duke Nukem - Zero Hour (USA)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (theboy181, t-5208 #117). Pacing code needed. Not play-tested.
+  810032A6 0002
+
+crc 16F6D326-271D113F-C:45
+gn Duke Nukem - Zero Hour (USA) (Beta)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1024818 2410
+  8002481B 0001
+  D10A2B84 2411
+  800A2B87 0001
+
+crc 0DED0568-1502515E-C:4A
+gn Eikou no Saint Andrews (Japan)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D102F48C 2411
+  8002F48F 0001
+
+crc 202A8EE4-83F88B89-C:50
+gn Excitebike 64 (Europe)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1042B78 2405
+  80042B7B 0001
+  D1042C34 2405
+  80042C37 0001
+  D1042D00 2405
+  80042D03 0001
+
+crc 202A8EE4-83F88B89-C:50
+gn Excitebike 64 (Europe)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D106553C 2A02
+  8006553F 0001
+
+crc 861C3519-F6091CE5-C:4A
+gn Excitebike 64 (Japan)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1046288 2405
+  8004628B 0001
+  D1046344 2405
+  80046347 0001
+  D1046410 2405
+  80046413 0001
+
+crc 861C3519-F6091CE5-C:4A
+gn Excitebike 64 (Japan)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D108EB78 2A22
+  8008EB7B 0001
+
+crc AF754F7B-1DD17381-C:45
+gn Excitebike 64 (USA) (Demo) (Kiosk)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1043008 2405
+  8004300B 0001
+  D10430C4 2405
+  800430C7 0001
+  D1043190 2405
+  80043193 0001
+
+crc EC0214A9-D430D27F-C:47
+gn Excitebike 64 (USA) (LodgeNet)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1042D08 2405
+  80042D0B 0001
+  D1042DC4 2405
+  80042DC7 0001
+  D1042E90 2405
+  80042E93 0001
+
+crc F9D411E3-7CB29BC0-C:45
+gn Excitebike 64 (USA) (Rev 1)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1042C58 2405
+  80042C5B 0001
+  D1042D14 2405
+  80042D17 0001
+  D1042DE0 2405
+  80042DE3 0001
+
+crc F9D411E3-7CB29BC0-C:45
+gn Excitebike 64 (USA) (Rev 1)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10655DC 2A02
+  800655DF 0001
+
+crc 8E9D834E-1E8B29A9-C:50
+gn Extreme-G (Europe) (En,Fr,De,Es,It)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10540C4 2842
+  800540C7 0001
+
+crc 8E9D834E-1E8B29A9-C:50
+gn Extreme-G (Europe) (En,Fr,De,Es,It)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1066820 2A22
+  80066823 0001
+
+crc EE802DC4-690BD57D-C:4A
+gn Extreme-G (Japan)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1066A1C 2A22
+  80066A1F 0001
+
+crc FDA245D2-A74A3D47-C:45
+gn Extreme-G (USA)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1066550 2A22
+  80066553 0001
+
+crc C006E3C0-A67B4BBB-C:50
+gn F-1 World Grand Prix (Europe)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D115287C 2401
+  8015287F 0001
+
+crc CC3CC8B3-0EC405A4-C:50
+gn F-1 World Grand Prix (Europe) (Beta)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1155B14 2401
+  80155B17 0001
+
+crc B70BAEE5-3A5005A8-C:46
+gn F-1 World Grand Prix (France)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D11994B0 2401
+  801994B3 0001
+
+crc 38442634-66B3F060-C:44
+gn F-1 World Grand Prix (Germany)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D119B77C 2401
+  8019B77F 0001
+
+crc 64BF47C4-F4BD22BA-C:4A
+gn F-1 World Grand Prix (Japan)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D114E9C0 2401
+  8014E9C3 0001
+
+crc CC3CC8B3-0EC405A4-C:45
+gn F-1 World Grand Prix (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1155754 2401
+  80155757 0001
+
+crc FDD248B2-569A020E-C:50
+gn F1 Pole Position 64 (Europe) (En,Fr,De)
+ cn 60 FPS
+  cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from F1 Pole Position 64 (USA) (En,Fr,De). Source note: too fast. Not play-tested.
+  800B0857 0001
+
+crc CB1ACDDE-CF291DF2-C:45
+gn FIFA - Road to World Cup 98 (USA) (En,Fr,De,Es,It,Nl,Sv)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10A0A84 2402
+  800A0A87 0001
+
+crc F5733C67-17A3973A-C:4A
+gn FIFA - Road to World Cup 98 - World Cup e no Michi (Japan)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10A18F4 2402
+  800A18F7 0001
+
+crc 0198A651-FC219D84-C:50
+gn FIFA 99 (Europe) (En,Fr,De,Es,It,Nl,Pt,Sv)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1074270 2404
+  80074273 0001
+  D107427C 2404
+  8007427F 0001
+  D1108350 2404
+  80108353 0001
+
+crc 7613A630-3ED696F3-C:45
+gn FIFA 99 (USA) (En,Fr,De,Es,It,Nl,Pt,Sv)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10741B8 2404
+  800741BB 0001
+  D10741C4 2404
+  800741C7 0001
+  D1107DA8 2404
+  80107DAB 0001
+
+crc 6DFF4C37-B1B763FD-C:4A
+gn Famista 64 (Japan)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10A855C 2A01
+  800A855F 0001
+  D10A858C 2A01
+  800A858F 0001
+  D10A8DBC 2A01
+  800A8DBF 0001
+  D10A8DEC 2A01
+  800A8DEF 0001
+
+crc AEEF2F45-F97E30F1-C:45
+gn Fighter Destiny 2 (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1000684 2C42
+  80000687 0001
+
+crc A92D52E5-1D26B655-C:45
+gn Flying Dragon (USA)
+ cn 60 FPS
+  cd From tools/fps-finder.py lead (ours) (retraceCount 2,2). Untested lead; may run too fast. Not play-tested.
+  81134352 0001
+  81134382 0001
+
+crc 142A17AA-13028D96-C:50
+gn Forsaken (Europe) (En,Fr,Es,It)
+ cn 60 FPS
+  cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from Forsaken 64 (USA). Not play-tested.
+  80023493 0001
+
+crc C3CD76FF-9B9DCBDE-C:44
+gn Forsaken (Germany)
+ cn 60 FPS
+  cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from Forsaken 64 (USA). Not play-tested.
+  80023493 0001
+
+crc 3261D479-ED0DBC25-C:45
+gn Fox Sports College Hoops '99 (USA)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (t-6004). Too fast. Not play-tested.
+  8008E1CF 0000
+
+crc F774EAEE-F0D8B13E-C:4A
+gn Fushigi no Dungeon - Fuurai no Shiren 2 - Oni Shuurai! Shiren Jou! (Japan)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D11148B4 2404
+  801148B7 0001
+
+crc 68FCF726-49658CBC-C:50
+gn G.A.S.P!! Fighters' NEXTream (Europe)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1303908 2401
+  8030390B 0001
+  D1303E44 2401
+  80303E47 0001
+
+crc 457B9CD9-09C55352-C:4A
+gn Ganbare Goemon - Dero Dero Douchuu Obake Tenkomori (Japan)
+ cn 60 FPS
+  cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from Mystical Ninja 2 Starring Goemon (Europe) (En,Fr,De). Source note: too fast. Not play-tested.
+  80085FA4 0001
+
+crc 489C84E6-4C6E49F9-C:4A
+gn Getter Love!! - Cho Renai Party Game Tanjou (Japan)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1056A88 2410
+  80056A8B 0001
+
+crc 489C84E6-4C6E49F9-C:4A
+gn Getter Love!! - Cho Renai Party Game Tanjou (Japan)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1), read from the ROM's boot code (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D100EEB4 2A01
+  8000EEB7 0001
+
+crc 99179359-2FE7EBC3-C:50
+gn Gex 3 - Deep Cover Gecko (Europe) (En,Es,It)
+ cn 60 FPS
+  cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from Gex 3 - Deep Cover Gecko (USA). Source note: too fast. Not play-tested.
+  8003292F 0001
+
+crc 874733A4-A823745A-C:58
+gn Gex 3 - Deep Cover Gecko (Europe) (Fr,De)
+ cn 60 FPS
+  cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from Gex 3 - Deep Cover Gecko (USA). Source note: too fast. Not play-tested.
+  8003297F 0001
+
+crc E68A000E-639166DD-C:50
+gn Gex 64 - Enter the Gecko (Europe)
+ cn 60 FPS
+  cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from Gex 64 - Enter the Gecko (USA). Source note: too fast. Not play-tested.
+  8003B8B3 0001
+
+crc F5237301-99E3EE93-C:50
+gn Glover (Europe) (En,Fr,De)
+ cn 30 FPS (20 to 30)
+  cd From old Project64 forum, no licence stated (retroben, t-4188 #194), ported from Glover (USA). 20 to 30 fps. Not play-tested.
+  801F0D82 0002
+
+crc 8E6E01FF-CCB4F948-C:45
+gn Glover (USA)
+ cn 30 FPS (20 to 30)
+  cd From old Project64 forum, no licence stated (retroben, t-4188 #194). 20 to 30 fps. Not play-tested.
+  801EFC92 0002
+
+crc 254CC736-6F5C721B-C:00
+gn Glover (USA) (1998-07-16) (Beta) [b]
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp + gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1173380 2842
+  80173383 0001
+  D117F3F4 2402
+  8017F3F7 0001
+
+crc 396ABCEC-FA51C746-C:45
+gn Glover (USA) (1998-09-04) (Beta)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D118B778 2402
+  8018B77B 0001
+
+crc 869A5D37-3E64510B-C:45
+gn Glover (USA) (En,Fr,De) (Aftermarket) (Unl)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D118CF38 2402
+  8018CF3B 0001
+
+crc B7F40BCF-553556A5-C:45
+gn Glover 2 (USA) (Proto 2)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D114DA24 2406
+  8014DA27 0001
+  D1184B48 2402
+  80184B4B 0001
+  D12ABF40 2406
+  802ABF43 0001
+
+crc 4252A5AD-AE6FBF4E-C:45
+gn Goemon's Great Adventure (USA)
+ cn 60 FPS
+  cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from Mystical Ninja 2 Starring Goemon (Europe) (En,Fr,De). Source note: too fast. Not play-tested.
+  800881E4 0001
+
+crc 72611D7D-9919BDD2-C:58
+gn HSV Adventure Racing! (Australia)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1161AAC 2401
+  80161AAF 0001
+
+crc 95A80114-E0B72A7F-C:4A
+gn Hamster Monogatari 64 (Japan)
+ cn 60 FPS
+  cd From tools/fps-finder.py lead (ours) (retraceCount 2,2). Untested lead; may run too fast. Not play-tested.
+  810761F2 0001
+  81076222 0001
+
+crc 09AE57B1-182A5637-C:4A
+gn Harukanaru Augusta - Masters '98 (Japan)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10009B4 2C42
+  800009B7 0001
+
+crc 09AE57B1-182A5637-C:4A
+gn Harukanaru Augusta - Masters '98 (Japan)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D110DFFC 2A22
+  8010DFFF 0001
+  D110E0D0 2A22
+  8010E0D3 0001
+  D110E10C 2A22
+  8010E10F 0001
+
+crc 3E70E866-4438BAE8-C:4A
+gn Heiwa Pachinko World 64 (Japan)
+ cn 60 FPS
+  cd From tools/fps-finder.py lead (ours) (retraceCount 2,2). Untested lead; may run too fast. Not play-tested.
+  8107A3E2 0001
+  8107A412 0001
+
+crc 35FF8F1A-6E79E3BE-C:4A
+gn Hiryuu no Ken Twin (Japan)
+ cn 60 FPS
+  cd From tools/fps-finder.py lead (ours) (retraceCount 2,2). Untested lead; may run too fast. Not play-tested.
+  810E6F52 0001
+  810E6F82 0001
+
+crc E7D20193-C1158E93-C:50
+gn Hot Wheels - Turbo Racing (Europe) (En,Fr,De)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D107FD68 2402
+  8007FD6B 0001
+
+crc C7C98F8E-42145DDE-C:45
+gn Hot Wheels - Turbo Racing (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D107FB78 2402
+  8007FB7B 0001
+
+crc 77DA3B8D-162B0D7C-C:4A
+gn Ide Yosuke no Mahjong Juku (Japan)
+ cn 60 FPS
+  cd From tools/fps-finder.py lead (ours) (retraceCount 2,2). Untested lead; may run too fast. Not play-tested.
+  81063412 0001
+  81063442 0001
+
+crc D692CC5E-EC58D072-C:50
+gn Iggy's Reckin' Balls (Europe)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1022E30 2402
+  80022E33 0001
+  D10915E8 2402
+  800915EB 0001
+
+crc E616B5BC-C9658B88-C:45
+gn Iggy's Reckin' Balls (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1022E50 2402
+  80022E53 0001
+  D1085FA0 2402
+  80085FA3 0001
+  D1091560 2402
+  80091563 0001
+
+crc 69458B9E-FC95F936-C:4A
+gn Iggy-kun no Bura Bura Poyon (Japan)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10230C8 2402
+  800230CB 0001
+  D1091640 2402
+  80091643 0001
+
+crc F41B6343-C10661E6-C:50
+gn International Superstar Soccer '98 (Europe)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1044408 2402
+  8004440B 0001
+
+crc 7F0FDA09-6061CE0B-C:45
+gn International Superstar Soccer '98 (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10449B8 2402
+  800449BB 0001
+
+crc 336364A0-06C8D5BF-C:58
+gn International Superstar Soccer 2000 (Europe) (En,De)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D103C878 2402
+  8003C87B 0001
+
+crc BAE8E871-35FF944E-C:59
+gn International Superstar Soccer 2000 (Europe) (Fr,It)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D103C898 2402
+  8003C89B 0001
+
+crc 8E835437-CD5748B4-C:45
+gn International Superstar Soccer 2000 (USA) (En,Es)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D103C1F8 2402
+  8003C1FB 0001
+
+crc 96816CCD-0272EA8C-C:45
+gn International Superstar Soccer 2000 (USA) (En,Es) (Rev 1)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D103C1F8 2402
+  8003C1FB 0001
+
+crc 8A6009B6-94ACE150-C:45
+gn Jet Force Gemini (USA)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-5208 #124). Needs 200% emulation speed. Not play-tested.
+  80002237 0004
+  81045288 2404
+  8104528A 0001
+
+crc 63112A53-A29FA88F-C:4A
+gn Jikkyou J.League 1999 - Perfect Striker 2 (Japan)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D103D7A8 2402
+  8003D7AB 0001
+
+crc 6309FC17-1D4F5EF3-C:4A
+gn Jikkyou J.League 1999 - Perfect Striker 2 (Japan) (Rev 1)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D103D7A8 2402
+  8003D7AB 0001
+
+crc 6EDD4766-A93E9BA8-C:4A
+gn Jikkyou Powerful Pro Yakyuu - Basic Ban 2001 (Japan)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D127906C 2404
+  8027906F 0001
+
+crc B00E3829-29F232D1-C:4A
+gn Jikkyou Powerful Pro Yakyuu - Basic Ban 2001 (Japan) (Rev 1)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D12732C8 2404
+  802732CB 0001
+
+crc 3FEA5620-7456DB40-C:4A
+gn Jikkyou World Soccer - World Cup France '98 (Japan)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1045028 2402
+  8004502B 0001
+  D12B8B54 2410
+  802B8B57 0001
+
+crc C954B38C-6F62BEB3-C:4A
+gn Jikkyou World Soccer - World Cup France '98 (Japan) (Rev 1)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1045058 2402
+  8004505B 0001
+  D12B8B54 2410
+  802B8B57 0001
+
+crc E1C7ABD6-4E707F28-C:4A
+gn Jikkyou World Soccer - World Cup France '98 (Japan) (Rev 2)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1045058 2402
+  8004505B 0001
+  D12B8B54 2410
+  802B8B57 0001
+
+crc 916AE6B8-8817AB22-C:4A
+gn Jikuu Senshi Turok (Japan)
+ cn 60 FPS
+  cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from Turok - Dinosaur Hunter (USA). Not play-tested.
+  8000A13F 0001
+  8000A2FF 0001
+  8000A68F 0001
+
+crc 4F29474F-30CB707A-C:4A
+gn Kakutou Denshou - F-Cup Maniax (Japan)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1000678 2C42
+  8000067B 0001
+
+crc 979B263E-F8470004-C:50
+gn Killer Instinct Gold (Europe)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D11B28A8 2403
+  801B28AB 0001
+
+crc E3D6A795-2A1C5D3C-C:50
+gn Knockout Kings 2000 (Europe)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D109B314 2A22
+  8009B317 0001
+
+crc 0894909C-DAD4D82D-C:45
+gn Knockout Kings 2000 (USA)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D109B2AC 2A22
+  8009B2AF 0001
+
+crc 7F304099-52CF5276-C:4A
+gn Last Legion UX (Japan)
+ cn 60 FPS
+  cd From tools/fps-finder.py lead (ours) (retraceCount 2,2). Untested lead; may run too fast. Not play-tested.
+  810A50D2 0001
+  810A5102 0001
+
+crc 5354631C-03A2DEF0-C:45
+gn Legend of Zelda, The - Majora's Mask (USA)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-4542 p3). Too fast. Not play-tested.
+  801F8109 0001
+  801F8125 0001
+  801F8141 0001
+  8009B252 000D
+
+crc EC7011B7-7616D72B-C:45
+gn Legend of Zelda, The - Ocarina of Time (USA)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (HyperLamer, retroben; t-5208, t-4542). Animations fast, crawl holes stick, Deku nuts explode at once. Not play-tested.
+  D11C8680 0000
+  801C6F2D 009C
+  D11C8680 0000
+  801C6FA1 0003
+  D31C8680 0000
+  801C6F2D 00D8
+  D31C8680 0000
+  801C6FA1 0001
+  8010A711 0099
+
+crc 693BA2AE-B7F14E9F-C:45
+gn Legend of Zelda, The - Ocarina of Time (USA) (Rev 2)
+ cn 30 FPS (20 to 30)
+  cd From old Project64 forum, no licence stated (Marcelo_20xx, t-5217 #1). 30 fps; crawl and hookshot issues. Not play-tested.
+  801DAE8B 0001
+  811DB35C BF40
+  801C7861 0002
+
+crc A47D4AD4-8BFA81F9-C:45
+gn Manic Miner 64 (World) (Summer64) (Unl)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1), read from the ROM's boot code (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1213860 2E42
+  80213863 0001
+
+crc C3B6DE9D-65D2DE76-C:50
+gn Mario Kart 64 (Europe)
+ cn 60 FPS (1 player)
+  cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from Mario Kart 64 (USA). 1 player only. Not play-tested.
+  80000FC3 0000
+  800014AF 0001
+
+crc 2577C7D4-D18FAAAE-C:50
+gn Mario Kart 64 (Europe) (Rev 1)
+ cn 60 FPS (1 player)
+  cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from Mario Kart 64 (USA). 1 player only. Not play-tested.
+  80000FC3 0000
+  800014AF 0001
+
+crc 6BFF4758-E5FF5D5E-C:4A
+gn Mario Kart 64 (Japan)
+ cn 60 FPS (1 player)
+  cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from Mario Kart 64 (USA). 1 player only. Not play-tested.
+  80000FC3 0000
+  800014AF 0001
+
+crc 3BA7CDDC-464E52A0-C:4A
+gn Mario Story (Japan)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-4542 p3), ported from Paper Mario (USA). Unlimited, too fast. Not play-tested.
+  8105FF48 2400
+
+crc DED0DD9A-E78225A7-C:50
+gn Mickey's Speedway USA (Europe) (En,Fr,De,Es,It)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (t-6004 #33), ported from Mickey's Speedway USA (USA). Interpreter core suggested. Not play-tested.
+  8003154F 0004
+  800D32EC 0001
+
+crc FA8C4571-BBE7F9C0-C:45
+gn Mickey's Speedway USA (USA)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (t-6004 #33). Interpreter core suggested. Not play-tested.
+  8003137F 0004
+  800D2F9C 0001
+
+crc 2A49018D-D0034A02-C:50
+gn Micro Machines 64 Turbo (Europe) (En,Fr,De,Es,It)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10F1968 2A42
+  800F196B 0001
+  D10F269C 2A02
+  800F269F 0001
+
+crc F1850C35-ACE07912-C:45
+gn Micro Machines 64 Turbo (USA)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10F17C8 2A42
+  800F17CB 0001
+  D10F24FC 2A02
+  800F24FF 0001
+
+crc 09D53E16-3AB268B9-C:45
+gn Mike Piazza's Strike Zone (USA)
+ cn 60 FPS
+  cd From tools/fps-finder.py lead (ours) (retraceCount 2,2). Untested lead; may run too fast. Not play-tested.
+  810E0E82 0001
+  810E0EB2 0001
+
+crc 09D53E16-3AB268B9-C:45
+gn Mike Piazza's Strike Zone (USA)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1085004 2AE1
+  80085007 0001
+
+crc 73036F3B-CE0D69E9-C:50
+gn Mortal Kombat 4 (Europe)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D11561A8 2842
+  801561AB 0001
+  D11D16C8 2EA2
+  801D16CB 0001
+
+crc 417DD4F4-1B482FE2-C:45
+gn Mortal Kombat 4 (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D11561A8 2842
+  801561AB 0001
+  D11D1708 2EA2
+  801D170B 0001
+
+crc EB9C669D-5400AACB-C:47
+gn Mortal Kombat 4 (USA) (LodgeNet)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1156424 2842
+  80156427 0001
+  D11D1978 2EA2
+  801D197B 0001
+
+crc FF44EDC4-1AAE9213-C:50
+gn Mortal Kombat Mythologies - Sub-Zero (Europe)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1), read from the ROM's boot code (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10D6D5C 2A02
+  800D6D5F 0001
+
+crc C34304AC-2D79C021-C:45
+gn Mortal Kombat Mythologies - Sub-Zero (USA)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1), read from the ROM's boot code (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10D6A4C 2A02
+  800D6A4F 0001
+
+crc 3FFE80F4-A7C15F7E-C:45
+gn NBA Showtime - NBA on NBC (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1204EFC 2403
+  80204EFF 0001
+  D1204FAC 2403
+  80204FAF 0001
+
+crc B3054F9F-96B69EB5-C:50
+gn NBA in the Zone 2000 (Europe)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D123FA18 2402
+  8023FA1B 0001
+
+crc 8DF95B18-ECDA497B-C:45
+gn NBA in the Zone 2000 (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D123FCB8 2402
+  8023FCBB 0001
+
+crc 30EAD54F-31620BF6-C:45
+gn NFL Blitz - Special Edition (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1142474 2404
+  80142477 0001
+
+crc 15A00969-34E5A285-C:45
+gn NFL Blitz 2000 (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10EB058 2404
+  800EB05B 0001
+  D12FD808 2404
+  802FD80B 0001
+
+crc 5B755842-6CA39C7A-C:45
+gn NFL Blitz 2000 (USA) (Rev 1)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10EB288 2404
+  800EB28B 0001
+  D12FD9A8 2404
+  802FD9AB 0001
+
+crc 36FA35EB-E85E2E36-C:45
+gn NFL Blitz 2001 (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1142584 2404
+  80142587 0001
+
+crc 287D601E-ABF4F8AE-C:50
+gn NHL 99 (Europe) (En,De,Sv,Fi)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10F8BC8 2402
+  800F8BCB 0001
+
+crc 287D601E-ABF4F8AE-C:50
+gn NHL 99 (Europe) (En,De,Sv,Fi)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10B2640 2A42
+  800B2643 0001
+
+crc 29CE7692-71C58579-C:50
+gn NHL Breakaway 98 (Europe)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10FCD2C 2C42
+  800FCD2F 0001
+
+crc 6DFDCDC3-4DE701C8-C:45
+gn NHL Breakaway 98 (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10FCCEC 2C42
+  800FCCEF 0001
+
+crc 441768D0-7D73F24F-C:45
+gn NHL Breakaway 99 (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10FA7E0 2C42
+  800FA7E3 0001
+
+crc 1FBD27A9-6CC3EB42-C:00
+gn Nacho 64 (World) (Auto Demo) (Unl)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1), read from the ROM's boot code (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1216B18 2E42
+  80216B1B 0001
+
+crc 8A97A197-272DF6C1-C:50
+gn Nuclear Strike 64 (Europe) (En,Fr)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10346C4 2402
+  800346C7 0001
+
+crc 8F50B845-D729D22F-C:44
+gn Nuclear Strike 64 (Germany)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1034664 2402
+  80034667 0001
+
+crc 26B3E6E9-25849C94-C:44
+gn Nuclear Strike 64 (Germany) (1999-11-17) (Beta)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1032D04 2402
+  80032D07 0001
+
+crc 4998DDBB-F7B7AEBC-C:45
+gn Nuclear Strike 64 (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10324C4 2402
+  800324C7 0001
+
+crc C5BEDE87-88A21FAC-C:00
+gn Nuclear Strike 64 (USA) (1999-09-21) (Beta)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1031904 2402
+  80031907 0001
+
+crc 7A222A3B-032CFF25-C:00
+gn Nuclear Strike 64 (USA) (Beta) (Earlier)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D104E450 2402
+  8004E453 0001
+
+crc 5B9B1618-1B43C649-C:4A
+gn Nushi Zuri 64 - Shiokaze ni Notte (Japan)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10F8D40 2410
+  800F8D43 0001
+
+crc E86415A6-98395B53-C:50
+gn O.D.T. (Europe) (En,Fr,De,Es,It) (Proto)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1041F14 2403
+  80041F17 0001
+  D1041FF0 2403
+  80041FF3 0001
+  D106AF28 2402
+  8006AF2B 0001
+
+crc 2655BB70-667D9925-C:45
+gn O.D.T. (USA) (En,Fr,Es) (Proto)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1041F14 2403
+  80041F17 0001
+  D1041FF0 2403
+  80041FF3 0001
+  D106AF28 2402
+  8006AF2B 0001
+
+crc AE2D3A35-24F0D41A-C:50
+gn Olympic Hockey 98 (Europe) (En,Fr,De,Es)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10259C0 2403
+  800259C3 0001
+
+crc 90F43037-5C5370F5-C:4A
+gn Olympic Hockey 98 (Japan)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1026950 2403
+  80026953 0001
+
+crc 7EC22587-EF1AE323-C:45
+gn Olympic Hockey 98 (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1025A80 2403
+  80025A83 0001
+
+crc D5898CAF-6007B65B-C:50
+gn Operation WinBack (Europe) (En,Fr,De,Es,It)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D107CB28 2406
+  8007CB2B 0001
+
+crc B54CE881-BCCB6126-C:45
+gn PGA European Tour (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10370D8 2842
+  800370DB 0001
+
+crc B54CE881-BCCB6126-C:45
+gn PGA European Tour (USA)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10D8FF8 2A42
+  800D8FFB 0001
+
+crc C9732859-AE1644A8-C:50
+gn PGA European Tour Golf (Europe) (En,De) (Version B.29) (Beta)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1035474 2842
+  80035477 0001
+
+crc C9732859-AE1644A8-C:50
+gn PGA European Tour Golf (Europe) (En,De) (Version B.29) (Beta)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10D27E4 2A42
+  800D27E7 0001
+
+crc EE08C602-6BC2D5A6-C:50
+gn PGA European Tour Golf (Europe) (En,Fr,De,Es,It)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10371FC 2842
+  800371FF 0001
+
+crc EE08C602-6BC2D5A6-C:50
+gn PGA European Tour Golf (Europe) (En,Fr,De,Es,It)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10D9EA8 2A42
+  800D9EAB 0001
+
+crc 19AB29AF-C71BCD28-C:50
+gn Paper Mario (Europe) (En,Fr,De,Es)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-4542 p3), ported from Paper Mario (USA). Unlimited, too fast. Not play-tested.
+  81060870 2400
+
+crc 65EEE53A-ED7D733C-C:45
+gn Paper Mario (USA)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-4542 p3). Unlimited, too fast. Not play-tested.
+  81060298 2400
+
+crc 2FF13B12-FBF45935-C:47
+gn Paper Mario (USA) (LodgeNet)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-4542 p3), ported from Paper Mario (USA). Unlimited, too fast. Not play-tested.
+  810603F8 2400
+
+crc F9864452-890A5EA3-C:50
+gn Perfect Dark (Europe) (2000-04-26) (Debug)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D131B5E4 2401
+  8031B5E7 0001
+
+crc F9864452-890A5EA3-C:50
+gn Perfect Dark (Europe) (2000-04-26) (Debug)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D13BCF74 2A61
+  803BCF77 0001
+
+crc E4B08007-A602FF33-C:50
+gn Perfect Dark (Europe) (En,Fr,De,Es,It)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D131B7CC 2401
+  8031B7CF 0001
+
+crc E4B08007-A602FF33-C:50
+gn Perfect Dark (Europe) (En,Fr,De,Es,It)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D13BC3DC 2A61
+  803BC3DF 0001
+
+crc 96747EB4-104BB243-C:4A
+gn Perfect Dark (Japan)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D13BBC3C 2A61
+  803BBC3F 0001
+
+crc DDF460CC-3CA634C0-C:45
+gn Perfect Dark (USA)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D13BB09C 2A61
+  803BB09F 0001
+
+crc 2CE75AEF-E16825BC-C:45
+gn Perfect Dark (USA) (2000-03-22) (Debug)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D13D5374 2A61
+  803D5377 0001
+
+crc 41F2B98F-B458B466-C:45
+gn Perfect Dark (USA) (Rev 1)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D13BB2DC 2A61
+  803BB2DF 0001
+
+crc 1AA05AD5-46F52D80-C:50
+gn Pilotwings 64 (Europe) (En,Fr,De)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1310C84 2A41
+  80310C87 0001
+
+crc C851961C-78FCAAFA-C:45
+gn Pilotwings 64 (USA)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D130E084 2A41
+  8030E087 0001
+
+crc 2E2D82D6-84DB8358-C:47
+gn Pilotwings 64 (USA) (LodgeNet)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1311124 2A41
+  80311127 0001
+
+crc 7BB18D40-83138559-C:55
+gn Pokemon Snap (Australia)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-4188 p2), ported from Pokemon Snap (USA). May be 30 in practice. Not play-tested.
+  8004965B 0001
+
+crc CA12B547-71FA4EE4-C:45
+gn Pokemon Snap (USA)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-4188 p2). May be 30 in practice. Not play-tested.
+  8004979B 0001
+
+crc 94A62675-7763A6E6-C:47
+gn Pokemon Snap (USA) (LodgeNet)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-4188 p2), ported from Pokemon Snap (USA). May be 30 in practice. Not play-tested.
+  8004985B 0001
+
+crc 84077275-57315B9C-C:50
+gn Pokemon Stadium (Europe)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D116E41C 2404
+  8016E41F 0001
+
+crc 91C9E05D-AD3AAFB9-C:50
+gn Pokemon Stadium (Europe) (Rev 1)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D116E55C 2404
+  8016E55F 0001
+
+crc A23553A3-42BF2D39-C:46
+gn Pokemon Stadium (France)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D116EAFC 2404
+  8016EAFF 0001
+
+crc 42011E1B-E3552DB5-C:44
+gn Pokemon Stadium (Germany)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D116E9CC 2404
+  8016E9CF 0001
+
+crc A53FA82D-DAE2C15D-C:49
+gn Pokemon Stadium (Italy)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D116EAFC 2404
+  8016EAFF 0001
+
+crc B6E549CE-DC8134C0-C:53
+gn Pokemon Stadium (Spain)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D116EAFC 2404
+  8016EAFF 0001
+
+crc 41380792-A167E045-C:45
+gn Polaris SnoCross (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1047A94 2415
+  80047A97 0001
+
+crc D7A6DCFA-CCFEB6B7-C:4A
+gn Power League 64 (Japan)
+ cn 60 FPS
+  cd From tools/fps-finder.py lead (ours) (retraceCount 2,2). Untested lead; may run too fast. Not play-tested.
+  81130932 0001
+  81130962 0001
+
+crc 39F60C11-AB2EBA7D-C:50
+gn Power Rangers - Lightspeed Rescue (Europe)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10080D0 2402
+  800080D3 0001
+
+crc CF8957AD-96D57EA9-C:45
+gn Power Rangers - Lightspeed Rescue (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1008094 2402
+  80008097 0001
+
+crc 1BDCB30F-A132D876-C:4A
+gn Pro Mahjong Tsuwamono 64 - Jansou Battle ni Chousen (Japan)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D11C39F8 2405
+  801C39FB 0001
+
+crc 9F5BF79C-D2FE08A0-C:45
+gn Quake (USA)
+ cn 60 FPS
+  cd From GameHacking.org, no licence stated (Josh_7774, game/20784). Not play-tested.
+  81049304 2DE1
+  81049306 0001
+
+crc 35D9BA0C-DF485586-C:4A
+gn Rally '99 (Japan)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D107A340 2C42
+  8007A343 0001
+
+crc 73A88E3D-3AC5C571-C:45
+gn Rally Challenge 2000 (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D107A8C8 2C42
+  8007A8CB 0001
+
+crc 20FD0BF1-F5CF1D87-C:50
+gn Rat Attack (Europe) (En,Fr,De,Es,It,Nl)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1042198 2411
+  8004219B 0001
+
+crc 0304C48E-AC4001B8-C:45
+gn Rat Attack! (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1042268 2411
+  8004226B 0001
+
+crc 2B696CB4-7B93DCD8-C:46
+gn Razmoket, Les - La Chasse aux Tresors (France)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D102BBD4 2E42
+  8002BBD7 0001
+
+crc 02D8366A-6CABEF9C-C:50
+gn Road Rash 64 (Europe)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D101BCFC 2410
+  8001BCFF 0001
+
+crc 82F19ACA-9B30D27B-C:50
+gn Road Rash 64 (Europe) (Beta) (1999-10-12)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D101BCFC 2410
+  8001BCFF 0001
+
+crc F050746C-247B820B-C:45
+gn Road Rash 64 (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D101BCBC 2410
+  8001BCBF 0001
+
+crc A7501E4F-28F539E5-C:45
+gn Road Rash 64 (USA) (Beta 2)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D101BCBC 2410
+  8001BCBF 0001
+
+crc 451ACA0F-7863BC8A-C:44
+gn Rugrats - Die grosse Schatzsuche (Germany)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D102B9BC 2E42
+  8002B9BF 0001
+
+crc 0C02B3C5-9E2511B8-C:45
+gn Rugrats - Scavenger Hunt (USA)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1027D10 2E82
+  80027D13 0001
+  D102845C 2E82
+  8002845F 0001
+  D1028980 2E22
+  80028983 0001
+
+crc 4D3ADFDA-7598FCAE-C:50
+gn Rugrats - Treasure Hunt (Europe)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D102B62C 2E42
+  8002B62F 0001
+
+crc B7CF2136-FA0AA715-C:50
+gn Rush 2 - Extreme Racing USA (Europe) (En,Fr,De,Es,It,Nl)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1064C1C 2406
+  80064C1F 0001
+
+crc EDD6E031-68136013-C:45
+gn Rush 2 - Extreme Racing USA (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10644CC 2406
+  800644CF 0001
+
+crc B1C889CC-E8AED4C1-C:47
+gn Rush 2 - Extreme Racing USA (USA) (LodgeNet)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1064C1C 2406
+  80064C1F 0001
+
+crc 918E2D60-F865683E-C:50
+gn S.C.A.R.S. (Europe) (En,Fr,De)
+ cn 60 FPS
+  cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from S.C.A.R.S. (USA). Source note: too fast. Not play-tested.
+  802AE06B 0001
+  802AE09B 0001
+
+crc EBF5F6B7-C956D739-C:4A
+gn SD Hiryuu no Ken Densetsu (Japan)
+ cn 60 FPS
+  cd From tools/fps-finder.py lead (ours) (retraceCount 2,2). Untested lead; may run too fast. Not play-tested.
+  8112DB12 0001
+  8112DB42 0001
+
+crc 61D116B0-FA24D60C-C:50
+gn San Francisco Rush - Extreme Racing (Europe) (En,Fr,De)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1071474 2406
+  80071477 0001
+
+crc 2A6B1820-6ABCF466-C:45
+gn San Francisco Rush - Extreme Racing (USA) (En,Fr,De)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1071474 2406
+  80071477 0001
+
+crc AC9F7DA7-A8C029D8-C:45
+gn San Francisco Rush - Extreme Racing (USA) (En,Fr,De) (Rev 1)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1071174 2406
+  80071177 0001
+
+crc EF703CA4-4D4A9AC9-C:4A
+gn Shin Nihon Pro Wrestling Toukon Road - Brave Spirits (Japan)
+ cn 60 FPS
+  cd From tools/fps-finder.py lead (ours) (retraceCount 2,2). Untested lead; may run too fast. Not play-tested.
+  810DE9D2 0001
+  810DEA02 0001
+
+crc 551C7F43-9149831C-C:4A
+gn Shin Nihon Pro Wrestling Toukon Road 2 - The Next Generation (Japan)
+ cn 60 FPS
+  cd From tools/fps-finder.py lead (ours) (retraceCount 2,2). Untested lead; may run too fast. Not play-tested.
+  810AE8A2 0001
+  810AE8D2 0001
+
+crc F7DF7D0D-ED52018F-C:00
+gn Shufflepuck 64 (World) (Aftermarket) (Unl)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1), read from the ROM's boot code (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D116A9D0 2E42
+  8016A9D3 0001
+
+crc AB398996-7FF61235-C:00
+gn SimCopter 64 (USA) (Proto) (E3 1997)
+ cn 60 FPS
+  cd From tools/fps-finder.py lead (ours) (retraceCount 4,4). Untested lead; may run too fast. Not play-tested.
+  81086062 0001
+  81086092 0001
+
+crc D21AF769-DE1A0E3D-C:42
+gn South Park (Brazil)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10076F4 2403
+  800076F7 0001
+  D10077C8 2402
+  800077CB 0001
+  D1007894 2402
+  80007897 0001
+
+crc 20B53662-7B61899F-C:50
+gn South Park (Europe) (En,Fr,Es)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10076E4 2403
+  800076E7 0001
+  D10077B8 2402
+  800077BB 0001
+  D1007884 2402
+  80007887 0001
+
+crc 20B53662-7B61899F-C:50
+gn South Park (Europe) (En,Fr,Es)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (field). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  800CCA77 0001
+
+crc 91B66D42-16AC4E46-C:44
+gn South Park (Germany)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10076F4 2403
+  800076F7 0001
+  D10077C8 2402
+  800077CB 0001
+  D1007894 2402
+  80007897 0001
+
+crc 91B66D42-16AC4E46-C:44
+gn South Park (Germany)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (field). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  800C4A77 0001
+
+crc 7ECBE939-3C331795-C:45
+gn South Park (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10076C4 2403
+  800076C7 0001
+  D1007798 2402
+  8000779B 0001
+  D1007864 2402
+  80007867 0001
+
+crc 7ECBE939-3C331795-C:45
+gn South Park (USA)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (field). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  800C2867 0001
+  800C296F 0001
+  800C2A77 0001
+
+crc 4F8AFC3A-F7912DF2-C:50
+gn South Park Rally (Europe)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1), read from the ROM's boot code (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10A9338 2A02
+  800A933B 0001
+
+crc 7E42287C-00B9E8EF-C:00
+gn South Park Rally (Europe) (Beta) (2000-01-08)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1), read from the ROM's boot code (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10A914C 2A02
+  800A914F 0001
+
+crc B300156C-D9A6FBEF-C:45
+gn South Park Rally (Europe) (Beta) (2000-01-17)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1), read from the ROM's boot code (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10A9188 2A02
+  800A918B 0001
+
+crc 07F3B276-EC8F3D39-C:45
+gn South Park Rally (USA)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D109F428 2A02
+  8009F42B 0001
+
+crc 305804E5-88415C36-C:45
+gn South Park Rally (USA) (Beta) (2000-01-14)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1), read from the ROM's boot code (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10A9038 2A02
+  800A903B 0001
+
+crc 4ACB5A38-0FB42BEC-C:45
+gn South Park Rally (USA) (Beta) (2000-01-27)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1), read from the ROM's boot code (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10A8348 2A02
+  800A834B 0001
+
+crc FC70E272-08FFE7AA-C:50
+gn SpaceStation Silicon Valley (Europe) (En,Fr,De,Es,It,Nl,Pt)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-5208 #67), ported from SpaceStation Silicon Valley (USA). Way too fast. Not play-tested.
+  802042B1 0001
+
+crc BFE23884-EF48EAAF-C:45
+gn SpaceStation Silicon Valley (USA)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-5208 #67; revision not said). Way too fast. Not play-tested.
+  80204291 0001
+
+crc FC70E272-08FFE7AA-C:45
+gn SpaceStation Silicon Valley (USA) (Rev 1)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-5208 #67), ported from SpaceStation Silicon Valley (USA). Way too fast. Not play-tested.
+  802042B1 0001
+
+crc A60ED171-3D85D06E-C:45
+gn Spider-Man (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D108986C 2402
+  8008986F 0001
+  D1089938 2402
+  8008993B 0001
+
+crc E584FE34-9D91B1E2-C:00
+gn Sporting Clays (World) (Demo) (Unl)
+ cn 60 FPS
+  cd From tools/fps-finder.py lead (ours) (retraceCount 2,2). Untested lead; may run too fast. Not play-tested.
+  812A4222 0001
+  812A4252 0001
+
+crc FFCAA7C1-68858537-C:4A
+gn Star Fox 64 (Japan)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-5208 #52), ported from Star Fox 64 (USA). Too fast. Not play-tested.
+  80142DB8 0000
+
+crc A7D015F8-2289AA43-C:45
+gn Star Fox 64 (USA)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-5208 #52). Too fast. Not play-tested.
+  80133488 0000
+
+crc 955CE1F8-166B4F4C-C:47
+gn Star Fox 64 (USA) (LodgeNet)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-5208 #52), ported from Star Fox 64 (USA). Too fast. Not play-tested.
+  80141420 0000
+
+crc BA780BA0-0F21DB34-C:45
+gn Star Fox 64 (USA) (Rev 1)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-5208 #52), ported from Star Fox 64 (USA). Too fast. Not play-tested.
+  80137E78 0000
+
+crc 42CF5EA3-9A1334DF-C:50
+gn StarCraft 64 (Australia)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D102944C 2404
+  8002944F 0001
+  D102951C 2404
+  8002951F 0001
+  D10295EC 2404
+  800295EF 0001
+
+crc FD6907F0-83CBC160-C:44
+gn StarCraft 64 (Germany) (Proto)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10294DC 2404
+  800294DF 0001
+  D10295AC 2404
+  800295AF 0001
+  D102967C 2404
+  8002967F 0001
+
+crc 0684FBFB-5D3EA8A5-C:45
+gn StarCraft 64 (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D102942C 2404
+  8002942F 0001
+  D10294FC 2404
+  800294FF 0001
+  D10295CC 2404
+  800295CF 0001
+
+crc BC9B2CC3-4ED04DA5-C:37
+gn StarCraft 64 (USA) (Beta)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D102911C 2404
+  8002911F 0001
+  D10291EC 2404
+  800291EF 0001
+  D10292BC 2404
+  800292BF 0001
+
+crc F4646B69-C5751095-C:4A
+gn Super B-Daman - Battle Phoenix 64 (Japan)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1084044 2862
+  80084047 0001
+
+crc F4646B69-C5751095-C:4A
+gn Super B-Daman - Battle Phoenix 64 (Japan)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D108D888 2A22
+  8008D88B 0001
+
+crc 635A2BFF-8B022326-C:45
+gn Super Mario 64 (USA)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben). Double speed. Not play-tested.
+  A024810C 0000
+
+crc 35E811F3-99792724-C:4A
+gn Susume! Taisen Puzzle Dama - Toukon! Marutama Chou (Japan)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1096E30 2402
+  80096E33 0001
+
+crc F82DD377-8C3FB347-C:58
+gn TG Rally 2 (Europe)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D100B588 2402
+  8000B58B 0001
+
+crc 9BF7486D-F686C269-C:45
+gn Tecto (World) (v1.0) (N64brew Game Jam 2020) (Aftermarket) (Unl)
+ cn 60 FPS
+  cd From tools/fps-finder.py lead (ours) (retraceCount 2,2). Untested lead; may run too fast. Not play-tested.
+  81013F32 0001
+  81013F62 0001
+
+crc 61B31599-C5C01857-C:45
+gn Tecto (World) (v1.1) (Aftermarket) (Unl)
+ cn 60 FPS
+  cd From tools/fps-finder.py lead (ours) (retraceCount 2,2). Untested lead; may run too fast. Not play-tested.
+  81013F72 0001
+  81013FA2 0001
+
+crc 204EC022-B119D185-C:45
+gn Tony Hawk's Pro Skater (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1067570 2402
+  80067573 0001
+  D106763C 2402
+  8006763F 0001
+
+crc 1762C9FF-E221BFE3-C:45
+gn Tony Hawk's Pro Skater (USA) (Beta)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1067280 2402
+  80067283 0001
+  D106734C 2402
+  8006734F 0001
+
+crc E0144180-650B78C9-C:45
+gn Tony Hawk's Pro Skater (USA) (Rev 1)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1067D90 2402
+  80067D93 0001
+  D1067E5C 2402
+  80067E5F 0001
+
+crc 84EAB557-C88A190F-C:50
+gn Tony Hawk's Pro Skater 2 (Europe)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10948D0 2402
+  800948D3 0001
+  D109499C 2402
+  8009499F 0001
+
+crc 99150E18-1266E6A5-C:45
+gn Tony Hawk's Pro Skater 2 (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10948A0 2402
+  800948A3 0001
+  D109496C 2402
+  8009496F 0001
+
+crc E7641245-DB045341-C:00
+gn Tony Hawk's Pro Skater 2 (USA) (Beta) (2001-04-20)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10CCCE0 2402
+  800CCCE3 0001
+  D10CCDAC 2402
+  800CCDAF 0001
+  D110D224 2402
+  8010D227 0001
+
+crc 404E8D71-7A07DD64-C:00
+gn Tony Hawk's Pro Skater 2 (USA) (v012) (Beta) (2001-06-04)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1094D20 2402
+  80094D23 0001
+  D1094DEC 2402
+  80094DEF 0001
+
+crc 1A7F70B5-00B7B9FD-C:45
+gn Tony Hawk's Pro Skater 3 (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1098550 2402
+  80098553 0001
+  D109861C 2402
+  8009861F 0001
+
+crc 9F8926A5-0587B409-C:50
+gn Tony Hawk's Skateboarding (Europe)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1067D90 2402
+  80067D93 0001
+  D1067E5C 2402
+  80067E5F 0001
+
+crc D09BA538-1C1A5489-C:50
+gn Top Gear Overdrive (Europe)
+ cn Zero Frame Skip
+  cd From GameHacking.org, no licence stated (Chassey Blue, game/20942), ported from Top Gear Overdrive (USA). Frame skip removed. Not play-tested.
+  810521F4 0000
+  810521F6 0000
+
+crc D09BA538-1C1A5489-C:50
+gn Top Gear Overdrive (Europe)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1008170 2A22
+  80008173 0001
+
+crc 0578F24F-9175BF17-C:4A
+gn Top Gear Overdrive (Japan)
+ cn Zero Frame Skip
+  cd From GameHacking.org, no licence stated (Chassey Blue, game/20942), ported from Top Gear Overdrive (USA). Frame skip removed. Not play-tested.
+  81051F64 0000
+  81051F66 0000
+
+crc 0578F24F-9175BF17-C:4A
+gn Top Gear Overdrive (Japan)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1008240 2A22
+  80008243 0001
+
+crc D741CD80-ACA9B912-C:45
+gn Top Gear Overdrive (USA)
+ cn Zero Frame Skip
+  cd From GameHacking.org, no licence stated (Chassey Blue, game/20942). Frame skip removed. Not play-tested.
+  81051EC4 0000
+  81051EC6 0000
+
+crc D741CD80-ACA9B912-C:45
+gn Top Gear Overdrive (USA)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1008240 2A22
+  80008243 0001
+
+crc 996113AB-B5699D5F-C:00
+gn Top Gear Overdrive (USA) (Beta)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1006DA0 2A22
+  80006DA3 0001
+
+crc BEBAB677-51B0B5E4-C:50
+gn Top Gear Rally 2 (Europe)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D100B588 2402
+  8000B58B 0001
+
+crc EFDF9140-A4168D6B-C:00
+gn Top Gear Rally 2 (Europe) (Beta) (1999-08-31)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D100AAE8 2402
+  8000AAEB 0001
+
+crc CFEF2CD6-C9E973E6-C:4A
+gn Top Gear Rally 2 (Japan)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D100B618 2402
+  8000B61B 0001
+
+crc BE5973E0-89B0EDB8-C:45
+gn Top Gear Rally 2 (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D100B4C8 2402
+  8000B4CB 0001
+
+crc BC2CC9A6-4D328C18-C:45
+gn Top Gear Rally 2 (USA) (Beta)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D100B4C8 2402
+  8000B4CB 0001
+
+crc 91691C3D-F4AC5B4D-C:4A
+gn Transformers - Beast Wars Metals 64 (Japan)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1099FF8 240E
+  80099FFB 0001
+
+crc 4D79D316-E8501B33-C:45
+gn Transformers - Beast Wars Transmetals (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D109A1DC 240E
+  8009A1DF 0001
+
+crc B6BC0FB0-E3812198-C:4A
+gn Tsumi to Batsu - Hoshi no Keishousha (Japan)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (t-6004 #84); fps-finder found the same. Too fast. Not play-tested.
+  80060C03 0001
+  80060C33 0001
+
+crc 2F7009DD-FC3BAC53-C:50
+gn Turok - Dinosaur Hunter (Europe)
+ cn 60 FPS
+  cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from Turok - Dinosaur Hunter (USA). Not play-tested.
+  8000A13F 0001
+  8000A2FF 0001
+  8000A68F 0001
+
+crc 2F700DCD-176CC5C9-C:50
+gn Turok - Dinosaur Hunter (Europe) (Rev 1)
+ cn 60 FPS
+  cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from Turok - Dinosaur Hunter (USA). Not play-tested.
+  8000A13F 0001
+  8000A2FF 0001
+  8000A68F 0001
+
+crc 2F700DCD-176CC5C9-C:45
+gn Turok - Dinosaur Hunter (USA) (Rev 1)
+ cn 60 FPS
+  cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from Turok - Dinosaur Hunter (USA). Not play-tested.
+  8000A13F 0001
+  8000A2FF 0001
+  8000A68F 0001
+
+crc 66E4FA0F-DE88C7D0-C:44
+gn Turok - Legenden des Verlorenen Landes (Germany)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1092B20 2402
+  80092B23 0001
+  D1092BA4 2402
+  80092BA7 0001
+  D1092CA0 2402
+  80092CA3 0001
+  D1092D24 2402
+  80092D27 0001
+
+crc 66E4FA0F-DE88C7D0-C:44
+gn Turok - Legenden des Verlorenen Landes (Germany)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (field). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  8011BDA7 0001
+
+crc 1EA26214-E790900F-C:50
+gn Turok - Rage Wars (Europe)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1092C60 2402
+  80092C63 0001
+  D1092CE4 2402
+  80092CE7 0001
+  D1092DE0 2402
+  80092DE3 0001
+  D1092E64 2402
+  80092E67 0001
+
+crc 1EA26214-E790900F-C:50
+gn Turok - Rage Wars (Europe)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (field). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  8012BC67 0001
+
+crc B6BE20A5-FACAF66D-C:58
+gn Turok - Rage Wars (Europe) (En,Fr,It)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1092C90 2402
+  80092C93 0001
+  D1092D14 2402
+  80092D17 0001
+  D1092E10 2402
+  80092E13 0001
+  D1092E94 2402
+  80092E97 0001
+
+crc B6BE20A5-FACAF66D-C:58
+gn Turok - Rage Wars (Europe) (En,Fr,It)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (field). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  80125B27 0001
+
+crc ADB9498B-DAF28F55-C:45
+gn Turok - Rage Wars (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1092A38 2402
+  80092A3B 0001
+  D1092ABC 2402
+  80092ABF 0001
+  D1092BB8 2402
+  80092BBB 0001
+  D1092C3C 2402
+  80092C3F 0001
+
+crc ADB9498B-DAF28F55-C:45
+gn Turok - Rage Wars (USA)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (field). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  80119DA7 0001
+
+crc 2388984C-DA7B3CC5-C:45
+gn Turok - Rage Wars (USA) (Rev 1)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1092B30 2402
+  80092B33 0001
+  D1092BB4 2402
+  80092BB7 0001
+  D1092CB0 2402
+  80092CB3 0001
+  D1092D34 2402
+  80092D37 0001
+
+crc 2388984C-DA7B3CC5-C:45
+gn Turok - Rage Wars (USA) (Rev 1)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (field). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  8011FBE7 0001
+  8011FE67 0001
+
+crc E0B92B94-80E87CBD-C:50
+gn Turok 2 - Seeds of Evil (Europe)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1089D74 2402
+  80089D77 0001
+  D1089DF8 2403
+  80089DFB 0001
+  D1089EC8 2402
+  80089ECB 0001
+  D1089FC4 2402
+  80089FC7 0001
+  D108A048 2402
+  8008A04B 0001
+
+crc E0B92B94-80E87CBD-C:50
+gn Turok 2 - Seeds of Evil (Europe)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (field). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  800FD877 0001
+
+crc E8C95AFC-35D121DA-C:50
+gn Turok 2 - Seeds of Evil (Europe) (Demo) (Kiosk)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10999D0 2402
+  800999D3 0001
+  D1099A9C 2402
+  80099A9F 0001
+
+crc E8C95AFC-35D121DA-C:50
+gn Turok 2 - Seeds of Evil (Europe) (Demo) (Kiosk)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (field). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  8011402F 0001
+
+crc 2E0E7749-B8B49D59-C:58
+gn Turok 2 - Seeds of Evil (Europe) (En,Fr,Es,It)
+ cn 60 FPS
+  cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from Turok 2 - Seeds of Evil (USA). Not play-tested.
+  8008A7CF 0001
+  8008A853 0001
+  8008A923 0001
+  8008AA1F 0001
+  8008AAA3 0001
+
+crc 2E0E7749-B8B49D59-C:58
+gn Turok 2 - Seeds of Evil (Europe) (En,Fr,Es,It)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (field). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  80111887 0001
+
+crc FE05840B-9393320C-C:44
+gn Turok 2 - Seeds of Evil (Germany)
+ cn 60 FPS
+  cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from Turok 2 - Seeds of Evil (USA). Not play-tested.
+  80089DCF 0001
+  80089E53 0001
+  80089F23 0001
+  8008A01F 0001
+  8008A0A3 0001
+
+crc FE05840B-9393320C-C:44
+gn Turok 2 - Seeds of Evil (Germany)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (field). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  800FDAF7 0001
+
+crc E8C95AFC-35D121DA-C:45
+gn Turok 2 - Seeds of Evil (USA) (Demo) (Kiosk)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10999D0 2402
+  800999D3 0001
+  D1099A9C 2402
+  80099A9F 0001
+
+crc E0B92B94-B9A7E025-C:45
+gn Turok 2 - Seeds of Evil (USA) (Rev 1)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1089D74 2402
+  80089D77 0001
+  D1089DF8 2403
+  80089DFB 0001
+  D1089EC8 2402
+  80089ECB 0001
+  D1089FC4 2402
+  80089FC7 0001
+  D108A048 2402
+  8008A04B 0001
+
+crc E0B92B94-B9A7E025-C:45
+gn Turok 2 - Seeds of Evil (USA) (Rev 1)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (field). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  800FD877 0001
+  800FDAF7 0001
+
+crc 6A162FF2-2093704C-C:50
+gn Turok 3 - Shadow of Oblivion (Europe)
+ cn 60 FPS
+  cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from Turok 3 - Shadow of Oblivion (USA). Not play-tested.
+  80085903 0001
+  800859CF 0001
+
+crc 6A162FF2-2093704C-C:50
+gn Turok 3 - Shadow of Oblivion (Europe)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (field). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  8013D9F7 0001
+  8013DB2F 0001
+
+crc D124DBB7-7C9FF5E5-C:00
+gn Turok 3 - Shadow of Oblivion (Europe) (Beta) (2000-05-31)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D108F5F0 2402
+  8008F5F3 0001
+  D108F6BC 2402
+  8008F6BF 0001
+
+crc 37FA8F16-5F824D37-C:44
+gn Turok 3 - Shadow of Oblivion (Europe) (Beta) (2000-06-06) [b]
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1091150 2402
+  80091153 0001
+  D109121C 2402
+  8009121F 0001
+
+crc D25C1211-13EEBF67-C:44
+gn Turok 3 - Shadow of Oblivion (Europe) (Beta) (2000-07-10) [b]
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D108A784 2402
+  8008A787 0001
+  D108A850 2402
+  8008A853 0001
+
+crc A2421F2A-A4FE6A87-C:54
+gn Turok 3 - Shadow of Oblivion (Europe) (Beta) (2000-07-16T211412)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1085890 2402
+  80085893 0001
+  D108595C 2402
+  8008595F 0001
+
+crc 126BDAD0-D4E72D51-C:54
+gn Turok 3 - Shadow of Oblivion (Europe) (Beta) (2000-07-16T220245)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D108B098 2402
+  8008B09B 0001
+  D108B164 2402
+  8008B167 0001
+
+crc 723E85ED-4CF633F7-C:44
+gn Turok 3 - Shadow of Oblivion (Europe) (Beta) (2000-07-18)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1085900 2402
+  80085903 0001
+  D10859CC 2402
+  800859CF 0001
+
+crc 723E85ED-4CF633F7-C:44
+gn Turok 3 - Shadow of Oblivion (Europe) (Beta) (2000-07-18)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (field). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  8013DB1F 0001
+
+crc E47279B5-E70E7D2E-C:00
+gn Turok 3 - Shadow of Oblivion (USA) (Beta) (2000-05-03)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D108BB10 2402
+  8008BB13 0001
+  D108BBDC 2402
+  8008BBDF 0001
+
+crc 7869A9A1-5F431B5B-C:44
+gn Turok 3 - Shadow of Oblivion (USA) (Beta) (2000-06-26)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1091914 2402
+  80091917 0001
+  D10919E0 2402
+  800919E3 0001
+
+crc 89A579F1-667E97EF-C:44
+gn Turok 3 - Shadow of Oblivion (USA) (Beta) (2000-07-18)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1085908 2402
+  8008590B 0001
+  D10859D4 2402
+  800859D7 0001
+
+crc 37B8F920-A58BB3EF-C:45
+gn Twintris (World) (Demo) (Presence of Mind '98) (Unl)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1114658 2E42
+  8011465B 0001
+
+crc 28D5562D-E4D5AE50-C:4A
+gn Utchan Nanchan no Hono no Challenger - Denryuu Ira Ira Bou (Japan)
+ cn 60 FPS
+  cd From tools/fps-finder.py lead (ours) (retraceCount 2,2). Untested lead; may run too fast. Not play-tested.
+  810D40D2 0001
+  810D4102 0001
+
+crc 636E6B19-E57DDC5F-C:50
+gn V-Rally Edition 99 (Europe) (En,Fr,De)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1037F40 2402
+  80037F43 0001
+
+crc 4D0224A5-1BEB5794-C:4A
+gn V-Rally Edition 99 (Japan)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1037ED4 2402
+  80037ED7 0001
+
+crc 3C059038-C8BF2182-C:45
+gn V-Rally Edition 99 (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1037EE4 2402
+  80037EE7 0001
+
+crc 5D40ED2C-10D6ABCF-C:00
+gn Viewpoint 2064 (Japan) (Proto)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D128C1F8 2402
+  8028C1FB 0001
+
+crc 151F79F4-8EEDC8E5-C:50
+gn Vigilante 8 (Europe)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1), read from the ROM's boot code (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D112AF4C 2A42
+  8012AF4F 0001
+
+crc E2BC82A2-591CD694-C:46
+gn Vigilante 8 (France)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1), read from the ROM's boot code (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D112B1CC 2A42
+  8012B1CF 0001
+
+crc 6EDA5178-D396FEC1-C:44
+gn Vigilante 8 (Germany)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1), read from the ROM's boot code (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D112B03C 2A42
+  8012B03F 0001
+
+crc EA71056A-E4214847-C:45
+gn Vigilante 8 (USA)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1), read from the ROM's boot code (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D11286D8 2A42
+  801286DB 0001
+
+crc DD10BC7E-F900B351-C:50
+gn Vigilante 8 - 2nd Offense (Europe)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1), read from the ROM's boot code (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D112F024 2A42
+  8012F027 0001
+
+crc F5C5866D-052713D9-C:45
+gn Vigilante 8 - 2nd Offense (USA)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1), read from the ROM's boot code (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D112C884 2A42
+  8012C887 0001
+
+crc 60006C98-2605A381-C:4A
+gn Violence Killer - Turok New Generation (Japan)
+ cn 60 FPS
+  cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from Turok 2 - Seeds of Evil (USA). Not play-tested.
+  8008A9E7 0001
+  8008AA6B 0001
+  8008AB3B 0001
+  8008AC37 0001
+  8008ACBB 0001
+
+crc 60006C98-2605A381-C:4A
+gn Violence Killer - Turok New Generation (Japan)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (field). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  800FD9C7 0001
+
+crc CD094235-88074B62-C:4A
+gn Virtual Pro Wrestling 2 - Oudou Keishou (Japan)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10219B8 2E22
+  800219BB 0001
+
+crc 6D8DF08E-D008C3CF-C:50
+gn WWF No Mercy (Europe)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D113E368 2902
+  8013E36B 0001
+
+crc 8CDB94C2-CB46C6F0-C:50
+gn WWF No Mercy (Europe) (Rev 1)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D113CD38 2902
+  8013CD3B 0001
+
+crc 7BFEE838-AAC6603C-C:00
+gn WWF No Mercy (USA) (Beta) (2000-06-xx)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D101DD0C 2E22
+  8001DD0F 0001
+
+crc 24784E97-E0D245DB-C:00
+gn WWF No Mercy (USA) (Beta) (2000-07-19)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1020FE4 2E22
+  80020FE7 0001
+
+crc CD5BEC0F-86FD1008-C:45
+gn WWF War Zone (USA)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-5208 #63). Too fast. Not play-tested.
+  8011969B 0001
+
+crc CD5BEC0F-86FD1008-C:45
+gn WWF War Zone (USA)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10726EC 2A62
+  800726EF 0001
+  D1072C3C 2A42
+  80072C3F 0001
+  D109A8FC 2A02
+  8009A8FF 0001
+
+crc 93053075-261E0F43-C:50
+gn Waialae Country Club - True Golf Classics (Europe)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1000904 2C42
+  80000907 0001
+
+crc 0C5057AD-046E126E-C:50
+gn Waialae Country Club - True Golf Classics (Europe) (Rev 1)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1000904 2C42
+  80000907 0001
+
+crc 8066D58A-C3DECAC1-C:45
+gn Waialae Country Club - True Golf Classics (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1000838 2C42
+  8000083B 0001
+
+crc DD318CE2-B73798BA-C:45
+gn Waialae Country Club - True Golf Classics (USA) (Rev 1)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1000930 2C42
+  80000933 0001
+
+crc 650EFA96-30DDF9A7-C:50
+gn Wave Race 64 - Kawasaki Jet Ski (Europe) (En,De)
+ cn 30 FPS (20 to 30)
+  cd From old Project64 forum, no licence stated (retroben, t-4188 #111), ported from Wave Race 64 - Kawasaki Jet Ski (USA) (Rev 1). 20 to 30 fps. Not play-tested.
+  800D544F 0002
+
+crc 44995484-20A5FC5E-C:4A
+gn Wave Race 64 - Kawasaki Jet Ski (Japan) (Rev 1)
+ cn 30 FPS (20 to 30)
+  cd From old Project64 forum, no licence stated (retroben, t-4188 #111), ported from Wave Race 64 - Kawasaki Jet Ski (USA) (Rev 1). 20 to 30 fps. Not play-tested.
+  800D486F 0002
+
+crc 535DF3E2-609789F1-C:4A
+gn Wave Race 64 - Kawasaki Jet Ski (Japan) (Rev 2) (Shindou Edition)
+ cn 30 FPS (20 to 30)
+  cd From old Project64 forum, no licence stated (retroben, t-4188 #111), ported from Wave Race 64 - Kawasaki Jet Ski (USA) (Rev 1). 20 to 30 fps. Not play-tested.
+  800DB06F 0002
+
+crc 7DE11F53-74872F9D-C:45
+gn Wave Race 64 - Kawasaki Jet Ski (USA)
+ cn 30 FPS (20 to 30)
+  cd From old Project64 forum, no licence stated (retroben, t-4188 #111), ported from Wave Race 64 - Kawasaki Jet Ski (USA) (Rev 1). 20 to 30 fps. Not play-tested.
+  800D439F 0002
+
+crc 9318DAEF-F1732347-C:47
+gn Wave Race 64 - Kawasaki Jet Ski (USA) (LodgeNet)
+ cn 30 FPS (20 to 30)
+  cd From old Project64 forum, no licence stated (retroben, t-4188 #111), ported from Wave Race 64 - Kawasaki Jet Ski (USA) (Rev 1). 20 to 30 fps. Not play-tested.
+  800D3E5F 0002
+
+crc 492F4B61-04E5146A-C:45
+gn Wave Race 64 - Kawasaki Jet Ski (USA) (Rev 1)
+ cn 30 FPS (20 to 30)
+  cd From old Project64 forum, no licence stated (retroben, t-4188 #111). 20 to 30 fps. Not play-tested.
+  800D461F 0002
+
+crc 661B45F3-9ED6266D-C:50
+gn Wayne Gretzky's 3D Hockey '98 (Europe) (En,Fr,De,Es)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D105B138 2842
+  8005B13B 0001
+  D105B160 2842
+  8005B163 0001
+  D105B18C 2842
+  8005B18F 0001
+  D10A85FC 2C42
+  800A85FF 0001
+
+crc 5A9D3859-97AAE710-C:45
+gn Wayne Gretzky's 3D Hockey '98 (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1057B24 2842
+  80057B27 0001
+  D1057B4C 2842
+  80057B4F 0001
+  D1057B78 2842
+  80057B7B 0001
+  D10A5A98 2C42
+  800A5A9B 0001
+
+crc 2209094B-2C9559AF-C:50
+gn Wayne Gretzky's 3D Hockey (Europe) (En,Fr,De,Es)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10338CC 2403
+  800338CF 0001
+
+crc F1301043-FD80541A-C:4A
+gn Wayne Gretzky's 3D Hockey (Japan)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1019FD4 2403
+  80019FD7 0001
+
+crc 6B45223F-F00E5C56-C:45
+gn Wayne Gretzky's 3D Hockey (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D103320C 2403
+  8003320F 0001
+
+crc DC3BAA59-0ABB456A-C:45
+gn Wayne Gretzky's 3D Hockey (USA) (Rev 1)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D103398C 2403
+  8003398F 0001
+
+crc 99DEEFD1-3F86CD83-C:00
+gn Whack 'n' Roll (USA) (v0.8.2) (Beta) (1998-02-05)
+ cn 60 FPS
+  cd From tools/fps-finder.py lead (ours) (retraceCount 3,3). Untested lead; may run too fast. Not play-tested.
+  8121A852 0001
+  8121A882 0001
+
+crc 1FA056E0-A4B9946A-C:4A
+gn WinBack (Japan)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D107C428 2406
+  8007C42B 0001
+
+crc C52E0BC6-56BC6556-C:4A
+gn WinBack (Japan) (Rev 1)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D107C448 2406
+  8007C44B 0001
+
+crc ED98957E-8242DCAC-C:45
+gn WinBack - Covert Operations (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D107C478 2406
+  8007C47B 0001
+
+crc F9FC3090-FF014EC2-C:50
+gn World Cup 98 (Europe) (En,Fr,De,Es,It,Nl,Sv,Da)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1143F28 2A02
+  80143F2B 0001
+
+crc BD636D6A-5D1F54BA-C:45
+gn World Cup 98 (USA) (En,Fr,De,Es,It,Nl,Sv,Da)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1143F28 2A02
+  80143F2B 0001
+
+crc 0A1667C7-293346A6-C:50
+gn Xena - Warrior Princess - The Talisman of Fate (Europe)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10501A8 2402
+  800501AB 0001
+
+crc 0553AE9D-EAD8E0C1-C:45
+gn Xena - Warrior Princess - The Talisman of Fate (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D104FCE8 2402
+  8004FCEB 0001
+
+crc 2337D8E8-6B8E7CEC-C:45
+gn Yoshi's Story (USA) (En,Ja)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-5208 #52). Menus faster. Not play-tested.
+  800A8520 0001
+
+crc 712E0CB5-3608A9C1-C:47
+gn Yoshi's Story (USA) (En,Ja) (LodgeNet)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-5208 #52), ported from Yoshi's Story (USA) (En,Ja). Menus faster. Not play-tested.
+  800A8830 0001
