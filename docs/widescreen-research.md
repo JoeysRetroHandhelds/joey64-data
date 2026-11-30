@@ -17,9 +17,15 @@ This page lists what we have, what the public code lists hold, and what is worth
   read by `convert.py`.
 - **Ports of those codes:** moved to 27 more copies of the same games (other regions and revisions) by matching their
   bytes in each copy's attract state (2026-11-29). Also staged; these copies are not play-tested yet.
-- **Joey's own gameplay states:** 17 more codes for 12 games (mostly ROM hacks: four Super Mario 64 hacks, Jiggies of
-  Time, Smash Remix, three Zelda hacks, plus WCW vs. nWo World Tour, Pokemon Stadium 2 USA and The New Tetris USA),
-  ported the same way; staged, not play-tested. 566 finder candidates in 29 more games are listed as untested leads.
+- **Joey's own gameplay states (2026-11-29):** 17 codes ported into hacks and other copies. 13 of those are ports of
+  Project64 codes (GPL-2.0-only) and were left out on Joey's word ("Leave them out"); 4 ports of our own codes stay staged.
+  Finder leads screened from those states gave Paper Mario - TTYD64.
+- **Mashing run:** in-play states for 22 games; screening their leads gave Super Mario 64 - Peach's Fury and WWF War Zone.
+- **New candidate kind, the x0.75 projection hook (2026-11-30):** the way of Project64's Kirby 64 / F-Zero X codes, now in
+  `tools/widescreen-finder.py`. Over the full run's attract states it gave 11 more: four F-1 World Grand Prix copies,
+  five Kirby 64 copies (Japan x4, USA LodgeNet), Star Wars Episode I: Racer (aftermarket) and Rush 2 (LodgeNet).
+- **Staged now: 94 codes**, all in `docs/widescreen-finder-staging.txt`, all waiting for one play-test batch at the end on
+  16:9 devices (Joey: "find as many widescreen codes as possible then one big batch of testing at the end").
 - **Name matching:** `convert.py` flags a cheat as widescreen when its name has `wide ?screen`, `anamorphic` or
   `16[-:x]9`. A sweep of every cheat in `dist/` for "wide", "aspect", "stretch", "letterbox", "field of view", "fov",
   "4:3" and "21:9" found no real widescreen code that it misses (details below).
@@ -348,9 +354,13 @@ whose ROM is in `devtools/testdata/roms/compat` (hacks and retail) have a known 
 then looked for in the hack's or other copy's state the same way as above (scratch `portx.py`, `portx.tsv`): the
 parent's RAM around the code words found in the target's RAM, and the target's original words the same as the parent's.
 
-17 codes for 12 games ported; all are staged at the end of `docs/widescreen-finder-staging.txt` and none is play-tested.
-Ports of Project64 codes (Super Mario 64, Banjo-Kazooie, Super Smash Bros., Ocarina of Time 1.0) keep Project64's
-GPL-2.0-only licence, so they can't go in `joey64/widescreen.txt` (GPL-3.0-or-later) without Joey's decision.
+17 codes for 12 games ported, none play-tested. **13 of them are ports of Project64 codes** (Super Mario 64, Banjo-Kazooie,
+Super Smash Bros., Ocarina of Time 1.0) and keep Project64's GPL-2.0-only licence, which `joey64/widescreen.txt`
+(GPL-3.0-or-later) can't take. Joey's decision 2026-11-30: "Leave them out". They are listed below for the record only
+and are not in the staging file: SM64 Last Impact, The Missing Stars, Super Mario Land 64 v1.1 and Star Road Final
+Deluxe (16:9 and 21:9 each), Jiggies of Time (16:9 and 21:9), Smash Remix, Master of Time and Dawn & Dusk. The other 4
+(The Missing Link, WCW vs. nWo World Tour, Pokemon Stadium 2 USA, The New Tetris USA) are ports of our own finder codes
+and stay staged.
 
 | Game | Key | Code | From | In data | Notes |
 |---|---|---|---|---|---|
@@ -489,5 +499,49 @@ screened again from those states (`js-6.tsv`, `js-7.tsv`). Hits, staged at the e
 | Paper Mario - TTYD64 | `C1711384-22415038-45` | (already staged) | the same hit again from a second state |
 
 Nothing Hor+-like for the other 19 games' leads (the nearest, Cruis'n Exotica `imm-8001FB64`, is only a stretch). Their
-widescreen will need a new kind of candidate (the x0.75 projection hook) rather than more states.
+widescreen needed a new kind of candidate: see the next section.
+
+## New candidate kind: the x0.75 projection hook (2026-11-30)
+
+Joey: "Yes, add it". `tools/widescreen-finder.py` now has a fourth candidate kind, `hook` (`proj_hooks`), for games
+that build their projection matrix themselves instead of calling libultra's `guPerspective`. It is the way of
+Project64's Kirby 64 and F-Zero X codes, written so the finder can place it in any game:
+
+- **Where:** a float store (`swc1 fD, X(base)`) of a value a `mul.s`/`div.s` just computed, with a store to X+0x14
+  (the matrix's [1][1]) within 16 instructions either way, and stores to X+0x28 ([2][2]) and X+0x38 ([3][2]) within 48.
+- **What:** the store becomes a jump to a 6-word cave at 0x800003A0 (zero in every state looked at, just past libultra's
+  NMI buffer at 0x8000031C-0x8000035B): `lui k1,0x3F40; mtc1 k1,fT; nop; mul.s fD,fD,fT; j back; swc1 fD,X(base)`. So
+  [0][0] is scaled by 0.75 and the picture widens to 16:9 with nothing stretched.
+- **Scratch register:** fT is a caller-saved float register (f2-f18) that the code nearby never names, or one written
+  before it is read from the hook on. f20-f30 are never used: they belong to the caller.
+- **Control:** it finds Project64's own sites in Kirby 64 (8001B0E8, right after their 8001B0E0 hook) and F-Zero X
+  (8006D16C). On a 16:9 device, our Kirby 64 hook gives the same picture as Project64's code (shot difference 0.7,
+  against 5.6 between Project64's and plain 16:9). F-Zero X's state sat on a black screen, so it showed nothing.
+
+**Runs:**
+
+1. The 19 mashed in-play games: 114 hooks, none Hor+.
+2. The full run's 771 attract states, for the 629 copies with no code in `dist/` and none staged: 546 hooks in 198
+   games, 942 tries (`compat/hk-run.sh` on the RG 55G1 and Odin 2 Portal, `compat/results/hk`, sort in scratch `hksort.py`).
+   None died; 248 changed the picture. Looked at by eye: every try with a score under 1.0 (71 tries), plus every hook of the Kirby, F-1 World Grand Prix, F-Zero X, Pilotwings, Pokemon Stadium and Smash copies among them.
+
+**Hits**, staged at the end of `docs/widescreen-finder-staging.txt`, not play-tested:
+
+| Game | Key | Hook at | Shot |
+|---|---|---|---|
+| Star Wars Episode I - Racer (USA) (Aftermarket) (Unl) | `21CD632F-8BCA2AD4-45` | 80086108 | the pod keeps its 4:3 size, more of the course at the sides |
+| F-1 World Grand Prix (Japan) | `64BF47C4-F4BD22BA-4A` | 80074438 | the car keeps its size, the car on the left and the kerb on the right come into view |
+| Hoshi no Kirby 64 (Japan) (Rev 1) | `CA1BB86F-41CCA5C5-4A` | 8001AC98 | Kirby keeps his size, an extra block in view at the left (same site as Project64's USA code) |
+| Hoshi no Kirby 64 (Japan) (Rev 2) | `0C581C7A-3D6E20E4-4A` | 8001AF58 | the same |
+| Hoshi no Kirby 64 (Japan) (Rev 3) | `BCB1F89F-060752A2-4A` | 8001AF58 | the same |
+| Hoshi no Kirby 64 (Japan) | `C1D702BD-6D416547-4A` | 8001AC98 | the same |
+| Kirby 64 - The Crystal Shards (USA) (LodgeNet) | `E628AABE-AB1B7AAB-47` | 8001B1E8 | the same |
+| Rush 2 - Extreme Racing USA (USA) (LodgeNet) | `B1C889CC-E8AED4C1-47` | 800B03BC | the cars keep their size, more street at the sides |
+| F-1 World Grand Prix (Europe) (Beta) | `CC3CC8B3-0EC405A4-50` | 80074068 | the cockpit keeps its size, more track at the sides |
+| F-1 World Grand Prix (Europe) | `C006E3C0-A67B4BBB-50` | 80074168 | the cockpit keeps its size, more track at the sides |
+| F-1 World Grand Prix (USA) | `CC3CC8B3-0EC405A4-45` | 80074068 | the cockpit keeps its size, more track at the sides |
+
+F-Zero X (Europe, Japan, LodgeNet), Pilotwings 64, Pokemon Stadium (Europe, France, Spain), Super Smash Bros. (LodgeNet), Perfect Dark, Fighters Destiny and others had hooks that only stretched. Turok 2
+(Europe) went black. Doubutsu Banchou's state is a white screen. The hook needs a 3D scene in the state, so the 449
+games with no 3D attract state are still out of reach.
 

@@ -1,0 +1,178 @@
+// 60 fps codes posted by others (old Project64 forum, GameHacking.org) with no licence stated; each cd line credits
+// its poster and post. They are not ours and not covered by this repo's GPL (Joey 2026-11-30: add them). Ports to
+// other regions were made by matching code bytes (docs/fps60-research.md).
+// Experimental: each raised the frame rate in an automatic test (2026-11-30, Odin 3 Portal / RP5: new frames a
+// second counted from a screen recording, 15 s from a save state). None is play-tested: a game may run too fast,
+// glitch or stop in places the test didn't reach.
+
+crc CD7559AC-B26CF5AE-C:45
+gn Banjo-Kazooie (USA) (Rev 1)
+ cn 60 FPS
+  cd Experimental, not play-tested. From old Project64 forum, no licence stated (retroben, t-4542). In an automatic test the game drew 52.2 new frames a second with it, 29.9 without.
+  80274A92 000D
+  8027F71F 0001
+
+crc C9176D39-EA4779D1-C:50
+gn Banjo-Tooie (Europe) (En,Fr,De,Es)
+ cn 60 FPS
+  cd Experimental, not play-tested. From old Project64 forum, no licence stated (t-3885 p2 #59). Steadier, maybe not 60. In an automatic test the game drew 50.5 new frames a second with it, 16.9 without.
+  80083557 0001
+
+crc 373F5889-9A6CA80A-C:50
+gn Conker's Bad Fur Day (Europe)
+ cn 60 FPS
+  cd Experimental, not play-tested. From old Project64 forum, no licence stated (retrobenny, mupen64plus-core issue 626), ported from Conker's Bad Fur Day (USA). Audio desync, some missions break. In an automatic test the game drew 50.4 new frames a second with it, 26.2 without.
+  80005267 0001
+  8103B598 0000
+
+crc 30C7AC50-7704072D-C:45
+gn Conker's Bad Fur Day (USA)
+ cn 60 FPS
+  cd Experimental, not play-tested. From old Project64 forum, no licence stated (retrobenny, mupen64plus-core issue 626). Audio desync, some missions break. In an automatic test the game drew 60.2 new frames a second with it, 30.2 without.
+  80004FB7 0001
+  8103B238 0000
+
+crc EC58EABF-AD7C7169-C:45
+gn Donkey Kong 64 (USA)
+ cn 60 FPS
+  cd Experimental, not play-tested. From old Project64 forum, no licence stated (retroben, Alt 60fps Hack, t-4542 p3). Too fast, timers fast. In an automatic test the game drew 58.4 new frames a second with it, 30.7 without.
+  8060F777 0001
+  8074447B 0002
+  8176AF00 0001
+  8176AF02 0001
+  8176AF04 0001
+  8176AF06 0001
+  8176AF08 0001
+  8176AF0A 0001
+  8176AF0C 0001
+  8176AF0E 0001
+
+crc 04DAF07F-0D18E688-C:45
+gn Duke Nukem - Zero Hour (USA)
+ cn 60 FPS
+  cd Experimental, not play-tested. From old Project64 forum, no licence stated (theboy181, t-5208 #117). Pacing code needed. In an automatic test the game drew 15.3 new frames a second with it, 7.5 without.
+  810032A6 0002
+
+crc F5237301-99E3EE93-C:50
+gn Glover (Europe) (En,Fr,De)
+ cn 60 FPS
+  cd Experimental, not play-tested. From old Project64 forum, no licence stated (retroben, t-4188 #194), ported from Glover (USA). 20 to 30 fps. In an automatic test the game drew 26.7 new frames a second with it, 17.8 without.
+  801F0D82 0002
+
+crc 5354631C-03A2DEF0-C:45
+gn Legend of Zelda, The - Majora's Mask (USA)
+ cn 60 FPS
+  cd Experimental, not play-tested. From old Project64 forum, no licence stated (retroben, t-4542 p3). Too fast. In an automatic test the game drew 52.4 new frames a second with it, 4.4 without.
+  801F8109 0001
+  801F8125 0001
+  801F8141 0001
+  8009B252 000D
+
+crc 693BA2AE-B7F14E9F-C:45
+gn Legend of Zelda, The - Ocarina of Time (USA) (Rev 2)
+ cn 60 FPS
+  cd Experimental, not play-tested. From old Project64 forum, no licence stated (Marcelo_20xx, t-5217 #1). 30 fps; crawl and hookshot issues. In an automatic test the game drew 30.3 new frames a second with it, 20.2 without.
+  801DAE8B 0001
+  811DB35C BF40
+  801C7861 0002
+
+crc FA8C4571-BBE7F9C0-C:45
+gn Mickey's Speedway USA (USA)
+ cn 60 FPS
+  cd Experimental, not play-tested. From old Project64 forum, no licence stated (t-6004 #33). Interpreter core suggested. In an automatic test the game drew 54.1 new frames a second with it, 30.2 without.
+  8003137F 0004
+  800D2F9C 0001
+
+crc 9F5BF79C-D2FE08A0-C:45
+gn Quake (USA)
+ cn 60 FPS
+  cd Experimental, not play-tested. From GameHacking.org, no licence stated (Josh_7774, game/20784). In an automatic test the game drew 30.1 new frames a second with it, 15.2 without.
+  81049304 2DE1
+  81049306 0001
+
+crc FFCAA7C1-68858537-C:4A
+gn Star Fox 64 (Japan)
+ cn 60 FPS
+  cd Experimental, not play-tested. From old Project64 forum, no licence stated (retroben, t-5208 #52), ported from Star Fox 64 (USA). Too fast. In an automatic test the game drew 60.0 new frames a second with it, 23.4 without.
+  80142DB8 0000
+
+crc A7D015F8-2289AA43-C:45
+gn Star Fox 64 (USA)
+ cn 60 FPS
+  cd Experimental, not play-tested. From old Project64 forum, no licence stated (retroben, t-5208 #52). Too fast. In an automatic test the game drew 60.1 new frames a second with it, 21.8 without.
+  80133488 0000
+
+crc BA780BA0-0F21DB34-C:45
+gn Star Fox 64 (USA) (Rev 1)
+ cn 60 FPS
+  cd Experimental, not play-tested. From old Project64 forum, no licence stated (retroben, t-5208 #52), ported from Star Fox 64 (USA). Too fast. In an automatic test the game drew 60.1 new frames a second with it, 22.1 without.
+  80137E78 0000
+
+crc D09BA538-1C1A5489-C:50
+gn Top Gear Overdrive (Europe)
+ cn 60 FPS
+  cd Experimental, not play-tested. From GameHacking.org, no licence stated (Chassey Blue, game/20942), ported from Top Gear Overdrive (USA). Frame skip removed. In an automatic test the game drew 50.2 new frames a second with it, 25.0 without.
+  810521F4 0000
+  810521F6 0000
+
+crc 0578F24F-9175BF17-C:4A
+gn Top Gear Overdrive (Japan)
+ cn 60 FPS
+  cd Experimental, not play-tested. From GameHacking.org, no licence stated (Chassey Blue, game/20942), ported from Top Gear Overdrive (USA). Frame skip removed. In an automatic test the game drew 60.1 new frames a second with it, 30.0 without.
+  81051F64 0000
+  81051F66 0000
+
+crc D741CD80-ACA9B912-C:45
+gn Top Gear Overdrive (USA)
+ cn 60 FPS
+  cd Experimental, not play-tested. From GameHacking.org, no licence stated (Chassey Blue, game/20942). Frame skip removed. In an automatic test the game drew 59.0 new frames a second with it, 30.2 without.
+  81051EC4 0000
+  81051EC6 0000
+
+crc 650EFA96-30DDF9A7-C:50
+gn Wave Race 64 - Kawasaki Jet Ski (Europe) (En,De)
+ cn 60 FPS
+  cd Experimental, not play-tested. From old Project64 forum, no licence stated (retroben, t-4188 #111), ported from Wave Race 64 - Kawasaki Jet Ski (USA) (Rev 1). 20 to 30 fps. In an automatic test the game drew 25.2 new frames a second with it, 16.7 without.
+  800D544F 0002
+
+crc 44995484-20A5FC5E-C:4A
+gn Wave Race 64 - Kawasaki Jet Ski (Japan) (Rev 1)
+ cn 60 FPS
+  cd Experimental, not play-tested. From old Project64 forum, no licence stated (retroben, t-4188 #111), ported from Wave Race 64 - Kawasaki Jet Ski (USA) (Rev 1). 20 to 30 fps. In an automatic test the game drew 30.8 new frames a second with it, 21.4 without.
+  800D486F 0002
+
+crc 535DF3E2-609789F1-C:4A
+gn Wave Race 64 - Kawasaki Jet Ski (Japan) (Rev 2) (Shindou Edition)
+ cn 60 FPS
+  cd Experimental, not play-tested. From old Project64 forum, no licence stated (retroben, t-4188 #111), ported from Wave Race 64 - Kawasaki Jet Ski (USA) (Rev 1). 20 to 30 fps. In an automatic test the game drew 30.1 new frames a second with it, 20.0 without.
+  800DB06F 0002
+
+crc 7DE11F53-74872F9D-C:45
+gn Wave Race 64 - Kawasaki Jet Ski (USA)
+ cn 60 FPS
+  cd Experimental, not play-tested. From old Project64 forum, no licence stated (retroben, t-4188 #111), ported from Wave Race 64 - Kawasaki Jet Ski (USA) (Rev 1). 20 to 30 fps. In an automatic test the game drew 30.9 new frames a second with it, 21.4 without.
+  800D439F 0002
+
+crc 9318DAEF-F1732347-C:47
+gn Wave Race 64 - Kawasaki Jet Ski (USA) (LodgeNet)
+ cn 60 FPS
+  cd Experimental, not play-tested. From old Project64 forum, no licence stated (retroben, t-4188 #111), ported from Wave Race 64 - Kawasaki Jet Ski (USA) (Rev 1). 20 to 30 fps. In an automatic test the game drew 30.0 new frames a second with it, 20.1 without.
+  800D3E5F 0002
+
+crc 492F4B61-04E5146A-C:45
+gn Wave Race 64 - Kawasaki Jet Ski (USA) (Rev 1)
+ cn 60 FPS
+  cd Experimental, not play-tested. From old Project64 forum, no licence stated (retroben, t-4188 #111). 20 to 30 fps. In an automatic test the game drew 31.3 new frames a second with it, 21.4 without.
+  800D461F 0002
+
+crc 2337D8E8-6B8E7CEC-C:45
+gn Yoshi's Story (USA) (En,Ja)
+ cn 60 FPS
+  cd Experimental, not play-tested. From old Project64 forum, no licence stated (retroben, t-5208 #52). Menus faster. In an automatic test the game drew 51.5 new frames a second with it, 12.2 without.
+  800A8520 0001
+
+crc 712E0CB5-3608A9C1-C:47
+gn Yoshi's Story (USA) (En,Ja) (LodgeNet)
+ cn 60 FPS
+  cd Experimental, not play-tested. From old Project64 forum, no licence stated (retroben, t-5208 #52), ported from Yoshi's Story (USA) (En,Ja). Menus faster. In an automatic test the game drew 14.0 new frames a second with it, 7.7 without.
+  800A8830 0001

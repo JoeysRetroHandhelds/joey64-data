@@ -1,0 +1,250 @@
+// 60 fps codes found by Joey64's own finders (README; docs/fps60-research.md). GPL-3.0-or-later.
+// Experimental: each raised the frame rate in an automatic test (2026-11-30, Odin 3 Portal / RP5: new frames a
+// second counted from a screen recording, 15 s from a save state). None is play-tested: a game may run too fast,
+// glitch or stop in places the test didn't reach.
+
+crc DFD784AD-AE426603-C:50
+gn All Star Tennis '99 (Europe) (En,Fr,De,Es,It)
+ cn 60 FPS
+  cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 50.4 new frames a second with it, 25.4 without; it may run too fast or glitch in places.
+  81133442 0001
+  81133472 0001
+
+crc E185E291-4E50766D-C:45
+gn All Star Tennis 99 (USA)
+ cn 60 FPS
+  cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 60.1 new frames a second with it, 30.1 without; it may run too fast or glitch in places.
+  81134582 0001
+  811345B2 0001
+
+crc D1F7D8AB-293B0446-C:45
+gn Asteroids Hyper 64 (USA)
+ cn 60 FPS
+  cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 42.4 new frames a second with it, 21.0 without; it may run too fast or glitch in places.
+  80081FD3 0001
+  80082003 0001
+
+crc B9AF8CC6-DEC9F19F-C:50
+gn Chameleon Twist (Europe)
+ cn 60 FPS
+  cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 49.7 new frames a second with it, 14.8 without; it may run too fast or glitch in places.
+  81115242 0001
+  81115272 0001
+
+crc A4F2F521-F0EB168E-C:4A
+gn Chameleon Twist (Japan)
+ cn 60 FPS
+  cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 57.7 new frames a second with it, 22.9 without; it may run too fast or glitch in places.
+  81109E32 0001
+  81109E62 0001
+
+crc 6420535A-50028062-C:45
+gn Chameleon Twist (USA)
+ cn 60 FPS
+  cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 60.1 new frames a second with it, 4.5 without; it may run too fast or glitch in places.
+  811151C2 0001
+  811151F2 0001
+
+crc FB3C48D0-8D28F69F-C:50
+gn Charlie Blast's Territory (Europe)
+ cn 60 FPS
+  cd Experimental, not play-tested: from tools/pacing-finder.py (ours). In an automatic test the game drew 25.8 new frames a second with it, 18.2 without; it may run too fast or glitch in places.
+  D10007A4 2C42
+  800007A7 0001
+  D10007B8 2C42
+  800007BB 0001
+
+crc 46A3F7AF-0F7591D0-C:45
+gn Cruis'n Exotica (USA)
+ cn 60 FPS
+  cd Experimental, not play-tested: from tools/pacing-finder.py (ours). In an automatic test the game drew 60.1 new frames a second with it, 31.3 without; it may run too fast or glitch in places.
+  D1015DA8 2842
+  80015DAB 0001
+  D1015DD4 2842
+  80015DD7 0001
+
+crc A92D52E5-1D26B655-C:45
+gn Flying Dragon (USA)
+ cn 60 FPS
+  cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 56.3 new frames a second with it, 31.6 without; it may run too fast or glitch in places.
+  81134352 0001
+  81134382 0001
+
+crc 35FF8F1A-6E79E3BE-C:4A
+gn Hiryuu no Ken Twin (Japan)
+ cn 60 FPS
+  cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 59.9 new frames a second with it, 31.2 without; it may run too fast or glitch in places.
+  810E6F52 0001
+  810E6F82 0001
+
+crc 77DA3B8D-162B0D7C-C:4A
+gn Ide Yosuke no Mahjong Juku (Japan)
+ cn 60 FPS
+  cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 24.7 new frames a second with it, 5.8 without; it may run too fast or glitch in places.
+  81063412 0001
+  81063442 0001
+
+crc D692CC5E-EC58D072-C:50
+gn Iggy's Reckin' Balls (Europe)
+ cn 60 FPS
+  cd Experimental, not play-tested: from tools/pacing-finder.py (ours). In an automatic test the game drew 46.6 new frames a second with it, 26.2 without; it may run too fast or glitch in places.
+  D1022E30 2402
+  80022E33 0001
+  D10915E8 2402
+  800915EB 0001
+
+crc E616B5BC-C9658B88-C:45
+gn Iggy's Reckin' Balls (USA)
+ cn 60 FPS
+  cd Experimental, not play-tested: from tools/pacing-finder.py (ours). In an automatic test the game drew 60.1 new frames a second with it, 30.1 without; it may run too fast or glitch in places.
+  D1022E50 2402
+  80022E53 0001
+  D1085FA0 2402
+  80085FA3 0001
+  D1091560 2402
+  80091563 0001
+
+crc 69458B9E-FC95F936-C:4A
+gn Iggy-kun no Bura Bura Poyon (Japan)
+ cn 60 FPS
+  cd Experimental, not play-tested: from tools/pacing-finder.py (ours). In an automatic test the game drew 60.1 new frames a second with it, 31.2 without; it may run too fast or glitch in places.
+  D10230C8 2402
+  800230CB 0001
+  D1091640 2402
+  80091643 0001
+
+crc 7F304099-52CF5276-C:4A
+gn Last Legion UX (Japan)
+ cn 60 FPS
+  cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 59.9 new frames a second with it, 30.9 without; it may run too fast or glitch in places.
+  810A50D2 0001
+  810A5102 0001
+
+crc 09D53E16-3AB268B9-C:45
+gn Mike Piazza's Strike Zone (USA)
+ cn 60 FPS
+  cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 60.1 new frames a second with it, 31.2 without; it may run too fast or glitch in places.
+  810E0E82 0001
+  810E0EB2 0001
+
+crc B54CE881-BCCB6126-C:45
+gn PGA European Tour (USA)
+ cn 60 FPS
+  cd Experimental, not play-tested: from tools/divider-finder.py (ours). In an automatic test the game drew 20.3 new frames a second with it, 11.0 without; it may run too fast or glitch in places.
+  D10D8FF8 2A42
+  800D8FFB 0001
+
+crc EBF5F6B7-C956D739-C:4A
+gn SD Hiryuu no Ken Densetsu (Japan)
+ cn 60 FPS
+  cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 60.3 new frames a second with it, 30.2 without; it may run too fast or glitch in places.
+  8112DB12 0001
+  8112DB42 0001
+
+crc EF703CA4-4D4A9AC9-C:4A
+gn Shin Nihon Pro Wrestling Toukon Road - Brave Spirits (Japan)
+ cn 60 FPS
+  cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 60.2 new frames a second with it, 30.0 without; it may run too fast or glitch in places.
+  810DE9D2 0001
+  810DEA02 0001
+
+crc 551C7F43-9149831C-C:4A
+gn Shin Nihon Pro Wrestling Toukon Road 2 - The Next Generation (Japan)
+ cn 60 FPS
+  cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 59.1 new frames a second with it, 30.8 without; it may run too fast or glitch in places.
+  810AE8A2 0001
+  810AE8D2 0001
+
+crc AB398996-7FF61235-C:00
+gn SimCopter 64 (USA) (Proto) (E3 1997)
+ cn 60 FPS
+  cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 14.7 new frames a second with it, 7.6 without; it may run too fast or glitch in places.
+  81086062 0001
+  81086092 0001
+
+crc D21AF769-DE1A0E3D-C:42
+gn South Park (Brazil)
+ cn 60 FPS
+  cd Experimental, not play-tested: from tools/pacing-finder.py (ours). In an automatic test the game drew 52.2 new frames a second with it, 25.5 without; it may run too fast or glitch in places.
+  D10076F4 2403
+  800076F7 0001
+  D10077C8 2402
+  800077CB 0001
+  D1007894 2402
+  80007897 0001
+
+crc 7ECBE939-3C331795-C:45
+gn South Park (USA)
+ cn 60 FPS
+  cd Experimental, not play-tested: from tools/pacing-finder.py (ours). In an automatic test the game drew 59.9 new frames a second with it, 40.7 without; it may run too fast or glitch in places.
+  D10076C4 2403
+  800076C7 0001
+  D1007798 2402
+  8000779B 0001
+  D1007864 2402
+  80007867 0001
+
+crc 9BF7486D-F686C269-C:45
+gn Tecto (World) (v1.0) (N64brew Game Jam 2020) (Aftermarket) (Unl)
+ cn 60 FPS
+  cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 60.1 new frames a second with it, 30.7 without; it may run too fast or glitch in places.
+  81013F32 0001
+  81013F62 0001
+
+crc 61B31599-C5C01857-C:45
+gn Tecto (World) (v1.1) (Aftermarket) (Unl)
+ cn 60 FPS
+  cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 60.0 new frames a second with it, 30.1 without; it may run too fast or glitch in places.
+  81013F72 0001
+  81013FA2 0001
+
+crc B6BC0FB0-E3812198-C:4A
+gn Tsumi to Batsu - Hoshi no Keishousha (Japan)
+ cn 60 FPS
+  cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 42.2 new frames a second with it, 22.4 without; it may run too fast or glitch in places.
+  80060C03 0001
+  80060C33 0001
+
+crc B6BE20A5-FACAF66D-C:58
+gn Turok - Rage Wars (Europe) (En,Fr,It)
+ cn 60 FPS
+  cd Experimental, not play-tested: from tools/pacing-finder.py (ours). In an automatic test the game drew 50.4 new frames a second with it, 26.3 without; it may run too fast or glitch in places.
+  D1092C90 2402
+  80092C93 0001
+  D1092D14 2402
+  80092D17 0001
+  D1092E10 2402
+  80092E13 0001
+  D1092E94 2402
+  80092E97 0001
+
+crc E0B92B94-B9A7E025-C:45
+gn Turok 2 - Seeds of Evil (USA) (Rev 1)
+ cn 60 FPS
+  cd Experimental, not play-tested: from tools/pacing-finder.py (ours). In an automatic test the game drew 60.1 new frames a second with it, 30.3 without; it may run too fast or glitch in places.
+  D1089D74 2402
+  80089D77 0001
+  D1089DF8 2403
+  80089DFB 0001
+  D1089EC8 2402
+  80089ECB 0001
+  D1089FC4 2402
+  80089FC7 0001
+  D108A048 2402
+  8008A04B 0001
+
+crc 723E85ED-4CF633F7-C:44
+gn Turok 3 - Shadow of Oblivion (Europe) (Beta) (2000-07-18)
+ cn 60 FPS
+  cd Experimental, not play-tested: from tools/pacing-finder.py (ours). In an automatic test the game drew 44.9 new frames a second with it, 25.0 without; it may run too fast or glitch in places.
+  D1085900 2402
+  80085903 0001
+  D10859CC 2402
+  800859CF 0001
+
+crc 99DEEFD1-3F86CD83-C:00
+gn Whack 'n' Roll (USA) (v0.8.2) (Beta) (1998-02-05)
+ cn 60 FPS
+  cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 60.0 new frames a second with it, 20.1 without; it may run too fast or glitch in places.
+  8121A852 0001
+  8121A882 0001

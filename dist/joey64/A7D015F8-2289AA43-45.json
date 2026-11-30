@@ -1,0 +1,1 @@
+{"source":"joey64","license":"GPL-3.0-or-later","key":"A7D015F8-2289AA43-45","game":"Star Fox 64 (USA)","cheats":[{"name":"60 FPS","codes":["80133488 0000"],"note":"Experimental, not play-tested. From old Project64 forum, no licence stated (retroben, t-5208 #52). Too fast. In an automatic test the game drew 60.1 new frames a second with it, 21.8 without.","flags":["60fps"]}]}

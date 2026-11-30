@@ -82,7 +82,8 @@ spawn codes.
 2. `tools/convert.py` writes `dist/`.
 
 Review the change on `main`, then move the `release` branch to it. Nothing goes live
-unreviewed. The app reads `release` and checks it again at most once a week.
+unreviewed. The app reads `release` and looks again whenever its copy is 15 minutes old, so a change reaches
+players the next time they open Joey64.
 
 ## Widescreen finder
 

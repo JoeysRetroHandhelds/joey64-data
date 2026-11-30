@@ -363,8 +363,13 @@ def main():
         found["rmg-custom"].update(parse_pj64(open(f, encoding="utf-8", errors="replace").read()))
     for f in sorted(glob.glob(os.path.join(SRC, "fz-retroben", "*.txt"))):
         found["fz-retroben"].update(parse_mupen(open(f, encoding="utf-8", errors="replace").read()))
+    # one topic a file (widescreen.txt, 60fps.txt, ...): a game in two files keeps the codes of both
     for f in sorted(glob.glob(os.path.join(JOEY, "*.txt"))):
-        found["joey64"].update(parse_mupen(open(f, encoding="utf-8", errors="replace").read()))
+        for k, g in parse_mupen(open(f, encoding="utf-8", errors="replace").read()).items():
+            if k in found["joey64"]:
+                found["joey64"][k]["cheats"] += g["cheats"]
+            else:
+                found["joey64"][k] = g
 
     placer = Placer(good_names(), found)
     unplaced = []
