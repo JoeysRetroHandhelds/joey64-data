@@ -710,3 +710,160 @@ gn WWF War Zone (USA)
   cd Show the picture at 16:9. Found 2026-11-29 by the widescreen finder (lui call site 800E4ABC), screened from a mashed in-play state; not play-tested
   810E4A94 3C07
   810E4A96 3FE3
+
+// Screened 2026-11-30 (Joey: "Yes, add it"): the finder's new x0.75 projection hook (tools/widescreen-finder.py proj_hooks,
+// the way of Project64's Kirby 64 / F-Zero X codes: a jump to a 6-word cave at 0x800003A0 that scales the matrix's [0][0] by
+// 0.75), on the full run's attract states (compat/hk-run.sh, RG 55G1 + Odin 2 Portal, 16:9). Ours. One shot each: needs the
+// end-of-hunt play test. The cave at 0x800003A0 is assumed free (zero in every state looked at).
+
+crc 21CD632F-8BCA2AD4-C:45
+gn Star Wars Episode I - Racer (USA) (Aftermarket) (Unl)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9. Found 2026-11-30 by the widescreen finder's projection hook (80086108), screened from the attract state; not play-tested
+  810003A0 3C1B
+  810003A2 3F40
+  810003A4 449B
+  810003A6 4000
+  810003A8 0000
+  810003AA 0000
+  810003AC 4608
+  810003AE 3182
+  810003B0 0802
+  810003B2 1844
+  810003B4 E606
+  810003B6 00F0
+  81086108 0800
+  8108610A 00E8
+
+crc 64BF47C4-F4BD22BA-C:4A
+gn F-1 World Grand Prix (Japan)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9. Found 2026-11-30 by the widescreen finder's projection hook (80074438), screened from the attract state; not play-tested
+  810003A0 3C1B
+  810003A2 3F40
+  810003A4 449B
+  810003A6 2000
+  810003A8 0000
+  810003AA 0000
+  810003AC 4604
+  810003AE 3182
+  810003B0 0801
+  810003B2 D110
+  810003B4 E486
+  810003B6 0000
+  81074438 0800
+  8107443A 00E8
+
+crc CA1BB86F-41CCA5C5-C:4A
+gn Hoshi no Kirby 64 (Japan) (Rev 1)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9. Found 2026-11-30 by the widescreen finder's projection hook (8001AC98), screened from the attract state; not play-tested
+  810003A0 3C1B
+  810003A2 3F40
+  810003A4 449B
+  810003A6 2000
+  810003A8 0000
+  810003AA 0000
+  810003AC 4604
+  810003AE 4202
+  810003B0 0800
+  810003B2 6B28
+  810003B4 E488
+  810003B6 0000
+  8101AC98 0800
+  8101AC9A 00E8
+
+crc 0C581C7A-3D6E20E4-C:4A
+gn Hoshi no Kirby 64 (Japan) (Rev 2)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9. Found 2026-11-30 by the widescreen finder's projection hook (8001AF58), screened from the attract state; not play-tested
+  810003A0 3C1B
+  810003A2 3F40
+  810003A4 449B
+  810003A6 2000
+  810003A8 0000
+  810003AA 0000
+  810003AC 4604
+  810003AE 4202
+  810003B0 0800
+  810003B2 6BD8
+  810003B4 E488
+  810003B6 0000
+  8101AF58 0800
+  8101AF5A 00E8
+
+crc BCB1F89F-060752A2-C:4A
+gn Hoshi no Kirby 64 (Japan) (Rev 3)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9. Found 2026-11-30 by the widescreen finder's projection hook (8001AF58), screened from the attract state; not play-tested
+  810003A0 3C1B
+  810003A2 3F40
+  810003A4 449B
+  810003A6 2000
+  810003A8 0000
+  810003AA 0000
+  810003AC 4604
+  810003AE 4202
+  810003B0 0800
+  810003B2 6BD8
+  810003B4 E488
+  810003B6 0000
+  8101AF58 0800
+  8101AF5A 00E8
+
+crc C1D702BD-6D416547-C:4A
+gn Hoshi no Kirby 64 (Japan)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9. Found 2026-11-30 by the widescreen finder's projection hook (8001AC98), screened from the attract state; not play-tested
+  810003A0 3C1B
+  810003A2 3F40
+  810003A4 449B
+  810003A6 2000
+  810003A8 0000
+  810003AA 0000
+  810003AC 4604
+  810003AE 4202
+  810003B0 0800
+  810003B2 6B28
+  810003B4 E488
+  810003B6 0000
+  8101AC98 0800
+  8101AC9A 00E8
+
+crc E628AABE-AB1B7AAB-C:47
+gn Kirby 64 - The Crystal Shards (USA) (LodgeNet)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9. Found 2026-11-30 by the widescreen finder's projection hook (8001B1E8), screened from the attract state; not play-tested
+  810003A0 3C1B
+  810003A2 3F40
+  810003A4 449B
+  810003A6 2000
+  810003A8 0000
+  810003AA 0000
+  810003AC 4604
+  810003AE 4202
+  810003B0 0800
+  810003B2 6C7C
+  810003B4 E488
+  810003B6 0000
+  8101B1E8 0800
+  8101B1EA 00E8
+
+crc B1C889CC-E8AED4C1-C:47
+gn Rush 2 - Extreme Racing USA (USA) (LodgeNet)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9. Found 2026-11-30 by the widescreen finder's projection hook (800B03BC), screened from the attract state; not play-tested
+  810003A0 3C1B
+  810003A2 3F40
+  810003A4 449B
+  810003A6 1000
+  810003A8 0000
+  810003AA 0000
+  810003AC 4602
+  810003AE 3182
+  810003B0 0802
+  810003B2 C0F1
+  810003B4 E486
+  810003B6 0000
+  810B03BC 0800
+  810B03BE 00E8

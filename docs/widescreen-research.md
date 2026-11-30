@@ -489,5 +489,46 @@ screened again from those states (`js-6.tsv`, `js-7.tsv`). Hits, staged at the e
 | Paper Mario - TTYD64 | `C1711384-22415038-45` | (already staged) | the same hit again from a second state |
 
 Nothing Hor+-like for the other 19 games' leads (the nearest, Cruis'n Exotica `imm-8001FB64`, is only a stretch). Their
-widescreen will need a new kind of candidate (the x0.75 projection hook) rather than more states.
+widescreen needed a new kind of candidate: see the next section.
+
+## New candidate kind: the x0.75 projection hook (2026-11-30)
+
+Joey: "Yes, add it". `tools/widescreen-finder.py` now has a fourth candidate kind, `hook` (`proj_hooks`), for games
+that build their projection matrix themselves instead of calling libultra's `guPerspective`. It is the way of
+Project64's Kirby 64 and F-Zero X codes, written so the finder can place it in any game:
+
+- **Where:** a float store (`swc1 fD, X(base)`) of a value a `mul.s`/`div.s` just computed, with a store to X+0x14
+  (the matrix's [1][1]) within 16 instructions either way, and stores to X+0x28 ([2][2]) and X+0x38 ([3][2]) within 48.
+- **What:** the store becomes a jump to a 6-word cave at 0x800003A0 (zero in every state looked at, just past libultra's
+  NMI buffer at 0x8000031C-0x8000035B): `lui k1,0x3F40; mtc1 k1,fT; nop; mul.s fD,fD,fT; j back; swc1 fD,X(base)`. So
+  [0][0] is scaled by 0.75 and the picture widens to 16:9 with nothing stretched.
+- **Scratch register:** fT is a caller-saved float register (f2-f18) that the code nearby never names, or one written
+  before it is read from the hook on. f20-f30 are never used: they belong to the caller.
+- **Control:** it finds Project64's own sites in Kirby 64 (8001B0E8, right after their 8001B0E0 hook) and F-Zero X
+  (8006D16C). On a 16:9 device, our Kirby 64 hook gives the same picture as Project64's code (shot difference 0.7,
+  against 5.6 between Project64's and plain 16:9). F-Zero X's state sat on a black screen, so it showed nothing.
+
+**Runs:**
+
+1. The 19 mashed in-play games: 114 hooks, none Hor+.
+2. The full run's 771 attract states, for the 629 copies with no code in `dist/` and none staged: 546 hooks in 198
+   games, 942 tries (`compat/hk-run.sh` on the RG 55G1 and Odin 2 Portal, `compat/results/hk`, sort in scratch `hksort.py`).
+   None died; 248 changed the picture. Looked at by eye: the best 80 by score, plus every hook of the near misses.
+
+**Hits**, staged at the end of `docs/widescreen-finder-staging.txt`, not play-tested:
+
+| Game | Key | Hook at | Shot |
+|---|---|---|---|
+| Star Wars Episode I - Racer (USA) (Aftermarket) (Unl) | `21CD632F-8BCA2AD4-45` | 80086108 | the pod keeps its 4:3 size, more of the course at the sides |
+| F-1 World Grand Prix (Japan) | `64BF47C4-F4BD22BA-4A` | 80074438 | the car keeps its size, the car on the left and the kerb on the right come into view |
+| Hoshi no Kirby 64 (Japan) (Rev 1) | `CA1BB86F-41CCA5C5-4A` | 8001AC98 | Kirby keeps his size, an extra block in view at the left (same site as Project64's USA code) |
+| Hoshi no Kirby 64 (Japan) (Rev 2) | `0C581C7A-3D6E20E4-4A` | 8001AF58 | the same |
+| Hoshi no Kirby 64 (Japan) (Rev 3) | `BCB1F89F-060752A2-4A` | 8001AF58 | the same |
+| Hoshi no Kirby 64 (Japan) | `C1D702BD-6D416547-4A` | 8001AC98 | the same |
+| Kirby 64 - The Crystal Shards (USA) (LodgeNet) | `E628AABE-AB1B7AAB-47` | 8001B1E8 | the same |
+| Rush 2 - Extreme Racing USA (USA) (LodgeNet) | `B1C889CC-E8AED4C1-47` | 800B03BC | the cars keep their size, more street at the sides |
+
+F-Zero X (Europe), Pilotwings 64 (Europe) and Super Smash Bros. (LodgeNet) had hooks that only stretched. Turok 2
+(Europe) went black. Doubutsu Banchou's state is a white screen. The hook needs a 3D scene in the state, so the 449
+games with no 3D attract state are still out of reach.
 
