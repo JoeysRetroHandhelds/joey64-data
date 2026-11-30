@@ -693,3 +693,20 @@ gn Paper Mario - TTYD64
   cd Show the picture at 16:9. Found 2026-11-29 by the widescreen finder in Joey's own gameplay state (lui call site 8002D5CC); screened, not play-tested
   8102D5C8 3C07
   8102D5CA 3FE3
+
+// Screened 2026-11-29 (Joey: "Yes, try mashing"): finder leads re-screened from in-play states made by a mashing run
+// (compat/jm-run.sh, then js-run.sh on the Odin 2 Portal, 16:9). In each shot the 3D scene keeps its 4:3 size and shows
+// more at the sides (Hor+), game alive. Ours. One screenshot each: needs the end-of-hunt play test.
+crc F05DC1BB-FAF9C6F6-C:45
+gn Super Mario 64 - Peach's Fury
+ cn Widescreen 16:9
+  cd Show the picture at 16:9. Found 2026-11-29 by the widescreen finder (lui call site 802B1E68), screened from a mashed in-play state; not play-tested
+  812B1E4C 3C07
+  812B1E4E 3FE3
+
+crc CD5BEC0F-86FD1008-C:45
+gn WWF War Zone (USA)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9. Found 2026-11-29 by the widescreen finder (lui call site 800E4ABC), screened from a mashed in-play state; not play-tested
+  810E4A94 3C07
+  810E4A96 3FE3
