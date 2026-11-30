@@ -513,7 +513,7 @@ Project64's Kirby 64 and F-Zero X codes, written so the finder can place it in a
 1. The 19 mashed in-play games: 114 hooks, none Hor+.
 2. The full run's 771 attract states, for the 629 copies with no code in `dist/` and none staged: 546 hooks in 198
    games, 942 tries (`compat/hk-run.sh` on the RG 55G1 and Odin 2 Portal, `compat/results/hk`, sort in scratch `hksort.py`).
-   None died; 248 changed the picture. Looked at by eye: the best 80 by score, plus every hook of the near misses.
+   None died; 248 changed the picture. Looked at by eye: the best 22 games by score (ratio under 1.0), with every hook of the Kirby, F-Zero X, Pilotwings and Smash copies among them.
 
 **Hits**, staged at the end of `docs/widescreen-finder-staging.txt`, not play-tested:
 
