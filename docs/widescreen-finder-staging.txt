@@ -1,0 +1,345 @@
+// Staging only, NOT read by convert.py: widescreen-finder codes play-tested 2026-11-22 (main session, results/pt-judged-*.tsv)
+// that no list has a widescreen code for yet. Move an entry to joey64/widescreen.txt once Joey has looked at its sheet. GPL-3.0-or-later.
+
+crc 033F4C13-319EE7A7-C:45
+gn 007 - The World Is Not Enough (USA)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (call2-800386C0); play-tested on the Retroid Pocket 5 2026-11-22 (pass: title, level, HUD); 2D menus and text stretch
+  810386B0 3C07
+  810386B2 3FE3
+
+crc 9C961069-F5EA488D-C:4A
+gn 64 Oozumou (Japan)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (call0-80004D10); play-tested on the Odin 3 Portal 2026-11-22 (pass: bout from boot and state); 2D menus and text stretch
+  81004D00 3C07
+  81004D02 3FE3
+
+crc 862C0657-8DFD896D-C:45
+gn Army Men - Sarge's Heroes (USA)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (call0-80009E00); play-tested on the Retroid Pocket 5 2026-11-22 (pass: play, HUD); 2D menus and text stretch
+  81009DB4 3C07
+  81009DB6 3FE3
+
+crc 41B25DC4-1B726786-C:45
+gn Automobili Lamborghini (USA)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (call1-800041AC); play-tested on the Odin 3 Portal 2026-11-22 (pass: race, HUD in place); 2D menus and text stretch
+  81004194 3C07
+  81004196 3FE3
+
+crc 5168D520-CA5FCD0D-C:4A
+gn Banjo to Kazooie no Daibouken (Japan)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (data0-80274B74); play-tested on the Odin 2 Portal 2026-11-22 (pass: title + intro, text boxes in place); 2D menus and text stretch
+  81274B74 3FE6
+  81274B76 B74F
+
+crc 6AA4DDE7-E3E2F4E7-C:45
+gn BattleTanx (USA)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (call0-800A3BE4); play-tested on the Odin 3 Portal 2026-11-22 (pass: play, HUD; 2D menus stretch); 2D menus and text stretch
+  810A3BD4 3C07
+  810A3BD6 3FE3
+
+crc 94E57A84-CB14C438-C:45
+gn Bird Kart (World) (Demo 2) (Aftermarket) (Unl)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (data0-800DA1FC); play-tested on the Odin 2 Portal 2026-11-22 (pass: race, HUD); 2D menus and text stretch
+  810DA1FC 3FE3
+  810DA1FE 8E39
+
+crc AC16400E-CF5D071A-C:45
+gn California Speed (USA)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (call0-800CF58C); play-tested on the Retroid Pocket 5 2026-11-22 (pass: race, HUD); 2D menus and text stretch
+  810CF550 3C07
+  810CF552 3FE3
+
+crc DCCF2134-9DD63578-C:50
+gn Centre Court Tennis (Europe)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (data0-800F2D70); play-tested on the Odin 3 Portal 2026-11-22 (pass: match from boot); 2D menus and text stretch
+  810F2D70 3FE3
+  810F2D72 8E39
+
+crc 83CB0B87-7E325457-C:4A
+gn Custom Robo (Japan)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (call2-8016EEF0); play-tested on the Odin 2 Portal 2026-11-22 (pass: play, HUD); 2D menus and text stretch
+  8116EEDC 3C07
+  8116EEDE 3FE3
+
+crc 17C54A61-4A83F2E7-C:4A
+gn Densha de Go! 64 (Japan)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (imm4-80184554); play-tested on the Retroid Pocket 5 2026-11-22 (pass: driving, HUD, pause); 2D menus and text stretch
+  81184556 3FE3
+  8118455A 8E39
+
+crc 3DF17480-193DED5A-C:50
+gn Donald Duck - Quack Attack (Europe) (En,Fr,De,Es,It)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (call1-80093FAC); play-tested on the Odin 2 Portal 2026-11-22 (pass: play, HUD); 2D menus and text stretch
+  81093FA4 3C07
+  81093FA6 3FE3
+
+crc A62230C3-F0834488-C:45
+gn Dual Heroes (USA)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (call1-801447C0); play-tested on the Odin 3 Portal 2026-11-22 (probably fine: boot stops at name entry; state fight fine); 2D menus and text stretch
+  811447AC 3C07
+  811447AE 3FE3
+
+crc 3CECBCB8-6126BF07-C:50
+gn F1 Racing Championship (Europe) (En,Fr,De,Es,It)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (imm2-800E59C8); play-tested on the Odin 2 Portal 2026-11-22 (pass: race, HUD); 2D menus and text stretch
+  810E59CA 3FE3
+  810E59CE 8E39
+
+crc 457B9CD9-09C55352-C:4A
+gn Ganbare Goemon - Dero Dero Douchuu Obake Tenkomori (Japan)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (call0-800D56C4); play-tested on the Retroid Pocket 5 2026-11-22 (pass: play, HUD); 2D menus and text stretch
+  810D56A8 3C07
+  810D56AA 3FE3
+
+crc 832C168B-56A2CDAE-C:4A
+gn Ganbare Goemon - Neo Momoyama Bakufu no Odori (Japan)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (call1-80017AE0); play-tested on the Odin 3 Portal 2026-11-22 (pass: play, HUD); 2D menus and text stretch
+  81017ACC 3C07
+  81017ACE 3FE3
+
+crc 8E9F21D2-DC19C5AB-C:45
+gn Glover 2 (USA) (Proto 1)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (call0-80113C84); play-tested on the Odin 2 Portal 2026-11-22 (pass: play, HUD); 2D menus and text stretch
+  81113C80 3C07
+  81113C82 3FE3
+
+crc 4252A5AD-AE6FBF4E-C:45
+gn Goemon's Great Adventure (USA)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (call0-800D79E4); play-tested on the Retroid Pocket 5 2026-11-22 (pass: play, HUD); 2D menus and text stretch
+  810D79C8 3C07
+  810D79CA 3FE3
+
+crc 102888BF-434888CA-C:45
+gn Hybrid Heaven (USA)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (call0-80007ED4); play-tested on the Odin 3 Portal 2026-11-22 (pass: play + item menu); 2D menus and text stretch
+  81007EBC 3C07
+  81007EBE 3FE3
+
+crc 4FBFA429-6920BB15-C:4A
+gn J.League Eleven Beat 1997 (Japan)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (call0-800094B0); play-tested on the Odin 2 Portal 2026-11-22 (pass: match, HUD); 2D menus and text stretch
+  810094AC 3C07
+  810094AE 3FE3
+
+crc 4F29474F-30CB707A-C:4A
+gn Kakutou Denshou - F-Cup Maniax (Japan)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (call0-80002DC4); play-tested on the Retroid Pocket 5 2026-11-22 (pass: fights, HUD); 2D menus and text stretch
+  81002DB4 3C07
+  81002DB6 3FE3
+
+crc 7F304099-52CF5276-C:4A
+gn Last Legion UX (Japan)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (imm2-80050350); play-tested on the Odin 2 Portal 2026-11-22 (pass: play, HUD); 2D menus and text stretch
+  81050352 3FE3
+  8105035A 8E39
+
+crc A7C17E96-56D0B621-C:45
+gn Legend of Zelda, The - The Sealed Palace (USA) (v1.3) (Aftermarket) (Pirate)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (call2-800AACD4); play-tested on the Retroid Pocket 5 2026-11-22 (pass: play, HUD (OoT hack)); 2D menus and text stretch
+  810AACD0 3C07
+  810AACD2 3FE3
+
+crc 2483F22B-136E025E-C:55
+gn Lylat Wars (Australia) (En,Fr,De)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (call0-8000323C); play-tested on the Odin 3 Portal 2026-11-22 (pass: Corneria flight, HUD and comms box); 2D menus and text stretch
+  81003224 3C07
+  81003226 3FE3
+
+crc D48944D1-B0D93A0E-C:4A
+gn Mario Golf 64 (Japan)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (call1-8002D550); play-tested on the Odin 2 Portal 2026-11-22 (pass: course, HUD); 2D menus and text stretch
+  8102D51C 3C07
+  8102D51E 3FE3
+
+crc 61F1AEF8-5E8D0A5C-C:20
+gn Megatextures (World) (Demo) (N64brew Game Jam 2023) (Aftermarket) (Unl)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (call0-80007C18); play-tested on the Retroid Pocket 5 2026-11-22 (pass: demo scene only (tech demo)); 2D menus and text stretch
+  81007C08 3C07
+  81007C0A 3FE3
+
+crc 28768D6D-B379976C-C:45
+gn Monaco Grand Prix (USA)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (imm6-800E3F18); play-tested on the Odin 2 Portal 2026-11-22 (probably fine: boot held at the Controller Pak prompt; state race wide and right); 2D menus and text stretch
+  810E3F1A 3FE3
+  810E3F1E 8E39
+
+crc 7F9345D3-841ECADE-C:50
+gn Mystical Ninja 2 Starring Goemon (Europe) (En,Fr,De)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (call0-800D8E84); play-tested on the Retroid Pocket 5 2026-11-22 (pass: play, HUD); 2D menus and text stretch
+  810D8E68 3C07
+  810D8E6A 3FE3
+
+crc 23749578-80DC58FD-C:45
+gn NASCAR 99 (USA)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (call0-80009804); play-tested on the Odin 2 Portal 2026-11-22 (pass: race, HUD, pause menu); 2D menus and text stretch
+  810097F4 3C07
+  810097F6 3FE3
+
+crc D89BE2F8-99C97ADF-C:45
+gn NFL Quarterback Club 98 (USA)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (call0-80025738); play-tested on the Retroid Pocket 5 2026-11-22 (pass: plays, HUD); 2D menus and text stretch
+  81025728 3C07
+  8102572A 3FE3
+
+crc E61CFF0A-CE1C0D71-C:50
+gn New Tetris, The (Europe)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (call0-800A6020); play-tested on the Odin 3 Portal 2026-11-22 (pass: play); 2D menus and text stretch
+  810A6008 3C07
+  810A600A 3FE3
+
+crc 2857674D-CC4337DA-C:45
+gn Nightmare Creatures (USA)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (imm1-80074D14); play-tested on the Odin 2 Portal 2026-11-22 (pass: play, intro text); 2D menus and text stretch
+  81074D16 3FE3
+  81074D1A 8E39
+
+crc 4998DDBB-F7B7AEBC-C:45
+gn Nuclear Strike 64 (USA)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (call0-8001028C); play-tested on the Retroid Pocket 5 2026-11-22 (pass: mission, HUD (data4 code same picture)); 2D menus and text stretch
+  8101024C 3C07
+  8101024E 3FE3
+
+crc 73ABB1FB-9CCA6093-C:45
+gn Penny Racers (USA)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (call1-80220328); play-tested on the Odin 3 Portal 2026-11-22 (pass: race, HUD, map); 2D menus and text stretch
+  81220320 3C07
+  81220322 3FE3
+
+crc 2952369C-B6E4C3A8-C:50
+gn Pokemon Stadium 2 (Europe)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (call0-8003A7E0); play-tested on the Odin 2 Portal 2026-11-22 (probably fine: boot held at the Transfer Pak message; state menus fine); 2D menus and text stretch
+  8103A7C8 3C07
+  8103A7CA 3FE3
+
+crc EE4FD7C2-9CF1D938-C:4A
+gn Pokemon Stadium Kin Gin (Japan)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (call0-8003A600); play-tested on the Retroid Pocket 5 2026-11-22 (probably fine: boot stops at its Transfer Pak message; state fine); 2D menus and text stretch
+  8103A5E8 3C07
+  8103A5EA 3FE3
+
+crc 0304C48E-AC4001B8-C:45
+gn Rat Attack! (USA)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (call0-800145D4); play-tested on the Odin 3 Portal 2026-11-22 (pass: play); 2D menus and text stretch
+  810145AC 3C07
+  810145AE 3FE3
+
+crc 2A6B1820-6ABCF466-C:45
+gn San Francisco Rush - Extreme Racing (USA) (En,Fr,De)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (call0-80064E08); play-tested on the Odin 3 Portal 2026-11-22 (pass: race, HUD, menus); 2D menus and text stretch
+  81064E00 3C07
+  81064E02 3FE3
+
+crc EF703CA4-4D4A9AC9-C:4A
+gn Shin Nihon Pro Wrestling Toukon Road - Brave Spirits (Japan)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (call1-8000CBDC); play-tested on the Odin 2 Portal 2026-11-22 (pass: match, HUD, name entry); 2D menus and text stretch
+  8100CBD0 3C07
+  8100CBD2 3FE3
+
+crc D1B97B8F-7E77421D-C:45
+gn Slasher Kart 64 (World) (Aftermarket) (Pirate)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (call2-802A5A54); play-tested on the Retroid Pocket 5 2026-11-22 (pass: race, HUD); 2D menus and text stretch
+  812A5A3C 3C07
+  812A5A3E 3FE3
+
+crc 37955E65-C6F2B7B3-C:00
+gn Tamiya Racing 64 (USA) (Proto)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (imm2-8000242C); play-tested on the Odin 3 Portal 2026-11-22 (pass: whole race to Game Over); 2D menus and text stretch
+  8100242E 3FE3
+  81002432 8E39
+
+crc EF9E9714-C03B2C7D-C:45
+gn Tonic Trouble (USA) (Rev 1)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (call0-80080688); play-tested on the Odin 3 Portal 2026-11-22 (pass: play + menus); 2D menus and text stretch
+  81080680 3C07
+  81080682 3FE3
+
+crc FE4B6B43-081D29A7-C:45
+gn Triple Play 2000 (USA)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (imm1-800D56E8); play-tested on the Odin 2 Portal 2026-11-22 (probably fine: menu sits over the field; field itself wide); 2D menus and text stretch
+  810D56EA 3FE3
+  810D56EE 8E39
+
+crc BBC99D32-117DAA80-C:45
+gn Twisted Edge - Extreme Snowboarding (USA)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (call0-80003000); play-tested on the Retroid Pocket 5 2026-11-22 (pass: race, HUD, pause); 2D menus and text stretch
+  81002FE8 3C07
+  81002FEA 3FE3
+
+crc D4C45A1A-F425B25E-C:45
+gn WCW Nitro (USA)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (imm1-800315E0); play-tested on the Odin 3 Portal 2026-11-22 (pass: matches); 2D menus and text stretch
+  810315E2 3FE3
+  810315E6 8E39
+
+crc 71BE60B9-1DDBFB3C-C:45
+gn WCW vs. nWo - World Tour (USA) (Rev 1)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (imm3-80006890); play-tested on the Odin 2 Portal 2026-11-22 (probably fine: boot held at the Controller Pak note; state ring fine); 2D menus and text stretch
+  81006892 3FE3
+  8100689E 8E39
+
+crc CEA8B54F-7F21D503-C:45
+gn Wetrix (USA) (En,Fr,De,Es,It,Nl)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (call0-800254A4); play-tested on the Odin 3 Portal 2026-11-22 (pass: play); 2D menus and text stretch
+  81025494 3C07
+  81025496 3FE3
+
+crc 99DEEFD1-3F86CD83-C:00
+gn Whack 'n' Roll (USA) (v0.8.2) (Beta) (1998-02-05)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (call0-8015C374); play-tested on the Odin 2 Portal 2026-11-22 (pass: play, HUD, title); 2D menus and text stretch
+  8115C370 3C07
+  8115C372 3FE3
+
+crc E896092B-DC244D4E-C:45
+gn Wheel of Fortune (USA)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (imm1-80016CC4); play-tested on the Retroid Pocket 5 2026-11-22 (pass: game, wheel, board); 2D menus and text stretch
+  81016CC6 3FE3
+  81016CCA 8E39

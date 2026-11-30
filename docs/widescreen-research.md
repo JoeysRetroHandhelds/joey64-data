@@ -1,0 +1,330 @@
+# Widescreen code research (2026-11-29)
+
+The aim: more games with a working 16:9 (and 21:9 where there is one) code under Settings › Video › Picture › Widescreen.
+This page lists what we have, what the public code lists hold, and what is worth adding next.
+
+## Summary
+
+- **Already covered:** 102 header keys (about 60 titles counting each game once) have a widescreen code in `dist/`:
+  54 from Project64's Enhancements, 49 from our own `joey64/widescreen.txt`, 16 from libretro (some keys are in more than one).
+- **Public sources:** every public N64 widescreen list we could read carries the same codes Project64 already ships
+  (they share an origin: retroben, Shenmue_Trilogy, superluigikart and others, 2016-17). They add **no new games**.
+  The only game they name that we don't cover is Mario Party 3 (USA), and that exists only as an IPS ROM patch, not a
+  code. Some lists carry other versions of codes for games we already cover (see "Other versions of covered games").
+- **Our own finder:** the main session's widescreen finder runs play-tested 73 codes on 2026-11-22. **49 games** with
+  no widescreen code in any list passed (43) or probably passed (6) those tests. None of them are in our data yet.
+  They are written up below and staged, ready to add, in `docs/widescreen-finder-staging.txt`. That file is not
+  read by `convert.py`.
+- **Name matching:** `convert.py` flags a cheat as widescreen when its name has `wide ?screen`, `anamorphic` or
+  `16[-:x]9`. A sweep of every cheat in `dist/` for "wide", "aspect", "stretch", "letterbox", "field of view", "fov",
+  "4:3" and "21:9" found no real widescreen code that it misses (details below).
+
+## Sources
+
+| Source | URL | Licence | What it gave |
+|---|---|---|---|
+| Project64 Enhancements (in `sources/project64/enhancements/`) | github.com/project64/project64 `Config/Enhancements`, our copy c2c0dcb (2026-11-19) | GPL-2.0-only | 54 keys. No commits to `Config/Enhancements` since our copy (checked 2026-11-29). |
+| libretro-database (in `sources/libretro/`) | github.com/libretro/libretro-database `cht/Nintendo - Nintendo 64`, our copy f89f09c (2026-11-22) | CC BY-SA 4.0 | 16 keys. No commits since our copy. |
+| RMG custom cheats (in `sources/rmg-custom/`) | github.com/Rosalie241/RMG `Data/Cheats/Custom`, our copy d16e254 (2026-11-04) | GPL-3.0 | No widescreen codes. No commits since our copy. |
+| FZ / retroben (in `sources/fz-retroben/`) | github.com/mupen64plus-ae/mupen64plus-ae `mupencheat.default` | GPL-3.0 | No widescreen codes beyond the others. |
+| mupen64plus-core `data/mupencheat.txt` (not a source of ours) | github.com/mupen64plus/mupen64plus-core (local copy in joey64-core) | GPL-2.0+ | No widescreen codes; only Jet Force Gemini's "Wide Screen Always Off". |
+| gopher64 `data/cheats.json` (not a source of ours) | github.com/gopher64/gopher64 `data/cheats.json`, last changed 6c6d0f3 (2025-07-04) | GPL-3.0 | Its widescreen entries are the same games and codes as Project64's Enhancements. Nothing new. |
+| AssemblerGames "N64 widescreen codes" | assemblergames.org/viewtopic.php?t=28808 (Shenmue_Trilogy, 2017-09-26) | none stated (forum post) | 25 codes for 21 games, all games already covered; IPS patches for Mario Party 2, Mario Party 3, Super Mario 64 (Dropbox links). |
+| AssemblerGames "N64 Widescreen hacks" | assemblergames.org/viewtopic.php?t=28809 (2016) | none stated | Super Mario 64 (USA) 16:9 and 21:9 by gamemasterplc (same as the Dolphin thread); one unnamed NTSC-U code. |
+| Dolphin forums "Super Mario 64 16:9, and 21:9 Gameshark Codes" | forums.dolphin-emu.org/Thread-super-mario-64-16-9-and-21-9-gameshark-codes (gamemasterplc, 2016-03-24) | none stated | Super Mario 64 (USA) 16:9 and 21:9, "laggy in some areas". |
+| LaunchBox "N64 Widescreen Project" | forums.launchbox-app.com/files/file/3649 (Warped Polygon, 2022) | none stated | No codes: RetroArch option files for GLideN64's "Wide Adjusted" hack (we dropped GLideN64), plus the 15 games with their own 16:9 option (already in the app's `OwnWidescreen`). Its "Wide Adjusted" list of 71 games is where finder run 1 got its 49 games. |
+| libretro forums "How to do proper N64 widescreen?" | forums.libretro.com/t/how-to-do-proper-n64-widescreen/34896 | n/a | No codes; GLideN64 settings only. |
+| Joey64 widescreen finder, play tests 2026-11-22 | main session: `compat/results/pt-judged-*.tsv`, codes in `compat/pt-*.tsv` | ours (GPL-3.0-or-later) | 73 judged codes; 49 games with no other code pass or probably pass. |
+
+**Could not read** (each failed once; not retried):
+- Project64 forum "N64 Widescreen Codes/Patches" (forum.pj64-emu.com t=7903) and retroben's requests thread (t=4188): the
+  forum's certificate doesn't match its host name, and reading it through the Wayback Machine wasn't allowed here.
+  It is the thread the Emulation General wiki points to, so it may hold codes the other lists don't. Opening it in a
+  browser by hand would settle it.
+- GameHacking.org (403 to automated reads), the MiSTer forum's "N64 Widescreen Codes" thread (403), and the
+  Emulation General wiki's "Widescreen hacks" / "Aspect ratio hacks" pages (403).
+
+**Not usable:** Dolphin / Wii VC widescreen codes are PowerPC (Gecko) codes for the Wii's emulator, not N64 RAM; Wii U
+VC's "hidden widescreen" is a VC emulator setting. ROM patches (IPS, Patcher64+) are not codes; turning one into
+codes would mean downloading it first (Joey's OK) and it has no licence stated.
+
+## Name matching (convert.py and the app)
+
+- `convert.py` `WIDESCREEN = wide ?screen|anamorphic|16[-:x]9`; "always off" names are left as cheats.
+- The app (`video/GameExtras.kt`) takes a game's widescreen codes from the first list in `CheatLogic.SOURCES` order
+  (`joey64`, `project64`, `rmg-custom`, `fz-retroben`, `libretro`) that has any, so a `joey64` entry hides the other
+  lists' codes for that key. The shape is 21:9 when the name has "21:9", otherwise 16:9; the label comes from
+  "16:9" / "21:9" in the name.
+- Swept every cheat name in `dist/` for "wide", "aspect", "stretch", "letterbox", "field of view", "fov", "4:3",
+  "21:9", "hor+" that is not flagged. None is a widescreen code: "Wide wrestler" (No Mercy), "Wide Tanks" (BattleTanx),
+  "Wide Vision" (Rogue Squadron, `8011A841 0009`) and "Wide View" (Perfect Dark, `800705CC 003E`): one-byte
+  writes, not an aspect value (Rogue Squadron has Project64's widescreen code; Perfect Dark has its own 16:9 option), "Field of View" (Beetle Adventure Racing, a camera zoom), "Always In Letterbox Mode"
+  (Ocarina of Time) and stretched-graphics joke codes.
+- Gap for later lists: a code named only "21:9", "Ultrawide" or "Aspect ratio" (without "widescreen" or "16:9") would
+  not be flagged. No such name exists today. Adding `21[-:x]9|ultra ?wide` to the pattern would cover it.
+
+## Already in our data
+
+One row per header key that has a widescreen code in `dist/` today, with the lists it comes from.
+
+| Game | Key | Lists |
+|---|---|---|
+| 1080 Snowboarding (JU) (M2) | `1FBAF161-2C1C54F1-41` | project64 |
+| 64 Trump Collection - Alice no Wakuwaku Trump World (Japan) | `7A6081FC-FF8F7A78-4A` | joey64 |
+| Star Wars - Rogue Squadron (U) | `66A24BEC-2EADD94F-45` | project64 |
+| AI Shougi 3 (Japan) | `8CC182A6-C2D0CAB0-4A` | joey64 |
+| Bakushou Jinsei 64 - Mezase! Resort Ou (Japan) | `88CF980A-8ED52EB5-4A` | joey64 |
+| Banjo-Kazooie (Europe) (En,Fr,De) | `733FCCB1-444892F9-50` | joey64 |
+| Banjo-Kazooie (U) (V1.0) | `A4BF9306-BF0CDFD1-45` | project64 |
+| Banjo-Kazooie (U) (V1.1) | `CD7559AC-B26CF5AE-45` | project64 |
+| Banjo-Tooie (U) | `C2E9AA9A-475D70AA-45` | libretro |
+| Beetle Adventure Racing! (Europe) (En,Fr,De) | `A1B64A61-D014940B-50` | joey64 |
+| Beetle Adventure Racing! (U) (M3) | `EDF419A8-BF1904CC-45` | libretro, project64 |
+| Bomberman 64 (U) | `F568D51E-7E49BA1E-45` | project64 |
+| Bomberman Hero (Europe) | `D85C4E29-88E276AF-50` | joey64 |
+| Bomberman Hero (U) | `4446FDD6-E3788208-45` | libretro, project64 |
+| Bomberman Hero - Mirian Oujo wo Sukue! (J) | `67FF12CC-76BF0212-4A` | project64 |
+| Chopper Attack (Europe) | `2E359339-3FA5EDA6-50` | joey64 |
+| Chopper Attack (USA) | `214CAD94-BE1A3B24-45` | joey64 |
+| Diddy Kong Racing (E) (M3) (V1.0) | `FD73F775-9724755A-50` | project64 |
+| Diddy Kong Racing (E) (M3) (V1.1) | `596E145B-F7D9879F-50` | project64 |
+| Diddy Kong Racing (J) | `7435C9BB-39763CF4-4A` | project64 |
+| Diddy Kong Racing (U) (M2) (V1.0) | `53D440E7-7519B011-45` | project64 |
+| Diddy Kong Racing (U) (M2) (V1.1) | `E402430D-D2FCFC9D-45` | project64 |
+| Dinosaur Planet (U) (Beta) (Unreleased) | `906C3F77-CE495EA1-45` | project64 |
+| Disney's Donald Duck - Goin' Quackers (U) (M4) | `C16C421B-A21580F7-45` | project64 |
+| Donkey Kong 64 (U) | `EC58EABF-AD7C7169-45` | libretro |
+| Doubutsu no Mori (J) | `BD8E206D-98C35E1C-4A` | project64 |
+| Extreme-G (Japan) | `EE802DC4-690BD57D-4A` | joey64 |
+| Extreme-G (USA) | `FDA245D2-A74A3D47-45` | joey64 |
+| F-ZERO X (U) | `B30ED978-3003C9F9-45` | libretro, project64 |
+| GoldenEye 007 (Europe) | `0414CA61-2E57B8AA-50` | joey64 |
+| GoldenEye 007 (Japan) | `A24F4CF1-A82327BA-4A` | joey64 |
+| GoldenEye 007 (U) | `DCBC50D1-09FD1AA3-45` | joey64 |
+| International Superstar Soccer 64 (Europe) | `E2D37CF0-F57E4EAE-50` | joey64 |
+| International Superstar Soccer 64 (USA) | `5F2763C4-62412AE5-45` | joey64 |
+| Jet Force Gemini (U) | `8A6009B6-94ACE150-45` | libretro |
+| Jikkyou World Soccer 3 (Japan) | `E0A79F8C-32CC97FA-4A` | joey64 |
+| Kirby 64 - The Crystal Shards (Europe) | `0D93BA11-683868A6-50` | joey64 |
+| Kirby 64 - The Crystal Shards (U) | `46039FB4-0337822C-45` | joey64, project64 |
+| Knife Edge - Nose Gunner (Japan) | `931AEF3F-EF196B90-4A` | joey64 |
+| Knife Edge - Nose Gunner (USA) | `FCE0D799-65316C54-45` | joey64 |
+| Legend of Zelda, The - Ocarina of Time (USA) (Beta) | `48CA05F4-F7E96D83-45` | joey64 |
+| Legend of Zelda, The - Ocarina of Time (USA) (LodgeNet) | `67C8B137-1CDE6113-47` | joey64 |
+| Legend of Zelda, The - Ocarina of Time (USA) (Rev 2) | `693BA2AE-B7F14E9F` | libretro |
+| Mario Golf (Europe) | `62E957D0-7FC15A5D-50` | joey64 |
+| Mario Golf (U) | `664BA3D4-678A80B7-45` | joey64, project64 |
+| Mario Golf (USA) (LodgeNet) | `D563C370-F3589C74-47` | joey64 |
+| Mario Kart 64 (Europe) | `C3B6DE9D-65D2DE76-50` | joey64 |
+| Mario Kart 64 (U) | `3E5055B6-2E92DA52-45` | joey64, libretro, project64 |
+| Mario Party (E) (M3) | `9C663069-80F24A80-50` | project64 |
+| Mario Party (J) | `ADA815BE-6028622F-4A` | joey64, project64 |
+| Mario Party (U) | `2829657E-A0621877-45` | joey64, project64 |
+| Mario Party 2 (E) (M5) | `82380387-DFC744D9-50` | project64 |
+| Mario Party 2 (J) | `ED567D0F-38B08915-4A` | project64 |
+| Mario Party 2 (U) | `9EA95858-AF72B618-45` | project64 |
+| Mario Story (J) | `3BA7CDDC-464E52A0-4A` | joey64, project64 |
+| Mario Tennis (U) | `5001CF4F-F30CB3BD-45` | libretro, project64 |
+| Mortal Kombat Mythologies - Sub-Zero (Europe) | `FF44EDC4-1AAE9213-50` | joey64 |
+| Mortal Kombat Mythologies - Sub-Zero (U) | `C34304AC-2D79C021-45` | project64 |
+| Mystical Ninja Starring Goemon (Europe) | `F5360FBE-2BF1691D-50` | joey64 |
+| Mystical Ninja Starring Goemon (U) | `FCBCCB21-72903C6B-45` | project64 |
+| Nintendo All-Star! Dairantou Smash Brothers (J) | `67D20729-F696774C-4A` | project64 |
+| Olympic Hockey Nagano 98 (Europe) | `AE2D3A35-24F0D41A-50` | joey64 |
+| Olympic Hockey Nagano 98 (Japan) | `90F43037-5C5370F5-4A` | joey64 |
+| Olympic Hockey Nagano 98 (USA) | `7EC22587-EF1AE323-45` | joey64 |
+| Paper Mario (E) | `19AB29AF-C71BCD28-50` | joey64 |
+| Paper Mario (U) | `65EEE53A-ED7D733C-45` | joey64, libretro, project64 |
+| Paper Mario (U) (LodgeNet) | `2FF13B12-FBF45935-47` | joey64 |
+| Pokemon Snap (U) | `CA12B547-71FA4EE4-45` | libretro, project64 |
+| Pokemon Stadium (U) (V1.0) | `90F5D9B3-9D0EDCF0-45` | project64 |
+| Rayman 2 - The Great Escape (Europe) (En,Fr,De,Es,It) | `60D5E10B-8BEDED46-50` | joey64 |
+| Rayman 2 - The Great Escape (U) (M5) | `F3C5BF9B-160F33E2-45` | project64 |
+| Resident Evil 2 (USA) | `2F493DD0-2E64DFD9-45` | libretro |
+| Rugrats - Scavenger Hunt (U) | `0C02B3C5-9E2511B8-45` | project64 |
+| S.C.A.R.S. (USA) | `769147F3-2033C10E-45` | joey64 |
+| Simpson Kart 64 (World) (Aftermarket) (Pirate) | `1DF3C374-B2AE5447-45` | joey64 |
+| Sin and Punishment: Sora no Kōkeisha (J) [T] | `B73AB6F6-296267DD-45` | project64 |
+| Star Fox 64 (Japan) | `FFCAA7C1-68858537-4A` | joey64 |
+| Star Fox 64 (U) (V1.0) | `A7D015F8-2289AA43-45` | project64 |
+| Star Fox 64 (U) (V1.1) | `BA780BA0-0F21DB34-45` | libretro, project64 |
+| Star Fox 64 (USA) (LodgeNet) | `955CE1F8-166B4F4C-47` | joey64 |
+| Star Soldier - Vanishing Earth (Japan) (En) | `B703EB23-28AAE53A-4A` | joey64 |
+| Star Soldier - Vanishing Earth (Japan) (En) (Beta) (1998-03-10) | `95DD459F-4A9DC24D-00` | joey64 |
+| Star Soldier - Vanishing Earth (U) | `DDD93C85-DAE381E8-45` | project64 |
+| Star Wars Episode I - Racer (U) | `72F70398-6556A98B-45` | project64 |
+| Super Mario 64 (U) | `635A2BFF-8B022326-45` | libretro, project64 |
+| Super Smash Bros. (U) | `916B8B5B-780B85A4-45` | libretro, project64 |
+| Superman (U) (M3) | `A2E8F35B-C9DC87D9-45` | project64 |
+| Tecto (World) (v1.0) (N64brew Game Jam 2020) (Aftermarket) (Unl) | `9BF7486D-F686C269-45` | joey64 |
+| Tecto (World) (v1.1) (Aftermarket) (Unl) | `61B31599-C5C01857-45` | joey64 |
+| The Legend of Zelda - Majora's Mask (U) | `5354631C-03A2DEF0-45` | project64 |
+| The Legend of Zelda - Ocarina of Time (E) (M3) (V1.0) | `B044B569-373C1985-50` | project64 |
+| The Legend of Zelda - Ocarina of Time (E) (M3) (V1.1) | `B2055FBD-0BAB4E0C-50` | project64 |
+| The Legend of Zelda - Ocarina of Time (U) (GC) | `F3DD35BA-4152E075-45` | project64 |
+| The Legend of Zelda - Ocarina of Time (U) (V1.0) | `EC7011B7-7616D72B-45` | project64 |
+| The Legend of Zelda - Ocarina of Time (U) (V1.1) | `D43DA81F-021E1E19-45` | project64 |
+| The Legend of Zelda - Ocarina of Time (U) (V1.2) | `693BA2AE-B7F14E9F-45` | project64 |
+| Tommy Thunder (USA) (Proto) (1997-10-01) | `21260D94-06AE1DFE-45` | joey64 |
+| Turok - Dinosaur Hunter (U) (V1.0) | `2F70F10D-5C4187FF-45` | project64 |
+| Wave Race 64 (U) (V1.0) | `7DE11F53-74872F9D-45` | project64 |
+| Wave Race 64 - Kawasaki Jet Ski (USA) (Rev 1) | `492F4B61-04E5146A-45` | libretro |
+| Wild Choppers (Japan) | `0CEBC4C7-0C9CE932-4A` | joey64 |
+| Zelda no Densetsu - Mujura no Kamen - Zelda Collection Version (J) (GC) | `8473D0C1-23120666-4A` | project64 |
+
+## Other versions of covered games (public lists)
+
+Codes on the forum lists that differ from what we ship, for games that already have one. None adds a game. They are
+forum posts with no licence stated, so they are recorded here, not added.
+
+| Game | Region | Code on the list | Source | In our data | Notes |
+|---|---|---|---|---|---|
+| Super Mario 64 | USA `635A2BFF-8B022326-45` | 16:9: `8127D91C 2400` `81325014 0808` `81325016 0000` `81325018 4486` `8132501A 6000` `81200000 3C11` `81200002 3FAA` `81200004 4491` `81200006 A000` `81200008 4487` `8120000A 7000` `8120000C 460E` `8120000E A382` `81200010 080C` `81200012 9407` `81200014 0000` `81200016 0000`; 21:9: the same with `81200002 3FE0` | Dolphin forums (gamemasterplc, 2016-03-24); AssemblerGames t=28809 | No (we have Project64's shorter 16:9 and 21:9) | Puts a routine at 0x80200000; "laggy in some areas". Project64's needs nothing of that, so no reason to switch. |
+| Banjo-Kazooie | USA V1.1 `CD7559AC-B26CF5AE-45` | `8127683C 4334` `81276840 4334` `81276848 4308` `81276850 4308` `81274B74 3FE6` | AssemblerGames t=28808 | Partly: Project64's lacks the two `4308` lines | The extra lines widen the clipping too ("retroben helped with fixing clipping issues"). Worth an A/B: objects popping at the screen edges with Project64's? |
+| Banjo-Kazooie | USA V1.0 `A4BF9306-BF0CDFD1-45` | `81277A0C 4334` `81277A10 4334` `81277A18 4308` `81277A20 4308` `81275D24 3FE6` | AssemblerGames t=28808 | Partly (same two lines) | As above. |
+| Mario Kart 64 | USA `3E5055B6-2E92DA52-45` | `81150148 3FE3` `D10DC532 0001` `81150148 4063` `D10DC532 0002` `81150148 3F63` `810946BA 3FE3` `810947EE 3FE3` | AssemblerGames t=28808 (Shenmue_Trilogy with superluigikart) | Partly: Project64's has the 81150148 part; ours (8572db2) sets the screen aspect | `810946BA`/`810947EE` are two more aspect words. Ours already passed a race test; leave it. |
+| Mario Party | USA / Japan / Europe | USA `8101D5F2 3FE3` `8104B0B6 4455`; Japan `8101D522 3FE3` `8104AF36 4455`; Europe `8101E3D2 3FE3` `8104D15A 4455` | AssemblerGames t=28808 | No (Project64's longer code, and ours for USA/Japan) | "Boards in 4:3". Ours and Project64's cover these keys. |
+| Pokemon Snap | USA `CA12B547-71FA4EE4-45` | `81040E90 3FE3` | AssemblerGames t=28808 | No (Project64's longer code) | A reply says it "doesn't do anything" on a GameShark 3.3. Project64's is the one to keep. |
+| F-Zero X | USA `B30ED978-3003C9F9-45` | `81082A94 3C1B` `81082A96 43D5` `81082AA0 AFBB` | AssemblerGames t=28808 | No | Marked "Vert-": changes the vertical view, not a widescreen code. |
+| Majora's Mask | USA `5354631C-03A2DEF0-45` | `8113F834 3C07` `8113F836 3FE3` | AssemblerGames t=28808 | Yes (Project64's is the same) | One reply on an EverDrive saw only "99 hearts"; no confirmed console test. |
+| Mario Party 2, Mario Party 3, Super Mario 64 | USA | IPS ROM patches (Dropbox links in t=28808) | AssemblerGames t=28808 | MP2 and SM64 have codes; **Mario Party 3: none** | A patch, not a code; not downloaded. Mario Party 3 is the one public lead for a new game. |
+
+The rest of the t=28808 list (Mario Tennis, Diddy Kong Racing 1.1, Bomberman Hero, Doubutsu no Mori, Turok 1.0,
+Rugrats Scavenger Hunt, Star Fox 64, Ocarina of Time GC and 1.2, Superman, Mario Party 2 Japan/Europe, Paper Mario,
+Pokemon Stadium, Super Smash Bros., Wave Race 64, Beetle Adventure Racing) matches Project64's Enhancements line for line
+(Diddy Kong Racing 1.1's is the first three of Project64's five lines).
+
+## Finder codes that passed play tests, not in our data yet
+
+The main session's widescreen finder (`tools/widescreen-finder.py`, runs 1 to 3 over the attract-pass save states)
+found these, and its play tests on 2026-11-22 judged them: N64 Start then A every 3 s from a state and from power-on,
+shots looked at by hand (`compat/results/pt-judged-o2p/o3p/rp5.tsv`). "Pass" means the 3D scene was wider with the
+right shapes and the HUD in place; 2D menus and text stretch, as with every code we have. Keys are read from our ROMs'
+headers. They are codes we made, so GPL-3.0-or-later, and can go in `joey64/widescreen.txt`. The queue says Joey sees
+a sheet before they go in (queue "Widescreen run 2 sorted"), so they are staged in `docs/widescreen-finder-staging.txt`,
+not added.
+
+The site column says how the finder found it: `callN` = a guPerspective call's aspect argument (`lui a3, 0x3FE3` =
+1.777), `immN` = an instruction building 4:3, `dataN` = a float 4:3 in RAM.
+
+| Game | Key | Code | Source | Already in our data | Play test |
+|---|---|---|---|---|---|
+| 007 - The World Is Not Enough (USA) | `033F4C13-319EE7A7-45` | `810386B0 3C07 810386B2 3FE3` | finder (call2-800386C0), play test Retroid Pocket 5, 2026-11-22 | no | pass: title, level, HUD |
+| 64 Oozumou (Japan) | `9C961069-F5EA488D-4A` | `81004D00 3C07 81004D02 3FE3` | finder (call0-80004D10), play test Odin 3 Portal, 2026-11-22 | no | pass: bout from boot and state |
+| Army Men - Sarge's Heroes (USA) | `862C0657-8DFD896D-45` | `81009DB4 3C07 81009DB6 3FE3` | finder (call0-80009E00), play test Retroid Pocket 5, 2026-11-22 | no | pass: play, HUD |
+| Automobili Lamborghini (USA) | `41B25DC4-1B726786-45` | `81004194 3C07 81004196 3FE3` | finder (call1-800041AC), play test Odin 3 Portal, 2026-11-22 | no | pass: race, HUD in place |
+| Banjo to Kazooie no Daibouken (Japan) | `5168D520-CA5FCD0D-4A` | `81274B74 3FE6 81274B76 B74F` | finder (data0-80274B74), play test Odin 2 Portal, 2026-11-22 | no | pass: title + intro, text boxes in place |
+| BattleTanx (USA) | `6AA4DDE7-E3E2F4E7-45` | `810A3BD4 3C07 810A3BD6 3FE3` | finder (call0-800A3BE4), play test Odin 3 Portal, 2026-11-22 | no | pass: play, HUD; 2D menus stretch |
+| Bird Kart (World) (Demo 2) (Aftermarket) (Unl) | `94E57A84-CB14C438-45` | `810DA1FC 3FE3 810DA1FE 8E39` | finder (data0-800DA1FC), play test Odin 2 Portal, 2026-11-22 | no | pass: race, HUD |
+| California Speed (USA) | `AC16400E-CF5D071A-45` | `810CF550 3C07 810CF552 3FE3` | finder (call0-800CF58C), play test Retroid Pocket 5, 2026-11-22 | no | pass: race, HUD |
+| Centre Court Tennis (Europe) | `DCCF2134-9DD63578-50` | `810F2D70 3FE3 810F2D72 8E39` | finder (data0-800F2D70), play test Odin 3 Portal, 2026-11-22 | no | pass: match from boot |
+| Custom Robo (Japan) | `83CB0B87-7E325457-4A` | `8116EEDC 3C07 8116EEDE 3FE3` | finder (call2-8016EEF0), play test Odin 2 Portal, 2026-11-22 | no | pass: play, HUD |
+| Densha de Go! 64 (Japan) | `17C54A61-4A83F2E7-4A` | `81184556 3FE3 8118455A 8E39` | finder (imm4-80184554), play test Retroid Pocket 5, 2026-11-22 | no | pass: driving, HUD, pause |
+| Donald Duck - Quack Attack (Europe) (En,Fr,De,Es,It) | `3DF17480-193DED5A-50` | `81093FA4 3C07 81093FA6 3FE3` | finder (call1-80093FAC), play test Odin 2 Portal, 2026-11-22 | no | pass: play, HUD |
+| F1 Racing Championship (Europe) (En,Fr,De,Es,It) | `3CECBCB8-6126BF07-50` | `810E59CA 3FE3 810E59CE 8E39` | finder (imm2-800E59C8), play test Odin 2 Portal, 2026-11-22 | no | pass: race, HUD |
+| Ganbare Goemon - Dero Dero Douchuu Obake Tenkomori (Japan) | `457B9CD9-09C55352-4A` | `810D56A8 3C07 810D56AA 3FE3` | finder (call0-800D56C4), play test Retroid Pocket 5, 2026-11-22 | no | pass: play, HUD |
+| Ganbare Goemon - Neo Momoyama Bakufu no Odori (Japan) | `832C168B-56A2CDAE-4A` | `81017ACC 3C07 81017ACE 3FE3` | finder (call1-80017AE0), play test Odin 3 Portal, 2026-11-22 | no | pass: play, HUD |
+| Glover 2 (USA) (Proto 1) | `8E9F21D2-DC19C5AB-45` | `81113C80 3C07 81113C82 3FE3` | finder (call0-80113C84), play test Odin 2 Portal, 2026-11-22 | no | pass: play, HUD |
+| Goemon's Great Adventure (USA) | `4252A5AD-AE6FBF4E-45` | `810D79C8 3C07 810D79CA 3FE3` | finder (call0-800D79E4), play test Retroid Pocket 5, 2026-11-22 | no | pass: play, HUD |
+| Hybrid Heaven (USA) | `102888BF-434888CA-45` | `81007EBC 3C07 81007EBE 3FE3` | finder (call0-80007ED4), play test Odin 3 Portal, 2026-11-22 | no | pass: play + item menu |
+| J.League Eleven Beat 1997 (Japan) | `4FBFA429-6920BB15-4A` | `810094AC 3C07 810094AE 3FE3` | finder (call0-800094B0), play test Odin 2 Portal, 2026-11-22 | no | pass: match, HUD |
+| Kakutou Denshou - F-Cup Maniax (Japan) | `4F29474F-30CB707A-4A` | `81002DB4 3C07 81002DB6 3FE3` | finder (call0-80002DC4), play test Retroid Pocket 5, 2026-11-22 | no | pass: fights, HUD |
+| Last Legion UX (Japan) | `7F304099-52CF5276-4A` | `81050352 3FE3 8105035A 8E39` | finder (imm2-80050350), play test Odin 2 Portal, 2026-11-22 | no | pass: play, HUD |
+| Legend of Zelda, The - The Sealed Palace (USA) (v1.3) (Aftermarket) (Pirate) | `A7C17E96-56D0B621-45` | `810AACD0 3C07 810AACD2 3FE3` | finder (call2-800AACD4), play test Retroid Pocket 5, 2026-11-22 | no | pass: play, HUD (OoT hack) |
+| Lylat Wars (Australia) (En,Fr,De) | `2483F22B-136E025E-55` | `81003224 3C07 81003226 3FE3` | finder (call0-8000323C), play test Odin 3 Portal, 2026-11-22 | no | pass: Corneria flight, HUD and comms box |
+| Mario Golf 64 (Japan) | `D48944D1-B0D93A0E-4A` | `8102D51C 3C07 8102D51E 3FE3` | finder (call1-8002D550), play test Odin 2 Portal, 2026-11-22 | no | pass: course, HUD |
+| Megatextures (World) (Demo) (N64brew Game Jam 2023) (Aftermarket) (Unl) | `61F1AEF8-5E8D0A5C-20` | `81007C08 3C07 81007C0A 3FE3` | finder (call0-80007C18), play test Retroid Pocket 5, 2026-11-22 | no | pass: demo scene only (tech demo) |
+| Mystical Ninja 2 Starring Goemon (Europe) (En,Fr,De) | `7F9345D3-841ECADE-50` | `810D8E68 3C07 810D8E6A 3FE3` | finder (call0-800D8E84), play test Retroid Pocket 5, 2026-11-22 | no | pass: play, HUD |
+| NASCAR 99 (USA) | `23749578-80DC58FD-45` | `810097F4 3C07 810097F6 3FE3` | finder (call0-80009804), play test Odin 2 Portal, 2026-11-22 | no | pass: race, HUD, pause menu |
+| NFL Quarterback Club 98 (USA) | `D89BE2F8-99C97ADF-45` | `81025728 3C07 8102572A 3FE3` | finder (call0-80025738), play test Retroid Pocket 5, 2026-11-22 | no | pass: plays, HUD |
+| New Tetris, The (Europe) | `E61CFF0A-CE1C0D71-50` | `810A6008 3C07 810A600A 3FE3` | finder (call0-800A6020), play test Odin 3 Portal, 2026-11-22 | no | pass: play |
+| Nightmare Creatures (USA) | `2857674D-CC4337DA-45` | `81074D16 3FE3 81074D1A 8E39` | finder (imm1-80074D14), play test Odin 2 Portal, 2026-11-22 | no | pass: play, intro text |
+| Nuclear Strike 64 (USA) | `4998DDBB-F7B7AEBC-45` | `8101024C 3C07 8101024E 3FE3` | finder (call0-8001028C), play test Retroid Pocket 5, 2026-11-22 | no | pass: mission, HUD (data4 code same picture) |
+| Penny Racers (USA) | `73ABB1FB-9CCA6093-45` | `81220320 3C07 81220322 3FE3` | finder (call1-80220328), play test Odin 3 Portal, 2026-11-22 | no | pass: race, HUD, map |
+| Rat Attack! (USA) | `0304C48E-AC4001B8-45` | `810145AC 3C07 810145AE 3FE3` | finder (call0-800145D4), play test Odin 3 Portal, 2026-11-22 | no | pass: play |
+| San Francisco Rush - Extreme Racing (USA) (En,Fr,De) | `2A6B1820-6ABCF466-45` | `81064E00 3C07 81064E02 3FE3` | finder (call0-80064E08), play test Odin 3 Portal, 2026-11-22 | no | pass: race, HUD, menus |
+| Shin Nihon Pro Wrestling Toukon Road - Brave Spirits (Japan) | `EF703CA4-4D4A9AC9-4A` | `8100CBD0 3C07 8100CBD2 3FE3` | finder (call1-8000CBDC), play test Odin 2 Portal, 2026-11-22 | no | pass: match, HUD, name entry |
+| Slasher Kart 64 (World) (Aftermarket) (Pirate) | `D1B97B8F-7E77421D-45` | `812A5A3C 3C07 812A5A3E 3FE3` | finder (call2-802A5A54), play test Retroid Pocket 5, 2026-11-22 | no | pass: race, HUD |
+| Tamiya Racing 64 (USA) (Proto) | `37955E65-C6F2B7B3-00` | `8100242E 3FE3 81002432 8E39` | finder (imm2-8000242C), play test Odin 3 Portal, 2026-11-22 | no | pass: whole race to Game Over |
+| Tonic Trouble (USA) (Rev 1) | `EF9E9714-C03B2C7D-45` | `81080680 3C07 81080682 3FE3` | finder (call0-80080688), play test Odin 3 Portal, 2026-11-22 | no | pass: play + menus |
+| Twisted Edge - Extreme Snowboarding (USA) | `BBC99D32-117DAA80-45` | `81002FE8 3C07 81002FEA 3FE3` | finder (call0-80003000), play test Retroid Pocket 5, 2026-11-22 | no | pass: race, HUD, pause |
+| WCW Nitro (USA) | `D4C45A1A-F425B25E-45` | `810315E2 3FE3 810315E6 8E39` | finder (imm1-800315E0), play test Odin 3 Portal, 2026-11-22 | no | pass: matches |
+| Wetrix (USA) (En,Fr,De,Es,It,Nl) | `CEA8B54F-7F21D503-45` | `81025494 3C07 81025496 3FE3` | finder (call0-800254A4), play test Odin 3 Portal, 2026-11-22 | no | pass: play |
+| Whack 'n' Roll (USA) (v0.8.2) (Beta) (1998-02-05) | `99DEEFD1-3F86CD83-00` | `8115C370 3C07 8115C372 3FE3` | finder (call0-8015C374), play test Odin 2 Portal, 2026-11-22 | no | pass: play, HUD, title |
+| Wheel of Fortune (USA) | `E896092B-DC244D4E-45` | `81016CC6 3FE3 81016CCA 8E39` | finder (imm1-80016CC4), play test Retroid Pocket 5, 2026-11-22 | no | pass: game, wheel, board |
+| Dual Heroes (USA) | `A62230C3-F0834488-45` | `811447AC 3C07 811447AE 3FE3` | finder (call1-801447C0), play test Odin 3 Portal, 2026-11-22 | no | probably fine: boot stops at name entry; state fight fine |
+| Monaco Grand Prix (USA) | `28768D6D-B379976C-45` | `810E3F1A 3FE3 810E3F1E 8E39` | finder (imm6-800E3F18), play test Odin 2 Portal, 2026-11-22 | no | probably fine: boot held at the Controller Pak prompt; state race wide and right |
+| Pokemon Stadium 2 (Europe) | `2952369C-B6E4C3A8-50` | `8103A7C8 3C07 8103A7CA 3FE3` | finder (call0-8003A7E0), play test Odin 2 Portal, 2026-11-22 | no | probably fine: boot held at the Transfer Pak message; state menus fine |
+| Pokemon Stadium Kin Gin (Japan) | `EE4FD7C2-9CF1D938-4A` | `8103A5E8 3C07 8103A5EA 3FE3` | finder (call0-8003A600), play test Retroid Pocket 5, 2026-11-22 | no | probably fine: boot stops at its Transfer Pak message; state fine |
+| Triple Play 2000 (USA) | `FE4B6B43-081D29A7-45` | `810D56EA 3FE3 810D56EE 8E39` | finder (imm1-800D56E8), play test Odin 2 Portal, 2026-11-22 | no | probably fine: menu sits over the field; field itself wide |
+| WCW vs. nWo - World Tour (USA) (Rev 1) | `71BE60B9-1DDBFB3C-45` | `81006892 3FE3 8100689E 8E39` | finder (imm3-80006890), play test Odin 2 Portal, 2026-11-22 | no | probably fine: boot held at the Controller Pak note; state ring fine |
+| Lode Runner 3-D (USA) | `255018DF-57D6AE3A-45` | `810B0F62 3FE3 810B0F66 8E39` | finder (imm11-800B0F60), play test Odin 2 Portal, 2026-11-22 | no | needs another look: stage select only, no gameplay reached |
+| Midway's Greatest Arcade Hits - Volume 1 (USA) | `E4B35E4C-1AC45CC9-45` | `8103BC6A 3FE3 8103BC6E 8E39` | finder (imm1-8003BC68), play test Odin 3 Portal, 2026-11-22 | no | needs another look: only the 3D arcade lobby widens; the 2D games stretch |
+| Rush 2 - Extreme Racing USA (USA) | `EDD6E031-68136013-45` | `8107CB58 3C07 8107CB5A 3FE3` | finder (call0-8007CB60), play test Retroid Pocket 5, 2026-11-22 | no | needs another look: race fine, but two shots look at the sky / a wall: replay camera or the code |
+| 64 Trump Collection - Alice no Wakuwaku Trump World (Japan) | `7A6081FC-FF8F7A78-4A` | `810D70D6 3FE3 810D70DA 8E39` | finder (imm5-800D70D4), play test Odin 2 Portal, 2026-11-22 | yes (other code) | pass: story scenes fill 16:9, text boxes in place; one room scene (state 15 s) stays 4:3 with bars (Odin 3 Portal) |
+| Bakushou Jinsei 64 - Mezase! Resort Ou (Japan) | `88CF980A-8ED52EB5-4A` | `8102E732 3FE3 8102E736 8E39` | finder (imm5-8002E730), play test Odin 2 Portal, 2026-11-22 | yes (other code) | pass: menus + board play wide, text in place (Odin 3 Portal) |
+| Banjo-Kazooie (USA) (Rev 1) | `CD7559AC-B26CF5AE-45` | `81274B74 3FE6 81274B76 B74F` | finder (data0-80274B74), play test Retroid Pocket 5, 2026-11-22 | yes (other code) | pass: title + intro cutscene, text boxes in place |
+| Donald Duck - Goin' Quackers (USA) (En,Fr,De,Es,It) | `C16C421B-A21580F7-45` | `810941C4 3C07 810941C6 3FE3` | finder (call1-800941CC), play test Odin 3 Portal, 2026-11-22 | yes (other code) | pass: play |
+| Doubutsu no Mori (Japan) | `BD8E206D-98C35E1C-4A` | `810CB180 3C07 810CB182 3FE3` | finder (call2-800CB184), play test Retroid Pocket 5, 2026-11-22 | yes (other code) | pass: train intro, name entry |
+| Extreme-G (Japan) | `EE802DC4-690BD57D-4A` | `810FBFB4 3C07 810FBFB6 3FE3` | finder (call6-800FBFE8), play test Odin 2 Portal, 2026-11-22 | yes (other code) | pass: race + HUD at edges; the white screen at boot 30 s and state 15 s is the game's own (same with no code, Odin 3 Portal) |
+| International Superstar Soccer 64 (USA) | `5F2763C4-62412AE5-45` | `8105F6B4 3C07 8105F6B6 3FE3` | finder (call4-8005F6CC), play test Odin 2 Portal, 2026-11-22 | yes (other code) | pass: match, HUD + radar in place |
+| Jikkyou World Soccer 3 (Japan) | `E0A79F8C-32CC97FA-4A` | `81104780 3FE3 81104782 8E39` | finder (data8-80104780), play test Odin 2 Portal, 2026-11-22 | yes (other code) | pass: match, HUD + radar in place |
+| Kirby 64 - The Crystal Shards (Europe) | `0D93BA11-683868A6-50` | `8121DD00 3FDD 8121DD02 DDDD` | finder (data11-8021DD00), play test Odin 2 Portal, 2026-11-22 | yes (other code) | pass: tutorial play, text boxes in place |
+| Mario Golf (Europe) | `62E957D0-7FC15A5D-50` | `8102F21A 3FE3 8102F21E 8E39` | finder (imm8-8002F218), play test Odin 2 Portal, 2026-11-22 | yes (other code) | pass: play, HUD at edges |
+| Mario Kart 64 (Europe) | `C3B6DE9D-65D2DE76-50` | `812A50A0 3C07 812A50A2 3FE3` | finder (call11-802A509C), play test Odin 2 Portal, 2026-11-22 | yes (other code) | pass: race, HUD at edges |
+| Mario Party (Japan) | `ADA815BE-6028622F-4A` | `8101D522 3FE3 8101D526 8E39` | finder (imm8-8001D520), play test Odin 2 Portal, 2026-11-22 | yes (other code) | pass: board play wide, HUD at the corners (Odin 3 Portal) |
+| Mystical Ninja Starring Goemon (USA) | `FCBCCB21-72903C6B-45` | `81017F3C 3C07 81017F3E 3FE3` | finder (call1-80017F50), play test Odin 3 Portal, 2026-11-22 | yes (other code) | pass: play, HUD |
+| S.C.A.R.S. (USA) | `769147F3-2033C10E-45` | `8101C66E 3FE1` | finder (imm10-8001C66C), play test Odin 2 Portal, 2026-11-22 | yes (other code) | pass: race, HUD at edges |
+| Wave Race 64 - Kawasaki Jet Ski (USA) | `7DE11F53-74872F9D-45` | `811E0F52 3FE3 811E0F5E 8E39` | finder (imm2-801E0F50), play test Retroid Pocket 5, 2026-11-22 | yes (other code) | pass: race, HUD |
+| Wild Choppers (Japan) | `0CEBC4C7-0C9CE932-4A` | `8100B04A 3FE3 8100B056 8E39` | finder (imm5-8000B048), play test Odin 2 Portal, 2026-11-22 | yes (other code) | pass: flight play wide, HUD at the edges (Odin 3 Portal) |
+| Rayman 2 - The Great Escape (USA) (En,Fr,De,Es,It) | `F3C5BF9B-160F33E2-45` | `81099ED4 3C07 81099ED6 3FE3` | finder (call1-80099EDC), play test Odin 2 Portal, 2026-11-22 | yes (other code) | probably fine: intro cutscenes and title only |
+| AI Shougi 3 (Japan) | `8CC182A6-C2D0CAB0-4A` | `81134EA6 3FE3 81134EAA 8E39` | finder (imm3-80134EA4), play test Odin 2 Portal, 2026-11-22 | yes (other code) | needs another look: board/menu only, no 3D scene seen |
+| Knife Edge - Nose Gunner (USA) | `FCE0D799-65316C54-45` | `8111BE54 3FE3 8111BE56 8E39` | finder (data3-8011BE54), play test Odin 3 Portal, 2026-11-22 | yes (other code) | needs another look: boot sat on its status screen; state dark |
+| Tecto (World) (v1.1) (Aftermarket) (Unl) | `61B31599-C5C01857-45` | `81009C74 3FE3 81009C76 8E39` | finder (data1-80009C74), play test Odin 2 Portal, 2026-11-22 | yes (other code) | needs another look: same scene all run |
+| Tommy Thunder (USA) (Proto) (1997-10-01) | `21260D94-06AE1DFE-45` | `8100CD08 3C07 8100CD0A 3FE3` | finder (call1-8000CD20), play test Retroid Pocket 5, 2026-11-22 | yes (other code) | needs another look: the same still scene all run |
+
+Rows marked "yes (other code)" are games that already have a code (ours or a list's); the finder's code there is only
+a second opinion and is not staged. The Mario Kart 64 (Europe) row is the old `812A50A0` code that did nothing in a
+race (fixed in 8572db2).
+
+## Worth adding first
+
+From the staging file, once Joey has looked at the sheets. Picked for how many people play them and how clean the
+test was (plain "pass" with gameplay seen, not only a menu):
+
+1. **Goemon's Great Adventure (USA)**, **Mystical Ninja 2 (Europe)**, **Ganbare Goemon Neo Momoyama / Dero Dero Douchuu (Japan)**: popular, "play, HUD" seen.
+2. **Banjo to Kazooie no Daibouken (Japan)**: the same word as the USA code (`81274B74 3FE6`), text boxes in place. Joins Banjo-Kazooie USA/Europe.
+3. **Lylat Wars (Australia)**: a PAL Star Fox 64 (Lylat Wars Europe still has none).
+4. **Mario Golf 64 (Japan)**: joins Mario Golf USA/Europe.
+5. **Hybrid Heaven (USA)**, **BattleTanx (USA)**, **Nightmare Creatures (USA)**, **Tonic Trouble (USA)**, **Rat Attack (USA)**: 3D action games, play and HUD seen.
+6. Racers: **California Speed**, **San Francisco Rush**, **NASCAR 99**, **Automobili Lamborghini**, **Penny Racers**, **Twisted Edge**, **F1 Racing Championship (Europe)**, **Densha de Go! 64**: race and HUD seen.
+7. **Wetrix**, **WCW Nitro**, **Nuclear Strike 64**, **The New Tetris (Europe)**, **Wheel of Fortune**, **Centre Court Tennis**, **NFL QBC 98**, **Army Men: Sarge's Heroes**, **Custom Robo**.
+
+Lower: **007: The World Is Not Enough** has its own 16:9 option (the app already gives it a 16:9 picture), so a code
+adds little. Betas, protos and homebrew (Glover 2 proto, Whack 'n' Roll beta, Tamiya Racing proto, Bird Kart,
+Megatextures, Slasher Kart, The Sealed Palace) only after the rest. The six "probably fine" ones (Monaco Grand Prix,
+Pokemon Stadium 2 Europe, Pokemon Stadium Kin Gin, Triple Play 2000, WCW vs. nWo, Dual Heroes) need a look in real play
+first: their tests stopped at a start-up message or a menu.
+
+## What needs play-testing
+
+- Every staged code: one look in real play past the menus (a race, a level, a match), compared with the plain 16:9
+  picture, before it moves to `joey64/widescreen.txt`. The six "probably fine" ones especially.
+- The "needs another look" rows: Rush 2 (compare with the code off), Lode Runner 3-D, Midway's Greatest Arcade Hits
+  (only reached its menu), and AI Shougi 3 / Knife Edge / Tecto / Tommy Thunder (already in our data from later runs).
+- Banjo-Kazooie USA: Project64's code vs the AssemblerGames one with the two extra clipping lines.
+- Other regions of the staged games (Goemon's Great Adventure Europe, Hybrid Heaven Europe/Japan, Wetrix Europe/Japan,
+  ...): the region port sweep (ws_port4) can move each code once its source copy is in.
+
+## Expansion Pak and revisions
+
+None of the codes here says it needs the Expansion Pak; Joey64 always has one, and the finder's codes came from states
+made with it, so a game that moves its code without the Pak could differ on a real console only. Each code is tied to
+the revision in its key: Banjo-Kazooie USA 1.0 and 1.1, Diddy Kong Racing 1.0 and 1.1, and Ocarina of Time 1.0/1.1/1.2
+each have their own entry. The staged codes are for the exact copy each row names; other revisions have no code yet.
+
+## Finder leads where nothing public exists
+
+The finder runs already went over every game with an attract state (runs 1 to 6: 287 of 393 games have no candidate
+left). New leads need gameplay states (the games on `wanted/wanted.json`) or a new kind of candidate, not another run
+over the same states, so no new finder run was made for this page.
