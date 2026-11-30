@@ -76,6 +76,36 @@ gn All Star Tennis 99 (USA)
   81134582 0001
   811345B2 0001
 
+crc 3CC77150-21CDB987-C:50
+gn Armorines - Project S.W.A.R.M. (Europe)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D108D2A4 2402
+  8008D2A7 0001
+  D108D328 2403
+  8008D32B 0001
+  D108D3F8 2402
+  8008D3FB 0001
+  D108D4F4 2402
+  8008D4F7 0001
+  D108D578 2402
+  8008D57B 0001
+
+crc C0F6DB17-80E0D532-C:44
+gn Armorines - Project S.W.A.R.M. (Germany)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D108CD44 2402
+  8008CD47 0001
+  D108CDC8 2403
+  8008CDCB 0001
+  D108CE98 2402
+  8008CE9B 0001
+  D108CF94 2402
+  8008CF97 0001
+  D108D018 2402
+  8008D01B 0001
+
 crc D1F7D8AB-293B0446-C:45
 gn Asteroids Hyper 64 (USA)
  cn 60 FPS
@@ -161,6 +191,13 @@ gn Body Harvest (Europe) (En,Fr,De)
   8001B4CF 0004
   8001B4D7 0004
   8001B4DF 0004
+
+crc A02BA3E3-38C8D511-C:00
+gn Brew Volley (World) (Demo) (N64brew Game Jam 2023) (Aftermarket) (Unl)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1012A58 2405
+  80012A5B 0001
 
 crc D5B2339C-CABCCAED-C:50
 gn Buck Bumble (Europe) (En,Fr,De,Es,It)
@@ -275,6 +312,27 @@ gn Charlie Blast's Territory (USA)
   D10007DC 2C42
   800007DF 0001
 
+crc AE5B9465-C54D6576-C:50
+gn Command & Conquer (Europe) (En,Fr)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D103FB50 2404
+  8003FB53 0001
+
+crc B5025BAD-D32675FD-C:44
+gn Command & Conquer (Germany)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D103FAD0 2404
+  8003FAD3 0001
+
+crc 95286EB4-B76AD58F-C:45
+gn Command & Conquer (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D103F940 2404
+  8003F943 0001
+
 crc 373F5889-9A6CA80A-C:50
 gn Conker's Bad Fur Day (Europe)
  cn 60 FPS
@@ -297,6 +355,13 @@ gn Cruis'n Exotica (USA)
   80015DAB 0001
   D1015DD4 2842
   80015DD7 0001
+
+crc 630AA37D-896BD7DB-C:50
+gn Destruction Derby 64 (Europe) (En,Fr,De)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10432B8 2402
+  800432BB 0001
 
 crc DEE584A2-0F161187-C:45
 gn Destruction Derby 64 (USA)
@@ -624,6 +689,13 @@ gn Ganbare Goemon - Dero Dero Douchuu Obake Tenkomori (Japan)
   cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from Mystical Ninja 2 Starring Goemon (Europe) (En,Fr,De). Source note: too fast. Not play-tested.
   80085FA4 0001
 
+crc 489C84E6-4C6E49F9-C:4A
+gn Getter Love!! - Cho Renai Party Game Tanjou (Japan)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1056A88 2410
+  80056A8B 0001
+
 crc 99179359-2FE7EBC3-C:50
 gn Gex 3 - Deep Cover Gecko (Europe) (En,Es,It)
  cn 60 FPS
@@ -653,6 +725,15 @@ gn Glover (USA)
  cn 30 FPS (20 to 30)
   cd From old Project64 forum, no licence stated (retroben, t-4188 #194). 20 to 30 fps. Not play-tested.
   801EFC92 0002
+
+crc 254CC736-6F5C721B-C:00
+gn Glover (USA) (1998-07-16) (Beta) [b]
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp + gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1173380 2842
+  80173383 0001
+  D117F3F4 2402
+  8017F3F7 0001
 
 crc 396ABCEC-FA51C746-C:45
 gn Glover (USA) (1998-09-04) (Beta)
@@ -1107,6 +1188,13 @@ gn Nuclear Strike 64 (Germany)
   D1034664 2402
   80034667 0001
 
+crc 26B3E6E9-25849C94-C:44
+gn Nuclear Strike 64 (Germany) (1999-11-17) (Beta)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1032D04 2402
+  80032D07 0001
+
 crc 4998DDBB-F7B7AEBC-C:45
 gn Nuclear Strike 64 (USA)
  cn 60 FPS
@@ -1473,6 +1561,17 @@ gn SimCopter 64 (USA) (Proto) (E3 1997)
   81086062 0001
   81086092 0001
 
+crc D21AF769-DE1A0E3D-C:42
+gn South Park (Brazil)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10076F4 2403
+  800076F7 0001
+  D10077C8 2402
+  800077CB 0001
+  D1007894 2402
+  80007897 0001
+
 crc 20B53662-7B61899F-C:50
 gn South Park (Europe) (En,Fr,Es)
  cn 60 FPS
@@ -1564,6 +1663,50 @@ gn Star Fox 64 (USA) (Rev 1)
   cd From old Project64 forum, no licence stated (retroben, t-5208 #52), ported from Star Fox 64 (USA). Too fast. Not play-tested.
   80137E78 0000
 
+crc 42CF5EA3-9A1334DF-C:50
+gn StarCraft 64 (Australia)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D102944C 2404
+  8002944F 0001
+  D102951C 2404
+  8002951F 0001
+  D10295EC 2404
+  800295EF 0001
+
+crc FD6907F0-83CBC160-C:44
+gn StarCraft 64 (Germany) (Proto)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10294DC 2404
+  800294DF 0001
+  D10295AC 2404
+  800295AF 0001
+  D102967C 2404
+  8002967F 0001
+
+crc 0684FBFB-5D3EA8A5-C:45
+gn StarCraft 64 (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D102942C 2404
+  8002942F 0001
+  D10294FC 2404
+  800294FF 0001
+  D10295CC 2404
+  800295CF 0001
+
+crc BC9B2CC3-4ED04DA5-C:37
+gn StarCraft 64 (USA) (Beta)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D102911C 2404
+  8002911F 0001
+  D10291EC 2404
+  800291EF 0001
+  D10292BC 2404
+  800292BF 0001
+
 crc F4646B69-C5751095-C:4A
 gn Super B-Daman - Battle Phoenix 64 (Japan)
  cn 60 FPS
@@ -1576,6 +1719,20 @@ gn Super Mario 64 (USA)
  cn 60 FPS
   cd From old Project64 forum, no licence stated (retroben). Double speed. Not play-tested.
   A024810C 0000
+
+crc 35E811F3-99792724-C:4A
+gn Susume! Taisen Puzzle Dama - Toukon! Marutama Chou (Japan)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1096E30 2402
+  80096E33 0001
+
+crc F82DD377-8C3FB347-C:58
+gn TG Rally 2 (Europe)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D100B588 2402
+  8000B58B 0001
 
 crc 9BF7486D-F686C269-C:45
 gn Tecto (World) (v1.0) (N64brew Game Jam 2020) (Aftermarket) (Unl)
@@ -1884,6 +2041,15 @@ gn Turok 2 - Seeds of Evil (Germany)
   8008A01F 0001
   8008A0A3 0001
 
+crc E8C95AFC-35D121DA-C:45
+gn Turok 2 - Seeds of Evil (USA) (Demo) (Kiosk)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10999D0 2402
+  800999D3 0001
+  D1099A9C 2402
+  80099A9F 0001
+
 crc E0B92B94-B9A7E025-C:45
 gn Turok 2 - Seeds of Evil (USA) (Rev 1)
  cn 60 FPS
@@ -1906,6 +2072,51 @@ gn Turok 3 - Shadow of Oblivion (Europe)
   80085903 0001
   800859CF 0001
 
+crc D124DBB7-7C9FF5E5-C:00
+gn Turok 3 - Shadow of Oblivion (Europe) (Beta) (2000-05-31)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D108F5F0 2402
+  8008F5F3 0001
+  D108F6BC 2402
+  8008F6BF 0001
+
+crc 37FA8F16-5F824D37-C:44
+gn Turok 3 - Shadow of Oblivion (Europe) (Beta) (2000-06-06) [b]
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1091150 2402
+  80091153 0001
+  D109121C 2402
+  8009121F 0001
+
+crc D25C1211-13EEBF67-C:44
+gn Turok 3 - Shadow of Oblivion (Europe) (Beta) (2000-07-10) [b]
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D108A784 2402
+  8008A787 0001
+  D108A850 2402
+  8008A853 0001
+
+crc A2421F2A-A4FE6A87-C:54
+gn Turok 3 - Shadow of Oblivion (Europe) (Beta) (2000-07-16T211412)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1085890 2402
+  80085893 0001
+  D108595C 2402
+  8008595F 0001
+
+crc 126BDAD0-D4E72D51-C:54
+gn Turok 3 - Shadow of Oblivion (Europe) (Beta) (2000-07-16T220245)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D108B098 2402
+  8008B09B 0001
+  D108B164 2402
+  8008B167 0001
+
 crc 723E85ED-4CF633F7-C:44
 gn Turok 3 - Shadow of Oblivion (Europe) (Beta) (2000-07-18)
  cn 60 FPS
@@ -1914,6 +2125,33 @@ gn Turok 3 - Shadow of Oblivion (Europe) (Beta) (2000-07-18)
   80085903 0001
   D10859CC 2402
   800859CF 0001
+
+crc E47279B5-E70E7D2E-C:00
+gn Turok 3 - Shadow of Oblivion (USA) (Beta) (2000-05-03)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D108BB10 2402
+  8008BB13 0001
+  D108BBDC 2402
+  8008BBDF 0001
+
+crc 7869A9A1-5F431B5B-C:44
+gn Turok 3 - Shadow of Oblivion (USA) (Beta) (2000-06-26)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1091914 2402
+  80091917 0001
+  D10919E0 2402
+  800919E3 0001
+
+crc 89A579F1-667E97EF-C:44
+gn Turok 3 - Shadow of Oblivion (USA) (Beta) (2000-07-18)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1085908 2402
+  8008590B 0001
+  D10859D4 2402
+  800859D7 0001
 
 crc 28D5562D-E4D5AE50-C:4A
 gn Utchan Nanchan no Hono no Challenger - Denryuu Ira Ira Bou (Japan)
@@ -2111,6 +2349,20 @@ gn WinBack - Covert Operations (USA)
   cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
   D107C478 2406
   8007C47B 0001
+
+crc 0A1667C7-293346A6-C:50
+gn Xena - Warrior Princess - The Talisman of Fate (Europe)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10501A8 2402
+  800501AB 0001
+
+crc 0553AE9D-EAD8E0C1-C:45
+gn Xena - Warrior Princess - The Talisman of Fate (USA)
+ cn 60 FPS
+  cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1), read from the ROM's boot code (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D104FCE8 2402
+  8004FCEB 0001
 
 crc 2337D8E8-6B8E7CEC-C:45
 gn Yoshi's Story (USA) (En,Ja)

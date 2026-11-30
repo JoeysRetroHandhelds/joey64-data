@@ -281,6 +281,14 @@ Expect many to do nothing or to double the game's speed; it's a list to try, not
 finder is `tools/pacing-finder.py` (added on Joey's go, 2026-11-29; it prints the guarded lines).
 Codes we made, so GPL-3.0-or-later.
 
+**ROMs with no state** (Joey 2026-11-29, "Yes, run it"): of the 1,220 ROMs in our set, 315 have no attract
+state, so the finder read each one's first 1 MB of boot code instead (code loaded later is missed, as for
+Gex 64 and Gex 3, which it found this way). 34 gave a lead; 28 are new games and are staged, marked "read
+from the ROM's boot code": Armorines (Europe, Germany), Command & Conquer (USA, Europe, Germany), StarCraft
+64 (USA, Australia, USA Beta, Germany Proto), Xena (USA, Europe), Destruction Derby 64 (Europe), TG Rally 2
+(Europe), South Park (Brazil), Turok 2 (Demo), eight Turok 3 betas, Nuclear Strike 64 (Germany Beta), Glover
+(1998-07-16 Beta), two Japanese puzzle and party games, and a homebrew demo. Their guard is read from the ROM image.
+
 ## 6. ROM patches (not codes; listed apart)
 
 romhacking.net was behind a Cloudflare check and the Wayback Machine was down, so its entries come
@@ -338,7 +346,7 @@ Europe/Japan. A port of a code with no licence stated carries that code's status
 ## 8. Worth adding first
 
 Joey 2026-11-29: find as many as possible, then play-test them all in one batch at the end. So
-everything found is in `docs/fps60-staging.txt` (276 keys, mupencheat format, not read by
+everything found is in `docs/fps60-staging.txt` (304 keys, mupencheat format, not read by
 `convert.py`); the order below is for that batch.
 
 1. **Banjo-Tooie (U)'s five-part code** (section 1): joined in `convert.py` 2026-11-29; needs a
@@ -355,7 +363,7 @@ everything found is in `docs/fps60-staging.txt` (276 keys, mupencheat format, no
 4. **Play-test the strongest fps-finder leads:** Chameleon Twist (4 copies), Flying Dragon / Hiryuu
    no Ken Twin, All Star Tennis 99, Mike Piazza's Strike Zone, Toukon Road 1/2. Expect some to run
    too fast.
-5. **Pacing-finder leads (section 5b), 175 games:** try the ones from Turok's engine first (Turok
+5. **Pacing-finder leads (section 5b), 175 games from states + 28 from ROMs:** try the ones from Turok's engine first (Turok
    Rage Wars, Turok 2 Rev 1 and Europe), since that shape is proven, then the rest in one pass. Each
    is a quick look: does the rate change, does the game keep real-time speed.
 6. Re-check the "too fast" codes already in the row (Body Harvest, F-1, Gex 3, Gex 64, Goemon 2,
