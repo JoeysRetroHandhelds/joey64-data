@@ -17,6 +17,9 @@ This page lists what we have, what the public code lists hold, and what is worth
   read by `convert.py`.
 - **Ports of those codes:** moved to 27 more copies of the same games (other regions and revisions) by matching their
   bytes in each copy's attract state (2026-11-29). Also staged; these copies are not play-tested yet.
+- **Joey's own gameplay states:** 17 more codes for 12 games (mostly ROM hacks: four Super Mario 64 hacks, Jiggies of
+  Time, Smash Remix, three Zelda hacks, plus WCW vs. nWo World Tour, Pokemon Stadium 2 USA and The New Tetris USA),
+  ported the same way; staged, not play-tested. 566 finder candidates in 29 more games are listed as untested leads.
 - **Name matching:** `convert.py` flags a cheat as widescreen when its name has `wide ?screen`, `anamorphic` or
   `16[-:x]9`. A sweep of every cheat in `dist/` for "wide", "aspect", "stretch", "letterbox", "field of view", "fov",
   "4:3" and "21:9" found no real widescreen code that it misses (details below).
@@ -336,6 +339,45 @@ Hybrid Heaven Europe and Japan); Penny Racers Europe left out (three matches, 24
 | Legend of Zelda, The - The Sealed Palace (World) (Aftermarket) (Pirate) | `BDCA05F6-5539FE20-45` | `810AACD0 3C07 810AACD2 3FE3` | port of Legend of Zelda, The - The Sealed Palace (USA) (v1.3) (Aftermarket) (Pirate) (passed) | no | ported, exact match; not play-tested |
 | NFL Quarterback Club 98 (Europe) | `4B629EF4-99B21D9B-50` | `81026CF4 3C07 81026CF6 3FE3` | port of NFL Quarterback Club 98 (USA) (passed) | no | ported, exact match; not play-tested |
 
+## Ports from Joey's own gameplay states (2026-11-29)
+
+Joey: "We have 1200+ save states to use for widescreen finding." Joey's own states (X: Joey64, RetroArch
+Mupen64Plus-Next and M64Plus FZ folders) were unpacked to plain mupen64plus states (scratch `jstates.py`): 176 different
+states of 100 games, 70 of them with no widescreen code. The ROM md5 in each state's header gives the copy; the copies
+whose ROM is in `devtools/testdata/roms/compat` (hacks and retail) have a known header key. Each covered parent's code was
+then looked for in the hack's or other copy's state the same way as above (scratch `portx.py`, `portx.tsv`): the
+parent's RAM around the code words found in the target's RAM, and the target's original words the same as the parent's.
+
+17 codes for 12 games ported; all are staged at the end of `docs/widescreen-finder-staging.txt` and none is play-tested.
+Ports of Project64 codes (Super Mario 64, Banjo-Kazooie, Super Smash Bros., Ocarina of Time 1.0) keep Project64's
+GPL-2.0-only licence, so they can't go in `joey64/widescreen.txt` (GPL-3.0-or-later) without Joey's decision.
+
+| Game | Key | Code | From | In data | Notes |
+|---|---|---|---|---|---|
+| SM64 Last Impact | `DC493C8D-E033E6F2-45` | `8127D6A0 1000 8127D6D4 1000 81325034 3C07 81325036 3FE3` | port of Super Mario 64 (USA), Project64 16:9 (GPL-2.0-only (Project64)) | no | 16:9; same address; same address; not play-tested |
+| Super Mario 64 - The Missing Stars | `21E236F4-B36AC735-45` | `8127D6A0 1000 8127D6D4 1000 81325034 3C07 81325036 3FE3` | port of Super Mario 64 (USA), Project64 16:9 (GPL-2.0-only (Project64)) | no | 16:9; same address; same address; not play-tested |
+| Super Mario Land 64 v1.1 (Super Mario 64 Hack) | `4246E6B0-F112A468-45` | `8127D6A0 1000 8127D6D4 1000 81325034 3C07 81325036 3FE3` | port of Super Mario 64 (USA), Project64 16:9 (GPL-2.0-only (Project64)) | no | 16:9; same address; same address; not play-tested |
+| Super Mario Star Road Final - Deluxe Edition (Hack by Skelux) | `9CC44345-D6DF4426-45` | `8127D6A0 1000 8127D6D4 1000 81325034 3C07 81325036 3FE3` | port of Super Mario 64 (USA), Project64 16:9 (GPL-2.0-only (Project64)) | no | 16:9; same address; same address; not play-tested |
+| SM64 Last Impact | `DC493C8D-E033E6F2-45` | `8127D6A0 1000 8127D6D4 1000 81325034 3C07 81325036 4018` | port of Super Mario 64 (USA), Project64 21:9 (GPL-2.0-only (Project64)) | no | 21:9; same address; same address; not play-tested |
+| Super Mario 64 - The Missing Stars | `21E236F4-B36AC735-45` | `8127D6A0 1000 8127D6D4 1000 81325034 3C07 81325036 4018` | port of Super Mario 64 (USA), Project64 21:9 (GPL-2.0-only (Project64)) | no | 21:9; same address; same address; not play-tested |
+| Super Mario Land 64 v1.1 (Super Mario 64 Hack) | `4246E6B0-F112A468-45` | `8127D6A0 1000 8127D6D4 1000 81325034 3C07 81325036 4018` | port of Super Mario 64 (USA), Project64 21:9 (GPL-2.0-only (Project64)) | no | 21:9; same address; same address; not play-tested |
+| Super Mario Star Road Final - Deluxe Edition (Hack by Skelux) | `9CC44345-D6DF4426-45` | `8127D6A0 1000 8127D6D4 1000 81325034 3C07 81325036 4018` | port of Super Mario 64 (USA), Project64 21:9 (GPL-2.0-only (Project64)) | no | 21:9; same address; same address; not play-tested |
+| Legend of Banjo-Kazooie, The - The Jiggies of Time (v1.3) (Markus Kurko) (Hack) | `959AB84A-25C7039F-45` | `81275D24 3FE6 81277A0C 4334 81277A10 4334` | port of Banjo-Kazooie (USA) 1.0, Project64 16:9 (GPL-2.0-only (Project64)) | no | 16:9; moved, fuzzy 22/24; same address; not play-tested |
+| Legend of Banjo-Kazooie, The - The Jiggies of Time (v1.3) (Markus Kurko) (Hack) | `959AB84A-25C7039F-45` | `81275D24 4019 81277A0C 4334 81277A10 4334` | port of Banjo-Kazooie (USA) 1.0, Project64 21:9 (GPL-2.0-only (Project64)) | no | 21:9; moved, fuzzy 22/24; same address; not play-tested |
+| SmashRemix1.1.0 | `FB816989-6F442541-45` | `8103B884 3FE3 810D0F64 3C07 810D0F66 3FE8 8110D288 3C07 8110D28A 3FE8` | port of Super Smash Bros. (USA), Project64 (GPL-2.0-only (Project64)) | no | 16:9; moved, fuzzy 24/24; same address; same address; not play-tested |
+| The Legend of Zelda - The Missing Link | `8CDD7051-8FE39E38-45` | `810AACD0 3C07 810AACD2 3FE3` | port of The Sealed Palace v1.3, finder (play-tested 11-22) (ours) | no | 16:9; same address; not play-tested |
+| WCW vs. nWo - World Tour (USA) | `2C3E19BD-5113EE5E-45` | `81006892 3FE3 8100689E 8E39` | port of WCW vs. nWo (USA) Rev 1, finder (probably fine 11-22) (ours) | no | 16:9; moved, fuzzy 24/24; not play-tested |
+| Pokemon Stadium 2 (USA) | `03571182-892FD06D-45` | `8103A6E8 3C07 8103A6EA 3FE3` | port of Pokemon Stadium 2 (Europe), finder (probably fine 11-22) (ours) | no | 16:9; moved, fuzzy 24/24; not play-tested |
+| New Tetris, The (USA) | `2153143F-992D6351-45` | `810A5CA8 3C07 810A5CAA 3FE3` | port of New Tetris (Europe), finder (pass 11-22) (ours) | no | 16:9; moved, fuzzy 24/24; not play-tested |
+| The Legend of Zelda - Master of Time | `F099270C-B3639549-45` | `81024A18 1000 81024A1A 0023 810920D8 3C07 810920DA 3FE3` | port of Ocarina of Time (USA) 1.0, Project64 16:9 (GPL-2.0-only (Project64)) | no | 16:9; same address; same address; not play-tested |
+| Zelda 64 Dawn & Dusk | `05F2807D-615555AA-45` | `81024A18 1000 81024A1A 0023 810920D8 3C07 810920DA 3FE3` | port of Ocarina of Time (USA) 1.0, Project64 16:9 (GPL-2.0-only (Project64)) | no | 16:9; same address; same address; not play-tested |
+
+Not ported (no match in the state, so the hack changed that code): Shotgun Mario 64, Super Mario 64 - Elise,
+Peach's Fury, Paper Mario - Black Pit and TTYD64 (the data matched, the instruction did not), Sealed Palace's code into
+Master of Time and Dawn & Dusk (the OoT 1.0 code fits them instead), and WCW vs. nWo's code into Revenge, No Mercy,
+War Zone and WrestleMania 2000. Hacks with no ROM here (no key to file a code under): Mario Kart 64 Amped Up,
+F-Zero X Climax, Peach's Fury (Joey64's copy), The Missing Stars v1.1, SM64 Land, Star Road.ext.
+
 ## Worth adding first
 
 From the staging file, once Joey has looked at the sheets. Picked for how many people play them and how clean the
@@ -377,3 +419,43 @@ each have their own entry. The staged codes are for the exact copy each row name
 The finder runs already went over every game with an attract state (runs 1 to 6: 287 of 393 games have no candidate
 left). New leads need gameplay states (the games on `wanted/wanted.json`) or a new kind of candidate, not another run
 over the same states, so no new finder run was made for this page.
+
+### Untested leads from Joey's own states (2026-11-29)
+
+The finder's two candidate kinds (`lui` call sites and 4:3 float data/immediates, `tools/widescreen-finder.py`) run
+over Joey's gameplay states for the 29 copies with no code and no port (scratch `jfind.py`, `jfind.tsv`, 566 candidates).
+"New" means the attract runs never tried that site address for the same title; other regions' tries use other
+addresses, so "new" overstates it. **All of these are untested leads**: each needs a device screening run (shots with
+and without the candidate) before any goes into the final play-test batch.
+
+| Game | Key | Candidates | New | New call sites |
+|---|---|---|---|---|
+| Wipeout 64 (USA) | `132D2732-C70E9118-45` | 32 | 32 | 13 |
+| Body Harvest (USA) | `5326696F-FE9A99C3-45` | 18 | 18 | 8 |
+| WCW-nWo Revenge (USA) | `DEE596AB-AF3B7AE7-45` | 19 | 19 | 6 |
+| Mario Party 3 (USA) | `7C3829D9-6E8247CE-45` | 22 | 18 | 5 |
+| Bomberman 64 - The Second Attack! (USA) | `237E73B4-D63B6B37-45` | 14 | 14 | 4 |
+| Cruis'n World (USA) | `DFE61153-D76118E6-45` | 20 | 18 | 3 |
+| Cruis'n Exotica (USA) | `46A3F7AF-0F7591D0-45` | 29 | 29 | 2 |
+| WWF No Mercy (USA) (Rev 1) | `6C80F13B-427EDEAA-45` | 12 | 9 | 2 |
+| Paper Mario - Black Pit | `681A0585-9BDE7FD8-45` | 7 | 7 | 2 |
+| Paper Mario - TTYD64 | `C1711384-22415038-45` | 7 | 7 | 2 |
+| Harvest Moon 64 (USA) | `98DF9DFC-6606C189-45` | 3 | 3 | 2 |
+| Pokemon Puzzle League (USA) | `19C553A7-A70F4B52-45` | 3 | 3 | 2 |
+| Glover (USA) | `8E6E01FF-CCB4F948-45` | 98 | 94 | 1 |
+| Super Mario 64 - Peach's Fury | `F05DC1BB-FAF9C6F6-45` | 17 | 17 | 1 |
+| Earthworm Jim 3D (USA) | `DF574191-9EB5123D-45` | 10 | 9 | 1 |
+| Super Mario 64 - Elise | `A97AA1A9-1B749C63-45` | 8 | 8 | 1 |
+| Ogre Battle 64 - Person of Lordly Caliber (USA) | `E6419BC5-69011DE3-45` | 8 | 6 | 1 |
+| WWF War Zone (USA) | `CD5BEC0F-86FD1008-45` | 2 | 2 | 1 |
+| Tony Hawk's Pro Skater (USA) (Rev 1) | `E0144180-650B78C9-45` | 118 | 118 | 0 |
+| Tony Hawk's Pro Skater 3 (USA) | `1A7F70B5-00B7B9FD-45` | 19 | 19 | 0 |
+| Turok - Rage Wars (USA) (Rev 1) | `2388984C-DA7B3CC5-45` | 19 | 19 | 0 |
+| Spider-Man (USA) | `A60ED171-3D85D06E-45` | 14 | 14 | 0 |
+| Toy Story 2 - Buzz Lightyear to the Rescue! (USA) | `A150743E-CF2522CD-45` | 14 | 11 | 0 |
+| South Park Rally (USA) | `07F3B276-EC8F3D39-45` | 10 | 10 | 0 |
+| Cruis'n USA (USA) | `FF2F2FB4-D161149A-45` | 9 | 9 | 0 |
+| Shotgun Mario 64 (v1.0.4)[Dan_GPTV] | `D3C08E78-57C7BB7E-45` | 7 | 7 | 0 |
+| South Park - Chef's Luv Shack (USA) | `C00CA948-8E60D34B-45` | 7 | 7 | 0 |
+| Tony Hawk's Pro Skater 2 (USA) | `99150E18-1266E6A5-45` | 11 | 5 | 0 |
+| WWF WrestleMania 2000 (USA) | `90A59003-31089864-45` | 9 | 3 | 0 |
