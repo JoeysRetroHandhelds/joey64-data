@@ -1,0 +1,724 @@
+// Staging only, NOT read by convert.py: every 60 fps / frame-rate candidate from docs/fps60-research.md
+// (2026-11-29), for one batch play test. Move an entry to joey64/60fps.txt only after it passes, and only
+// where its licence allows ("no licence stated" ones wait on Joey). Codes we made (ports, fps-finder) are
+// GPL-3.0-or-later. Keys are read from our ROMs' headers. Each entry's first cd line says where it is from.
+
+crc B6951A94-63C849AF-C:4A
+gn Akumajou Dracula Mokushiroku - Real Action Adventure (Japan)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-5208 #137), ported from Castlevania (USA) (Rev 2). 60 fps in a strange way. Not play-tested.
+  810153DE 6002
+  810166F0 240A
+  810166F2 0001
+
+crc DFD784AD-AE426603-C:50
+gn All Star Tennis '99 (Europe) (En,Fr,De,Es,It)
+ cn 60 FPS
+  cd From tools/fps-finder.py lead (ours), ported from All Star Tennis 99 (USA). Untested lead. Not play-tested.
+  81133442 0001
+  81133472 0001
+
+crc E185E291-4E50766D-C:45
+gn All Star Tennis 99 (USA)
+ cn 60 FPS
+  cd From tools/fps-finder.py lead (ours) (retraceCount 2,2). Untested lead; may run too fast. Not play-tested.
+  81134582 0001
+  811345B2 0001
+
+crc D1F7D8AB-293B0446-C:45
+gn Asteroids Hyper 64 (USA)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (t-6004); fps-finder found the same. Too fast. Not play-tested.
+  80081FD3 0001
+  80082003 0001
+
+crc CD7559AC-B26CF5AE-C:45
+gn Banjo-Kazooie (USA) (Rev 1)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-4542). Not play-tested.
+  80274A92 000D
+  8027F71F 0001
+
+crc C9176D39-EA4779D1-C:50
+gn Banjo-Tooie (Europe) (En,Fr,De,Es)
+ cn No Frameskip
+  cd From old Project64 forum, no licence stated (t-3885 p2 #59). Steadier, maybe not 60. Not play-tested.
+  80083557 0001
+
+crc 0B58B8CD-B7B291D2-C:50
+gn Body Harvest (Europe) (En,Fr,De)
+ cn 60 FPS
+  cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from Body Harvest (USA). Source note: too fast, WIP. Not play-tested.
+  8001B4BF 0004
+  8001B4C7 0004
+  8001B4CF 0004
+  8001B4D7 0004
+  8001B4DF 0004
+
+crc 64F1B7CA-71A23755-C:50
+gn Castlevania (Europe) (En,Fr,De)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-5208 #137), ported from Castlevania (USA) (Rev 2). 60 fps in a strange way. Not play-tested.
+  81015402 6002
+  81016730 240A
+  81016732 0001
+
+crc F35D5F95-8AFE3D69-C:45
+gn Castlevania (USA)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-5208 #137), ported from Castlevania (USA) (Rev 2). 60 fps in a strange way. Not play-tested.
+  810153BE 6002
+  810166D0 240A
+  810166D2 0001
+
+crc F35D5335-B7667CB7-C:45
+gn Castlevania (USA) (Rev 1)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-5208 #137), ported from Castlevania (USA) (Rev 2). 60 fps in a strange way. Not play-tested.
+  810153BE 6002
+  810166D0 240A
+  810166D2 0001
+
+crc 4BCDFF47-AAA3AF8F-C:45
+gn Castlevania (USA) (Rev 2)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-5208 #137). 60 fps in a strange way. Not play-tested.
+  810153BE 6002
+  810166D0 240A
+  810166D2 0001
+
+crc B9AF8CC6-DEC9F19F-C:50
+gn Chameleon Twist (Europe)
+ cn 60 FPS
+  cd From tools/fps-finder.py lead (ours) (retraceCount 2,2). Untested lead; may run too fast. Not play-tested.
+  81115242 0001
+  81115272 0001
+
+crc A4F2F521-F0EB168E-C:4A
+gn Chameleon Twist (Japan)
+ cn 60 FPS
+  cd From tools/fps-finder.py lead (ours) (retraceCount 2,2). Untested lead; may run too fast. Not play-tested.
+  81109E32 0001
+  81109E62 0001
+
+crc 6420535A-50028062-C:45
+gn Chameleon Twist (USA)
+ cn 60 FPS
+  cd From tools/fps-finder.py lead (ours) (retraceCount 2,2). Untested lead; may run too fast. Not play-tested.
+  811151C2 0001
+  811151F2 0001
+
+crc D81963C7-4271A3AA-C:45
+gn Chameleon Twist (USA) (Rev 1)
+ cn 60 FPS
+  cd From tools/fps-finder.py lead (ours) (retraceCount 2,2). Untested lead; may run too fast. Not play-tested.
+  81105CC2 0001
+  81105CF2 0001
+
+crc 373F5889-9A6CA80A-C:50
+gn Conker's Bad Fur Day (Europe)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retrobenny, mupen64plus-core issue 626), ported from Conker's Bad Fur Day (USA). Audio desync, some missions break. Not play-tested.
+  80005267 0001
+  8103B598 0000
+
+crc 30C7AC50-7704072D-C:45
+gn Conker's Bad Fur Day (USA)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retrobenny, mupen64plus-core issue 626). Audio desync, some missions break. Not play-tested.
+  80004FB7 0001
+  8103B238 0000
+
+crc D0F6A741-7D57761E-C:45
+gn Dinosaur Planet (USA) (Proto) (2000-12-01)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (theboy181; gist Calinou 477bc38e). Guide uses a patched ROM and overclock. Not play-tested.
+  D103C3DA 0001
+  8103C3DA 0002
+
+crc EC58EABF-AD7C7169-C:45
+gn Donkey Kong 64 (USA)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, Alt 60fps Hack, t-4542 p3). Too fast, timers fast. Not play-tested.
+  8060F777 0001
+  8074447B 0002
+  8176AF00 0001
+  8176AF02 0001
+  8176AF04 0001
+  8176AF06 0001
+  8176AF08 0001
+  8176AF0A 0001
+  8176AF0C 0001
+  8176AF0E 0001
+
+crc 2C739EAC-9EF77726-C:50
+gn Doom 64 (Europe)
+ cn 60 FPS
+  cd From GameHacking.org, no licence stated (Josh_7774, game/20365), ported from Doom 64 (USA). Not play-tested.
+  810058D0 2F21
+  810058D2 0001
+  810220D8 2401
+  810220DA 8000
+  810220DE FFFF
+
+crc 7AA65B36-FDCEE5AD-C:4A
+gn Doom 64 (Japan)
+ cn 60 FPS
+  cd From GameHacking.org, no licence stated (Josh_7774, game/20365), ported from Doom 64 (USA). Not play-tested.
+  81005900 2F21
+  81005902 0001
+  81022088 2401
+  8102208A 8000
+  8102208E FFFF
+
+crc A83E101A-E937B69D-C:45
+gn Doom 64 (USA)
+ cn 60 FPS
+  cd From GameHacking.org, no licence stated (Josh_7774, game/20365). Not play-tested.
+  810058D0 2F21
+  810058D2 0001
+  81021FF8 2401
+  81021FFA 8000
+  81021FFE FFFF
+
+crc 423E96F4-CE88F05B-C:45
+gn Doom 64 (USA) (Rev 1)
+ cn 60 FPS
+  cd From GameHacking.org, no licence stated (Josh_7774, game/20365), ported from Doom 64 (USA). Not play-tested.
+  810058D0 2F21
+  810058D2 0001
+  810220A8 2401
+  810220AA 8000
+  810220AE FFFF
+
+crc DC36626A-3F3770CB-C:50
+gn Duke Nukem - Zero Hour (Europe)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (theboy181, t-5208 #117), ported from Duke Nukem - Zero Hour (USA). Pacing code needed. Not play-tested.
+  810032A2 0002
+
+crc 32CA974B-B2C29C50-C:46
+gn Duke Nukem - Zero Hour (France)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (theboy181, t-5208 #117), ported from Duke Nukem - Zero Hour (USA). Pacing code needed. Not play-tested.
+  810032A2 0002
+
+crc 04DAF07F-0D18E688-C:45
+gn Duke Nukem - Zero Hour (USA)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (theboy181, t-5208 #117). Pacing code needed. Not play-tested.
+  810032A6 0002
+
+crc FDD248B2-569A020E-C:50
+gn F1 Pole Position 64 (Europe) (En,Fr,De)
+ cn 60 FPS
+  cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from F1 Pole Position 64 (USA) (En,Fr,De). Source note: too fast. Not play-tested.
+  800B0857 0001
+
+crc A92D52E5-1D26B655-C:45
+gn Flying Dragon (USA)
+ cn 60 FPS
+  cd From tools/fps-finder.py lead (ours) (retraceCount 2,2). Untested lead; may run too fast. Not play-tested.
+  81134352 0001
+  81134382 0001
+
+crc 142A17AA-13028D96-C:50
+gn Forsaken (Europe) (En,Fr,Es,It)
+ cn 60 FPS
+  cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from Forsaken 64 (USA). Not play-tested.
+  80023493 0001
+
+crc C3CD76FF-9B9DCBDE-C:44
+gn Forsaken (Germany)
+ cn 60 FPS
+  cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from Forsaken 64 (USA). Not play-tested.
+  80023493 0001
+
+crc 3261D479-ED0DBC25-C:45
+gn Fox Sports College Hoops '99 (USA)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (t-6004). Too fast. Not play-tested.
+  8008E1CF 0000
+
+crc 457B9CD9-09C55352-C:4A
+gn Ganbare Goemon - Dero Dero Douchuu Obake Tenkomori (Japan)
+ cn 60 FPS
+  cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from Mystical Ninja 2 Starring Goemon (Europe) (En,Fr,De). Source note: too fast. Not play-tested.
+  80085FA4 0001
+
+crc 99179359-2FE7EBC3-C:50
+gn Gex 3 - Deep Cover Gecko (Europe) (En,Es,It)
+ cn 60 FPS
+  cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from Gex 3 - Deep Cover Gecko (USA). Source note: too fast. Not play-tested.
+  8003292F 0001
+
+crc 874733A4-A823745A-C:58
+gn Gex 3 - Deep Cover Gecko (Europe) (Fr,De)
+ cn 60 FPS
+  cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from Gex 3 - Deep Cover Gecko (USA). Source note: too fast. Not play-tested.
+  8003297F 0001
+
+crc E68A000E-639166DD-C:50
+gn Gex 64 - Enter the Gecko (Europe)
+ cn 60 FPS
+  cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from Gex 64 - Enter the Gecko (USA). Source note: too fast. Not play-tested.
+  8003B8B3 0001
+
+crc F5237301-99E3EE93-C:50
+gn Glover (Europe) (En,Fr,De)
+ cn 30 FPS (20 to 30)
+  cd From old Project64 forum, no licence stated (retroben, t-4188 #194), ported from Glover (USA). 20 to 30 fps. Not play-tested.
+  801F0D82 0002
+
+crc 8E6E01FF-CCB4F948-C:45
+gn Glover (USA)
+ cn 30 FPS (20 to 30)
+  cd From old Project64 forum, no licence stated (retroben, t-4188 #194). 20 to 30 fps. Not play-tested.
+  801EFC92 0002
+
+crc 4252A5AD-AE6FBF4E-C:45
+gn Goemon's Great Adventure (USA)
+ cn 60 FPS
+  cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from Mystical Ninja 2 Starring Goemon (Europe) (En,Fr,De). Source note: too fast. Not play-tested.
+  800881E4 0001
+
+crc 95A80114-E0B72A7F-C:4A
+gn Hamster Monogatari 64 (Japan)
+ cn 60 FPS
+  cd From tools/fps-finder.py lead (ours) (retraceCount 2,2). Untested lead; may run too fast. Not play-tested.
+  810761F2 0001
+  81076222 0001
+
+crc 3E70E866-4438BAE8-C:4A
+gn Heiwa Pachinko World 64 (Japan)
+ cn 60 FPS
+  cd From tools/fps-finder.py lead (ours) (retraceCount 2,2). Untested lead; may run too fast. Not play-tested.
+  8107A3E2 0001
+  8107A412 0001
+
+crc 35FF8F1A-6E79E3BE-C:4A
+gn Hiryuu no Ken Twin (Japan)
+ cn 60 FPS
+  cd From tools/fps-finder.py lead (ours) (retraceCount 2,2). Untested lead; may run too fast. Not play-tested.
+  810E6F52 0001
+  810E6F82 0001
+
+crc 77DA3B8D-162B0D7C-C:4A
+gn Ide Yosuke no Mahjong Juku (Japan)
+ cn 60 FPS
+  cd From tools/fps-finder.py lead (ours) (retraceCount 2,2). Untested lead; may run too fast. Not play-tested.
+  81063412 0001
+  81063442 0001
+
+crc 8A6009B6-94ACE150-C:45
+gn Jet Force Gemini (USA)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-5208 #124). Needs 200% emulation speed. Not play-tested.
+  80002237 0004
+  81045288 2404
+  8104528A 0001
+
+crc 916AE6B8-8817AB22-C:4A
+gn Jikuu Senshi Turok (Japan)
+ cn 60 FPS
+  cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from Turok - Dinosaur Hunter (USA). Not play-tested.
+  8000A13F 0001
+  8000A2FF 0001
+  8000A68F 0001
+
+crc 7F304099-52CF5276-C:4A
+gn Last Legion UX (Japan)
+ cn 60 FPS
+  cd From tools/fps-finder.py lead (ours) (retraceCount 2,2). Untested lead; may run too fast. Not play-tested.
+  810A50D2 0001
+  810A5102 0001
+
+crc 5354631C-03A2DEF0-C:45
+gn Legend of Zelda, The - Majora's Mask (USA)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-4542 p3). Too fast. Not play-tested.
+  801F8109 0001
+  801F8125 0001
+  801F8141 0001
+  8009B252 000D
+
+crc EC7011B7-7616D72B-C:45
+gn Legend of Zelda, The - Ocarina of Time (USA)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (HyperLamer, retroben; t-5208, t-4542). Animations fast, crawl holes stick, Deku nuts explode at once. Not play-tested.
+  D11C8680 0000
+  801C6F2D 009C
+  D11C8680 0000
+  801C6FA1 0003
+  D31C8680 0000
+  801C6F2D 00D8
+  D31C8680 0000
+  801C6FA1 0001
+  8010A711 0099
+
+crc 693BA2AE-B7F14E9F-C:45
+gn Legend of Zelda, The - Ocarina of Time (USA) (Rev 2)
+ cn 30 FPS (20 to 30)
+  cd From old Project64 forum, no licence stated (Marcelo_20xx, t-5217 #1). 30 fps; crawl and hookshot issues. Not play-tested.
+  801DAE8B 0001
+  811DB35C BF40
+  801C7861 0002
+
+crc C3B6DE9D-65D2DE76-C:50
+gn Mario Kart 64 (Europe)
+ cn 60 FPS (1 player)
+  cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from Mario Kart 64 (USA). 1 player only. Not play-tested.
+  80000FC3 0000
+  800014AF 0001
+
+crc 2577C7D4-D18FAAAE-C:50
+gn Mario Kart 64 (Europe) (Rev 1)
+ cn 60 FPS (1 player)
+  cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from Mario Kart 64 (USA). 1 player only. Not play-tested.
+  80000FC3 0000
+  800014AF 0001
+
+crc 6BFF4758-E5FF5D5E-C:4A
+gn Mario Kart 64 (Japan)
+ cn 60 FPS (1 player)
+  cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from Mario Kart 64 (USA). 1 player only. Not play-tested.
+  80000FC3 0000
+  800014AF 0001
+
+crc 3BA7CDDC-464E52A0-C:4A
+gn Mario Story (Japan)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-4542 p3), ported from Paper Mario (USA). Unlimited, too fast. Not play-tested.
+  8105FF48 2400
+
+crc DED0DD9A-E78225A7-C:50
+gn Mickey's Speedway USA (Europe) (En,Fr,De,Es,It)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (t-6004 #33), ported from Mickey's Speedway USA (USA). Interpreter core suggested. Not play-tested.
+  8003154F 0004
+  800D32EC 0001
+
+crc FA8C4571-BBE7F9C0-C:45
+gn Mickey's Speedway USA (USA)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (t-6004 #33). Interpreter core suggested. Not play-tested.
+  8003137F 0004
+  800D2F9C 0001
+
+crc 09D53E16-3AB268B9-C:45
+gn Mike Piazza's Strike Zone (USA)
+ cn 60 FPS
+  cd From tools/fps-finder.py lead (ours) (retraceCount 2,2). Untested lead; may run too fast. Not play-tested.
+  810E0E82 0001
+  810E0EB2 0001
+
+crc 19AB29AF-C71BCD28-C:50
+gn Paper Mario (Europe) (En,Fr,De,Es)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-4542 p3), ported from Paper Mario (USA). Unlimited, too fast. Not play-tested.
+  81060870 2400
+
+crc 65EEE53A-ED7D733C-C:45
+gn Paper Mario (USA)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-4542 p3). Unlimited, too fast. Not play-tested.
+  81060298 2400
+
+crc 2FF13B12-FBF45935-C:47
+gn Paper Mario (USA) (LodgeNet)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-4542 p3), ported from Paper Mario (USA). Unlimited, too fast. Not play-tested.
+  810603F8 2400
+
+crc 7BB18D40-83138559-C:55
+gn Pokemon Snap (Australia)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-4188 p2), ported from Pokemon Snap (USA). May be 30 in practice. Not play-tested.
+  8004965B 0001
+
+crc CA12B547-71FA4EE4-C:45
+gn Pokemon Snap (USA)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-4188 p2). May be 30 in practice. Not play-tested.
+  8004979B 0001
+
+crc 94A62675-7763A6E6-C:47
+gn Pokemon Snap (USA) (LodgeNet)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-4188 p2), ported from Pokemon Snap (USA). May be 30 in practice. Not play-tested.
+  8004985B 0001
+
+crc D7A6DCFA-CCFEB6B7-C:4A
+gn Power League 64 (Japan)
+ cn 60 FPS
+  cd From tools/fps-finder.py lead (ours) (retraceCount 2,2). Untested lead; may run too fast. Not play-tested.
+  81130932 0001
+  81130962 0001
+
+crc 9F5BF79C-D2FE08A0-C:45
+gn Quake (USA)
+ cn 60 FPS
+  cd From GameHacking.org, no licence stated (Josh_7774, game/20784). Not play-tested.
+  81049304 2DE1
+  81049306 0001
+
+crc 918E2D60-F865683E-C:50
+gn S.C.A.R.S. (Europe) (En,Fr,De)
+ cn 60 FPS
+  cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from S.C.A.R.S. (USA). Source note: too fast. Not play-tested.
+  802AE06B 0001
+  802AE09B 0001
+
+crc EBF5F6B7-C956D739-C:4A
+gn SD Hiryuu no Ken Densetsu (Japan)
+ cn 60 FPS
+  cd From tools/fps-finder.py lead (ours) (retraceCount 2,2). Untested lead; may run too fast. Not play-tested.
+  8112DB12 0001
+  8112DB42 0001
+
+crc EF703CA4-4D4A9AC9-C:4A
+gn Shin Nihon Pro Wrestling Toukon Road - Brave Spirits (Japan)
+ cn 60 FPS
+  cd From tools/fps-finder.py lead (ours) (retraceCount 2,2). Untested lead; may run too fast. Not play-tested.
+  810DE9D2 0001
+  810DEA02 0001
+
+crc 551C7F43-9149831C-C:4A
+gn Shin Nihon Pro Wrestling Toukon Road 2 - The Next Generation (Japan)
+ cn 60 FPS
+  cd From tools/fps-finder.py lead (ours) (retraceCount 2,2). Untested lead; may run too fast. Not play-tested.
+  810AE8A2 0001
+  810AE8D2 0001
+
+crc AB398996-7FF61235-C:00
+gn SimCopter 64 (USA) (Proto) (E3 1997)
+ cn 60 FPS
+  cd From tools/fps-finder.py lead (ours) (retraceCount 4,4). Untested lead; may run too fast. Not play-tested.
+  81086062 0001
+  81086092 0001
+
+crc FC70E272-08FFE7AA-C:50
+gn SpaceStation Silicon Valley (Europe) (En,Fr,De,Es,It,Nl,Pt)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-5208 #67), ported from SpaceStation Silicon Valley (USA). Way too fast. Not play-tested.
+  802042B1 0001
+
+crc BFE23884-EF48EAAF-C:45
+gn SpaceStation Silicon Valley (USA)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-5208 #67; revision not said). Way too fast. Not play-tested.
+  80204291 0001
+
+crc FC70E272-08FFE7AA-C:45
+gn SpaceStation Silicon Valley (USA) (Rev 1)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-5208 #67), ported from SpaceStation Silicon Valley (USA). Way too fast. Not play-tested.
+  802042B1 0001
+
+crc E584FE34-9D91B1E2-C:00
+gn Sporting Clays (World) (Demo) (Unl)
+ cn 60 FPS
+  cd From tools/fps-finder.py lead (ours) (retraceCount 2,2). Untested lead; may run too fast. Not play-tested.
+  812A4222 0001
+  812A4252 0001
+
+crc FFCAA7C1-68858537-C:4A
+gn Star Fox 64 (Japan)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-5208 #52), ported from Star Fox 64 (USA). Too fast. Not play-tested.
+  80142DB8 0000
+
+crc A7D015F8-2289AA43-C:45
+gn Star Fox 64 (USA)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-5208 #52). Too fast. Not play-tested.
+  80133488 0000
+
+crc 955CE1F8-166B4F4C-C:47
+gn Star Fox 64 (USA) (LodgeNet)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-5208 #52), ported from Star Fox 64 (USA). Too fast. Not play-tested.
+  80141420 0000
+
+crc BA780BA0-0F21DB34-C:45
+gn Star Fox 64 (USA) (Rev 1)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-5208 #52), ported from Star Fox 64 (USA). Too fast. Not play-tested.
+  80137E78 0000
+
+crc 635A2BFF-8B022326-C:45
+gn Super Mario 64 (USA)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben). Double speed. Not play-tested.
+  A024810C 0000
+
+crc 9BF7486D-F686C269-C:45
+gn Tecto (World) (v1.0) (N64brew Game Jam 2020) (Aftermarket) (Unl)
+ cn 60 FPS
+  cd From tools/fps-finder.py lead (ours) (retraceCount 2,2). Untested lead; may run too fast. Not play-tested.
+  81013F32 0001
+  81013F62 0001
+
+crc 61B31599-C5C01857-C:45
+gn Tecto (World) (v1.1) (Aftermarket) (Unl)
+ cn 60 FPS
+  cd From tools/fps-finder.py lead (ours) (retraceCount 2,2). Untested lead; may run too fast. Not play-tested.
+  81013F72 0001
+  81013FA2 0001
+
+crc D09BA538-1C1A5489-C:50
+gn Top Gear Overdrive (Europe)
+ cn Zero Frame Skip
+  cd From GameHacking.org, no licence stated (Chassey Blue, game/20942), ported from Top Gear Overdrive (USA). Frame skip removed. Not play-tested.
+  810521F4 0000
+  810521F6 0000
+
+crc 0578F24F-9175BF17-C:4A
+gn Top Gear Overdrive (Japan)
+ cn Zero Frame Skip
+  cd From GameHacking.org, no licence stated (Chassey Blue, game/20942), ported from Top Gear Overdrive (USA). Frame skip removed. Not play-tested.
+  81051F64 0000
+  81051F66 0000
+
+crc D741CD80-ACA9B912-C:45
+gn Top Gear Overdrive (USA)
+ cn Zero Frame Skip
+  cd From GameHacking.org, no licence stated (Chassey Blue, game/20942). Frame skip removed. Not play-tested.
+  81051EC4 0000
+  81051EC6 0000
+
+crc B6BC0FB0-E3812198-C:4A
+gn Tsumi to Batsu - Hoshi no Keishousha (Japan)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (t-6004 #84); fps-finder found the same. Too fast. Not play-tested.
+  80060C03 0001
+  80060C33 0001
+
+crc 2F7009DD-FC3BAC53-C:50
+gn Turok - Dinosaur Hunter (Europe)
+ cn 60 FPS
+  cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from Turok - Dinosaur Hunter (USA). Not play-tested.
+  8000A13F 0001
+  8000A2FF 0001
+  8000A68F 0001
+
+crc 2F700DCD-176CC5C9-C:50
+gn Turok - Dinosaur Hunter (Europe) (Rev 1)
+ cn 60 FPS
+  cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from Turok - Dinosaur Hunter (USA). Not play-tested.
+  8000A13F 0001
+  8000A2FF 0001
+  8000A68F 0001
+
+crc 2F700DCD-176CC5C9-C:45
+gn Turok - Dinosaur Hunter (USA) (Rev 1)
+ cn 60 FPS
+  cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from Turok - Dinosaur Hunter (USA). Not play-tested.
+  8000A13F 0001
+  8000A2FF 0001
+  8000A68F 0001
+
+crc 2E0E7749-B8B49D59-C:58
+gn Turok 2 - Seeds of Evil (Europe) (En,Fr,Es,It)
+ cn 60 FPS
+  cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from Turok 2 - Seeds of Evil (USA). Not play-tested.
+  8008A7CF 0001
+  8008A853 0001
+  8008A923 0001
+  8008AA1F 0001
+  8008AAA3 0001
+
+crc FE05840B-9393320C-C:44
+gn Turok 2 - Seeds of Evil (Germany)
+ cn 60 FPS
+  cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from Turok 2 - Seeds of Evil (USA). Not play-tested.
+  80089DCF 0001
+  80089E53 0001
+  80089F23 0001
+  8008A01F 0001
+  8008A0A3 0001
+
+crc 6A162FF2-2093704C-C:50
+gn Turok 3 - Shadow of Oblivion (Europe)
+ cn 60 FPS
+  cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from Turok 3 - Shadow of Oblivion (USA). Not play-tested.
+  80085903 0001
+  800859CF 0001
+
+crc 28D5562D-E4D5AE50-C:4A
+gn Utchan Nanchan no Hono no Challenger - Denryuu Ira Ira Bou (Japan)
+ cn 60 FPS
+  cd From tools/fps-finder.py lead (ours) (retraceCount 2,2). Untested lead; may run too fast. Not play-tested.
+  810D40D2 0001
+  810D4102 0001
+
+crc 60006C98-2605A381-C:4A
+gn Violence Killer - Turok New Generation (Japan)
+ cn 60 FPS
+  cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from Turok 2 - Seeds of Evil (USA). Not play-tested.
+  8008A9E7 0001
+  8008AA6B 0001
+  8008AB3B 0001
+  8008AC37 0001
+  8008ACBB 0001
+
+crc CD5BEC0F-86FD1008-C:45
+gn WWF War Zone (USA)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-5208 #63). Too fast. Not play-tested.
+  8011969B 0001
+
+crc 650EFA96-30DDF9A7-C:50
+gn Wave Race 64 - Kawasaki Jet Ski (Europe) (En,De)
+ cn 30 FPS (20 to 30)
+  cd From old Project64 forum, no licence stated (retroben, t-4188 #111), ported from Wave Race 64 - Kawasaki Jet Ski (USA) (Rev 1). 20 to 30 fps. Not play-tested.
+  800D544F 0002
+
+crc 44995484-20A5FC5E-C:4A
+gn Wave Race 64 - Kawasaki Jet Ski (Japan) (Rev 1)
+ cn 30 FPS (20 to 30)
+  cd From old Project64 forum, no licence stated (retroben, t-4188 #111), ported from Wave Race 64 - Kawasaki Jet Ski (USA) (Rev 1). 20 to 30 fps. Not play-tested.
+  800D486F 0002
+
+crc 535DF3E2-609789F1-C:4A
+gn Wave Race 64 - Kawasaki Jet Ski (Japan) (Rev 2) (Shindou Edition)
+ cn 30 FPS (20 to 30)
+  cd From old Project64 forum, no licence stated (retroben, t-4188 #111), ported from Wave Race 64 - Kawasaki Jet Ski (USA) (Rev 1). 20 to 30 fps. Not play-tested.
+  800DB06F 0002
+
+crc 7DE11F53-74872F9D-C:45
+gn Wave Race 64 - Kawasaki Jet Ski (USA)
+ cn 30 FPS (20 to 30)
+  cd From old Project64 forum, no licence stated (retroben, t-4188 #111), ported from Wave Race 64 - Kawasaki Jet Ski (USA) (Rev 1). 20 to 30 fps. Not play-tested.
+  800D439F 0002
+
+crc 9318DAEF-F1732347-C:47
+gn Wave Race 64 - Kawasaki Jet Ski (USA) (LodgeNet)
+ cn 30 FPS (20 to 30)
+  cd From old Project64 forum, no licence stated (retroben, t-4188 #111), ported from Wave Race 64 - Kawasaki Jet Ski (USA) (Rev 1). 20 to 30 fps. Not play-tested.
+  800D3E5F 0002
+
+crc 492F4B61-04E5146A-C:45
+gn Wave Race 64 - Kawasaki Jet Ski (USA) (Rev 1)
+ cn 30 FPS (20 to 30)
+  cd From old Project64 forum, no licence stated (retroben, t-4188 #111). 20 to 30 fps. Not play-tested.
+  800D461F 0002
+
+crc 99DEEFD1-3F86CD83-C:00
+gn Whack 'n' Roll (USA) (v0.8.2) (Beta) (1998-02-05)
+ cn 60 FPS
+  cd From tools/fps-finder.py lead (ours) (retraceCount 3,3). Untested lead; may run too fast. Not play-tested.
+  8121A852 0001
+  8121A882 0001
+
+crc 2337D8E8-6B8E7CEC-C:45
+gn Yoshi's Story (USA) (En,Ja)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-5208 #52). Menus faster. Not play-tested.
+  800A8520 0001
+
+crc 712E0CB5-3608A9C1-C:47
+gn Yoshi's Story (USA) (En,Ja) (LodgeNet)
+ cn 60 FPS
+  cd From old Project64 forum, no licence stated (retroben, t-5208 #52), ported from Yoshi's Story (USA) (En,Ja). Menus faster. Not play-tested.
+  800A8830 0001

@@ -9,7 +9,9 @@ play-tested yet; no device was used.
 | | Games (header keys) |
 |---|---|
 | Have a 60 fps code today (`dist/index.json` extras) | 24 |
-| New keys from porting our codes to other regions/revisions (byte-matched, untested) | 25 |
+| New keys from porting our codes to other regions/revisions (byte-matched, untested) | 21 |
+| New keys from porting the forum / GameHacking.org codes and finder leads to other copies | 31 |
+| **All candidates staged for one batch play test** (`docs/fps60-staging.txt`) | **101 keys** |
 | New games with a public code (old Project64 forum, no licence) | 22 |
 | New keys with only an fps-finder lead (untested lead) | 31 (about 20 of them worth a look; plus GoldenEye, S.C.A.R.S., Tsumi to Batsu, Asteroids, which are covered or have a public code) |
 | New games with a GameHacking.org code (no licence) | 3 (Doom 64, Quake, Top Gear Overdrive) |
@@ -94,7 +96,7 @@ Every upstream source is current: Project64 c2c0dcb (2026-11-19) is its head; RM
 head; FZ 33bf702 is its head; mupen64plus-core's own `mupencheat.txt` has no frame-rate cheats;
 libretro-database has one newer commit (2026-11-28) but no N64 cheat change since our copy.
 
-## 3. Ports to other regions (ours, untested): 25 new keys
+## 3. Ports to other regions (ours, untested): 21 new keys
 
 Made with a scratch script (port.py, in this session's scratchpad) that moves an address from one ROM
 to another three ways and keeps a port only when they agree: (a) the address's bytes in the boot
@@ -105,7 +107,7 @@ it decides (an address in BSS has unrelated ROM bytes at its image place). Check
 Kart 64 (J) (Rev 1), it gives Project64's own Japan code line for line; Diddy Kong Racing (Rare,
 compressed code) gives nothing rather than a guess. These are codes we made by matching code bytes,
 as the widescreen ports were (`joey64/widescreen.txt`), so they can go in `joey64/60fps.txt`
-(GPL-3.0-or-later) **once play-tested**; each inherits its source code's notes (too fast etc.).
+(GPL-3.0-or-later) **once play-tested**; all are in `docs/fps60-staging.txt`; each inherits its source code's notes (too fast etc.).
 PAL ports run at 50 fps.
 
 | Game (No-Intro) | Key | Code | Ported from | Already | Needs / side effects |
@@ -123,7 +125,6 @@ PAL ports run at 50 fps.
 | Turok 2 (Germany) | FE05840B-9393320C-44 | `80089DCF 0001` `80089E53 0001` `80089F23 0001` `8008A01F 0001` `8008A0A3 0001` | Turok 2 (USA) | no cheats at all | 50 fps |
 | Violence Killer - Turok New Generation (Japan) | 60006C98-2605A381-4A | `8008A9E7 0001` `8008AA6B 0001` `8008AB3B 0001` `8008AC37 0001` `8008ACBB 0001` | Turok 2 (USA) | no | |
 | Body Harvest (Europe) (En,Fr,De) | 0B58B8CD-B7B291D2-50 | `8001B4BF 0004` `8001B4C7 0004` `8001B4CF 0004` `8001B4D7 0004` `8001B4DF 0004` | Body Harvest (USA) | no | too fast, WIP |
-| NHL 99 (Europe) | 287D601E-ABF4F8AE-50 | `80019127 0002` | NHL 99 (USA) | no cheats at all | too fast? |
 | S.C.A.R.S. (Europe) | 918E2D60-F865683E-50 | `802AE06B 0001` `802AE09B 0001` | S.C.A.R.S. (USA) | no | too fast |
 | Goemon's Great Adventure (USA) | 4252A5AD-AE6FBF4E-45 | `800881E4 0001` | Goemon 2 (Europe) "Fifty Frames" | no | too fast |
 | Ganbare Goemon - Dero Dero Douchuu Obake Tenkomori (Japan) | 457B9CD9-09C55352-4A | `80085FA4 0001` | Goemon 2 (Europe) | no cheats at all | too fast |
@@ -131,10 +132,14 @@ PAL ports run at 50 fps.
 | Gex 64 (Europe) | E68A000E-639166DD-50 | `8003B8B3 0001` | Gex 64 (USA) | no | too fast |
 | Forsaken (Europe) (En,Fr,Es,It) | 142A17AA-13028D96-50 | `80023493 0001` | Forsaken 64 (USA) | no | 50 fps |
 | Forsaken (Germany) | C3CD76FF-9B9DCBDE-44 | `80023493 0001` | Forsaken 64 (USA) | no | 50 fps |
-| Killer Instinct Gold (USA) (Rev 1) | 9E8FCDFA-49F5652B-45 | `D029571F 0002` `8029571F 0001` | KI Gold (USA) | no | |
-| Killer Instinct Gold (USA) (Rev 2) | F908CA4C-36464327-45 | `D029570F 0002` `8029570F 0001` | KI Gold (USA) | no | |
-| Killer Instinct Gold (Europe) | 979B263E-F8470004-50 | `D029572F 0002` `8029572F 0001` | KI Gold (USA) | no | 50 fps |
 | F1 Pole Position 64 (Europe) | FDD248B2-569A020E-50 | `800B0857 0001` | F-1 PP 64 (USA) | no cheats at all | too fast |
+
+**Boot-segment limit (added after a false match):** a first run also matched Ocarina of Time 1.0 to
+1.2 at the wrong place (801D6C31; the forum's real 1.2 address is 801C7861): identical texture or
+compressed bytes far past the game's code. Methods (a) and (b) now only count inside the code the game
+loads at its entry point (up to the BSS start its entry stub clears, else the 1 MB IPL3 copies), and
+(c) only reads code there. That dropped Killer Instinct Gold (USA Rev 1, Rev 2, Europe) and NHL 99
+(Europe), which only (a) had placed, outside the boot code: left out.
 
 Not placed (no two methods agreed; left alone): Excitebike 64 (USA Rev 1, Europe, Japan, LodgeNet),
 Madden 64 (Europe), Armorines (Europe, Germany: 1 of 3 lines), Turok (Germany, all three),
@@ -282,7 +287,25 @@ credit. Recorded here, not added.
 Not frame-rate raises: GoldenEye's "Ultimate Bad Framerate Code" and intro low-framerate codes,
 Super Mario 64 "Smoother Graphics" (a glitch code), Tony Hawk 2 "Smooth" (the in-game cheat).
 
+## 7b. Ports of the forum, GameHacking.org and finder codes (untested)
+
+The same script, run on every other copy in our ROM set of each game in sections 4, 5 and 7. Placed
+(31 keys, all in `docs/fps60-staging.txt` with their lines): Conker (Europe); Star Fox 64 (USA Rev 1,
+Japan, LodgeNet); Yoshi's Story (LodgeNet); Pokemon Snap (Australia, LodgeNet); Wave Race 64 (USA,
+Europe, Japan Rev 1, Shindou, LodgeNet); Glover (Europe); Paper Mario (Europe, Mario Story Japan,
+LodgeNet); Duke Nukem Zero Hour (Europe, France); SSSV (USA, USA Rev 1, Europe; the forum didn't say
+which revision); Castlevania (USA, USA Rev 1, Europe, Japan); Mickey's Speedway (Europe); Doom 64
+(USA Rev 1, Europe, Japan); Top Gear Overdrive (Europe, Japan); All Star Tennis '99 (Europe).
+Not placed (code outside the boot segment, compressed, or no agreement): Ocarina of Time and Majora's
+Mask other versions, DK64, Lylat Wars, Yoshi's Story Europe/Japan, Snap Europe/Japan and the others,
+Super Mario 64 others, Jet Force Gemini Europe, Quake Europe, Flying Dragon Europe, Banjo-Kazooie
+Europe/Japan. A port of a code with no licence stated carries that code's status.
+
 ## 8. Worth adding first
+
+Joey 2026-11-29: find as many as possible, then play-test them all in one batch at the end. So
+everything found is in `docs/fps60-staging.txt` (101 keys, mupencheat format, not read by
+`convert.py`); the order below is for that batch.
 
 1. **Banjo-Tooie (U)'s five-part code** (section 1): joined in `convert.py` 2026-11-29; needs a
    play-test of the joined code and then the `release` branch moved (Joey's go).
