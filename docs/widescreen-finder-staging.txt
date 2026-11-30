@@ -343,3 +343,195 @@ gn Wheel of Fortune (USA)
   cd Show the picture at 16:9: more is seen at the sides. Found by tools/widescreen-finder.py (imm1-80016CC4); play-tested on the Retroid Pocket 5 2026-11-22 (pass: game, wheel, board); 2D menus and text stretch
   81016CC6 3FE3
   81016CCA 8E39
+
+// Ports 2026-11-29 (port49.py: the codes above moved to other copies of the same game by their bytes in each copy's attract
+// state). Not play-tested on these copies.
+
+crc 53CCAD28-AEA6EDA2-C:45
+gn F1 Racing Championship (Brazil) (En,Fr)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Ported 2026-11-29 from F1 Racing Championship (Europe) (En,Fr,De,Es,It) (finder code, passed its play test 2026-11-22) by matching its code bytes in this copy's attract state (exact match; original words the same). Not play-tested on this copy
+  810E5BFA 3FE3
+  810E5BFE 8E39
+
+crc 20EC5CAB-0A027F26-C:45
+gn F1 Racing Championship (USA) (Beta)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Ported 2026-11-29 from F1 Racing Championship (Europe) (En,Fr,De,Es,It) (finder code, passed its play test 2026-11-22) by matching its code bytes in this copy's attract state (exact match; original words the same). Not play-tested on this copy
+  810E654E 3FE3
+  810E6552 8E39
+
+crc 734F816B-C6A6EB67-C:4A
+gn Mario Golf 64 (Japan) (Rev 1)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Ported 2026-11-29 from Mario Golf 64 (Japan) (finder code, passed its play test 2026-11-22) by matching its code bytes in this copy's attract state (exact match; original words the same). Not play-tested on this copy
+  8102D52C 3C07
+  8102D52E 3FE3
+
+crc AC5AA5C7-A9B0CDC3-C:46
+gn Pokemon Stadium 2 (France)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Ported 2026-11-29 from Pokemon Stadium 2 (Europe) (finder code, probably passed its play test 2026-11-22) by matching its code bytes in this copy's attract state (exact match; original words the same). Not play-tested on this copy
+  8103A7C8 3C07
+  8103A7CA 3FE3
+
+crc 439B7E7E-C1A1495D-C:44
+gn Pokemon Stadium 2 (Germany)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Ported 2026-11-29 from Pokemon Stadium 2 (Europe) (finder code, probably passed its play test 2026-11-22) by matching its code bytes in this copy's attract state (exact match; original words the same). Not play-tested on this copy
+  8103A708 3C07
+  8103A70A 3FE3
+
+crc EFCEAF00-22094848-C:49
+gn Pokemon Stadium 2 (Italy)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Ported 2026-11-29 from Pokemon Stadium 2 (Europe) (finder code, probably passed its play test 2026-11-22) by matching its code bytes in this copy's attract state (exact match; original words the same). Not play-tested on this copy
+  8103A7E8 3C07
+  8103A7EA 3FE3
+
+crc 63775886-5FB80E7B-C:4A
+gn Pokemon Stadium 2 (Japan)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Ported 2026-11-29 from Pokemon Stadium 2 (Europe) (finder code, probably passed its play test 2026-11-22) by matching its code bytes in this copy's attract state (exact match; original words the same). Not play-tested on this copy
+  810132C0 3C07
+  810132C2 3FE3
+
+crc D0A1FC5B-2FB8074B-C:53
+gn Pokemon Stadium 2 (Spain)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Ported 2026-11-29 from Pokemon Stadium 2 (Europe) (finder code, probably passed its play test 2026-11-22) by matching its code bytes in this copy's attract state (exact match; original words the same). Not play-tested on this copy
+  8103A7C8 3C07
+  8103A7CA 3FE3
+
+crc 8BDBAF68-345B4B36-C:50
+gn WCW vs. nWo - World Tour (Europe)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Ported 2026-11-29 from WCW vs. nWo - World Tour (USA) (Rev 1) (finder code, probably passed its play test 2026-11-22) by matching its code bytes in this copy's attract state (exact match; original words the same). Not play-tested on this copy
+  81006872 3FE3
+  8100687E 8E39
+
+crc FC7797BF-4A95E83C-C:50
+gn Automobili Lamborghini (Europe)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Ported 2026-11-29 from Automobili Lamborghini (USA) (finder code, passed its play test 2026-11-22) by matching its code bytes in this copy's attract state (best of 2 matches (all 24 neighbour words vs fewer); original words the same). Not play-tested on this copy
+  810041FC 3C07
+  810041FE 3FE3
+
+crc B6524461-ED6D04B1-C:50
+gn Dual Heroes (Europe)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Ported 2026-11-29 from Dual Heroes (USA) (finder code, probably passed its play test 2026-11-22) by matching its code bytes in this copy's attract state (exact match; original words the same). Not play-tested on this copy
+  811447AC 3C07
+  811447AE 3FE3
+
+crc 056EAB63-C215FCD5-C:4A
+gn Dual Heroes (Japan)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Ported 2026-11-29 from Dual Heroes (USA) (finder code, probably passed its play test 2026-11-22) by matching its code bytes in this copy's attract state (exact match; original words the same). Not play-tested on this copy
+  811441B4 3C07
+  811441B6 3FE3
+
+crc 641D3A7F-86820466-C:50
+gn Hybrid Heaven (Europe) (En,Fr,De)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Ported 2026-11-29 from Hybrid Heaven (USA) (finder code, passed its play test 2026-11-22) by matching its code bytes in this copy's attract state (best of 2 matches (all 24 neighbour words vs fewer); original words the same). Not play-tested on this copy
+  81007E4C 3C07
+  81007E4E 3FE3
+
+crc 0DE2CE36-D41D29E6-C:4A
+gn Hybrid Heaven (Japan)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Ported 2026-11-29 from Hybrid Heaven (USA) (finder code, passed its play test 2026-11-22) by matching its code bytes in this copy's attract state (best of 2 matches (all 24 neighbour words vs fewer); original words the same). Not play-tested on this copy
+  81007E0C 3C07
+  81007E0E 3FE3
+
+crc 960DDFA4-A38A1C08-C:47
+gn New Tetris, The (USA) (LodgeNet)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Ported 2026-11-29 from New Tetris, The (Europe) (finder code, passed its play test 2026-11-22) by matching its code bytes in this copy's attract state (exact match; original words the same). Not play-tested on this copy
+  810A6158 3C07
+  810A615A 3FE3
+
+crc 61D116B0-FA24D60C-C:50
+gn San Francisco Rush - Extreme Racing (Europe) (En,Fr,De)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Ported 2026-11-29 from San Francisco Rush - Extreme Racing (USA) (En,Fr,De) (finder code, passed its play test 2026-11-22) by matching its code bytes in this copy's attract state (exact match; original words the same). Not play-tested on this copy
+  81064E00 3C07
+  81064E02 3FE3
+
+crc AC9F7DA7-A8C029D8-C:45
+gn San Francisco Rush - Extreme Racing (USA) (En,Fr,De) (Rev 1)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Ported 2026-11-29 from San Francisco Rush - Extreme Racing (USA) (En,Fr,De) (finder code, passed its play test 2026-11-22) by matching its code bytes in this copy's attract state (exact match; original words the same). Not play-tested on this copy
+  81064CEC 3C07
+  81064CEE 3FE3
+
+crc 4589A698-03407B78-C:00
+gn Tonic Trouble (Europe) (Beta)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Ported 2026-11-29 from Tonic Trouble (USA) (Rev 1) (finder code, passed its play test 2026-11-22) by matching its code bytes in this copy's attract state (exact match; original words the same). Not play-tested on this copy
+  8107F704 3C07
+  8107F706 3FE3
+
+crc 093F916E-4408B698-C:50
+gn Tonic Trouble (Europe) (En,Fr,De,Es,It)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Ported 2026-11-29 from Tonic Trouble (USA) (Rev 1) (finder code, passed its play test 2026-11-22) by matching its code bytes in this copy's attract state (exact match; original words the same). Not play-tested on this copy
+  81080690 3C07
+  81080692 3FE3
+
+crc CEA8B54F-7F21D503-C:50
+gn Wetrix (Europe) (En,Fr,De,Es,It,Nl)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Ported 2026-11-29 from Wetrix (USA) (En,Fr,De,Es,It,Nl) (finder code, passed its play test 2026-11-22) by matching its code bytes in this copy's attract state (exact match; original words the same). Not play-tested on this copy
+  81025494 3C07
+  81025496 3FE3
+
+crc DCB6EAFA-C6BBCFA3-C:4A
+gn Wetrix (Japan)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Ported 2026-11-29 from Wetrix (USA) (En,Fr,De,Es,It,Nl) (finder code, passed its play test 2026-11-22) by matching its code bytes in this copy's attract state (exact match; original words the same). Not play-tested on this copy
+  81018094 3C07
+  81018096 3FE3
+
+crc 3B941695-F90A5EEB-C:50
+gn 007 - The World Is Not Enough (Europe) (En,Fr,De)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Ported 2026-11-29 from 007 - The World Is Not Enough (USA) (finder code, passed its play test 2026-11-22) by matching its code bytes in this copy's attract state (exact match; original words the same). Not play-tested on this copy
+  81038A90 3C07
+  81038A92 3FE3
+
+crc B210DF19-98B58D1A-C:50
+gn Army Men - Sarge's Heroes (Europe) (En,Fr,De)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Ported 2026-11-29 from Army Men - Sarge's Heroes (USA) (finder code, passed its play test 2026-11-22) by matching its code bytes in this copy's attract state (exact match; original words the same). Not play-tested on this copy
+  8100A084 3C07
+  8100A086 3FE3
+
+crc CA2A7444-71DAB71C-C:50
+gn California Speed (Europe) (Proto)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Ported 2026-11-29 from California Speed (USA) (finder code, passed its play test 2026-11-22) by matching its code bytes in this copy's attract state (exact match; original words the same). Not play-tested on this copy
+  810D0010 3C07
+  810D0012 3FE3
+
+crc AD3C3036-7380AF44-C:45
+gn Legend of Zelda, The - The Sealed Palace (USA) (v1.21) (Aftermarket) (Pirate)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Ported 2026-11-29 from Legend of Zelda, The - The Sealed Palace (USA) (v1.3) (Aftermarket) (Pirate) (finder code, passed its play test 2026-11-22) by matching its code bytes in this copy's attract state (exact match; original words the same). Not play-tested on this copy
+  810AACD0 3C07
+  810AACD2 3FE3
+
+crc BDCA05F6-5539FE20-C:45
+gn Legend of Zelda, The - The Sealed Palace (World) (Aftermarket) (Pirate)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Ported 2026-11-29 from Legend of Zelda, The - The Sealed Palace (USA) (v1.3) (Aftermarket) (Pirate) (finder code, passed its play test 2026-11-22) by matching its code bytes in this copy's attract state (exact match; original words the same). Not play-tested on this copy
+  810AACD0 3C07
+  810AACD2 3FE3
+
+crc 4B629EF4-99B21D9B-C:50
+gn NFL Quarterback Club 98 (Europe)
+ cn Widescreen 16:9
+  cd Show the picture at 16:9: more is seen at the sides. Ported 2026-11-29 from NFL Quarterback Club 98 (USA) (finder code, passed its play test 2026-11-22) by matching its code bytes in this copy's attract state (exact match; original words the same). Not play-tested on this copy
+  81026CF4 3C07
+  81026CF6 3FE3

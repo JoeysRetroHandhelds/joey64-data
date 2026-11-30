@@ -15,6 +15,8 @@ This page lists what we have, what the public code lists hold, and what is worth
   no widescreen code in any list passed (43) or probably passed (6) those tests. None of them are in our data yet.
   They are written up below and staged, ready to add, in `docs/widescreen-finder-staging.txt`. That file is not
   read by `convert.py`.
+- **Ports of those codes:** moved to 27 more copies of the same games (other regions and revisions) by matching their
+  bytes in each copy's attract state (2026-11-29). Also staged; these copies are not play-tested yet.
 - **Name matching:** `convert.py` flags a cheat as widescreen when its name has `wide ?screen`, `anamorphic` or
   `16[-:x]9`. A sweep of every cheat in `dist/` for "wide", "aspect", "stretch", "letterbox", "field of view", "fov",
   "4:3" and "21:9" found no real widescreen code that it misses (details below).
@@ -287,6 +289,53 @@ Rows marked "yes (other code)" are games that already have a code (ours or a lis
 a second opinion and is not staged. The Mario Kart 64 (Europe) row is the old `812A50A0` code that did nothing in a
 race (fixed in 8572db2).
 
+## Ports to other copies (2026-11-29)
+
+Joey's go ("Yes, start"): each staged code was looked for in the other copies of the same game that have an attract
+state (the 1,200-game run's states) and no widescreen code yet. Method: `ws_port4.py`'s matcher (the source state's RAM
+around the code words, +-48 bytes, found in the target state's RAM), kept only when the target's original words equal
+the source's (scratchpad `port49.py`, `port49.tsv`, `port49.log`). 33 copies tried: 24 exact matches; 3 with two
+matches where one fits all 24 neighbouring words and the other far fewer, so the full fit is taken (Lamborghini Europe,
+Hybrid Heaven Europe and Japan); Penny Racers Europe left out (three matches, 24/23/16, too close); 5 with no match
+(Bird Kart Demo 1, Glover 2 Proto 2, Star Fox 64 Japan Wii VC, the two TWINE betas). Staged at the end of
+`docs/widescreen-finder-staging.txt`.
+
+| Game | Key | Code | Source | Already in our data | Notes |
+|---|---|---|---|---|---|
+| Bird Kart (World) (Demo 1) (N64brew Game Jam 2021) (Aftermarket) (Unl) | `CF6DFFB2-8E79733E-45` | - | port of Bird Kart (World) (Demo 2) (Aftermarket) (Unl) | no | not ported: no match |
+| F1 Racing Championship (Brazil) (En,Fr) | `53CCAD28-AEA6EDA2-45` | `810E5BFA 3FE3 810E5BFE 8E39` | port of F1 Racing Championship (Europe) (En,Fr,De,Es,It) (passed) | no | ported, exact match; not play-tested |
+| F1 Racing Championship (USA) (Beta) | `20EC5CAB-0A027F26-45` | `810E654E 3FE3 810E6552 8E39` | port of F1 Racing Championship (Europe) (En,Fr,De,Es,It) (passed) | no | ported, exact match; not play-tested |
+| Glover 2 (USA) (Proto 2) | `B7F40BCF-553556A5-45` | - | port of Glover 2 (USA) (Proto 1) | no | not ported: no match |
+| Mario Golf 64 (Japan) (Rev 1) | `734F816B-C6A6EB67-4A` | `8102D52C 3C07 8102D52E 3FE3` | port of Mario Golf 64 (Japan) (passed) | no | ported, exact match; not play-tested |
+| Pokemon Stadium 2 (France) | `AC5AA5C7-A9B0CDC3-46` | `8103A7C8 3C07 8103A7CA 3FE3` | port of Pokemon Stadium 2 (Europe) (probably passed) | no | ported, exact match; not play-tested |
+| Pokemon Stadium 2 (Germany) | `439B7E7E-C1A1495D-44` | `8103A708 3C07 8103A70A 3FE3` | port of Pokemon Stadium 2 (Europe) (probably passed) | no | ported, exact match; not play-tested |
+| Pokemon Stadium 2 (Italy) | `EFCEAF00-22094848-49` | `8103A7E8 3C07 8103A7EA 3FE3` | port of Pokemon Stadium 2 (Europe) (probably passed) | no | ported, exact match; not play-tested |
+| Pokemon Stadium 2 (Japan) | `63775886-5FB80E7B-4A` | `810132C0 3C07 810132C2 3FE3` | port of Pokemon Stadium 2 (Europe) (probably passed) | no | ported, exact match; not play-tested |
+| Pokemon Stadium 2 (Spain) | `D0A1FC5B-2FB8074B-53` | `8103A7C8 3C07 8103A7CA 3FE3` | port of Pokemon Stadium 2 (Europe) (probably passed) | no | ported, exact match; not play-tested |
+| WCW vs. nWo - World Tour (Europe) | `8BDBAF68-345B4B36-50` | `81006872 3FE3 8100687E 8E39` | port of WCW vs. nWo - World Tour (USA) (Rev 1) (probably passed) | no | ported, exact match; not play-tested |
+| Automobili Lamborghini (Europe) | `FC7797BF-4A95E83C-50` | `810041FC 3C07 810041FE 3FE3` | port of Automobili Lamborghini (USA) (passed) | no | ported, best of 2 matches (all 24 neighbour words vs fewer); not play-tested |
+| Dual Heroes (Europe) | `B6524461-ED6D04B1-50` | `811447AC 3C07 811447AE 3FE3` | port of Dual Heroes (USA) (probably passed) | no | ported, exact match; not play-tested |
+| Dual Heroes (Japan) | `056EAB63-C215FCD5-4A` | `811441B4 3C07 811441B6 3FE3` | port of Dual Heroes (USA) (probably passed) | no | ported, exact match; not play-tested |
+| Hybrid Heaven (Europe) (En,Fr,De) | `641D3A7F-86820466-50` | `81007E4C 3C07 81007E4E 3FE3` | port of Hybrid Heaven (USA) (passed) | no | ported, best of 2 matches (all 24 neighbour words vs fewer); not play-tested |
+| Hybrid Heaven (Japan) | `0DE2CE36-D41D29E6-4A` | `81007E0C 3C07 81007E0E 3FE3` | port of Hybrid Heaven (USA) (passed) | no | ported, best of 2 matches (all 24 neighbour words vs fewer); not play-tested |
+| Star Fox 64 (Japan) (Rev 1) (Wii Virtual Console) | `65AEDEEF-3857C728-4A` | - | port of Lylat Wars (Australia) (En,Fr,De) | no | not ported: no match |
+| New Tetris, The (USA) (LodgeNet) | `960DDFA4-A38A1C08-47` | `810A6158 3C07 810A615A 3FE3` | port of New Tetris, The (Europe) (passed) | no | ported, exact match; not play-tested |
+| Penny Racers (Europe) | `C83CEB83-FDC56219-50` | - | port of Penny Racers (USA) | no | not ported: ambiguous 3 |
+| San Francisco Rush - Extreme Racing (Europe) (En,Fr,De) | `61D116B0-FA24D60C-50` | `81064E00 3C07 81064E02 3FE3` | port of San Francisco Rush - Extreme Racing (USA) (En,Fr,De) (passed) | no | ported, exact match; not play-tested |
+| San Francisco Rush - Extreme Racing (USA) (En,Fr,De) (Rev 1) | `AC9F7DA7-A8C029D8-45` | `81064CEC 3C07 81064CEE 3FE3` | port of San Francisco Rush - Extreme Racing (USA) (En,Fr,De) (passed) | no | ported, exact match; not play-tested |
+| Tonic Trouble (Europe) (Beta) | `4589A698-03407B78-00` | `8107F704 3C07 8107F706 3FE3` | port of Tonic Trouble (USA) (Rev 1) (passed) | no | ported, exact match; not play-tested |
+| Tonic Trouble (Europe) (En,Fr,De,Es,It) | `093F916E-4408B698-50` | `81080690 3C07 81080692 3FE3` | port of Tonic Trouble (USA) (Rev 1) (passed) | no | ported, exact match; not play-tested |
+| Wetrix (Europe) (En,Fr,De,Es,It,Nl) | `CEA8B54F-7F21D503-50` | `81025494 3C07 81025496 3FE3` | port of Wetrix (USA) (En,Fr,De,Es,It,Nl) (passed) | no | ported, exact match; not play-tested |
+| Wetrix (Japan) | `DCB6EAFA-C6BBCFA3-4A` | `81018094 3C07 81018096 3FE3` | port of Wetrix (USA) (En,Fr,De,Es,It,Nl) (passed) | no | ported, exact match; not play-tested |
+| 007 - The World Is Not Enough (Europe) (En,Fr,De) | `3B941695-F90A5EEB-50` | `81038A90 3C07 81038A92 3FE3` | port of 007 - The World Is Not Enough (USA) (passed) | no | ported, exact match; not play-tested |
+| 007 - The World Is Not Enough (USA) (v2) (Beta) | `7BD65F9E-76B6A083-45` | - | port of 007 - The World Is Not Enough (USA) | no | not ported: no match |
+| 007 - The World Is Not Enough (USA) (v21) (Beta) | `A92E0966-341C3912-45` | - | port of 007 - The World Is Not Enough (USA) | no | not ported: no match |
+| Army Men - Sarge's Heroes (Europe) (En,Fr,De) | `B210DF19-98B58D1A-50` | `8100A084 3C07 8100A086 3FE3` | port of Army Men - Sarge's Heroes (USA) (passed) | no | ported, exact match; not play-tested |
+| California Speed (Europe) (Proto) | `CA2A7444-71DAB71C-50` | `810D0010 3C07 810D0012 3FE3` | port of California Speed (USA) (passed) | no | ported, exact match; not play-tested |
+| Legend of Zelda, The - The Sealed Palace (USA) (v1.21) (Aftermarket) (Pirate) | `AD3C3036-7380AF44-45` | `810AACD0 3C07 810AACD2 3FE3` | port of Legend of Zelda, The - The Sealed Palace (USA) (v1.3) (Aftermarket) (Pirate) (passed) | no | ported, exact match; not play-tested |
+| Legend of Zelda, The - The Sealed Palace (World) (Aftermarket) (Pirate) | `BDCA05F6-5539FE20-45` | `810AACD0 3C07 810AACD2 3FE3` | port of Legend of Zelda, The - The Sealed Palace (USA) (v1.3) (Aftermarket) (Pirate) (passed) | no | ported, exact match; not play-tested |
+| NFL Quarterback Club 98 (Europe) | `4B629EF4-99B21D9B-50` | `81026CF4 3C07 81026CF6 3FE3` | port of NFL Quarterback Club 98 (USA) (passed) | no | ported, exact match; not play-tested |
+
 ## Worth adding first
 
 From the staging file, once Joey has looked at the sheets. Picked for how many people play them and how clean the
@@ -313,8 +362,8 @@ first: their tests stopped at a start-up message or a menu.
 - The "needs another look" rows: Rush 2 (compare with the code off), Lode Runner 3-D, Midway's Greatest Arcade Hits
   (only reached its menu), and AI Shougi 3 / Knife Edge / Tecto / Tommy Thunder (already in our data from later runs).
 - Banjo-Kazooie USA: Project64's code vs the AssemblerGames one with the two extra clipping lines.
-- Other regions of the staged games (Goemon's Great Adventure Europe, Hybrid Heaven Europe/Japan, Wetrix Europe/Japan,
-  ...): the region port sweep (ws_port4) can move each code once its source copy is in.
+- The 27 ported copies (section "Ports to other copies"): each needs its own look in play; a port that matched by
+  bytes can still sit in code that this copy uses differently.
 
 ## Expansion Pak and revisions
 
