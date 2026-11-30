@@ -470,6 +470,8 @@ Why so few: 24 of the 29 states are not in play. Most are Joey64 `.state.auto` f
 they sit on a logo, licence, Expansion Pak, rumble or file-select screen (Glover, Bomberman 2nd Attack, Harvest Moon,
 Mario Party 3, Ogre Battle, Toy Story 2, Turok Rage Wars, the wrestling games, Spider-Man, THPS 2 and 3, and others),
 where a 3D widescreen code can't show. Only Cruis'n USA, TTYD64, THPS 1, Wipeout 64 and the Earthworm Jim 3D title were
-in 3D, and none of those leads (apart from TTYD64) looked like Hor+. Other states that may be in play were not used:
-Body Harvest's four FZ autosaves, and RetroArch states for Cruis'n Exotica, Cruis'n World, THPS 1 and Wipeout 64.
-
+in 3D, and none of those leads (apart from TTYD64) looked like Hor+. A second pass (Joey: "Yes, screen those", Odin 2 Portal + RG 55G1, 134 tries) used the
+other states: Body Harvest's FZ autosaves and the RetroArch states for Cruis'n Exotica, Cruis'n World, THPS 1 and
+Wipeout 64. The finder gives the same leads from them (it reads the game's code, which is the same in every state), but
+these states are startup screens too (the DMA logo, the Cruis'n Exotica tunnel intro, Eurocom's logo, the Expansion Pak
+screen, Wipeout's Pak warning). No hit. The leads for these games need a state saved in a race or a level.
