@@ -5,6 +5,12 @@ RDRAM from a mupen64plus M64+SAVE state, then three kinds of candidate, best fir
           aspect argument) is replaced with lui a3,0x3FE3 (1.7734, 16:9 rounded as Project64's SM64 code).
   data  - floats within 1.25..1.41 that code loads (lui + lwc1/lw at that address): x 4/3 in place.
   imm   - lui/ori|addiu pairs building such a float: x 4/3 in place.
+  hook  - (2026-11-29, Joey: "Yes, add it") the way of Project64's Kirby 64 / F-Zero X codes, for games that build their
+          projection matrix themselves: a float store of a just-multiplied/divided value to X(base), with another float
+          store to X+0x14(base) (the matrix's [1][1]) within 16 instructions either way, and
+          stores to X+0x28 and X+0x38 (the perspective terms) within 48, is replaced by a jump to a 6-word cave at 0x800003A0
+          (zero in every state looked at: past libultra's NMI buffer at 0x8000031C-0x8000035B) that multiplies the value
+          by 0.75, stores it and jumps back. The cave's scratch float register is one the code nearby never names.
 Every candidate carries GameShark codes."""
 import struct, sys, json
 
@@ -117,10 +123,99 @@ def data_imm(words):
         out.append({'kind': 'imm', 'addr': '%08X' % A(i), 'value': round(f32(v), 6), 'codes': codes})
     return out
 
+CAVE = 0x800003A0
+SWC1, MULS, DIVS = 0x39, 0x02, 0x03
+
+def _fpu_s(x, funct):
+    """cop1 .s op (mul.s/div.s) and its fd."""
+    return op(x) == 0x11 and rs(x) == 0x10 and (x & 0x3F) == funct
+
+def _branch(x):
+    o = op(x)
+    return o in (0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x14, 0x15, 0x16, 0x17) or         (o == 0 and (x & 0x3F) in (0x08, 0x09)) or (o == 0x11 and rs(x) == 0x08)
+
+def _fregs(x):
+    """Float registers an instruction names (cop1 arith, mtc1/mfc1, lwc1/swc1/ldc1/sdc1)."""
+    o = op(x)
+    if o == 0x11:
+        if rs(x) in (0x00, 0x04, 0x02, 0x06): return {(x >> 11) & 31}
+        return {(x >> 16) & 31, (x >> 11) & 31, (x >> 6) & 31}
+    if o in (0x31, 0x35, 0x39, 0x3D): return {rt(x)}
+    return set()
+
+def _writes_gpr(x, r):
+    o = op(x)
+    if o == 0: return ((x >> 11) & 31) == r
+    if o in (0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x0F, 0x20, 0x21, 0x23, 0x24, 0x25): return rt(x) == r
+    if o == 0x11 and rs(x) == 0x00: return rt(x) == r
+    return False
+
+def _dead(words, k, r):
+    """Is float register r (and its odd half) written before it is read, from words[k] on (straight line, 30 max)?"""
+    for j in range(k, min(k + 30, len(words))):
+        x = words[j]
+        if _branch(x): return False
+        o = op(x)
+        if o == 0x31 and rt(x) == r: return True  # lwc1
+        if o == 0x11 and rs(x) == 0x04 and ((x >> 11) & 31) == r: return True  # mtc1
+        if o == 0x11 and rs(x) in (0x10, 0x11, 0x14):
+            srcs = {(x >> 16) & 31, (x >> 11) & 31}
+            if r in srcs or r + 1 in srcs and rs(x) == 0x11: return False
+            if ((x >> 6) & 31) == r and rs(x) == 0x10: return True
+            continue
+        if r in _fregs(x) or r + 1 in _fregs(x): return False
+    return False
+
+def proj_hooks(words, skip=()):
+    out = []
+    n = len(words)
+    for k in range(8, n - 16):
+        x = words[k]
+        if op(x) != SWC1 or (x & 0xFFFF) > 0x7FFF or (x & 3): continue
+        fd, rb, off = rt(x), rs(x), x & 0xFFFF
+        if rb in (0, 26, 27, 29) or _branch(words[k - 1]): continue
+        if not any(_fpu_s(words[j], f) and ((words[j] >> 6) & 31) == fd for j in range(k - 6, k) for f in (MULS, DIVS)): continue
+        ok = False
+        for j in range(k + 1, k + 17):  # [1][1] after
+            y = words[j]
+            if _branch(y) or _writes_gpr(y, rb): break
+            if op(y) == SWC1 and rs(y) == rb and (y & 0xFFFF) == off + 0x14: ok = True; break
+        for j in range(k - 1, k - 17, -1):  # or before
+            if ok: break
+            y = words[j]
+            if _branch(y) or _writes_gpr(y, rb): break
+            if op(y) == SWC1 and rs(y) == rb and (y & 0xFFFF) == off + 0x14: ok = True
+        if not ok: continue
+        # and the perspective part of the matrix nearby: stores to X+0x28 ([2][2]) and X+0x38 ([3][2]) on the same base
+        near = {(words[j] & 0xFFFF) - off for j in range(max(k - 48, 0), min(k + 48, n))
+                if op(words[j]) in (SWC1, 0x2B) and rs(words[j]) == rb}
+        if not {0x28, 0x38} <= near: continue
+        ds = words[k + 1]
+        if _branch(ds) or fd in _fregs(ds) and op(ds) != SWC1 or _writes_gpr(ds, rb) or _writes_gpr(ds, 27): continue
+        if any(lo <= A(k) < hi for lo, hi in skip): continue
+        used = set()
+        for j in range(max(k - 40, 0), min(k + 40, n)): used |= _fregs(words[j])
+        # caller-saved only (f20-f30 belong to the caller); one the code names nearby is fine if, from k+2 on, it is
+        # written before it is read (dead at the hook)
+        ft = next((r for r in (4, 6, 8, 10, 16, 18, 2) if r not in used and r != fd and r not in _fregs(ds)), None)
+        if ft is None:
+            ft = next((r for r in (4, 6, 8, 10, 16, 18, 2) if r != fd and r not in _fregs(ds) and _dead(words, k + 2, r)), None)
+        if ft is None: continue
+        cave = [0x3C1B3F40, 0x449B0000 | (ft << 11), 0,
+                0x46000002 | (ft << 16) | (fd << 11) | (fd << 6),
+                0x08000000 | ((A(k + 2) >> 2) & 0x3FFFFFF), 0xE4000000 | (rb << 21) | (fd << 16) | off]
+        codes = []
+        for m, cw in enumerate(cave):
+            codes += [gs(CAVE + 4 * m, cw >> 16), gs(CAVE + 4 * m + 2, cw)]
+        j = 0x08000000 | ((CAVE >> 2) & 0x3FFFFFF)
+        codes += [gs(A(k), j >> 16), gs(A(k) + 2, j)]
+        out.append({'kind': 'hook', 'addr': '%08X' % A(k), 'was': '%08X' % x, 'freg': fd, 'scratch': ft, 'codes': codes})
+    return out
+
 if __name__ == '__main__':
     words = load(sys.argv[1])
-    c = call_sites(words) + data_imm(words)
-    print('%d call, %d data, %d imm' % tuple(sum(x['kind'] == k for x in c) for k in ('call', 'data', 'imm')))
+    c = call_sites(words) + data_imm(words) + proj_hooks(words)
+    print('%d call, %d data, %d imm, %d hook' % tuple(sum(x['kind'] == k for x in c) for k in ('call', 'data', 'imm', 'hook')))
     for x in c:
         if x['kind'] == 'call' or (x['kind'] == 'data' and abs(x['value'] - 4 / 3) < 0.03): print('  ', x)
     if len(sys.argv) > 2: json.dump(c, open(sys.argv[2], 'w'), indent=1)

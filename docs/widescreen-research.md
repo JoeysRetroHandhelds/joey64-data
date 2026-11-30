@@ -475,3 +475,19 @@ other states: Body Harvest's FZ autosaves and the RetroArch states for Cruis'n E
 Wipeout 64. The finder gives the same leads from them (it reads the game's code, which is the same in every state), but
 these states are startup screens too (the DMA logo, the Cruis'n Exotica tunnel intro, Eurocom's logo, the Expansion Pak
 screen, Wipeout's Pak warning). No hit. The leads for these games need a state saved in a race or a level.
+
+**Mashing run (2026-11-29, Joey: "Yes, try mashing"):** each of the 29 games booted at 16:9 with Start/A through the menus
+and A held from 60 s, raw states at 60-180 s (`compat/jm-run.sh`, Odin 2 Portal + RG 55G1, `compat/results/jm`). 22 reached
+play (races, matches, 3D levels); 7 stayed on a menu or text screen (Harvest Moon 64, Mario Party 3, Pokemon Puzzle League,
+Chef's Luv Shack, Spider-Man, SM64 Elise, Turok Rage Wars; they stay on the wanted list). The 507 leads of the 22 were
+screened again from those states (`js-6.tsv`, `js-7.tsv`). Hits, staged at the end of `docs/widescreen-finder-staging.txt`:
+
+| Game | Key | Code | Shot |
+|---|---|---|---|
+| Super Mario 64 - Peach's Fury | `F05DC1BB-FAF9C6F6-45` | `812B1E4C 3C07` `812B1E4E 3FE3` | Mario keeps his 4:3 size, more at both sides |
+| WWF War Zone (USA) | `CD5BEC0F-86FD1008-45` | `810E4A94 3C07` `810E4A96 3FE3` | wrestlers keep their shape, more ring at the left |
+| Paper Mario - TTYD64 | `C1711384-22415038-45` | (already staged) | the same hit again from a second state |
+
+Nothing Hor+-like for the other 19 games' leads (the nearest, Cruis'n Exotica `imm-8001FB64`, is only a stretch). Their
+widescreen will need a new kind of candidate (the x0.75 projection hook) rather than more states.
+
