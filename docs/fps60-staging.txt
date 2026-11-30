@@ -354,6 +354,17 @@ gn Charlie Blast's Territory (Europe)
   D10007B8 2C42
   800007BB 0001
 
+crc FB3C48D0-8D28F69F-C:50
+gn Charlie Blast's Territory (Europe)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10045A4 2A22
+  800045A7 0001
+  D1004640 2A22
+  80004643 0001
+  D10046B0 2A22
+  800046B3 0001
+
 crc 1E0E96E8-4E28826B-C:45
 gn Charlie Blast's Territory (USA)
  cn 60 FPS
@@ -362,6 +373,17 @@ gn Charlie Blast's Territory (USA)
   800007CB 0001
   D10007DC 2C42
   800007DF 0001
+
+crc 1E0E96E8-4E28826B-C:45
+gn Charlie Blast's Territory (USA)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10045C4 2A22
+  800045C7 0001
+  D1004660 2A22
+  80004663 0001
+  D10046D0 2A22
+  800046D3 0001
 
 crc 26CD0F54-53EBEFE0-C:4A
 gn Choro Q 64 2 - Hacha Mecha Grand Prix Race (Japan)
@@ -569,6 +591,13 @@ gn Excitebike 64 (Europe)
   D1042D00 2405
   80042D03 0001
 
+crc 202A8EE4-83F88B89-C:50
+gn Excitebike 64 (Europe)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D106553C 2A02
+  8006553F 0001
+
 crc 861C3519-F6091CE5-C:4A
 gn Excitebike 64 (Japan)
  cn 60 FPS
@@ -579,6 +608,13 @@ gn Excitebike 64 (Japan)
   80046347 0001
   D1046410 2405
   80046413 0001
+
+crc 861C3519-F6091CE5-C:4A
+gn Excitebike 64 (Japan)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D108EB78 2A22
+  8008EB7B 0001
 
 crc AF754F7B-1DD17381-C:45
 gn Excitebike 64 (USA) (Demo) (Kiosk)
@@ -613,12 +649,26 @@ gn Excitebike 64 (USA) (Rev 1)
   D1042DE0 2405
   80042DE3 0001
 
+crc F9D411E3-7CB29BC0-C:45
+gn Excitebike 64 (USA) (Rev 1)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10655DC 2A02
+  800655DF 0001
+
 crc 8E9D834E-1E8B29A9-C:50
 gn Extreme-G (Europe) (En,Fr,De,Es,It)
  cn 60 FPS
   cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
   D10540C4 2842
   800540C7 0001
+
+crc 8E9D834E-1E8B29A9-C:50
+gn Extreme-G (Europe) (En,Fr,De,Es,It)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1066820 2A22
+  80066823 0001
 
 crc EE802DC4-690BD57D-C:4A
 gn Extreme-G (Japan)
@@ -792,6 +842,13 @@ gn Getter Love!! - Cho Renai Party Game Tanjou (Japan)
   D1056A88 2410
   80056A8B 0001
 
+crc 489C84E6-4C6E49F9-C:4A
+gn Getter Love!! - Cho Renai Party Game Tanjou (Japan)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1), read from the ROM's boot code (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D100EEB4 2A01
+  8000EEB7 0001
+
 crc 99179359-2FE7EBC3-C:50
 gn Gex 3 - Deep Cover Gecko (Europe) (En,Es,It)
  cn 60 FPS
@@ -882,6 +939,17 @@ gn Harukanaru Augusta - Masters '98 (Japan)
   cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
   D10009B4 2C42
   800009B7 0001
+
+crc 09AE57B1-182A5637-C:4A
+gn Harukanaru Augusta - Masters '98 (Japan)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D110DFFC 2A22
+  8010DFFF 0001
+  D110E0D0 2A22
+  8010E0D3 0001
+  D110E10C 2A22
+  8010E10F 0001
 
 crc 3E70E866-4438BAE8-C:4A
 gn Heiwa Pachinko World 64 (Japan)
@@ -1199,6 +1267,13 @@ gn Mike Piazza's Strike Zone (USA)
   810E0E82 0001
   810E0EB2 0001
 
+crc 09D53E16-3AB268B9-C:45
+gn Mike Piazza's Strike Zone (USA)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1085004 2AE1
+  80085007 0001
+
 crc 73036F3B-CE0D69E9-C:50
 gn Mortal Kombat 4 (Europe)
  cn 60 FPS
@@ -1301,6 +1376,13 @@ gn NHL 99 (Europe) (En,De,Sv,Fi)
   cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
   D10F8BC8 2402
   800F8BCB 0001
+
+crc 287D601E-ABF4F8AE-C:50
+gn NHL 99 (Europe) (En,De,Sv,Fi)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10B2640 2A42
+  800B2643 0001
 
 crc 29CE7692-71C58579-C:50
 gn NHL Breakaway 98 (Europe)
@@ -1436,6 +1518,13 @@ gn PGA European Tour (USA)
   D10370D8 2842
   800370DB 0001
 
+crc B54CE881-BCCB6126-C:45
+gn PGA European Tour (USA)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10D8FF8 2A42
+  800D8FFB 0001
+
 crc C9732859-AE1644A8-C:50
 gn PGA European Tour Golf (Europe) (En,De) (Version B.29) (Beta)
  cn 60 FPS
@@ -1443,12 +1532,26 @@ gn PGA European Tour Golf (Europe) (En,De) (Version B.29) (Beta)
   D1035474 2842
   80035477 0001
 
+crc C9732859-AE1644A8-C:50
+gn PGA European Tour Golf (Europe) (En,De) (Version B.29) (Beta)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10D27E4 2A42
+  800D27E7 0001
+
 crc EE08C602-6BC2D5A6-C:50
 gn PGA European Tour Golf (Europe) (En,Fr,De,Es,It)
  cn 60 FPS
   cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
   D10371FC 2842
   800371FF 0001
+
+crc EE08C602-6BC2D5A6-C:50
+gn PGA European Tour Golf (Europe) (En,Fr,De,Es,It)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10D9EA8 2A42
+  800D9EAB 0001
 
 crc 19AB29AF-C71BCD28-C:50
 gn Paper Mario (Europe) (En,Fr,De,Es)
@@ -1475,12 +1578,26 @@ gn Perfect Dark (Europe) (2000-04-26) (Debug)
   D131B5E4 2401
   8031B5E7 0001
 
+crc F9864452-890A5EA3-C:50
+gn Perfect Dark (Europe) (2000-04-26) (Debug)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D13BCF74 2A61
+  803BCF77 0001
+
 crc E4B08007-A602FF33-C:50
 gn Perfect Dark (Europe) (En,Fr,De,Es,It)
  cn 60 FPS
   cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
   D131B7CC 2401
   8031B7CF 0001
+
+crc E4B08007-A602FF33-C:50
+gn Perfect Dark (Europe) (En,Fr,De,Es,It)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D13BC3DC 2A61
+  803BC3DF 0001
 
 crc 96747EB4-104BB243-C:4A
 gn Perfect Dark (Japan)
@@ -1827,6 +1944,12 @@ gn South Park (Europe) (En,Fr,Es)
   D1007884 2402
   80007887 0001
 
+crc 20B53662-7B61899F-C:50
+gn South Park (Europe) (En,Fr,Es)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (field). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  800CCA77 0001
+
 crc 91B66D42-16AC4E46-C:44
 gn South Park (Germany)
  cn 60 FPS
@@ -1838,6 +1961,12 @@ gn South Park (Germany)
   D1007894 2402
   80007897 0001
 
+crc 91B66D42-16AC4E46-C:44
+gn South Park (Germany)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (field). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  800C4A77 0001
+
 crc 7ECBE939-3C331795-C:45
 gn South Park (USA)
  cn 60 FPS
@@ -1848,6 +1977,14 @@ gn South Park (USA)
   8000779B 0001
   D1007864 2402
   80007867 0001
+
+crc 7ECBE939-3C331795-C:45
+gn South Park (USA)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (field). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  800C2867 0001
+  800C296F 0001
+  800C2A77 0001
 
 crc 4F8AFC3A-F7912DF2-C:50
 gn South Park Rally (Europe)
@@ -2000,6 +2137,13 @@ gn Super B-Daman - Battle Phoenix 64 (Japan)
   D1084044 2862
   80084047 0001
 
+crc F4646B69-C5751095-C:4A
+gn Super B-Daman - Battle Phoenix 64 (Japan)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D108D888 2A22
+  8008D88B 0001
+
 crc 635A2BFF-8B022326-C:45
 gn Super Mario 64 (USA)
  cn 60 FPS
@@ -2124,6 +2268,13 @@ gn Top Gear Overdrive (Europe)
   810521F4 0000
   810521F6 0000
 
+crc D09BA538-1C1A5489-C:50
+gn Top Gear Overdrive (Europe)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1008170 2A22
+  80008173 0001
+
 crc 0578F24F-9175BF17-C:4A
 gn Top Gear Overdrive (Japan)
  cn Zero Frame Skip
@@ -2131,12 +2282,26 @@ gn Top Gear Overdrive (Japan)
   81051F64 0000
   81051F66 0000
 
+crc 0578F24F-9175BF17-C:4A
+gn Top Gear Overdrive (Japan)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1008240 2A22
+  80008243 0001
+
 crc D741CD80-ACA9B912-C:45
 gn Top Gear Overdrive (USA)
  cn Zero Frame Skip
   cd From GameHacking.org, no licence stated (Chassey Blue, game/20942). Frame skip removed. Not play-tested.
   81051EC4 0000
   81051EC6 0000
+
+crc D741CD80-ACA9B912-C:45
+gn Top Gear Overdrive (USA)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1008240 2A22
+  80008243 0001
 
 crc 996113AB-B5699D5F-C:00
 gn Top Gear Overdrive (USA) (Beta)
@@ -2238,6 +2403,12 @@ gn Turok - Legenden des Verlorenen Landes (Germany)
   D1092D24 2402
   80092D27 0001
 
+crc 66E4FA0F-DE88C7D0-C:44
+gn Turok - Legenden des Verlorenen Landes (Germany)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (field). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  8011BDA7 0001
+
 crc 1EA26214-E790900F-C:50
 gn Turok - Rage Wars (Europe)
  cn 60 FPS
@@ -2250,6 +2421,12 @@ gn Turok - Rage Wars (Europe)
   80092DE3 0001
   D1092E64 2402
   80092E67 0001
+
+crc 1EA26214-E790900F-C:50
+gn Turok - Rage Wars (Europe)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (field). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  8012BC67 0001
 
 crc B6BE20A5-FACAF66D-C:58
 gn Turok - Rage Wars (Europe) (En,Fr,It)
@@ -2264,6 +2441,12 @@ gn Turok - Rage Wars (Europe) (En,Fr,It)
   D1092E94 2402
   80092E97 0001
 
+crc B6BE20A5-FACAF66D-C:58
+gn Turok - Rage Wars (Europe) (En,Fr,It)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (field). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  80125B27 0001
+
 crc ADB9498B-DAF28F55-C:45
 gn Turok - Rage Wars (USA)
  cn 60 FPS
@@ -2277,6 +2460,12 @@ gn Turok - Rage Wars (USA)
   D1092C3C 2402
   80092C3F 0001
 
+crc ADB9498B-DAF28F55-C:45
+gn Turok - Rage Wars (USA)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (field). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  80119DA7 0001
+
 crc 2388984C-DA7B3CC5-C:45
 gn Turok - Rage Wars (USA) (Rev 1)
  cn 60 FPS
@@ -2289,6 +2478,13 @@ gn Turok - Rage Wars (USA) (Rev 1)
   80092CB3 0001
   D1092D34 2402
   80092D37 0001
+
+crc 2388984C-DA7B3CC5-C:45
+gn Turok - Rage Wars (USA) (Rev 1)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (field). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  8011FBE7 0001
+  8011FE67 0001
 
 crc E0B92B94-80E87CBD-C:50
 gn Turok 2 - Seeds of Evil (Europe)
@@ -2305,6 +2501,12 @@ gn Turok 2 - Seeds of Evil (Europe)
   D108A048 2402
   8008A04B 0001
 
+crc E0B92B94-80E87CBD-C:50
+gn Turok 2 - Seeds of Evil (Europe)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (field). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  800FD877 0001
+
 crc E8C95AFC-35D121DA-C:50
 gn Turok 2 - Seeds of Evil (Europe) (Demo) (Kiosk)
  cn 60 FPS
@@ -2313,6 +2515,12 @@ gn Turok 2 - Seeds of Evil (Europe) (Demo) (Kiosk)
   800999D3 0001
   D1099A9C 2402
   80099A9F 0001
+
+crc E8C95AFC-35D121DA-C:50
+gn Turok 2 - Seeds of Evil (Europe) (Demo) (Kiosk)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (field). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  8011402F 0001
 
 crc 2E0E7749-B8B49D59-C:58
 gn Turok 2 - Seeds of Evil (Europe) (En,Fr,Es,It)
@@ -2324,6 +2532,12 @@ gn Turok 2 - Seeds of Evil (Europe) (En,Fr,Es,It)
   8008AA1F 0001
   8008AAA3 0001
 
+crc 2E0E7749-B8B49D59-C:58
+gn Turok 2 - Seeds of Evil (Europe) (En,Fr,Es,It)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (field). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  80111887 0001
+
 crc FE05840B-9393320C-C:44
 gn Turok 2 - Seeds of Evil (Germany)
  cn 60 FPS
@@ -2333,6 +2547,12 @@ gn Turok 2 - Seeds of Evil (Germany)
   80089F23 0001
   8008A01F 0001
   8008A0A3 0001
+
+crc FE05840B-9393320C-C:44
+gn Turok 2 - Seeds of Evil (Germany)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (field). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  800FDAF7 0001
 
 crc E8C95AFC-35D121DA-C:45
 gn Turok 2 - Seeds of Evil (USA) (Demo) (Kiosk)
@@ -2358,12 +2578,26 @@ gn Turok 2 - Seeds of Evil (USA) (Rev 1)
   D108A048 2402
   8008A04B 0001
 
+crc E0B92B94-B9A7E025-C:45
+gn Turok 2 - Seeds of Evil (USA) (Rev 1)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (field). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  800FD877 0001
+  800FDAF7 0001
+
 crc 6A162FF2-2093704C-C:50
 gn Turok 3 - Shadow of Oblivion (Europe)
  cn 60 FPS
   cd From Project64 Enhancements (GPL-2.0-only), ported by matching code bytes (ours) from Turok 3 - Shadow of Oblivion (USA). Not play-tested.
   80085903 0001
   800859CF 0001
+
+crc 6A162FF2-2093704C-C:50
+gn Turok 3 - Shadow of Oblivion (Europe)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (field). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  8013D9F7 0001
+  8013DB2F 0001
 
 crc D124DBB7-7C9FF5E5-C:00
 gn Turok 3 - Shadow of Oblivion (Europe) (Beta) (2000-05-31)
@@ -2418,6 +2652,12 @@ gn Turok 3 - Shadow of Oblivion (Europe) (Beta) (2000-07-18)
   80085903 0001
   D10859CC 2402
   800859CF 0001
+
+crc 723E85ED-4CF633F7-C:44
+gn Turok 3 - Shadow of Oblivion (Europe) (Beta) (2000-07-18)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (field). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  8013DB1F 0001
 
 crc E47279B5-E70E7D2E-C:00
 gn Turok 3 - Shadow of Oblivion (USA) (Beta) (2000-05-03)
@@ -2540,6 +2780,12 @@ gn Violence Killer - Turok New Generation (Japan)
   8008AC37 0001
   8008ACBB 0001
 
+crc 60006C98-2605A381-C:4A
+gn Violence Killer - Turok New Generation (Japan)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (field). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  800FD9C7 0001
+
 crc CD094235-88074B62-C:4A
 gn Virtual Pro Wrestling 2 - Oudou Keishou (Japan)
  cn 60 FPS
@@ -2580,6 +2826,17 @@ gn WWF War Zone (USA)
  cn 60 FPS
   cd From old Project64 forum, no licence stated (retroben, t-5208 #63). Too fast. Not play-tested.
   8011969B 0001
+
+crc CD5BEC0F-86FD1008-C:45
+gn WWF War Zone (USA)
+ cn 60 FPS (divider)
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10726EC 2A62
+  800726EF 0001
+  D1072C3C 2A42
+  80072C3F 0001
+  D109A8FC 2A02
+  8009A8FF 0001
 
 crc 93053075-261E0F43-C:50
 gn Waialae Country Club - True Golf Classics (Europe)

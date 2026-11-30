@@ -320,6 +320,24 @@ all 1,302 state files, with each game's leads merged across its states. Only 87 
 more than one state, and none of their earlier states showed a lead the latest one missed (one bc-flip test
 state did, but it has no ROM name). The staging file came out the same, line for line.
 
+**Limits through a pointer** (Joey 2026-11-29, "Yes, extend it"): Armorines keeps its limit in a struct.
+Its loop does `lw v0,0x80115C38; addiu v0,v0,1; lw v1,0x124(a1); sltu v0,v0,v1`, where a1 comes from a
+table at `0x80115BC8` indexed by `0x80108564`. The finder now works such an address out from the state's
+RAM (lui, addiu, ori, addu, sll and loads in the straight-line code above the compare) and reports it as
+a third kind, "field", held at 1 when it is now 2 to 4. Check: on Armorines (USA) it finds `800F87CF`, one
+of the three lines of the known code. The other two are sibling structs not in use when the state was
+saved, so a field lead may need the same line at other copies of the struct.
+
+All 36 field leads are in Iguana / Acclaim engine games (Turok 1-3, Rage Wars, South Park, Armorines),
+which already had a code or a staged lead. So the run adds no new game. Instead, a divider lead for a game
+that already has a staged candidate now becomes a second version, "60 FPS (divider)", unless its lines
+equal the staged ones. **36 second versions**: South Park (USA, Europe, Germany), Turok Rage Wars (four),
+Turok 2 (five), Turok 3 (Europe, a beta), Turok Germany, Violence Killer, Perfect Dark (Europe, Europe
+Debug), Excitebike 64 (three), Top Gear Overdrive (three), PGA European Tour (three), WWF War Zone,
+Charlie Blast's Territory (two), Extreme-G (Europe), and others. Three equal a staged candidate: the
+Forsaken Europe and Germany ports (found again here independently, the same `80023493`) and a WWF No Mercy
+beta.
+
 ## 6. ROM patches (not codes; listed apart)
 
 romhacking.net was behind a Cloudflare check and the Wayback Machine was down, so its entries come
@@ -377,7 +395,7 @@ Europe/Japan. A port of a code with no licence stated carries that code's status
 ## 8. Worth adding first
 
 Joey 2026-11-29: find as many as possible, then play-test them all in one batch at the end. So
-everything found is in `docs/fps60-staging.txt` (355 keys, mupencheat format, not read by
+everything found is in `docs/fps60-staging.txt` (355 keys and 391 versions, mupencheat format, not read by
 `convert.py`); the order below is for that batch.
 
 1. **Banjo-Tooie (U)'s five-part code** (section 1): joined in `convert.py` 2026-11-29; needs a
@@ -397,7 +415,7 @@ everything found is in `docs/fps60-staging.txt` (355 keys, mupencheat format, no
 5. **Pacing-finder leads (section 5b), 175 games from states + 28 from ROMs:** try the ones from Turok's engine first (Turok
    Rage Wars, Turok 2 Rev 1 and Europe), since that shape is proven, then the rest in one pass. Each
    is a quick look: does the rate change, does the game keep real-time speed.
-6. **Divider-finder leads (section 5c), 51 games:** Perfect Dark and Pilotwings 64 first (games
+6. **Divider-finder leads (section 5c), 51 games and 36 second versions:** Perfect Dark and Pilotwings 64 first (games
    people would most want at 60), then the rest in the same pass.
 7. Re-check the "too fast" codes already in the row (Body Harvest, F-1, Gex 3, Gex 64, Goemon 2,
    NHL 99, S.C.A.R.S.). If the game logic doubles, the row may be better without them.
