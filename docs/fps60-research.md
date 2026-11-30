@@ -289,6 +289,32 @@ from the ROM's boot code": Armorines (Europe, Germany), Command & Conquer (USA, 
 (Europe), South Park (Brazil), Turok 2 (Demo), eight Turok 3 betas, Nuclear Strike 64 (Germany Beta), Glover
 (1998-07-16 Beta), two Japanese puzzle and party games, and a homebrew demo. Their guard is read from the ROM image.
 
+## 5c. Divider finder: retrace dividers (untested leads)
+
+Joey 2026-11-29 ("Build the third finder"): `tools/divider-finder.py`, for codes that change a stored
+value instead of an instruction. The one with a shape we can look for is Forsaken 64 (USA)
+`800233C3 0001`: a loop that wakes on every refresh (it makes a blocking call, `jal` with a2 = 1, as
+`osRecvMesg(..., OS_MESG_BLOCK)`) does `s3 += 1`, compares s3 with the word at `800233C0` (2), sends the
+frame message when it gets there and resets s3 to 0. The finder looks for a register counter bumped by
+1, a compare with a limit and a branch on it within 8 words, the counter reset to 0 just after, all in
+such a loop. If the limit is a stored word that is now 2 to 4, the lead holds it at 1 (`80aaaaaa 0001`).
+If the limit is an immediate (`sltiu/slti`), the lead sets it to 1, with a D1 guard as in 5b.
+
+Check: it finds Forsaken's code exactly and nothing else in Forsaken. Not found, as expected:
+Armorines (its word is a struct field read through a pointer), Excitebike, F-1, Iggy, Madden, NHL 99
+(a different site was found, already covered), Goemon 2, and Mario Kart 64's code, which turns a
+blocking wait into a non-blocking one (a third shape, too common to search for without noise).
+
+Run over all 940 state ids and the 315 ROMs with no state: 82 gave a lead (3 stored words, all in games
+already covered; 105 immediates). F-Zero X (four copies) already runs at 60 fps, so its leads were
+dropped. **51 new games**, all immediate limits, in `docs/fps60-staging.txt` marked "divider-finder
+lead": Perfect Dark (USA, USA Rev 1, Japan, Debug), Pilotwings 64 (USA, Europe, LodgeNet), WWF No Mercy
+(Europe, Europe Rev 1, two USA betas), Vigilante 8 (four copies) and 2nd Offense (USA, Europe),
+South Park Rally (six copies), Extreme-G (USA, Japan), Micro Machines 64 Turbo (USA, Europe), Rugrats
+Scavenger Hunt (four copies), Knockout Kings 2000 (USA, Europe), World Cup 98 (USA, Europe), Mortal
+Kombat Mythologies (USA, Europe), Bust-A-Move 2 (USA, Europe), Bottom of the 9th, and some Japanese,
+homebrew and test ROMs. Codes we made, so GPL-3.0-or-later.
+
 ## 6. ROM patches (not codes; listed apart)
 
 romhacking.net was behind a Cloudflare check and the Wayback Machine was down, so its entries come
@@ -346,7 +372,7 @@ Europe/Japan. A port of a code with no licence stated carries that code's status
 ## 8. Worth adding first
 
 Joey 2026-11-29: find as many as possible, then play-test them all in one batch at the end. So
-everything found is in `docs/fps60-staging.txt` (304 keys, mupencheat format, not read by
+everything found is in `docs/fps60-staging.txt` (355 keys, mupencheat format, not read by
 `convert.py`); the order below is for that batch.
 
 1. **Banjo-Tooie (U)'s five-part code** (section 1): joined in `convert.py` 2026-11-29; needs a
@@ -366,5 +392,7 @@ everything found is in `docs/fps60-staging.txt` (304 keys, mupencheat format, no
 5. **Pacing-finder leads (section 5b), 175 games from states + 28 from ROMs:** try the ones from Turok's engine first (Turok
    Rage Wars, Turok 2 Rev 1 and Europe), since that shape is proven, then the rest in one pass. Each
    is a quick look: does the rate change, does the game keep real-time speed.
-6. Re-check the "too fast" codes already in the row (Body Harvest, F-1, Gex 3, Gex 64, Goemon 2,
+6. **Divider-finder leads (section 5c), 51 games:** Perfect Dark and Pilotwings 64 first (games
+   people would most want at 60), then the rest in the same pass.
+7. Re-check the "too fast" codes already in the row (Body Harvest, F-1, Gex 3, Gex 64, Goemon 2,
    NHL 99, S.C.A.R.S.). If the game logic doubles, the row may be better without them.

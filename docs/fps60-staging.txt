@@ -3,6 +3,13 @@
 // where its licence allows ("no licence stated" ones wait on Joey). Codes we made (ports, fps-finder) are
 // GPL-3.0-or-later. Keys are read from our ROMs' headers. Each entry's first cd line says where it is from.
 
+crc 449F60CC-32080C16-C:45
+gn 3D Model RGB Test Program (USA) (Test Program)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1), read from the ROM's boot code (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1216B38 2E42
+  80216B3B 0001
+
 crc 2DC4FFCC-C8FF5A21-C:50
 gn Aidyn Chronicles - The First Mage (Europe)
  cn 60 FPS
@@ -113,6 +120,17 @@ gn Asteroids Hyper 64 (USA)
   80081FD3 0001
   80082003 0001
 
+crc 88CF980A-8ED52EB5-C:4A
+gn Bakushou Jinsei 64 - Mezase! Resort Ou (Japan)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1002C78 2882
+  80002C7B 0001
+  D1080E30 2A02
+  80080E33 0001
+  D129CB00 2A82
+  8029CB03 0001
+
 crc CD7559AC-B26CF5AE-C:45
 gn Banjo-Kazooie (USA) (Rev 1)
  cn 60 FPS
@@ -192,6 +210,17 @@ gn Body Harvest (Europe) (En,Fr,De)
   8001B4D7 0004
   8001B4DF 0004
 
+crc D72FD14D-1FED32C4-C:45
+gn Bottom of the 9th (USA)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1), read from the ROM's boot code (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10A8A80 2A22
+  800A8A83 0001
+  D10A8CBC 2A22
+  800A8CBF 0001
+  D10AD210 2A22
+  800AD213 0001
+
 crc A02BA3E3-38C8D511-C:00
 gn Brew Volley (World) (Demo) (N64brew Game Jam 2023) (Aftermarket) (Unl)
  cn 60 FPS
@@ -219,6 +248,28 @@ gn Buck Bumble (USA)
   cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
   D106A478 2405
   8006A47B 0001
+
+crc CEDCDE1E-513A0502-C:50
+gn Bust-A-Move 2 - Arcade Edition (Europe)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1), read from the ROM's boot code (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D104F298 2A22
+  8004F29B 0001
+  D104F2E0 2A22
+  8004F2E3 0001
+  D104F37C 2A22
+  8004F37F 0001
+
+crc 8A86F073-CD45E54B-C:45
+gn Bust-A-Move 2 - Arcade Edition (USA)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1), read from the ROM's boot code (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D104F298 2A22
+  8004F29B 0001
+  D104F2E0 2A22
+  8004F2E3 0001
+  D104F37C 2A22
+  8004F37F 0001
 
 crc CA2A7444-71DAB71C-C:50
 gn California Speed (Europe) (Proto)
@@ -312,6 +363,17 @@ gn Charlie Blast's Territory (USA)
   D10007DC 2C42
   800007DF 0001
 
+crc 26CD0F54-53EBEFE0-C:4A
+gn Choro Q 64 2 - Hacha Mecha Grand Prix Race (Japan)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D109E528 2E42
+  8009E52B 0001
+  D109E8D8 2E62
+  8009E8DB 0001
+  D109EC24 2E42
+  8009EC27 0001
+
 crc AE5B9465-C54D6576-C:50
 gn Command & Conquer (Europe) (En,Fr)
  cn 60 FPS
@@ -369,6 +431,13 @@ gn Destruction Derby 64 (USA)
   cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
   D1041D90 2402
   80041D93 0001
+
+crc 76712159-35666812-C:00
+gn Dexanoid (World) (Unl)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D12267A0 2E42
+  802267A3 0001
 
 crc 8979169C-F189F6A0-C:4A
 gn Dezaemon 3D (Japan)
@@ -551,6 +620,20 @@ gn Extreme-G (Europe) (En,Fr,De,Es,It)
   D10540C4 2842
   800540C7 0001
 
+crc EE802DC4-690BD57D-C:4A
+gn Extreme-G (Japan)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1066A1C 2A22
+  80066A1F 0001
+
+crc FDA245D2-A74A3D47-C:45
+gn Extreme-G (USA)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1066550 2A22
+  80066553 0001
+
 crc C006E3C0-A67B4BBB-C:50
 gn F-1 World Grand Prix (Europe)
  cn 60 FPS
@@ -634,6 +717,19 @@ gn FIFA 99 (USA) (En,Fr,De,Es,It,Nl,Pt,Sv)
   800741C7 0001
   D1107DA8 2404
   80107DAB 0001
+
+crc 6DFF4C37-B1B763FD-C:4A
+gn Famista 64 (Japan)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10A855C 2A01
+  800A855F 0001
+  D10A858C 2A01
+  800A858F 0001
+  D10A8DBC 2A01
+  800A8DBF 0001
+  D10A8DEC 2A01
+  800A8DEF 0001
 
 crc AEEF2F45-F97E30F1-C:45
 gn Fighter Destiny 2 (USA)
@@ -978,6 +1074,20 @@ gn Killer Instinct Gold (Europe)
   D11B28A8 2403
   801B28AB 0001
 
+crc E3D6A795-2A1C5D3C-C:50
+gn Knockout Kings 2000 (Europe)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D109B314 2A22
+  8009B317 0001
+
+crc 0894909C-DAD4D82D-C:45
+gn Knockout Kings 2000 (USA)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D109B2AC 2A22
+  8009B2AF 0001
+
 crc 7F304099-52CF5276-C:4A
 gn Last Legion UX (Japan)
  cn 60 FPS
@@ -1015,6 +1125,13 @@ gn Legend of Zelda, The - Ocarina of Time (USA) (Rev 2)
   801DAE8B 0001
   811DB35C BF40
   801C7861 0002
+
+crc A47D4AD4-8BFA81F9-C:45
+gn Manic Miner 64 (World) (Summer64) (Unl)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1), read from the ROM's boot code (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1213860 2E42
+  80213863 0001
 
 crc C3B6DE9D-65D2DE76-C:50
 gn Mario Kart 64 (Europe)
@@ -1057,6 +1174,24 @@ gn Mickey's Speedway USA (USA)
   8003137F 0004
   800D2F9C 0001
 
+crc 2A49018D-D0034A02-C:50
+gn Micro Machines 64 Turbo (Europe) (En,Fr,De,Es,It)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10F1968 2A42
+  800F196B 0001
+  D10F269C 2A02
+  800F269F 0001
+
+crc F1850C35-ACE07912-C:45
+gn Micro Machines 64 Turbo (USA)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10F17C8 2A42
+  800F17CB 0001
+  D10F24FC 2A02
+  800F24FF 0001
+
 crc 09D53E16-3AB268B9-C:45
 gn Mike Piazza's Strike Zone (USA)
  cn 60 FPS
@@ -1090,6 +1225,20 @@ gn Mortal Kombat 4 (USA) (LodgeNet)
   80156427 0001
   D11D1978 2EA2
   801D197B 0001
+
+crc FF44EDC4-1AAE9213-C:50
+gn Mortal Kombat Mythologies - Sub-Zero (Europe)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1), read from the ROM's boot code (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10D6D5C 2A02
+  800D6D5F 0001
+
+crc C34304AC-2D79C021-C:45
+gn Mortal Kombat Mythologies - Sub-Zero (USA)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1), read from the ROM's boot code (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10D6A4C 2A02
+  800D6A4F 0001
 
 crc 3FFE80F4-A7C15F7E-C:45
 gn NBA Showtime - NBA on NBC (USA)
@@ -1173,6 +1322,13 @@ gn NHL Breakaway 99 (USA)
   cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (gate). Untested lead; may do nothing, run too fast or hang. Not play-tested.
   D10FA7E0 2C42
   800FA7E3 0001
+
+crc 1FBD27A9-6CC3EB42-C:00
+gn Nacho 64 (World) (Auto Demo) (Unl)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1), read from the ROM's boot code (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1216B18 2E42
+  80216B1B 0001
 
 crc 8A97A197-272DF6C1-C:50
 gn Nuclear Strike 64 (Europe) (En,Fr)
@@ -1326,6 +1482,55 @@ gn Perfect Dark (Europe) (En,Fr,De,Es,It)
   D131B7CC 2401
   8031B7CF 0001
 
+crc 96747EB4-104BB243-C:4A
+gn Perfect Dark (Japan)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D13BBC3C 2A61
+  803BBC3F 0001
+
+crc DDF460CC-3CA634C0-C:45
+gn Perfect Dark (USA)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D13BB09C 2A61
+  803BB09F 0001
+
+crc 2CE75AEF-E16825BC-C:45
+gn Perfect Dark (USA) (2000-03-22) (Debug)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D13D5374 2A61
+  803D5377 0001
+
+crc 41F2B98F-B458B466-C:45
+gn Perfect Dark (USA) (Rev 1)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D13BB2DC 2A61
+  803BB2DF 0001
+
+crc 1AA05AD5-46F52D80-C:50
+gn Pilotwings 64 (Europe) (En,Fr,De)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1310C84 2A41
+  80310C87 0001
+
+crc C851961C-78FCAAFA-C:45
+gn Pilotwings 64 (USA)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D130E084 2A41
+  8030E087 0001
+
+crc 2E2D82D6-84DB8358-C:47
+gn Pilotwings 64 (USA) (LodgeNet)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1311124 2A41
+  80311127 0001
+
 crc 7BB18D40-83138559-C:55
 gn Pokemon Snap (Australia)
  cn 60 FPS
@@ -1456,6 +1661,13 @@ gn Rat Attack! (USA)
   D1042268 2411
   8004226B 0001
 
+crc 2B696CB4-7B93DCD8-C:46
+gn Razmoket, Les - La Chasse aux Tresors (France)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D102BBD4 2E42
+  8002BBD7 0001
+
 crc 02D8366A-6CABEF9C-C:50
 gn Road Rash 64 (Europe)
  cn 60 FPS
@@ -1483,6 +1695,31 @@ gn Road Rash 64 (USA) (Beta 2)
   cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
   D101BCBC 2410
   8001BCBF 0001
+
+crc 451ACA0F-7863BC8A-C:44
+gn Rugrats - Die grosse Schatzsuche (Germany)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D102B9BC 2E42
+  8002B9BF 0001
+
+crc 0C02B3C5-9E2511B8-C:45
+gn Rugrats - Scavenger Hunt (USA)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1027D10 2E82
+  80027D13 0001
+  D102845C 2E82
+  8002845F 0001
+  D1028980 2E22
+  80028983 0001
+
+crc 4D3ADFDA-7598FCAE-C:50
+gn Rugrats - Treasure Hunt (Europe)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D102B62C 2E42
+  8002B62F 0001
 
 crc B7CF2136-FA0AA715-C:50
 gn Rush 2 - Extreme Racing USA (Europe) (En,Fr,De,Es,It,Nl)
@@ -1554,6 +1791,13 @@ gn Shin Nihon Pro Wrestling Toukon Road 2 - The Next Generation (Japan)
   810AE8A2 0001
   810AE8D2 0001
 
+crc F7DF7D0D-ED52018F-C:00
+gn Shufflepuck 64 (World) (Aftermarket) (Unl)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1), read from the ROM's boot code (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D116A9D0 2E42
+  8016A9D3 0001
+
 crc AB398996-7FF61235-C:00
 gn SimCopter 64 (USA) (Proto) (E3 1997)
  cn 60 FPS
@@ -1604,6 +1848,48 @@ gn South Park (USA)
   8000779B 0001
   D1007864 2402
   80007867 0001
+
+crc 4F8AFC3A-F7912DF2-C:50
+gn South Park Rally (Europe)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1), read from the ROM's boot code (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10A9338 2A02
+  800A933B 0001
+
+crc 7E42287C-00B9E8EF-C:00
+gn South Park Rally (Europe) (Beta) (2000-01-08)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1), read from the ROM's boot code (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10A914C 2A02
+  800A914F 0001
+
+crc B300156C-D9A6FBEF-C:45
+gn South Park Rally (Europe) (Beta) (2000-01-17)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1), read from the ROM's boot code (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10A9188 2A02
+  800A918B 0001
+
+crc 07F3B276-EC8F3D39-C:45
+gn South Park Rally (USA)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D109F428 2A02
+  8009F42B 0001
+
+crc 305804E5-88415C36-C:45
+gn South Park Rally (USA) (Beta) (2000-01-14)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1), read from the ROM's boot code (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10A9038 2A02
+  800A903B 0001
+
+crc 4ACB5A38-0FB42BEC-C:45
+gn South Park Rally (USA) (Beta) (2000-01-27)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1), read from the ROM's boot code (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10A8348 2A02
+  800A834B 0001
 
 crc FC70E272-08FFE7AA-C:50
 gn SpaceStation Silicon Valley (Europe) (En,Fr,De,Es,It,Nl,Pt)
@@ -1851,6 +2137,13 @@ gn Top Gear Overdrive (USA)
   cd From GameHacking.org, no licence stated (Chassey Blue, game/20942). Frame skip removed. Not play-tested.
   81051EC4 0000
   81051EC6 0000
+
+crc 996113AB-B5699D5F-C:00
+gn Top Gear Overdrive (USA) (Beta)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1006DA0 2A22
+  80006DA3 0001
 
 crc BEBAB677-51B0B5E4-C:50
 gn Top Gear Rally 2 (Europe)
@@ -2153,6 +2446,13 @@ gn Turok 3 - Shadow of Oblivion (USA) (Beta) (2000-07-18)
   D10859D4 2402
   800859D7 0001
 
+crc 37B8F920-A58BB3EF-C:45
+gn Twintris (World) (Demo) (Presence of Mind '98) (Unl)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1114658 2E42
+  8011465B 0001
+
 crc 28D5562D-E4D5AE50-C:4A
 gn Utchan Nanchan no Hono no Challenger - Denryuu Ira Ira Bou (Japan)
  cn 60 FPS
@@ -2188,6 +2488,48 @@ gn Viewpoint 2064 (Japan) (Proto)
   D128C1F8 2402
   8028C1FB 0001
 
+crc 151F79F4-8EEDC8E5-C:50
+gn Vigilante 8 (Europe)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1), read from the ROM's boot code (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D112AF4C 2A42
+  8012AF4F 0001
+
+crc E2BC82A2-591CD694-C:46
+gn Vigilante 8 (France)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1), read from the ROM's boot code (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D112B1CC 2A42
+  8012B1CF 0001
+
+crc 6EDA5178-D396FEC1-C:44
+gn Vigilante 8 (Germany)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1), read from the ROM's boot code (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D112B03C 2A42
+  8012B03F 0001
+
+crc EA71056A-E4214847-C:45
+gn Vigilante 8 (USA)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1), read from the ROM's boot code (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D11286D8 2A42
+  801286DB 0001
+
+crc DD10BC7E-F900B351-C:50
+gn Vigilante 8 - 2nd Offense (Europe)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1), read from the ROM's boot code (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D112F024 2A42
+  8012F027 0001
+
+crc F5C5866D-052713D9-C:45
+gn Vigilante 8 - 2nd Offense (USA)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1), read from the ROM's boot code (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D112C884 2A42
+  8012C887 0001
+
 crc 60006C98-2605A381-C:4A
 gn Violence Killer - Turok New Generation (Japan)
  cn 60 FPS
@@ -2197,6 +2539,41 @@ gn Violence Killer - Turok New Generation (Japan)
   8008AB3B 0001
   8008AC37 0001
   8008ACBB 0001
+
+crc CD094235-88074B62-C:4A
+gn Virtual Pro Wrestling 2 - Oudou Keishou (Japan)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D10219B8 2E22
+  800219BB 0001
+
+crc 6D8DF08E-D008C3CF-C:50
+gn WWF No Mercy (Europe)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D113E368 2902
+  8013E36B 0001
+
+crc 8CDB94C2-CB46C6F0-C:50
+gn WWF No Mercy (Europe) (Rev 1)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D113CD38 2902
+  8013CD3B 0001
+
+crc 7BFEE838-AAC6603C-C:00
+gn WWF No Mercy (USA) (Beta) (2000-06-xx)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D101DD0C 2E22
+  8001DD0F 0001
+
+crc 24784E97-E0D245DB-C:00
+gn WWF No Mercy (USA) (Beta) (2000-07-19)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1020FE4 2E22
+  80020FE7 0001
 
 crc CD5BEC0F-86FD1008-C:45
 gn WWF War Zone (USA)
@@ -2349,6 +2726,20 @@ gn WinBack - Covert Operations (USA)
   cd From tools/pacing-finder.py lead (ours, frame-step gate/clamp set to 1) (clamp). Untested lead; may do nothing, run too fast or hang. Not play-tested.
   D107C478 2406
   8007C47B 0001
+
+crc F9FC3090-FF014EC2-C:50
+gn World Cup 98 (Europe) (En,Fr,De,Es,It,Nl,Sv,Da)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1143F28 2A02
+  80143F2B 0001
+
+crc BD636D6A-5D1F54BA-C:45
+gn World Cup 98 (USA) (En,Fr,De,Es,It,Nl,Sv,Da)
+ cn 60 FPS
+  cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (imm). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  D1143F28 2A02
+  80143F2B 0001
 
 crc 0A1667C7-293346A6-C:50
 gn Xena - Warrior Princess - The Talisman of Fate (Europe)
