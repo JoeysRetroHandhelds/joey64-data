@@ -545,3 +545,57 @@ F-Zero X (Europe, Japan, LodgeNet), Pilotwings 64, Pokemon Stadium (Europe, Fran
 (Europe) went black. Doubutsu Banchou's state is a white screen. The hook needs a 3D scene in the state, so the 449
 games with no 3D attract state are still out of reach.
 
+
+## Play test of the 94 staged codes (2026-11-30)
+
+Every staged code ran on 16:9 devices only (Odin 2 Portal, Retroid Pocket 5, RG 55G1) from a gameplay or attract state:
+one run with the code, one without, shots compared side by side with the plain picture squeezed to 3/4 (what a
+working Hor+ code looks like). All 94 codes loaded and the game kept running. A second, clean run without button
+presses was used for the 42 that drifted apart or only showed a menu in the first run.
+
+- Pass: 61. Likely pass (looks right, but the two runs drifted apart): 9.
+- Not shown yet (the state only reaches a title, menu, 2D or black screen, or the runs drifted): 18. These stay staged
+  until a state deeper in play shows them.
+- No visible change: 5. Broken: 1.
+
+Codes that failed or showed no change (they stay staged and are not proposed):
+
+- F-1 World Grand Prix (Europe) (Beta) (`hook-80074068`): broken - black screen with the code at 45 s in the first run; state black here
+- Shin Nihon Pro Wrestling Toukon Road - Brave Spirits (Japan) (`call1-8000CBDC`): no change - looks unchanged
+- Wheel of Fortune (USA) (`imm1-80016CC4`): no change - board same width
+- New Tetris, The (USA) (LodgeNet) (`port`): no change - no change
+- Tonic Trouble (Europe) (Beta) (`port`): no change - 3D scene identical
+- Rush 2 - Extreme Racing USA (USA) (LodgeNet) (`hook-800B03BC`): no change - identical to plain in gameplay
+
+Not shown yet:
+
+- Densha de Go! 64 (Japan) (`imm4-80184554`): 2D picture in the state, nothing 3D to compare
+- Ganbare Goemon - Dero Dero Douchuu Obake Tenkomori (Japan) (`call0-800D56C4`): runs drifted apart
+- Hybrid Heaven (USA) (`call0-80007ED4`): state shows a black screen in both runs (Europe and Japan ports pass)
+- Kakutou Denshou - F-Cup Maniax (Japan) (`call0-80002DC4`): runs drifted apart
+- NFL Quarterback Club 98 (USA) (`call0-80025738`): runs drifted apart (Europe port passes)
+- New Tetris, The (Europe) (`call0-800A6020`): well looks the same
+- Tonic Trouble (USA) (Rev 1) (`call0-80080688`): title screen only
+- WCW Nitro (USA) (`imm1-800315E0`): unclear
+- Dual Heroes (Europe) (`port`): looks similar
+- Dual Heroes (Japan) (`port`): runs drifted apart
+- San Francisco Rush - Extreme Racing (USA) (En,Fr,De) (Rev 1) (`port`): runs drifted apart (Europe port passes)
+- Tonic Trouble (Europe) (En,Fr,De,Es,It) (`port`): title screen only
+- 007 - The World Is Not Enough (Europe) (En,Fr,De) (`port`): language menu only
+- Army Men - Sarge's Heroes (Europe) (En,Fr,De) (`port`): language menu only
+- CompAt_62 (`port`): title screen only
+- CompAt_72 (`port`): runs drifted apart
+- CompAt_33 (`port`): logo screen only
+- F-1 World Grand Prix (Europe) (`hook-80074168`): runs drifted apart
+
+Likely passes:
+
+- Banjo to Kazooie no Daibouken (Japan) (`data0-80274B74`): wider view, runs drifted a little
+- Custom Robo (Japan) (`call2-8016EEF0`): wider view, runs drifted a little
+- Star Wars Episode I - Racer (USA) (Aftermarket) (Unl) (`hook-80086108`): title only here; pod narrower at 45 s in the first run
+- F-1 World Grand Prix (Japan) (`hook-80074438`): fits 0.75 at both shots, wider track
+- Hoshi no Kirby 64 (Japan) (Rev 1) (`hook-8001AC98`): Kirby narrower, runs drifted
+- Hoshi no Kirby 64 (Japan) (Rev 2) (`hook-8001AF58`): Kirby narrower, runs drifted
+- Hoshi no Kirby 64 (Japan) (Rev 3) (`hook-8001AF58`): Kirby narrower, runs drifted
+- Hoshi no Kirby 64 (Japan) (`hook-8001AC98`): Kirby narrower, runs drifted
+- Kirby 64 - The Crystal Shards (USA) (LodgeNet) (`hook-8001B1E8`): Kirby narrower, runs drifted
