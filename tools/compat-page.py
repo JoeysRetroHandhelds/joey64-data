@@ -56,6 +56,11 @@ COMPAT_RUNS = [
     ('55g1', 'rel028-55g1-s1'), ('477', 'rel028-477-s1'), ('476', 'rel028-476-s1'), ('353', 'rel028-353-s1'),
     ('kb', 'rel028-kb-s1'), ('o3p', 'rel028b-o3p-s1'), ('476', 'rel028b-476-s1'),
     ('o3p', 'rel028c-o3p-s1'), ('476', 'rel028c-476-s1'),
+    # 2026-12-01: 0.2.11 (app rel-0.2.11 d99be4b1, core 48b8300), the 23-game short list on eight devices (debug twin of the
+    # candidate; the published APK differs only by README and covers)
+    ('o2p', 'rc0211-9d911cd0'), ('o3p', 'rc0211-7b49726d'), ('rp5', 'rc0211-cbef223d'), ('55g1', 'rc0211-RG55G103168972'),
+    ('477', 'rc0211-RG477M03959173'), ('476', 'rc0211-RG476H03636032'), ('flip', 'rc0211-97739006836206'),
+    ('353', 'rc0211-f2096c93fc640f3a'),
 ]
 REGIONS = ['USA', 'Europe', 'Japan', 'World', 'Germany', 'France', 'Spain', 'Italy', 'Australia', 'Brazil', 'Korea',
            'China', 'Netherlands', 'Sweden', 'Canada', 'Asia', 'UK', 'Scandinavia']
