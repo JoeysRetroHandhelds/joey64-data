@@ -121,6 +121,11 @@ byte order, lower case; `kind` is `gameplay` (a state out in the game, checked b
 (joey64 `server/reports`, `POST /v1/state`) and the app read it from the `release` branch, so a game added here
 is asked for once `release` moves. Take a game off once its states are in.
 
+## Speech models
+
+`vru/` holds the speech model Joey64 downloads the first time Hey You, Pikachu! is played (vosk's small English
+model, Apache 2.0, unchanged), read from the `release` branch like the rest. See `vru/README.md`.
+
 ## Weekly update
 
 `.github/workflows/weekly-update.yml` runs Mondays (and by hand): `tools/update-sources.sh` pulls the sources and writes their commits into each `SOURCE.md`, `tools/convert.py` rebuilds `dist/`, and when anything changed the result goes on the `weekly-update` branch with a pull request into `main`. `release`, the branch Joey64 downloads, moves only after review: `git branch -f release main && git push origin release`.
