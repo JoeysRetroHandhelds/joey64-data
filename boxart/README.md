@@ -88,3 +88,8 @@ Joey64 reads `boxart/index.tsv` from the `release` branch (at most once a week) 
 | fb22ad0465193e22830278b4fb667884 | WWF Backlash Preview 5 | the WWF Backlash cover above (c28970e0...), another version of the same game; Joey 2026-11-30 "Yes, reuse them" (no cover in reports) |
 | cda13697230873b048fe86ea1febe8e6 | Star Revenge (v1.1) (Star Revenge 1's old name) | the Star Revenge 1 cover above (6bbf30e7...), another version of the same game; Joey 2026-11-30 "Yes, reuse them" (no cover in reports) |
 | 10246bf3653134bbe807780a1cf3b02c | Mario - Escape from the Jail | the Escape from the Jail Definitive Edition cover above (ba8862c7...), another version of the same game; Joey 2026-11-30 "Yes, reuse them" (no cover in reports) |
+| 159e9e061d2fec8cfdc796ea0fbf96f6 | Super Mario 74 (v1.12) | the Super Mario 74 cover above (15d688de...), another version of the same game; Joey 2026-12-01 "Yes, do both" (no cover in reports) |
+| 6e7ba926f5709088a900b8ff3eb9ee6e | Super Mario 74 (v1.12) (Hotfix 5) | the Super Mario 74 cover above (15d688de...), another version of the same game; Joey 2026-12-01 "Yes, do both" (no cover in reports) |
+| 17941889f5a2e9dc96440b72e8905272 | Super Mario 74 | the Super Mario 74 cover above (15d688de...), another version of the same game; Joey 2026-12-01 "Yes, do both" (no cover in reports) |
+| 0decf919a8098780ea0894d270d12af6 | Super Mario 64 - The Slideverse | the Super Mario 64 - The Slideverse cover above (adae9361...), another version of the same game; Joey 2026-12-01 "Yes, do both" (no cover in reports) |
+| 5603a0a2b362980d9fdca8749e17934c | Shotgun Mario 64 | the Shotgun Mario 64 cover above (7906333f...), another version of the same game; Joey 2026-12-01 "Yes, do both" (no cover in reports) |
