@@ -626,3 +626,13 @@ First pass: 100 of the 735 attract states and 24 of Joey's own states have a can
 Ocarina of Time (USA 1.0 and the other copies), Star Fox 64 (USA 1.0, 1.1, Lylat Wars), Wave Race 64, Mario Party 1-3,
 Pilotwings 64, Pokemon Stadium (Europe), Mischief Makers, Tetrisphere, Wipeout 64 and the Zelda hacks. Play test
 (widescreen code alone vs widescreen + HUD code, from Joey's states, 16:9 device) is next: compat/hud1-run.sh.
+
+**Play test 1 (2026-12-05, Odin 2 Portal, compat/hud1-run.sh):** Super Mario 64 (USA), Ocarina of Time (USA), Star Fox
+64 (USA 1.0 and 1.1), Wave Race 64 (USA Rev 1), Mario Party (USA) and Mario Party 2 (USA), each from Joey's own state:
+widescreen code alone vs widescreen + the ortho candidates. All 14 runs applied their codes and kept running, and nothing
+broke, but **no HUD changed**: Mario's lives/star counter and camera icons, Link's hearts/buttons/rupees/map, Wave Race's
+speed and text box, Star Fox's title text, and Mario Party's text boxes are the same width with and without. These games
+draw their HUD and text as texture rectangles; the guOrtho matrices the finder widened are used for other 2D (or not
+in these scenes). The Mario Party states went back to the Nintendo logo, so those two only showed the intro.
+Next step for (a): a texture-rectangle finder: the code sites that build G_TEXRECT commands (opcode 0xE4/0xE5 with
+the x/y in 10.2 fixed point), hooked to map x to 640 + (x - 640) * 3/4 and scale dsdx by 4/3, per game.
