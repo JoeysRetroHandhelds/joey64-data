@@ -657,5 +657,10 @@ widescreen + the texrect code, 15 s from Joey's states. All 16 runs kept going w
 (same hearts/buttons/rupees, GoldenEye's ammo, Wave Race's speed and text box, Star Fox's title text, Paper Mario's HP
 bar, Mario Kart's ranks/lap/time, Mario's counters). The test only checked that the first code line was given, so it
 can't tell whether the cave ever ran. Test 3 (compat/hud3-run.sh + hud3check.py) saves a state at frame 600 with the
-code on, to see whether the hook and cave are in RAM and whether any rectangle carries the done mark. Waiting for a
-16:9 device.
+code on, to see whether the hook and cave are in RAM and whether any rectangle carries the done mark.
+
+**Test 3 (2026-12-06 00:13-00:16, Odin 2 Portal):** found the cause. In all 8 states only the first 128 code lines were
+in RAM: half the cave, and no hook, so the cave never ran. The test APK (main1129, 2026-11-29) has the old core cheat
+parser, whose fixed arrays held 256 parts (128 lines), fixed in joey64-core 0a28b3e (2026-12-01, in main and 0.2.12).
+So these HUD codes need Joey64 0.2.12 or later. Test 4 (compat/hud4-run.sh) repeats test 2 on the 0.2.12-rc2 debug APK,
+with a state saved at frame 600 for hud3check.py.
