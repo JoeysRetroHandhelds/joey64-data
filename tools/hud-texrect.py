@@ -61,7 +61,7 @@ R = {n: i for i, n in enumerate('zero at v0 v1 a0 a1 a2 a3 t0 t1 t2 t3 t4 t5 t6 
 def I(o, s, t, imm): return (o << 26) | (R[s] << 21) | (R[t] << 16) | (imm & 0xFFFF)
 def Rt(fn, s, t, d, sh=0): return (R[s] << 21) | (R[t] << 16) | (R[d] << 11) | (sh << 6) | fn
 
-def build(base, entry, w0, w1, dl, enddl, dscmd, centre, stack, mode='full'):
+def build(base, entry, w0, w1, dl, enddl, dscmd, centre, stack, mode='full', hook='entry'):
     code, labels, fix = [], {}, []
     def L(name): labels[name] = len(code)
     def e(x): code.append(x)
@@ -115,12 +115,15 @@ def build(base, entry, w0, w1, dl, enddl, dscmd, centre, stack, mode='full'):
     andi('t6', 't6', 0xFFFF); sll('t7', 't7', 16); OR('t6', 't6', 't7'); st('t6', 20, 't0')
     L('skip'); b('loop'); addiu('t0', 't0', 24)
     L('out')
-    e(w0); e((2 << 26) | (((entry + 8) >> 2) & 0x3FFFFFF)); e(w1)                     # original two words, j entry+8
+    if hook == 'entry':
+        e(w0); e((2 << 26) | (((entry + 8) >> 2) & 0x3FFFFFF)); e(w1)                 # original two words, j entry+8
+    else:
+        e((2 << 26) | ((entry >> 2) & 0x3FFFFFF)); nop()                            # called in place of it: j entry
     for at, lab in fix:
         code[at] |= (labels[lab] - at - 1) & 0xFFFF
     return code
 
-def codes_for(state, cave=None, mode='full', guard=False):
+def codes_for(state, cave=None, mode='full', guard=False, hook='entry'):
     w = load(state)
     tl = find_taskload(w)
     if len(tl) != 1: return None, 'osSpTaskLoad: %d found' % len(tl)
@@ -134,14 +137,23 @@ def codes_for(state, cave=None, mode='full', guard=False):
     need = 0x200 + 64
     ci = (cave - 0x80000000) // 4
     if any(w[ci:ci + need // 4]): return None, 'cave %08X not zero in this state' % cave
-    code = build(cave, entry, w0, w1, dl, enddl, dscmd, centre, cave + 0x200, mode)
+    code = build(cave, entry, w0, w1, dl, enddl, dscmd, centre, cave + 0x200, mode, hook)
     assert len(code) * 4 <= 0x200, len(code)
     out = []
     for i, x in enumerate(code):
         a = cave + i * 4; out += ['81%06X %04X' % (a & 0xFFFFFF, x >> 16), '81%06X %04X' % ((a + 2) & 0xFFFFFF, x & 0xFFFF)]
-    j = (2 << 26) | ((cave >> 2) & 0x3FFFFFF)
-    out += ['81%06X %04X' % (entry & 0xFFFFFF, j >> 16), '81%06X %04X' % ((entry + 2) & 0xFFFFFF, j & 0xFFFF),
-            '81%06X 0000' % ((entry + 4) & 0xFFFFFF), '81%06X 0000' % ((entry + 6) & 0xFFFFFF)]
+    if hook == 'entry':
+        j = (2 << 26) | ((cave >> 2) & 0x3FFFFFF)
+        out += ['81%06X %04X' % (entry & 0xFFFFFF, j >> 16), '81%06X %04X' % ((entry + 2) & 0xFFFFFF, j & 0xFFFF),
+                '81%06X 0000' % ((entry + 4) & 0xFFFFFF), '81%06X 0000' % ((entry + 6) & 0xFFFFFF)]
+    else:
+        # hook 'caller': osSpTaskLoad itself stays as it is (GoldenEye froze with its entry patched); each jal to it
+        # becomes a jal to the cave, which ends with j osSpTaskLoad.
+        jal_old = (3 << 26) | ((entry >> 2) & 0x3FFFFFF); jal_new = (3 << 26) | ((cave >> 2) & 0x3FFFFFF)
+        calls = [0x80000000 + i * 4 for i, x in enumerate(w) if x == jal_old]
+        if not calls: return None, 'no jal to osSpTaskLoad %08X found' % entry
+        for c in calls:
+            out += ['81%06X %04X' % (c & 0xFFFFFF, jal_new >> 16), '81%06X %04X' % ((c + 2) & 0xFFFFFF, jal_new & 0xFFFF)]
     if guard:
         # D3 (16-bit not equal) before each write: a word is written only while it differs, so after the first frame the
         # cheat engine stops rewriting the code, and stops dropping the recompiled code of the hook's page every frame.
@@ -151,9 +163,10 @@ def codes_for(state, cave=None, mode='full', guard=False):
     return out, info
 
 if __name__ == '__main__':
-    # hud-texrect.py <state.raw> [cave hex or -] [full|dry|noop] [guard]
+    # hud-texrect.py <state.raw> [cave hex or -] [full|dry|noop] [guard|-] [entry|caller]
     if len(sys.argv) < 2: sys.exit(__doc__)
     cv = int(sys.argv[2], 16) if len(sys.argv) > 2 and sys.argv[2] != '-' else None
-    c, info = codes_for(sys.argv[1], cv, sys.argv[3] if len(sys.argv) > 3 else 'full', len(sys.argv) > 4 and sys.argv[4] == 'guard')
+    c, info = codes_for(sys.argv[1], cv, sys.argv[3] if len(sys.argv) > 3 else 'full', len(sys.argv) > 4 and sys.argv[4] == 'guard',
+                         sys.argv[5] if len(sys.argv) > 5 else 'entry')
     print(info)
     if c: print(','.join(c))
