@@ -285,7 +285,9 @@ main.wrap { padding-block: 20px 40px; display: flex; flex-direction: column; gap
     chips('g-gpu', [{ v: '', label: 'Any', on: !S.gpu }].concat(['Adreno 8xx', 'Adreno 7xx', 'Adreno 6xx', 'Mali'].map(function (k) { return { v: k, label: k, on: S.gpu === k }; })), S.gpu, function (v) { S.gpu = v; S.limit = 100; render(); });
     chips('g-has', HAS.map(function (h) { return { v: h[0], label: h[1], on: !!S.has[h[0]] }; }), null, function (v) { S.has[v] = !S.has[v]; S.limit = 100; render(); });
     chips('g-type', [{ v: '', label: 'All', on: !S.type }].concat(TYPES.map(function (k) { return { v: k, label: k, on: S.type === k }; })), S.type, function (v) { S.type = v; S.limit = 100; render(); });
-    var all = D.counts;
+    // Counted from the games, not D.counts: a games.json patched by hand (notes-only rows) left the stored counts behind.
+    var all = { runs: 0, starts: 0, broken: 0, notyet: 0, notgame: 0 };
+    D.games.forEach(function (g) { all[g.status]++; });
     document.getElementById('counts').innerHTML =
       '<div class="panel count"><b>' + D.games.length + '</b><span class="on">games and versions</span></div>' +
       Object.keys(STATUS).map(function (k) { return '<div class="panel count"><b>' + all[k] + '</b><span class="pill st-' + k + '">' + STATUS[k] + '</span></div>'; }).join('');
