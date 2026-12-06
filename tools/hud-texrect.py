@@ -61,7 +61,7 @@ R = {n: i for i, n in enumerate('zero at v0 v1 a0 a1 a2 a3 t0 t1 t2 t3 t4 t5 t6 
 def I(o, s, t, imm): return (o << 26) | (R[s] << 21) | (R[t] << 16) | (imm & 0xFFFF)
 def Rt(fn, s, t, d, sh=0): return (R[s] << 21) | (R[t] << 16) | (R[d] << 11) | (sh << 6) | fn
 
-def build(base, entry, w0, w1, dl, enddl, dscmd, centre, stack):
+def build(base, entry, w0, w1, dl, enddl, dscmd, centre, stack, mode='full'):
     code, labels, fix = [], {}, []
     def L(name): labels[name] = len(code)
     def e(x): code.append(x)
@@ -78,6 +78,9 @@ def build(base, entry, w0, w1, dl, enddl, dscmd, centre, stack):
     mult = lambda s, t: e(Rt(0x18, s, t, 'zero')); mflo = lambda d: e(Rt(0x12, 'zero', 'zero', d))
     nop = lambda: e(0)
     # entry: a0 = OSTask*. t/v/at registers are free at a function's entry (caller-saved).
+    # mode 'noop': straight back (tests the hook alone); 'dry': walks and decides but stores nothing (tests the walk).
+    if mode == 'noop': b('out'); nop()
+    st = sw if mode == 'full' else (lambda t_, off, s: nop())
     lw('t1', 0, 'a0'); li('t2', 1); br(BNE, 't1', 't2', 'out'); nop()
     lw('t0', 0x30, 'a0')                                           # data_ptr
     lui('t3', 0x00FF); ori('t3', 't3', 0xFFFF); AND('t0', 't0', 't3'); lui('t3', 0x8000); OR('t0', 't0', 't3')
@@ -107,9 +110,9 @@ def build(base, entry, w0, w1, dl, enddl, dscmd, centre, stack):
     lui('v0', 0xFF00); ori('v0', 'v0', 0x0FFF)
     AND('t1', 't1', 'v0'); sll('t2', 't2', 12); OR('t1', 't1', 't2')
     AND('t5', 't5', 'v0'); sll('t3', 't3', 12); OR('t5', 't5', 't3'); lui('v0', 0x8000); OR('t5', 't5', 'v0')
-    sw('t1', 0, 't0'); sw('t5', 4, 't0')
+    st('t1', 0, 't0'); st('t5', 4, 't0')
     sra('t7', 't6', 16); li('v0', 0x5556); mult('t7', 'v0'); mflo('t7'); sra('t7', 't7', 14)   # dsdx * 4/3
-    andi('t6', 't6', 0xFFFF); sll('t7', 't7', 16); OR('t6', 't6', 't7'); sw('t6', 20, 't0')
+    andi('t6', 't6', 0xFFFF); sll('t7', 't7', 16); OR('t6', 't6', 't7'); st('t6', 20, 't0')
     L('skip'); b('loop'); addiu('t0', 't0', 24)
     L('out')
     e(w0); e((2 << 26) | (((entry + 8) >> 2) & 0x3FFFFFF)); e(w1)                     # original two words, j entry+8
@@ -117,7 +120,7 @@ def build(base, entry, w0, w1, dl, enddl, dscmd, centre, stack):
         code[at] |= (labels[lab] - at - 1) & 0xFFFF
     return code
 
-def codes_for(state, cave=None):
+def codes_for(state, cave=None, mode='full'):
     w = load(state)
     tl = find_taskload(w)
     if len(tl) != 1: return None, 'osSpTaskLoad: %d found' % len(tl)
@@ -131,7 +134,7 @@ def codes_for(state, cave=None):
     need = 0x200 + 64
     ci = (cave - 0x80000000) // 4
     if any(w[ci:ci + need // 4]): return None, 'cave %08X not zero in this state' % cave
-    code = build(cave, entry, w0, w1, dl, enddl, dscmd, centre, cave + 0x200)
+    code = build(cave, entry, w0, w1, dl, enddl, dscmd, centre, cave + 0x200, mode)
     assert len(code) * 4 <= 0x200, len(code)
     out = []
     for i, x in enumerate(code):
@@ -144,7 +147,9 @@ def codes_for(state, cave=None):
     return out, info
 
 if __name__ == '__main__':
-    cv = int(sys.argv[2], 16) if len(sys.argv) > 2 else None
-    c, info = codes_for(sys.argv[1], cv)
+    # hud-texrect.py <state.raw> [cave hex] [full|dry|noop]
+    if len(sys.argv) < 2: sys.exit(__doc__)
+    cv = int(sys.argv[2], 16) if len(sys.argv) > 2 and sys.argv[2] != '-' else None
+    c, info = codes_for(sys.argv[1], cv, sys.argv[3] if len(sys.argv) > 3 else 'full')
     print(info)
     if c: print(','.join(c))
