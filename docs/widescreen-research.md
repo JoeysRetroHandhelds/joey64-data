@@ -599,3 +599,30 @@ Likely passes:
 - Hoshi no Kirby 64 (Japan) (Rev 3) (`hook-8001AF58`): Kirby narrower, runs drifted
 - Hoshi no Kirby 64 (Japan) (`hook-8001AC98`): Kirby narrower, runs drifted
 - Kirby 64 - The Crystal Shards (USA) (LodgeNet) (`hook-8001B1E8`): Kirby narrower, runs drifted
+
+## Widescreen without stretched 2D: HUD codes (2026-12-05)
+
+Joey 2026-12-06 picked option (a): per game, codes that also squeeze the HUD and text back to their right shape (the
+frontend stretches the whole 4:3 frame to 16:9, so 2D the game draws comes out 1.33x wide). No renderer change.
+
+**Public sources looked at:**
+
+| Source | Licence | What it has |
+|---|---|---|
+| Project64 Enhancements (our copy) | GPL-2.0-only | No HUD parts. Super Mario 64's note only says "Menu Misalignments". Record only (Joey: no Project64 ports). |
+| libretro-database, RMG, FZ/retroben (our copies) | CC BY-SA 4.0 / GPL-3.0 | No HUD parts with any widescreen code. |
+| Patcher64+ Tool (github.com/Admentus64/Patcher64Plus-Tool, scripts read through the GitHub API 2026-12-05) | GPL-3.0 | Ocarina of Time and Majora's Mask "16:9 Widescreen (Advanced)": "true 16:9 widescreen with the HUD pushed to the edges" (credits Granny Story and others). It is binary .ppf ROM patches (widescreen_minimum.ppf and others) that need native framebuffer output (Admentus: not on Wii VC), so not something a cheat code can carry. Its Mario Kart 64, Super Mario 64, Smash, Banjo-Kazooie, Paper Mario and Bomberman Hero widescreen options are 3D-only (gamemasterplc's codes as ROM bytes). |
+| Dolphin forums, OoT/MM AR codes thread (page 51) | none stated | A "16:9 Widescreen + Unstretched HUD" code exists for the GameCube discs (PowerPC Gecko code, not N64 RAM): not usable. Points to Patcher64+ for N64. |
+| Project64 forum "N64 Widescreen Codes/Patches" (t=7903) | n/a | Still unreadable (certificate for another host; its archive page gives HTTP 500). Search snippets say most codes there leave a stretched HUD. |
+| Ports (Ship of Harkinian, Zelda64Recomp and others) | n/a | Fix the HUD in their renderer, not with codes. |
+
+**Our own: `tools/hud-finder.py`.** Many games draw their HUD through an orthographic matrix made by libultra's
+guOrtho / guOrthoF with left/right 0/320 or -160/160. The finder looks for calls that load those values into a1/a2
+(with a typical bottom/top in a3) and replaces the two loads with the range widened 4/3 about the centre (0..320 ->
+-53.25..372, -160..160 -> -213..213), so everything drawn through that matrix comes out 3/4 as wide and looks right once
+stretched. Texture-rectangle HUDs (gSPTextureRectangle, most text) are not covered by this; they need a per-game look.
+
+First pass: 100 of the 735 attract states and 24 of Joey's own states have a candidate, among them Super Mario 64 (USA),
+Ocarina of Time (USA 1.0 and the other copies), Star Fox 64 (USA 1.0, 1.1, Lylat Wars), Wave Race 64, Mario Party 1-3,
+Pilotwings 64, Pokemon Stadium (Europe), Mischief Makers, Tetrisphere, Wipeout 64 and the Zelda hacks. Play test
+(widescreen code alone vs widescreen + HUD code, from Joey's states, 16:9 device) is next: compat/hud1-run.sh.
