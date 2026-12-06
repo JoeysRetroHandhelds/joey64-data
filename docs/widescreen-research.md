@@ -664,3 +664,22 @@ in RAM: half the cave, and no hook, so the cave never ran. The test APK (main112
 parser, whose fixed arrays held 256 parts (128 lines), fixed in joey64-core 0a28b3e (2026-12-01, in main and 0.2.12).
 So these HUD codes need Joey64 0.2.12 or later. Test 4 (compat/hud4-run.sh) repeats test 2 on the 0.2.12-rc2 debug APK,
 with a state saved at frame 600 for hud3check.py.
+
+**Play test 4 (2026-12-06 00:24-00:30, Retroid Pocket 5, Joey64 0.2.12-rc2 debug, compat/hud4-run.sh):** every code
+line was in RAM in all 8 states and the cave ran. Per game, widescreen alone vs widescreen + texrect code:
+
+| Game (USA) | Result |
+|---|---|
+| Paper Mario | Works: the HP/FP/star/coin bar comes out in its right shape. |
+| Star Fox 64 | Works on the title screen: logo, "Press START" and copyright in their right shape (no flight HUD tested yet). |
+| Wave Race 64 (Rev 1) | Works: speed readout and the tutorial text box in their right shape. |
+| Ocarina of Time | Partly: hearts, magic, rupees, B/C buttons and the minimap squeezed right, but the minimap's arrow and entrance marks (drawn another way) stay put and no longer line up. |
+| Mario Kart 64 | Partly: only the course map squeezes; the karts on it and the copy-mode ranks/lap/time stay stretched. |
+| GoldenEye 007 | Breaks: the game stops drawing (0 fps, frozen picture) with the code on. |
+| Super Mario 64 | No change (copy-mode counters, as expected). |
+| Banjo-Kazooie | No HUD in the tested scene; nothing broke. |
+
+So the approach works where a HUD is all scalable rectangles. Before any of these go into joey64/widescreen.txt: play
+them past the scenes tested (menus, pause screens, Star Fox in flight), and the list entry has to say it needs
+0.2.12 or later (an older core cuts the code at 128 lines: half a cave, harmless but no effect). OoT needs the minimap
+marks moved too; GoldenEye's freeze needs a look (likely a display list the walker misreads).
