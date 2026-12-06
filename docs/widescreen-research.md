@@ -636,3 +636,26 @@ draw their HUD and text as texture rectangles; the guOrtho matrices the finder w
 in these scenes). The Mario Party states went back to the Nintendo logo, so those two only showed the intro.
 Next step for (a): a texture-rectangle finder: the code sites that build G_TEXRECT commands (opcode 0xE4/0xE5 with
 the x/y in 10.2 fixed point), hooked to map x to 640 + (x - 640) * 3/4 and scale dsdx by 4/3, per game.
+
+**Texture-rectangle squeeze: `tools/hud-texrect.py` (2026-12-05).** Patching every place that writes a G_TEXRECT is a
+per-game job, so this works on the finished display list instead: it hooks libultra's osSpTaskLoad (found by the task
+DMA to SP_IMEM_START - 0x40) with a jump to a cave of 111 words at 0x807F0000 (RAM that is zero in the state; the stack
+is at +0x200). For a graphics task the cave walks the display list the RSP is about to run, follows G_DL into RDRAM
+(segment 0 / KSEG0, 16 deep, 30000 commands at most), and for every texture rectangle that is not copy mode (dsdx 4.0)
+and narrower than 300 px maps x to C + (x - C) * 3/4 about the frame's centre (from G_SETCIMG), scales dsdx by 4/3 and
+sets bit 31 of the second word as a done mark. Microcode family (F3D E4/B4/B3 or E4/B3/B2, F3DEX2 E4/E1/F1) comes from
+the state. Ours, GPL-3.0-or-later. Display lists in Joey's states: Ocarina of Time, Majora's Mask, GoldenEye,
+Banjo-Kazooie, Star Fox 64 and Wave Race 64 use mostly scalable rectangles; Paper Mario 304 scalable / 140 copy; Super
+Mario 64's counters (18 copy / 48 scalable) and most of Mario Kart 64 (50 copy / 14 scalable) are copy mode and can't be
+squeezed this way. Majora's Mask has no zero cave at 0x807F0000. In a MIPS interpreter on the states' RAM
+(scratchpad tr-sim.py) the cave squeezed about 30 rectangles in Ocarina of Time and about 10 in GoldenEye and Wave
+Race, and a second run over the same list squeezed none.
+
+**Play test 2 (2026-12-05, Odin 2 Portal, compat/hud2-run.sh):** Ocarina of Time, GoldenEye, Wave Race 64 (Rev 1),
+Banjo-Kazooie, Star Fox 64, Paper Mario, Mario Kart 64 and Super Mario 64 (all USA), widescreen code alone vs
+widescreen + the texrect code, 15 s from Joey's states. All 16 runs kept going with no errors, but **no HUD changed**
+(same hearts/buttons/rupees, GoldenEye's ammo, Wave Race's speed and text box, Star Fox's title text, Paper Mario's HP
+bar, Mario Kart's ranks/lap/time, Mario's counters). The test only checked that the first code line was given, so it
+can't tell whether the cave ever ran. Test 3 (compat/hud3-run.sh + hud3check.py) saves a state at frame 600 with the
+code on, to see whether the hook and cave are in RAM and whether any rectangle carries the done mark. Waiting for a
+16:9 device.

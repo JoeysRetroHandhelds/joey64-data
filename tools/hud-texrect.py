@@ -1,0 +1,150 @@
+"""HUD texture-rectangle squeeze, pass 1. hud-texrect.py <state.raw> [cave address]
+Widescreen codes widen the 3D view, and the frontend stretches the 4:3 frame to 16:9, so 2D the game draws comes out
+1.33x wide. Most HUDs and text are texture rectangles (G_TEXRECT) written inline into each frame's display list, so
+instead of patching every place that writes one, this hooks libultra's osSpTaskLoad (found by the task DMA to
+SP_IMEM_START - 0x40) and, for a graphics task, walks the display list it is about to run:
+  - follows G_DL calls/branches into RDRAM (segment 0 / KSEG0 addresses only: segmented ones are mostly static data),
+    with a 16-deep return stack and a 30000-command cap;
+  - for every G_TEXRECT whose dsdx is not 4.0 (copy mode can't be scaled by numbers) and that is narrower than 300 px
+    (backgrounds and fills stay), maps x about the centre: x' = C + (x - C) * 3/4 (C = 160 px, 320 for 640-wide games),
+    scales dsdx by 4/3, and sets bit 31 of the rectangle's second word as a done mark (the RDP ignores it), so a
+    display list kept from frame to frame is squeezed once.
+The routine (a cave of about 80 words) goes in RAM that is zero in the state (default: the top of the 8 MB, so the game
+needs the Expansion Pak region it doesn't use). Output: GameShark codes (81 writes) for the cave and the hook.
+Microcode family comes from the state: F3D (G_DL 0x06, G_ENDDL 0xB8, texrect E4 B4 B3 or E4 B3 B2) or F3DEX2 (0xDE, 0xDF,
+E4 E1 F1)."""
+import struct, sys, collections
+
+def load(state):
+    st = open(state, 'rb').read(); b = st[0x1BC:0x1BC + 0x800000]
+    ram = b''.join(b[i:i + 4][::-1] for i in range(0, len(b), 4))
+    return struct.unpack('>%dI' % (len(ram) // 4), ram)
+op = lambda x: x >> 26; rs = lambda x: (x >> 21) & 31; rt = lambda x: (x >> 16) & 31
+
+def find_taskload(w):
+    hits = set()
+    for i, x in enumerate(w):
+        if op(x) in (0x0D, 0x09) and (x & 0xFFFF) == 0x0FC0:
+            for k in range(i - 1, max(i - 8, 0), -1):
+                y = w[k]
+                if op(y) == 0x0F and rt(y) == rs(x) and (y & 0xFFFF) in (0x0400, 0xA400):
+                    for s in range(i, max(i - 300, 0), -1):
+                        z = w[s]
+                        if op(z) == 0x09 and rs(z) == 29 and rt(z) == 29 and (z & 0x8000): hits.add(s); break
+                    break
+    return sorted(hits)
+
+def family(w):
+    """(G_DL, G_ENDDL, dsdx command byte, centre in 10.2) from the texrects left in RAM."""
+    c = collections.Counter(); mx = 0
+    for i in range(0, len(w) - 8, 2):
+        a = w[i]
+        if a >> 24 != 0xE4: continue
+        pair = (w[i + 2] >> 24, w[i + 4] >> 24)
+        if pair in ((0xB4, 0xB3), (0xB3, 0xB2), (0xE1, 0xF1)):
+            xh, xl = (a >> 12) & 0xFFF, (w[i + 1] >> 12) & 0xFFF
+            if xl <= xh: c[pair] += 1; mx = max(mx, xh)
+    if not c: return None
+    pair = c.most_common(1)[0][0]
+    # frame width from G_SETCIMG (0xFF, width - 1 in the low 12 bits) commands: the colour image drawn into
+    cw = collections.Counter()
+    for i in range(0, len(w) - 2, 2):
+        a = w[i]
+        if a >> 24 == 0xFF and (a >> 19) & 3 == 2 and (a & 0xFFF) + 1 in (256, 288, 292, 320, 400, 448, 480, 512, 576, 640):
+            if 0x00000000 <= w[i + 1] < 0x00800000 or 0x80000000 <= w[i + 1] < 0x80800000: cw[(a & 0xFFF) + 1] += 1
+    width = cw.most_common(1)[0][0] if cw else 320
+    centre = width * 2  # half the width, in 10.2
+    return (0xDE, 0xDF, 0xF1, centre, c) if pair == (0xE1, 0xF1) else (0x06, 0xB8, pair[1], centre, c)
+
+# --- a tiny MIPS assembler --------------------------------------------------------------------------------------------
+R = {n: i for i, n in enumerate('zero at v0 v1 a0 a1 a2 a3 t0 t1 t2 t3 t4 t5 t6 t7 s0 s1 s2 s3 s4 s5 s6 s7 t8 t9 k0 k1 gp sp fp ra'.split())}
+def I(o, s, t, imm): return (o << 26) | (R[s] << 21) | (R[t] << 16) | (imm & 0xFFFF)
+def Rt(fn, s, t, d, sh=0): return (R[s] << 21) | (R[t] << 16) | (R[d] << 11) | (sh << 6) | fn
+
+def build(base, entry, w0, w1, dl, enddl, dscmd, centre, stack):
+    code, labels, fix = [], {}, []
+    def L(name): labels[name] = len(code)
+    def e(x): code.append(x)
+    def br(o, s, t, lab): fix.append((len(code), lab)); e(I(o, s, t, 0))
+    BEQ, BNE, BLEZ, BLTZ = 4, 5, 6, 1
+    def b(lab): br(BEQ, 'zero', 'zero', lab)
+    def li(r, v): e(I(0x0D, 'zero', r, v))                    # ori r, zero, v (v < 0x10000)
+    def la(r, v): e(I(0x0F, 'zero', r, (v + 0x8000) >> 16 & 0xFFFF)); e(I(0x09, r, r, v & 0xFFFF))
+    lw = lambda t, off, s: e(I(0x23, s, t, off)); sw = lambda t, off, s: e(I(0x2B, s, t, off))
+    addiu = lambda t, s, v: e(I(0x09, s, t, v)); andi = lambda t, s, v: e(I(0x0C, s, t, v)); ori = lambda t, s, v: e(I(0x0D, s, t, v))
+    lui = lambda t, v: e(I(0x0F, 'zero', t, v)); slti = lambda t, s, v: e(I(0x0A, s, t, v))
+    srl = lambda d, t, sh: e(Rt(2, 'zero', t, d, sh)); sra = lambda d, t, sh: e(Rt(3, 'zero', t, d, sh)); sll = lambda d, t, sh: e(Rt(0, 'zero', t, d, sh))
+    AND = lambda d, s, t: e(Rt(0x24, s, t, d)); OR = lambda d, s, t: e(Rt(0x25, s, t, d)); addu = lambda d, s, t: e(Rt(0x21, s, t, d)); subu = lambda d, s, t: e(Rt(0x23, s, t, d))
+    mult = lambda s, t: e(Rt(0x18, s, t, 'zero')); mflo = lambda d: e(Rt(0x12, 'zero', 'zero', d))
+    nop = lambda: e(0)
+    # entry: a0 = OSTask*. t/v/at registers are free at a function's entry (caller-saved).
+    lw('t1', 0, 'a0'); li('t2', 1); br(BNE, 't1', 't2', 'out'); nop()
+    lw('t0', 0x30, 'a0')                                           # data_ptr
+    lui('t3', 0x00FF); ori('t3', 't3', 0xFFFF); AND('t0', 't0', 't3'); lui('t3', 0x8000); OR('t0', 't0', 't3')
+    la('t9', stack); li('t8', 30000)
+    L('loop')
+    addiu('t8', 't8', -1); br(BLEZ, 't8', 'zero', 'out'); lw('t1', 0, 't0')
+    srl('t2', 't1', 24)
+    li('t3', enddl); br(BEQ, 't2', 't3', 'pop'); li('t3', dl); br(BEQ, 't2', 't3', 'dl'); li('t3', 0xE4); br(BEQ, 't2', 't3', 'rect'); nop()
+    L('next'); b('loop'); addiu('t0', 't0', 8)
+    L('pop'); la('t3', stack); br(BEQ, 't9', 't3', 'out'); nop(); addiu('t9', 't9', -4); b('loop'); lw('t0', 0, 't9')
+    L('dl')
+    lw('t4', 4, 't0'); srl('t5', 't4', 24); br(BEQ, 't5', 'zero', 'dlok'); li('t3', 0x80); br(BNE, 't5', 't3', 'next'); nop()
+    L('dlok')
+    lui('t3', 0x00FF); ori('t3', 't3', 0xFFFF); AND('t4', 't4', 't3'); lui('t3', 0x8000); OR('t4', 't4', 't3')
+    srl('t5', 't1', 16); andi('t5', 't5', 0xFF); br(BNE, 't5', 'zero', 'go'); nop()    # flag 1 = branch (no push)
+    la('t3', stack + 64); br(BEQ, 't9', 't3', 'next'); addiu('t6', 't0', 8)           # too deep: skip the call
+    sw('t6', 0, 't9'); addiu('t9', 't9', 4)
+    L('go'); b('loop'); OR('t0', 't4', 'zero')
+    L('rect')
+    lw('t5', 4, 't0'); br(BLTZ, 't5', 'zero', 'skip'); lw('t6', 20, 't0')            # done mark (bit 31) -> skip
+    lw('t7', 16, 't0'); srl('t7', 't7', 24); li('t3', dscmd); br(BNE, 't7', 't3', 'next'); srl('t7', 't6', 16)
+    li('t3', 0x1000); br(BEQ, 't7', 't3', 'skip'); nop()                              # copy mode
+    srl('t2', 't1', 12); andi('t2', 't2', 0xFFF); srl('t3', 't5', 12); andi('t3', 't3', 0xFFF)
+    subu('v0', 't2', 't3'); slti('v0', 'v0', 1200); br(BEQ, 'v0', 'zero', 'skip'); nop()  # >= 300 px wide: leave
+    for r in ('t2', 't3'):                                                            # x' = C + (x - C) * 3 / 4
+        addiu(r, r, -centre); sll('v0', r, 1); addu(r, r, 'v0'); sra(r, r, 2); addiu(r, r, centre)
+    lui('v0', 0xFF00); ori('v0', 'v0', 0x0FFF)
+    AND('t1', 't1', 'v0'); sll('t2', 't2', 12); OR('t1', 't1', 't2')
+    AND('t5', 't5', 'v0'); sll('t3', 't3', 12); OR('t5', 't5', 't3'); lui('v0', 0x8000); OR('t5', 't5', 'v0')
+    sw('t1', 0, 't0'); sw('t5', 4, 't0')
+    sra('t7', 't6', 16); li('v0', 0x5556); mult('t7', 'v0'); mflo('t7'); sra('t7', 't7', 14)   # dsdx * 4/3
+    andi('t6', 't6', 0xFFFF); sll('t7', 't7', 16); OR('t6', 't6', 't7'); sw('t6', 20, 't0')
+    L('skip'); b('loop'); addiu('t0', 't0', 24)
+    L('out')
+    e(w0); e((2 << 26) | (((entry + 8) >> 2) & 0x3FFFFFF)); e(w1)                     # original two words, j entry+8
+    for at, lab in fix:
+        code[at] |= (labels[lab] - at - 1) & 0xFFFF
+    return code
+
+def codes_for(state, cave=None):
+    w = load(state)
+    tl = find_taskload(w)
+    if len(tl) != 1: return None, 'osSpTaskLoad: %d found' % len(tl)
+    fam = family(w)
+    if not fam: return None, 'no texture rectangles in the state'
+    dl, enddl, dscmd, centre, seen = fam
+    s = tl[0]; entry = 0x80000000 + s * 4; w0, w1 = w[s], w[s + 1]
+    if op(w0) != 0x09 or rs(w0) != 29: return None, 'entry is not addiu sp'
+    if cave is None:
+        cave = 0x807F0000
+    need = 0x200 + 64
+    ci = (cave - 0x80000000) // 4
+    if any(w[ci:ci + need // 4]): return None, 'cave %08X not zero in this state' % cave
+    code = build(cave, entry, w0, w1, dl, enddl, dscmd, centre, cave + 0x200)
+    assert len(code) * 4 <= 0x200, len(code)
+    out = []
+    for i, x in enumerate(code):
+        a = cave + i * 4; out += ['81%06X %04X' % (a & 0xFFFFFF, x >> 16), '81%06X %04X' % ((a + 2) & 0xFFFFFF, x & 0xFFFF)]
+    j = (2 << 26) | ((cave >> 2) & 0x3FFFFFF)
+    out += ['81%06X %04X' % (entry & 0xFFFFFF, j >> 16), '81%06X %04X' % ((entry + 2) & 0xFFFFFF, j & 0xFFFF),
+            '81%06X 0000' % ((entry + 4) & 0xFFFFFF), '81%06X 0000' % ((entry + 6) & 0xFFFFFF)]
+    info = 'osSpTaskLoad %08X, %s, centre %d px, cave %08X, %d words, texrects in state %s' % (
+        entry, 'F3DEX2' if dl == 0xDE else 'F3D', centre // 4, cave, len(code), dict(seen))
+    return out, info
+
+if __name__ == '__main__':
+    cv = int(sys.argv[2], 16) if len(sys.argv) > 2 else None
+    c, info = codes_for(sys.argv[1], cv)
+    print(info)
+    if c: print(','.join(c))
