@@ -683,3 +683,21 @@ So the approach works where a HUD is all scalable rectangles. Before any of thes
 them past the scenes tested (menus, pause screens, Star Fox in flight), and the list entry has to say it needs
 0.2.12 or later (an older core cuts the code at 128 lines: half a cave, harmless but no effect). OoT needs the minimap
 marks moved too; GoldenEye's freeze needs a look (likely a display list the walker misreads).
+
+**GoldenEye freeze (tests 5-11, 2026-12-06, Odin 3 Portal, compat/hud5-run.sh to hud11-run.sh):**
+
+| Test | Run | Result |
+|---|---|---|
+| 5 | widescreen code alone / hook + cave that returns at once (noop) / walk only (dry) / full | ws runs; noop, dry and full all freeze (0 fps, 60 VI/s) |
+| 6 | guard option (D3: write each word once, not every frame) | GoldenEye still freezes; Paper Mario with guarded codes works |
+| 7 | caller hook (patch the one `jal` at 0x800014EC instead of osSpTaskLoad) | still freezes; Paper Mario works |
+| 8 | cave at 0x80025100 | the emulator hangs (that RAM is in use) |
+| 9 | cave written with no hook; single words at 0x807F0000 / 0x80600000 | all run fine |
+| 10 | cave at 0x80600000 | void (not zero in the state; the tool refused) |
+| 11 | cave at 0x80700000, noop/full x caller/entry | all freeze |
+
+So in Joey64's core GoldenEye freezes as soon as its CPU runs code in the upper 4 MB, while writing there is fine
+and other games run the same cave there. The likely cause is the core's GoldenEye TLB speed hack in new_dynarec
+(`tlb_speed_hacks`, pages 0x7F000-0x7FFFF), not proven. The free low RAM (20 words at 0x800002B0, 57 at 0x8000031C)
+can't hold the 111-word cave. No HUD code for GoldenEye this way; the game's own 16:9 mode stays its route, and the
+core look is a separate queue item.
