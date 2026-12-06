@@ -696,8 +696,15 @@ marks moved too; GoldenEye's freeze needs a look (likely a display list the walk
 | 10 | cave at 0x80600000 | void (not zero in the state; the tool refused) |
 | 11 | cave at 0x80700000, noop/full x caller/entry | all freeze |
 
-So in Joey64's core GoldenEye freezes as soon as its CPU runs code in the upper 4 MB, while writing there is fine
-and other games run the same cave there. The likely cause is the core's GoldenEye TLB speed hack in new_dynarec
-(`tlb_speed_hacks`, pages 0x7F000-0x7FFFF), not proven. The free low RAM (20 words at 0x800002B0, 57 at 0x8000031C)
-can't hold the 111-word cave. No HUD code for GoldenEye this way; the game's own 16:9 mode stays its route, and the
-core look is a separate queue item.
+Test 11 looked like "GoldenEye freezes when it runs code in the upper 4 MB". **That was wrong; see test 12.**
+
+**Tests 12-13 (2026-12-06, Odin 3 Portal, compat/hud12-run.sh, hud13-run.sh): the cause, and the fix.** The noop cave
+froze GoldenEye on the cached and pure interpreters just as on the recompiler, so it is not a core bug. With
+`N64_EXC_LOG` the core logged a TLB refill at EPC 0x70700000: GoldenEye runs its code from TLB-mapped 0x70000000 (mapped
+to physical 0), and MIPS `j`/`jal` keep the top 4 bits of the PC, so the hook's `j 0x807F0000` went to 0x70700000, which
+has no mapping. A 3-word hook to the low gap (0x8000031C, reachable as 0x7000031C) ran fine; the same at 0x80700000
+froze. The hook is now `lui at, cave >> 16; jr at; nop` (a register jump reaches any address; the cave must sit on a
+64 KB boundary and runs osSpTaskLoad's three moved words before `j entry+12`). With it GoldenEye runs at 48-56 fps with
+the full code and its ammo clip and count come out narrower and nearer the centre, which is their right shape at 16:9;
+Paper Mario's HP bar still works. The caller hook (patching the `jal`) has the same 4-bit limit and can't reach the
+cave from GoldenEye's code.

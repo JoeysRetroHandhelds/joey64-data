@@ -61,7 +61,7 @@ R = {n: i for i, n in enumerate('zero at v0 v1 a0 a1 a2 a3 t0 t1 t2 t3 t4 t5 t6 
 def I(o, s, t, imm): return (o << 26) | (R[s] << 21) | (R[t] << 16) | (imm & 0xFFFF)
 def Rt(fn, s, t, d, sh=0): return (R[s] << 21) | (R[t] << 16) | (R[d] << 11) | (sh << 6) | fn
 
-def build(base, entry, w0, w1, dl, enddl, dscmd, centre, stack, mode='full', hook='entry'):
+def build(base, entry, w0, w1, w2, dl, enddl, dscmd, centre, stack, mode='full', hook='entry'):
     code, labels, fix = [], {}, []
     def L(name): labels[name] = len(code)
     def e(x): code.append(x)
@@ -116,7 +116,7 @@ def build(base, entry, w0, w1, dl, enddl, dscmd, centre, stack, mode='full', hoo
     L('skip'); b('loop'); addiu('t0', 't0', 24)
     L('out')
     if hook == 'entry':
-        e(w0); e((2 << 26) | (((entry + 8) >> 2) & 0x3FFFFFF)); e(w1)                 # original two words, j entry+8
+        e(w0); e(w1); e(w2); e((2 << 26) | (((entry + 12) >> 2) & 0x3FFFFFF)); nop()  # original three words, j entry+12
     else:
         e((2 << 26) | ((entry >> 2) & 0x3FFFFFF)); nop()                            # called in place of it: j entry
     for at, lab in fix:
@@ -130,25 +130,36 @@ def codes_for(state, cave=None, mode='full', guard=False, hook='entry'):
     fam = family(w)
     if not fam: return None, 'no texture rectangles in the state'
     dl, enddl, dscmd, centre, seen = fam
-    s = tl[0]; entry = 0x80000000 + s * 4; w0, w1 = w[s], w[s + 1]
+    s = tl[0]; entry = 0x80000000 + s * 4; w0, w1, w2 = w[s], w[s + 1], w[s + 2]
     if op(w0) != 0x09 or rs(w0) != 29: return None, 'entry is not addiu sp'
+    # The hook moves the first three words into the cave: none may branch or jump, or touch at.
+    for x in (w1, w2):
+        if op(x) in (1, 2, 3, 4, 5, 6, 7, 0x14, 0x15, 0x16, 0x17) or (op(x) == 0 and (x & 0x3F) in (8, 9)):
+            return None, 'osSpTaskLoad starts with a branch or jump'
+        if rs(x) == 1 or rt(x) == 1 or (op(x) == 0 and (x >> 11) & 31 == 1):
+            return None, 'osSpTaskLoad uses at in its first words'
     if cave is None:
         cave = 0x807F0000
     need = 0x200 + 64
     ci = (cave - 0x80000000) // 4
     if any(w[ci:ci + need // 4]): return None, 'cave %08X not zero in this state' % cave
-    code = build(cave, entry, w0, w1, dl, enddl, dscmd, centre, cave + 0x200, mode, hook)
+    if cave & 0xFFFF: return None, 'cave %08X must sit on a 64 KB boundary' % cave
+    code = build(cave, entry, w0, w1, w2, dl, enddl, dscmd, centre, cave + 0x200, mode, hook)
     assert len(code) * 4 <= 0x200, len(code)
     out = []
     for i, x in enumerate(code):
         a = cave + i * 4; out += ['81%06X %04X' % (a & 0xFFFFFF, x >> 16), '81%06X %04X' % ((a + 2) & 0xFFFFFF, x & 0xFFFF)]
     if hook == 'entry':
-        j = (2 << 26) | ((cave >> 2) & 0x3FFFFFF)
-        out += ['81%06X %04X' % (entry & 0xFFFFFF, j >> 16), '81%06X %04X' % ((entry + 2) & 0xFFFFFF, j & 0xFFFF),
-                '81%06X 0000' % ((entry + 4) & 0xFFFFFF), '81%06X 0000' % ((entry + 6) & 0xFFFFFF)]
+        # lui at, cave >> 16; jr at; nop. Not a j: j keeps the top 4 bits of the PC, and GoldenEye runs its code from
+        # TLB-mapped 0x70000000, so "j 0x807F0000" went to 0x70700000 (unmapped: TLB refill, the game stopped drawing;
+        # 2026-12-06 hud12, the same on the recompiler and both interpreters). A register jump reaches any address.
+        for k, x in enumerate((0x3C010000 | (cave >> 16), 0x00200008, 0)):
+            a = entry + 4 * k
+            out += ['81%06X %04X' % (a & 0xFFFFFF, x >> 16), '81%06X %04X' % ((a + 2) & 0xFFFFFF, x & 0xFFFF)]
     else:
-        # hook 'caller': osSpTaskLoad itself stays as it is (GoldenEye froze with its entry patched); each jal to it
-        # becomes a jal to the cave, which ends with j osSpTaskLoad.
+        # hook 'caller': osSpTaskLoad itself stays as it is; each jal to it becomes a jal to the cave, which ends with
+        # j osSpTaskLoad. A jal keeps the top 4 bits of the PC too, so this can't reach the cave from code that runs at
+        # 0x70000000 (GoldenEye); kept for games whose code runs in KSEG0.
         jal_old = (3 << 26) | ((entry >> 2) & 0x3FFFFFF); jal_new = (3 << 26) | ((cave >> 2) & 0x3FFFFFF)
         calls = [0x80000000 + i * 4 for i, x in enumerate(w) if x == jal_old]
         if not calls: return None, 'no jal to osSpTaskLoad %08X found' % entry
