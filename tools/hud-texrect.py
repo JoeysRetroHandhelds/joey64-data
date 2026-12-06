@@ -120,7 +120,7 @@ def build(base, entry, w0, w1, dl, enddl, dscmd, centre, stack, mode='full'):
         code[at] |= (labels[lab] - at - 1) & 0xFFFF
     return code
 
-def codes_for(state, cave=None, mode='full'):
+def codes_for(state, cave=None, mode='full', guard=False):
     w = load(state)
     tl = find_taskload(w)
     if len(tl) != 1: return None, 'osSpTaskLoad: %d found' % len(tl)
@@ -142,14 +142,18 @@ def codes_for(state, cave=None, mode='full'):
     j = (2 << 26) | ((cave >> 2) & 0x3FFFFFF)
     out += ['81%06X %04X' % (entry & 0xFFFFFF, j >> 16), '81%06X %04X' % ((entry + 2) & 0xFFFFFF, j & 0xFFFF),
             '81%06X 0000' % ((entry + 4) & 0xFFFFFF), '81%06X 0000' % ((entry + 6) & 0xFFFFFF)]
+    if guard:
+        # D3 (16-bit not equal) before each write: a word is written only while it differs, so after the first frame the
+        # cheat engine stops rewriting the code, and stops dropping the recompiled code of the hook's page every frame.
+        out = [x for c in out for x in ('D3' + c[2:], c)]
     info = 'osSpTaskLoad %08X, %s, centre %d px, cave %08X, %d words, texrects in state %s' % (
         entry, 'F3DEX2' if dl == 0xDE else 'F3D', centre // 4, cave, len(code), dict(seen))
     return out, info
 
 if __name__ == '__main__':
-    # hud-texrect.py <state.raw> [cave hex] [full|dry|noop]
+    # hud-texrect.py <state.raw> [cave hex or -] [full|dry|noop] [guard]
     if len(sys.argv) < 2: sys.exit(__doc__)
     cv = int(sys.argv[2], 16) if len(sys.argv) > 2 and sys.argv[2] != '-' else None
-    c, info = codes_for(sys.argv[1], cv, sys.argv[3] if len(sys.argv) > 3 else 'full')
+    c, info = codes_for(sys.argv[1], cv, sys.argv[3] if len(sys.argv) > 3 else 'full', len(sys.argv) > 4 and sys.argv[4] == 'guard')
     print(info)
     if c: print(','.join(c))
