@@ -708,3 +708,27 @@ froze. The hook is now `lui at, cave >> 16; jr at; nop` (a register jump reaches
 the full code and its ammo clip and count come out narrower and nearer the centre, which is their right shape at 16:9;
 Paper Mario's HP bar still works. The caller hook (patching the `jal`) has the same 4-bit limit and can't reach the
 cave from GoldenEye's code.
+
+**State sweep and device check 2 (2026-12-07):** the texrect code was generated and run in a MIPS simulator (scratchpad
+hudsweep.py, from the hooked entry, jr followed) for every state we have: the 200 gameplay/launch states (151 games),
+the 771 attract-run states and 70 keyed states of the full compat run. Best result per game version (906): 305 squeeze
+30+ rectangles in some state, 216 squeeze 1-29, 215 none, 170 can't be hooked (no texture rectangles: HUD drawn another
+way; no osSpTaskLoad; no graphics task in RAM). Two tool fixes came out of it: list reads are kept inside 8 MB and the
+walk stops at the end of RDRAM (Rayman 2 Europe's attract state walked to 0x80800000; cave now 118 words).
+
+28 new games were then run on the Odin 3 Portal (compat/hud15-run.sh, 20 s from each state, 16:9 stretch alone vs +
+code). The states are mostly intros, logos and attract scenes, so most show text rather than a play HUD:
+
+| Result | Games (USA) |
+|---|---|
+| Text/logos come out in their right shape | WWF Attitude, WWF WrestleMania 2000, WCW-nWo Revenge, Cruis'n World, Goemon, Tony Hawk's 2 and 3 (but see below) |
+| Breaks | Star Wars Racer (CPU ran through a zeroed cave into 0x80800000: core stopped), Turok 3 and South Park (stop drawing), Turok 2 (black), Cruis'n Exotica (emulation hung in a CPU loop, cause not found) |
+| Mixed | F-Zero X: speed, energy and racer list squeezed, the lap counter disappears and "TIME" runs into its digits |
+| Full-screen pictures squeezed too | Gretzky '98 title, Superman legal screen (stray patch at the edge) |
+| No change seen in the scene | Turok, WWF War Zone, Earthworm Jim 3D, Mario Tennis, Pokemon Stadium 1/2, Spider-Man, Smash, Conker, WCW vs. nWo, Tony Hawk's 1, Mario Golf, DKR |
+
+Every break but Cruis'n Exotica is a game whose state has data all through the Expansion Pak's 4 MB (Racer 227k words
+set above 4 MB, South Park 394k, Turok 2/3 180-242k, Tony Hawk's 155-608k): the game writes over the cave. hud-texrect.py
+now refuses a state with more than 64 words set above 4 MB. Lessons: a sweep number only says the code can run; each
+game still needs a play state with its HUD on screen, and squeezing every rectangle under 300 px also catches tiled
+full-screen pictures and HUDs that mix copy-mode and scaled pieces.

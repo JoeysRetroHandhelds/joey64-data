@@ -83,9 +83,11 @@ def build(base, entry, w0, w1, w2, dl, enddl, dscmd, centre, stack, mode='full',
     st = sw if mode == 'full' else (lambda t_, off, s: nop())
     lw('t1', 0, 'a0'); li('t2', 1); br(BNE, 't1', 't2', 'out'); nop()
     lw('t0', 0x30, 'a0')                                           # data_ptr
-    lui('t3', 0x00FF); ori('t3', 't3', 0xFFFF); AND('t0', 't0', 't3'); lui('t3', 0x8000); OR('t0', 't0', 't3')
+    lui('t3', 0x007F); ori('t3', 't3', 0xFFFF); AND('t0', 't0', 't3'); lui('t3', 0x8000); OR('t0', 't0', 't3')
     la('t9', stack); li('t8', 30000)
     L('loop')
+    # end of RDRAM: a list that never ends (Rayman 2 Europe's in an attract state) walked to 0x80800000
+    lui('t3', 0x8080); addiu('t3', 't3', -0x20); e(Rt(0x2B, 't0', 't3', 'v0')); br(BEQ, 'v0', 'zero', 'out'); nop()  # sltu
     addiu('t8', 't8', -1); br(BLEZ, 't8', 'zero', 'out'); lw('t1', 0, 't0')
     srl('t2', 't1', 24)
     li('t3', enddl); br(BEQ, 't2', 't3', 'pop'); li('t3', dl); br(BEQ, 't2', 't3', 'dl'); li('t3', 0xE4); br(BEQ, 't2', 't3', 'rect'); nop()
@@ -94,7 +96,7 @@ def build(base, entry, w0, w1, w2, dl, enddl, dscmd, centre, stack, mode='full',
     L('dl')
     lw('t4', 4, 't0'); srl('t5', 't4', 24); br(BEQ, 't5', 'zero', 'dlok'); li('t3', 0x80); br(BNE, 't5', 't3', 'next'); nop()
     L('dlok')
-    lui('t3', 0x00FF); ori('t3', 't3', 0xFFFF); AND('t4', 't4', 't3'); lui('t3', 0x8000); OR('t4', 't4', 't3')
+    lui('t3', 0x007F); ori('t3', 't3', 0xFFFF); AND('t4', 't4', 't3'); lui('t3', 0x8000); OR('t4', 't4', 't3')
     srl('t5', 't1', 16); andi('t5', 't5', 0xFF); br(BNE, 't5', 'zero', 'go'); nop()    # flag 1 = branch (no push)
     la('t3', stack + 64); br(BEQ, 't9', 't3', 'next'); addiu('t6', 't0', 8)           # too deep: skip the call
     sw('t6', 0, 't9'); addiu('t9', 't9', 4)
@@ -148,6 +150,11 @@ def codes_for(state, cave=None, mode='full', guard=False, hook='entry', fmul=())
     need = 0x200 + 64 + (0x80 if fmul else 0)
     ci = (cave - 0x80000000) // 4
     if any(w[ci:ci + need // 4]): return None, 'cave %08X not zero in this state' % cave
+    # A game that keeps data in the Expansion Pak's 4 MB can write over the cave later (2026-12-07 hud15: Star Wars Racer
+    # ran into 0x80800000 through a zeroed cave, Turok 3 and South Park stopped drawing). Only the memory-size probe words
+    # may be set there.
+    up = sum(1 for x in w[0x100000:] if x)
+    if up > 64: return None, 'the game uses the Expansion Pak RAM (%d words set above 4 MB): the cave could be overwritten' % up
     if cave & 0xFFFF: return None, 'cave %08X must sit on a 64 KB boundary' % cave
     code = build(cave, entry, w0, w1, w2, dl, enddl, dscmd, centre, cave + 0x200, mode, hook)
     assert len(code) * 4 <= 0x200, len(code)
