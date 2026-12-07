@@ -123,7 +123,12 @@ def build(base, entry, w0, w1, w2, dl, enddl, dscmd, centre, stack, mode='full',
         code[at] |= (labels[lab] - at - 1) & 0xFFFF
     return code
 
-def codes_for(state, cave=None, mode='full', guard=False, hook='entry'):
+def fmul_stub(cvt):
+    """In place of a cvt.s.w fD, fS: the convert, then fD *= 0.75 with fS as scratch (it held only the integer)."""
+    fs, fd = (cvt >> 11) & 31, (cvt >> 6) & 31
+    return [cvt, 0x3C013F40, 0x44810000 | fs << 11, 0x46000002 | fs << 16 | fd << 11 | fd << 6, 0x03E00008, 0]
+
+def codes_for(state, cave=None, mode='full', guard=False, hook='entry', fmul=()):
     w = load(state)
     tl = find_taskload(w)
     if len(tl) != 1: return None, 'osSpTaskLoad: %d found' % len(tl)
@@ -140,7 +145,7 @@ def codes_for(state, cave=None, mode='full', guard=False, hook='entry'):
             return None, 'osSpTaskLoad uses at in its first words'
     if cave is None:
         cave = 0x807F0000
-    need = 0x200 + 64
+    need = 0x200 + 64 + (0x80 if fmul else 0)
     ci = (cave - 0x80000000) // 4
     if any(w[ci:ci + need // 4]): return None, 'cave %08X not zero in this state' % cave
     if cave & 0xFFFF: return None, 'cave %08X must sit on a 64 KB boundary' % cave
@@ -165,6 +170,21 @@ def codes_for(state, cave=None, mode='full', guard=False, hook='entry'):
         if not calls: return None, 'no jal to osSpTaskLoad %08X found' % entry
         for c in calls:
             out += ['81%06X %04X' % (c & 0xFFFFFF, jal_new >> 16), '81%06X %04X' % ((c + 2) & 0xFFFFFF, jal_new & 0xFFFF)]
+    # fmul: a game that places a 2D mark through a matrix (OoT's minimap arrows: (offset + pos / scale) / 10.0f as the
+    # translate's x, in an ortho centred on the screen) gets that x times 3/4 by hooking the cvt.s.w before the divide.
+    # Each address must hold a cvt.s.w (checked); its jal's delay slot is the instruction after it, which must not read
+    # the converted register (the caller checks the listing). Stubs at cave + 0x240.
+    stubs = {}
+    for k, at in enumerate(fmul):
+        x = w[(at - 0x80000000) // 4]
+        if x & 0xFFE0003F != 0x46800020: return None, 'fmul %08X: not a cvt.s.w (%08X)' % (at, x)
+        if x not in stubs:
+            stubs[x] = cave + 0x240 + 0x20 * len(stubs)
+            for i, y in enumerate(fmul_stub(x)):
+                a = stubs[x] + 4 * i
+                out += ['81%06X %04X' % (a & 0xFFFFFF, y >> 16), '81%06X %04X' % ((a + 2) & 0xFFFFFF, y & 0xFFFF)]
+        j = (3 << 26) | ((stubs[x] >> 2) & 0x3FFFFFF)
+        out += ['81%06X %04X' % (at & 0xFFFFFF, j >> 16), '81%06X %04X' % ((at + 2) & 0xFFFFFF, j & 0xFFFF)]
     if guard:
         # D3 (16-bit not equal) before each write: a word is written only while it differs, so after the first frame the
         # cheat engine stops rewriting the code, and stops dropping the recompiled code of the hook's page every frame.
@@ -174,10 +194,11 @@ def codes_for(state, cave=None, mode='full', guard=False, hook='entry'):
     return out, info
 
 if __name__ == '__main__':
-    # hud-texrect.py <state.raw> [cave hex or -] [full|dry|noop] [guard|-] [entry|caller]
+    # hud-texrect.py <state.raw> [cave hex or -] [full|dry|noop] [guard|-] [entry|caller] [fmul=ADDR,ADDR]
     if len(sys.argv) < 2: sys.exit(__doc__)
     cv = int(sys.argv[2], 16) if len(sys.argv) > 2 and sys.argv[2] != '-' else None
     c, info = codes_for(sys.argv[1], cv, sys.argv[3] if len(sys.argv) > 3 else 'full', len(sys.argv) > 4 and sys.argv[4] == 'guard',
-                         sys.argv[5] if len(sys.argv) > 5 else 'entry')
+                         sys.argv[5] if len(sys.argv) > 5 else 'entry',
+                         [int(a, 16) for a in sys.argv[6][5:].split(',')] if len(sys.argv) > 6 and sys.argv[6].startswith('fmul=') else ())
     print(info)
     if c: print(','.join(c))
