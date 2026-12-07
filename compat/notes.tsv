@@ -143,7 +143,7 @@ Megatextures (World) (Demo) (N64brew Game Jam 2023) (Aftermarket) (Unl)		Widescr
 Monaco Grand Prix (USA)		Widescreen code play-tested 2026-11-30 on a 16:9 device: works (more is seen at the sides; 2D menus and text stretch).
 Mystical Ninja 2 Starring Goemon (Europe) (En,Fr,De)		Widescreen code play-tested 2026-11-30 on a 16:9 device: works (more is seen at the sides; 2D menus and text stretch).
 NASCAR 99 (USA)		Widescreen code play-tested 2026-11-30 on a 16:9 device: works (more is seen at the sides; 2D menus and text stretch).
-Nightmare Creatures (USA)		Widescreen code play-tested 2026-11-30 on a 16:9 device: works (more is seen at the sides; 2D menus and text stretch).
+Nightmare Creatures (USA)		Widescreen code play-tested 2026-11-30 on a 16:9 device: works (more is seen at the sides; 2D menus and text stretch). Speed: the game runs once per drawn picture, so at the default timing it ran at about 60% of a real N64. Timing checked against a console video 2026-12-07: the next core build gives it 1.25, close to the console (about 27 pictures a second against 26, 17-21 in heavy stretches against 15-20).
 Nuclear Strike 64 (USA)		Widescreen code play-tested 2026-11-30 on a 16:9 device: works (more is seen at the sides; 2D menus and text stretch).
 Penny Racers (USA)		Widescreen code play-tested 2026-11-30 on a 16:9 device: works (more is seen at the sides; 2D menus and text stretch).
 Pokemon Stadium 2 (Europe)		Widescreen code play-tested 2026-11-30 on a 16:9 device: works (more is seen at the sides; 2D menus and text stretch).
