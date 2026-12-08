@@ -751,6 +751,8 @@ and TIME, SM64's lives icon). Its slot set the render mode with one G_SETOTHERMO
 microcode's mask (1 << 32) - 1 wraps to 0 on the RSP, so nothing changed: copy mode's blender stayed and in 1-cycle it
 gave the framebuffer colour. With render mode (3, 29) and alpha compare (0, 2) as separate commands (run cp2):
 
+Play check hud17/hud17b (Odin 3 Portal, about 4 minutes per game, button presses, pause menus): Mario Kart 64 and Super Mario 64 fine first time. F-Zero X showed two faults: the track lattice is a 1-cycle rectangle with dsdx 4.0, which the code took for a copy rectangle and redrew three times too big; and point-filtered scalable text came out garbled once squeezed. Fixes: a rectangle is only redrawn as copy when the tracked cycle type is copy (G_SETOTHERMODE_H shift 20), and point-filtered scalable rectangles go through a slot that only switches bilinear on and puts the filter back. hud17b with the fixed code: all three games alive at every shot, lattice normal, machine-select text readable, no crash.
+
 | Game | Squeezed now | Still stretched | fps |
 |---|---|---|---|
 | Mario Kart 64 (USA) | LAP, TIME (with the course map from before) | rank portraits, big place number, karts on the map | 30 as without |
