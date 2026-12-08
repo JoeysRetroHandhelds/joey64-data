@@ -446,3 +446,34 @@ poster and post, with the source's own notes kept (Donkey Kong 64, Majora's Mask
 Conker "audio desync, some missions break"). The 11 Project64 ports stay out like the widescreen ports (GPL-2.0-only,
 Joey's widescreen decision 2026-11-29). `convert.py` used to keep only the last joey64 file's codes for a game in two
 files; it now keeps both (Star Fox 64 (J) and two 60 fps games had lost one to `widescreen.txt`).
+
+## 10. Rerun from in-play states (2026-12-07)
+
+The 70 "still screen" versions needed states taken during play. On the RP5 (lent by the main session on Joey's
+word), each of 43 ROMs was booted with a scripted Start/A press run and saved at frames 4500 and 5400; 48 of the 70
+versions use those ROMs (the other 22 are protos, betas and demos with no state yet). They ran through the same
+15 s A/B test, plus the shipped codes that were never measured.
+
+| result | versions |
+|---|---|
+| frame rate raised | 5: Heiwa Pachinko World 64 (J) 20 to 37, Power League 64 (J) 10 to 20 (both fps-finder), Turok (Germany) and Turok Rage Wars (E) 25 to 50 (pacing-finder), Turok 2 (Germany) 15 to 25 (Project64 port, stays out) |
+| no change | 31 (Beetle Adventure Racing, Destruction Derby, Vigilante 8 and HSV already at 50+ in play; Castlevania, Extreme-G, FIFA 98, Excitebike's divider at 25-30) |
+| still screen again | 12 (BattleTanx GA, Battlezone, C&C on its pause menu, NHL 99 E, NHL Breakaway 98, PGA European Tour, Top Gear Rally 2 E, Xena E/U) |
+
+The four raised finder codes went into `joey64/60fps.txt` (34 codes now). All four were measured on animated menus,
+so the same "experimental" note applies.
+
+Shipped codes, first measurement:
+
+| code | without | with | note |
+|---|---|---|---|
+| Banjo-Tooie (U) Sixty Frames (the joined 418-line code) | 20.1 | 55.4 | works |
+| Gex 3 (U) Sixty Frames | 30.2 | 54.1 | works |
+| Gex 64 (U) Sixty Frames | 30.2 | 50.6 | works |
+| Body Harvest (U) Sixty Frames WIP | 57.6 | 56.9 | state already near 60, can't judge |
+| F-1 Pole Position 64 (U) Sixty Frames | 57.1 | 58.1 | state already near 60, can't judge |
+| S.C.A.R.S. (U) Sixty Frames (odd again) | 26.9 | 23.9 | no gain from this state |
+| NHL 99 (U) Sixty Frames | 0.2 | 0.2 | still screen |
+| Mystical Ninja 2 (E) Fifty Frames and Fifty Frames (ASM) | 25.0 | 13.7 | the game went back to its title screen with either code |
+
+Speed ("too fast") wasn't judged in this run: it counts new frames, not game speed.
