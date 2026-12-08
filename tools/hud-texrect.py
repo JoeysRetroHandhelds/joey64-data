@@ -61,8 +61,39 @@ R = {n: i for i, n in enumerate('zero at v0 v1 a0 a1 a2 a3 t0 t1 t2 t3 t4 t5 t6 
 def I(o, s, t, imm): return (o << 26) | (R[s] << 21) | (R[t] << 16) | (imm & 0xFFFF)
 def Rt(fn, s, t, d, sh=0): return (R[s] << 21) | (R[t] << 16) | (R[d] << 11) | (sh << 6) | fn
 
+# --- copy mode (2026-12-07, Joey "Yes, try it"): copy-mode rectangles (dsdx 4.0: Super Mario 64's counters, most of Mario
+# Kart 64's HUD) can't be scaled, so each one becomes a call to a small display list the cave writes into a ring buffer:
+# 1-cycle, bilinear, no perspective, combine TEXEL0 (what copy mode shows), XLU blend (texel alpha), the rect squeezed
+# (copy mode's lower-right edge is inclusive: +1 px), then the cycle type, filter, perspective, combine, render mode and
+# alpha compare put back to the last values the walk saw in the game's own list (else copy / point / none / ours).
+# The walk also follows segmented G_DL calls in copy mode (Mario Kart 64 switches to copy mode and back inside segment
+# 0x0D lists), keeping the segment table from G_MOVEWORD as it goes. Layout from the cave start (copy mode only):
+CP_STACK, CP_SEG, CP_FMUL, CP_CUR, CP_TPL, CP_DEF, CP_TAB, CP_BUF, CP_END = 0x800, 0x840, 0x880, 0x8F8, 0x900, 0x980, 0xA00, 0x1000, 0x9000
+TPL_CMDS = 15; SLOT = TPL_CMDS * 8
+def gbi(dl):
+    """Encodings for the microcode family: (G_DL, G_ENDDL, NOOP, SOH(sh, ln) w0, SOL(sh, ln) w0)."""
+    if dl == 0xDE:
+        return 0xDE, 0xDF, 0x00, (lambda sh, ln: 0xE3000000 | (32 - sh - ln) << 8 | (ln - 1)), (lambda sh, ln: 0xE2000000 | (32 - sh - ln) << 8 | (ln - 1))
+    return 0x06, 0xB8, 0xC0, (lambda sh, ln: 0xBA000000 | sh << 8 | ln), (lambda sh, ln: 0xB9000000 | sh << 8 | ln)
+FC_DECAL = (0xFCFFFFFF, 0xFFFCF279)                 # G_CC_DECALRGBA in both cycles: colour and alpha = TEXEL0
+RM_XLU = 0x00504240                                 # G_RM_XLU_SURF | G_RM_XLU_SURF2, alpha compare none, z source pixel
+def template(dl):
+    DL, END, NOOP, SOH, SOL = gbi(dl)
+    t = [(SOH(20, 2), 0), (SOH(12, 2), 0x2000), (SOH(19, 1), 0), FC_DECAL, (SOL(0, 32), RM_XLU),
+         (0, 0), (0, 0), (0, 0),                                                    # 5-7: the rect, filled per rect
+         (SOH(20, 2), 0x00200000), (SOH(12, 2), 0), (SOH(19, 1), 0), FC_DECAL,     # 8-11 put back (tracked)
+         (SOL(3, 29), RM_XLU & ~7), (SOL(0, 2), 0), (END << 24, 0)]                # 12-13 put back (tracked), end
+    assert len(t) == TPL_CMDS
+    return [x for c in t for x in c]
+# tracked commands: exact w0 the games' macros emit -> template slot whose w1 (or both words, for FC) takes its value
+def tracked(dl):
+    DL, END, NOOP, SOH, SOL = gbi(dl)
+    return [(SOH(20, 2), 8), (SOH(12, 2), 9), (SOH(19, 1), 10), (SOL(3, 29), 12), (SOL(0, 2), 13)]
+
 def build(base, entry, w0, w1, w2, dl, enddl, dscmd, centre, stack, mode='full', hook='entry'):
     code, labels, fix = [], {}, []
+    copy = mode == 'copy'
+    if copy: mode = 'full'
     def L(name): labels[name] = len(code)
     def e(x): code.append(x)
     def br(o, s, t, lab): fix.append((len(code), lab)); e(I(o, s, t, 0))
@@ -77,11 +108,24 @@ def build(base, entry, w0, w1, w2, dl, enddl, dscmd, centre, stack, mode='full',
     AND = lambda d, s, t: e(Rt(0x24, s, t, d)); OR = lambda d, s, t: e(Rt(0x25, s, t, d)); addu = lambda d, s, t: e(Rt(0x21, s, t, d)); subu = lambda d, s, t: e(Rt(0x23, s, t, d))
     mult = lambda s, t: e(Rt(0x18, s, t, 'zero')); mflo = lambda d: e(Rt(0x12, 'zero', 'zero', d))
     nop = lambda: e(0)
-    # entry: a0 = OSTask*. t/v/at registers are free at a function's entry (caller-saved).
+    lbu = lambda t, off, s: e(I(0x24, s, t, off)); sltu = lambda d, s, t: e(Rt(0x2B, s, t, d))
+    def copy30(src, dst, tag):                                     # 30 words src -> dst (both advance), uses v0 v1
+        li('v1', 2 * TPL_CMDS); L('cp' + tag); lw('v0', 0, src); addiu(src, src, 4); sw('v0', 0, dst); addiu('v1', 'v1', -1)
+        br(BNE, 'v1', 'zero', 'cp' + tag); addiu(dst, dst, 4)
+    def alloc(tag):                                                # a2 = next ring slot (cursor kept at cave + CP_CUR)
+        lw('a2', CP_CUR, 'a3'); br(BNE, 'a2', 'zero', 'al1' + tag); nop(); la('a2', base + CP_BUF)
+        L('al1' + tag); la('t3', base + CP_END - SLOT); sltu('v0', 't3', 'a2'); br(BEQ, 'v0', 'zero', 'al2' + tag); nop()
+        la('a2', base + CP_BUF)
+        L('al2' + tag); addiu('t3', 'a2', SLOT); sw('t3', CP_CUR, 'a3')
+    DLc, ENDc, NOOPc, SOH, SOL = gbi(dl)
+    # entry: a0 = OSTask*. t/v/at registers are free at a function's entry (caller-saved), and so are a1-a3 and v1
+    # (osSpTaskLoad takes one argument).
     # mode 'noop': straight back (tests the hook alone); 'dry': walks and decides but stores nothing (tests the walk).
     if mode == 'noop': b('out'); nop()
     st = sw if mode == 'full' else (lambda t_, off, s: nop())
     lw('t1', 0, 'a0'); li('t2', 1); br(BNE, 't1', 't2', 'out'); nop()
+    if copy:                                                       # tracked modes start from the defaults each walk
+        lui('a3', base >> 16); addiu('a1', 'a3', CP_DEF); addiu('a2', 'a3', CP_TPL); copy30('a1', 'a2', 'def')
     lw('t0', 0x30, 'a0')                                           # data_ptr
     lui('t3', 0x007F); ori('t3', 't3', 0xFFFF); AND('t0', 't0', 't3'); lui('t3', 0x8000); OR('t0', 't0', 't3')
     la('t9', stack); li('t8', 30000)
@@ -90,11 +134,36 @@ def build(base, entry, w0, w1, w2, dl, enddl, dscmd, centre, stack, mode='full',
     lui('t3', 0x8080); addiu('t3', 't3', -0x20); e(Rt(0x2B, 't0', 't3', 'v0')); br(BEQ, 'v0', 'zero', 'out'); nop()  # sltu
     addiu('t8', 't8', -1); br(BLEZ, 't8', 'zero', 'out'); lw('t1', 0, 't0')
     srl('t2', 't1', 24)
-    li('t3', enddl); br(BEQ, 't2', 't3', 'pop'); li('t3', dl); br(BEQ, 't2', 't3', 'dl'); li('t3', 0xE4); br(BEQ, 't2', 't3', 'rect'); nop()
+    if not copy:
+        li('t3', enddl); br(BEQ, 't2', 't3', 'pop'); li('t3', dl); br(BEQ, 't2', 't3', 'dl'); li('t3', 0xE4); br(BEQ, 't2', 't3', 'rect'); nop()
+    else:                                                          # byte table by command: 0 = nothing to do
+        addu('v0', 'a3', 't2'); lbu('v0', CP_TAB, 'v0'); br(BEQ, 'v0', 'zero', 'next'); li('t3', 1)
+        br(BEQ, 'v0', 't3', 'pop'); li('t3', 2); br(BEQ, 'v0', 't3', 'dl'); li('t3', 3); br(BEQ, 'v0', 't3', 'rect'); li('t3', 4)
+        br(BEQ, 'v0', 't3', 'mw'); li('t3', 6); br(BEQ, 'v0', 't3', 'fc'); nop()
+        for k, (val, slot) in enumerate(tracked(dl)):              # 5: othermode H/L: the exact macros copy mode touches
+            lui('t3', val >> 16); ori('t3', 't3', val & 0xFFFF); br(BNE, 't1', 't3', 'tr%d' % k); lw('v0', 4, 't0')
+            sw('v0', CP_TPL + slot * 8 + 4, 'a3'); L('tr%d' % k)
+        b('next'); nop()
+        L('fc'); lw('v0', 4, 't0'); sw('t1', CP_TPL + 11 * 8, 'a3'); b('next'); sw('v0', CP_TPL + 11 * 8 + 4, 'a3')
+        L('mw')                                                    # G_MOVEWORD G_MW_SEGMENT: keep the segment table
+        if dl == 0xDE: srl('v0', 't1', 16); andi('v0', 'v0', 0xFF); li('t3', 6); br(BNE, 'v0', 't3', 'next'); andi('v0', 't1', 0x3C)
+        else: andi('v0', 't1', 0xFF); li('t3', 6); br(BNE, 'v0', 't3', 'next'); srl('v0', 't1', 8); andi('v0', 'v0', 0x3C)
+        addu('v0', 'a3', 'v0'); lw('t3', 4, 't0'); b('next'); sw('t3', CP_SEG, 'v0')
     L('next'); b('loop'); addiu('t0', 't0', 8)
     L('pop'); la('t3', stack); br(BEQ, 't9', 't3', 'out'); nop(); addiu('t9', 't9', -4); b('loop'); lw('t0', 0, 't9')
     L('dl')
-    lw('t4', 4, 't0'); srl('t5', 't4', 24); br(BEQ, 't5', 'zero', 'dlok'); li('t3', 0x80); br(BNE, 't5', 't3', 'next'); nop()
+    if not copy:
+        lw('t4', 4, 't0'); srl('t5', 't4', 24); br(BEQ, 't5', 'zero', 'dlok'); li('t3', 0x80); br(BNE, 't5', 't3', 'next'); nop()
+    else:                                                          # the RSP's own rule: segment table + low 24 bits
+        lw('t4', 4, 't0'); srl('t5', 't4', 22); andi('t5', 't5', 0x3C); addu('t5', 'a3', 't5'); lw('t5', CP_SEG, 't5')
+        lui('t3', 0x00FF); ori('t3', 't3', 0xFFFF); AND('t4', 't4', 't3'); addu('t4', 't4', 't5')
+        lui('t3', 0x007F); ori('t3', 't3', 0xFFFF); AND('t4', 't4', 't3'); lui('t3', 0x8000); OR('t4', 't4', 't3')
+        # a call into our own ring (a list the game keeps from frame to frame): move that slot up to the cursor, so the
+        # ring can't hand it to another rect while the list still calls it
+        la('t3', base + CP_BUF); sltu('v0', 't4', 't3'); br(BNE, 'v0', 'zero', 'dlok'); nop()
+        la('t3', base + CP_END); sltu('v0', 't4', 't3'); br(BEQ, 'v0', 'zero', 'dlok'); nop()
+        alloc('f'); OR('t6', 'a2', 'zero'); copy30('t4', 'a2', 'fwd')
+        lui('v0', 0x007F); ori('v0', 'v0', 0xFFFF); AND('v0', 't6', 'v0'); st('v0', 4, 't0'); b('next'); nop()
     L('dlok')
     lui('t3', 0x007F); ori('t3', 't3', 0xFFFF); AND('t4', 't4', 't3'); lui('t3', 0x8000); OR('t4', 't4', 't3')
     srl('t5', 't1', 16); andi('t5', 't5', 0xFF); br(BNE, 't5', 'zero', 'go'); nop()    # flag 1 = branch (no push)
@@ -104,7 +173,7 @@ def build(base, entry, w0, w1, w2, dl, enddl, dscmd, centre, stack, mode='full',
     L('rect')
     lw('t5', 4, 't0'); br(BLTZ, 't5', 'zero', 'skip'); lw('t6', 20, 't0')            # done mark (bit 31) -> skip
     lw('t7', 16, 't0'); srl('t7', 't7', 24); li('t3', dscmd); br(BNE, 't7', 't3', 'next'); srl('t7', 't6', 16)
-    li('t3', 0x1000); br(BEQ, 't7', 't3', 'skip'); nop()                              # copy mode
+    li('t3', 0x1000); br(BEQ, 't7', 't3', 'copy' if copy else 'skip'); nop()          # copy mode
     srl('t2', 't1', 12); andi('t2', 't2', 0xFFF); srl('t3', 't5', 12); andi('t3', 't3', 0xFFF)
     subu('v0', 't2', 't3'); slti('v0', 'v0', 1200); br(BEQ, 'v0', 'zero', 'skip'); nop()  # >= 300 px wide: leave
     for r in ('t2', 't3'):                                                            # x' = C + (x - C) * 3 / 4
@@ -116,6 +185,25 @@ def build(base, entry, w0, w1, w2, dl, enddl, dscmd, centre, stack, mode='full',
     sra('t7', 't6', 16); li('v0', 0x5556); mult('t7', 'v0'); mflo('t7'); sra('t7', 't7', 14)   # dsdx * 4/3
     andi('t6', 't6', 0xFFFF); sll('t7', 't7', 16); OR('t6', 't6', 't7'); st('t6', 20, 't0')
     L('skip'); b('loop'); addiu('t0', 't0', 24)
+    if copy:
+        L('copy')                                                  # t1 t5 = E4 words, t6 = dsdx | dtdy
+        srl('t2', 't1', 12); andi('t2', 't2', 0xFFF); srl('t3', 't5', 12); andi('t3', 't3', 0xFFF)
+        subu('v0', 't2', 't3'); slti('v0', 'v0', 1200); br(BEQ, 'v0', 'zero', 'skip'); nop()
+        addiu('t2', 't2', 4)                                       # copy mode's right edge is inclusive
+        for r in ('t2', 't3'):
+            addiu(r, r, -centre); sll('v0', r, 1); addu(r, r, 'v0'); sra(r, r, 2); addiu(r, r, centre)
+        andi('v0', 't1', 0xFFF); addiu('v0', 'v0', 4); lui('t1', 0xE400); OR('t1', 't1', 'v0')   # and the bottom edge
+        sll('t2', 't2', 12); OR('t1', 't1', 't2')
+        lui('v0', 0xFF00); ori('v0', 'v0', 0x0FFF); AND('t5', 't5', 'v0'); sll('t3', 't3', 12); OR('t5', 't5', 't3')
+        lui('v0', 0x8000); OR('t5', 't5', 'v0')
+        andi('t6', 't6', 0xFFFF); lui('v0', 0x0555); OR('t6', 't6', 'v0')                       # dsdx 1.0 * 4/3
+        alloc('r'); OR('t4', 'a2', 'zero'); addiu('a1', 'a3', CP_TPL); copy30('a1', 'a2', 'tpl')
+        sw('t1', 40, 't4'); sw('t5', 44, 't4'); lw('v0', 8, 't0'); sw('v0', 48, 't4'); lw('v0', 12, 't0'); sw('v0', 52, 't4')
+        lw('v0', 16, 't0'); sw('v0', 56, 't4'); sw('t6', 60, 't4')
+        # the game's rect becomes a call to the slot and two no-ops
+        lui('v0', DLc << 8); st('v0', 0, 't0'); lui('v0', 0x007F); ori('v0', 'v0', 0xFFFF); AND('v0', 't4', 'v0'); st('v0', 4, 't0')
+        lui('v0', NOOPc << 8); st('v0', 8, 't0'); st('zero', 12, 't0'); st('v0', 16, 't0'); st('zero', 20, 't0')
+        b('loop'); addiu('t0', 't0', 24)
     L('out')
     if hook == 'entry':
         e(w0); e(w1); e(w2); e((2 << 26) | (((entry + 12) >> 2) & 0x3FFFFFF)); nop()  # original three words, j entry+12
@@ -147,20 +235,33 @@ def codes_for(state, cave=None, mode='full', guard=False, hook='entry', fmul=())
             return None, 'osSpTaskLoad uses at in its first words'
     if cave is None:
         cave = 0x807F0000
-    need = 0x200 + 64 + (0x80 if fmul else 0)
+    copy = mode == 'copy'
+    need = CP_END if copy else 0x200 + 64 + (0x80 if fmul else 0)
     ci = (cave - 0x80000000) // 4
     if any(w[ci:ci + need // 4]): return None, 'cave %08X not zero in this state' % cave
     # A game that keeps data in the Expansion Pak's 4 MB can write over the cave later (2026-12-07 hud15: Star Wars Racer
     # ran into 0x80800000 through a zeroed cave, Turok 3 and South Park stopped drawing). Only the memory-size probe words
     # may be set there.
-    up = sum(1 for x in w[0x100000:] if x)
-    if up > 64: return None, 'the game uses the Expansion Pak RAM (%d words set above 4 MB): the cave could be overwritten' % up
+    # Counted in the top 1 MB only, without libultra's memory-size probe words (0x12345678 / 0x87654321 at each MB):
+    # F-Zero X keeps 160 KB of code at 0x80400000 and nothing near the cave; the three that broke had 70000+ words there.
+    up = sum(1 for x in w[0x1C0000:] if x and x not in (0x12345678, 0x87654321))
+    if up > 64: return None, 'the game uses the Expansion Pak RAM (%d words set in the top 1 MB): the cave could be overwritten' % up
     if cave & 0xFFFF: return None, 'cave %08X must sit on a 64 KB boundary' % cave
-    code = build(cave, entry, w0, w1, w2, dl, enddl, dscmd, centre, cave + 0x200, mode, hook)
-    assert len(code) * 4 <= 0x200, len(code)
+    code = build(cave, entry, w0, w1, w2, dl, enddl, dscmd, centre, cave + (CP_STACK if copy else 0x200), mode, hook)
+    assert len(code) * 4 <= (CP_STACK if copy else 0x200), len(code)
     out = []
+    w32 = lambda a, x: ['81%06X %04X' % (a & 0xFFFFFF, x >> 16), '81%06X %04X' % ((a + 2) & 0xFFFFFF, x & 0xFFFF)]
     for i, x in enumerate(code):
-        a = cave + i * 4; out += ['81%06X %04X' % (a & 0xFFFFFF, x >> 16), '81%06X %04X' % ((a + 2) & 0xFFFFFF, x & 0xFFFF)]
+        out += w32(cave + i * 4, x)
+    if copy:
+        # the slot template's defaults (copied to the live template at each walk; zero words are zero already), and the
+        # command table (8-bit writes)
+        for i, x in enumerate(template(dl)):
+            if x: out += w32(cave + CP_DEF + 4 * i, x)
+        DLc, ENDc, NOOPc, SOH, SOL = gbi(dl)
+        tab = {enddl: 1, dl: 2, 0xE4: 3, 0xDB if dl == 0xDE else 0xBC: 4, SOH(0, 1) >> 24: 5, SOL(0, 1) >> 24: 5, 0xFC: 6}
+        for opc, v in sorted(tab.items()):
+            out.append('80%06X 00%02X' % ((cave + CP_TAB + opc) & 0xFFFFFF, v))
     if hook == 'entry':
         # lui at, cave >> 16; jr at; nop. Not a j: j keeps the top 4 bits of the PC, and GoldenEye runs its code from
         # TLB-mapped 0x70000000, so "j 0x807F0000" went to 0x70700000 (unmapped: TLB refill, the game stopped drawing;
@@ -186,7 +287,7 @@ def codes_for(state, cave=None, mode='full', guard=False, hook='entry', fmul=())
         x = w[(at - 0x80000000) // 4]
         if x & 0xFFE0003F != 0x46800020: return None, 'fmul %08X: not a cvt.s.w (%08X)' % (at, x)
         if x not in stubs:
-            stubs[x] = cave + 0x240 + 0x20 * len(stubs)
+            stubs[x] = cave + (CP_FMUL if copy else 0x240) + 0x20 * len(stubs)
             for i, y in enumerate(fmul_stub(x)):
                 a = stubs[x] + 4 * i
                 out += ['81%06X %04X' % (a & 0xFFFFFF, y >> 16), '81%06X %04X' % ((a + 2) & 0xFFFFFF, y & 0xFFFF)]
@@ -195,13 +296,13 @@ def codes_for(state, cave=None, mode='full', guard=False, hook='entry', fmul=())
     if guard:
         # D3 (16-bit not equal) before each write: a word is written only while it differs, so after the first frame the
         # cheat engine stops rewriting the code, and stops dropping the recompiled code of the hook's page every frame.
-        out = [x for c in out for x in ('D3' + c[2:], c)]
+        out = [x for c in out for x in (('D2' if c[:2] == '80' else 'D3') + c[2:], c)]
     info = 'osSpTaskLoad %08X, %s, centre %d px, cave %08X, %d words, texrects in state %s' % (
         entry, 'F3DEX2' if dl == 0xDE else 'F3D', centre // 4, cave, len(code), dict(seen))
     return out, info
 
 if __name__ == '__main__':
-    # hud-texrect.py <state.raw> [cave hex or -] [full|dry|noop] [guard|-] [entry|caller] [fmul=ADDR,ADDR]
+    # hud-texrect.py <state.raw> [cave hex or -] [full|copy|dry|noop] [guard|-] [entry|caller] [fmul=ADDR,ADDR]
     if len(sys.argv) < 2: sys.exit(__doc__)
     cv = int(sys.argv[2], 16) if len(sys.argv) > 2 and sys.argv[2] != '-' else None
     c, info = codes_for(sys.argv[1], cv, sys.argv[3] if len(sys.argv) > 3 else 'full', len(sys.argv) > 4 and sys.argv[4] == 'guard',
