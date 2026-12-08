@@ -83,13 +83,80 @@ def scan(ram, lo=0x400, hi=0x400000):
             leads.append((A(a2b), A(group[0][1]), 0x80000000 | (tgt << 2), q))
     return leads
 
+def steps(ram, state, lo=0x400, hi=0x400000):
+    """Logic steps per frame: MK64 also stores 2 into a global (addiu t1,zero,2 ... sw t1,0x80150114) that bounds the
+    loop running the game update (lw t1,0x80150114; slt at,s0,t1; branch back), so turning the second wait off alone
+    runs two updates per drawn frame (on the RG477M it lowered the rate, 31 to 22; with the step held at 1 too, 59).
+    Returns [(address of the addiu, global, value now)] for globals read as a loop bound that code fills with an
+    immediate 2 or 3 (addiu r,zero,N, then a store of r within 24 words); in a state the value now must be 2 or 3.
+    Each such addiu gets its N set to 1. Holding the global at 1 instead does not work: MK64 writes it again every
+    frame before reading it (tried 2026-12-08: 27 fps, the instruction change 58)."""
+    W = struct.unpack('>%dI' % ((hi - lo) // 4), ram[lo:hi])
+    n = len(W)
+
+    def gaddr(i, back=4):  # the global a load or store at i uses, when a lui above builds its base
+        w = W[i]
+        for j in range(i - 1, max(-1, i - 1 - back), -1):
+            v = W[j]
+            if v >> 26 == 0x0F and rt(v) == rs(w):
+                g = (((v & 0xFFFF) << 16) + s16(w & 0xFFFF)) & 0xFFFFFFFF
+                return g if 0x80000400 <= g < 0x80800000 else None
+        return None
+
+    bounds = {}
+    for j in range(n):
+        w = W[j]
+        if w >> 26 not in (0x23, 0x21, 0x25):  # lw lh lhu
+            continue
+        g = gaddr(j)
+        if g is None:
+            continue
+        L = rt(w)
+        for c in range(j + 1, min(n, j + 9)):
+            v = W[c]
+            if v >> 26 == 0 and (v & 63) in (0x2A, 0x2B) and rt(v) == L:  # slt/sltu d,x,L
+                d = (v >> 11) & 31
+                if any(W[b] >> 26 in (0x04, 0x05) and d in (rs(W[b]), rt(W[b])) and s16(W[b] & 0xFFFF) < 0
+                       for b in range(c + 1, min(n, c + 4))):
+                    bounds[g] = 4 if w >> 26 == 0x23 else 2
+                break
+    filled = {}
+    for i in range(n):
+        w = W[i]
+        if w >> 26 != 0x09 or rs(w) != 0 or not 2 <= (w & 0xFFFF) <= 3:
+            continue
+        r = rt(w)
+        for k in range(i + 1, min(n, i + 25)):
+            v = W[k]
+            if v >> 26 in (0x2B, 0x29) and rt(v) == r:  # sw/sh r (the base may be built before a branch)
+                g = gaddr(k, 24)
+                if g in bounds:
+                    filled.setdefault(g, []).append(0x80000000 | (lo + 4 * i))
+                break
+            if rt(v) == r and v >> 26 not in pf.STORES and v >> 26 != 0:
+                break  # r overwritten
+    out = []
+    for g in sorted(filled):
+        sz = bounds[g]
+        a = g & 0x7FFFFF
+        now = int.from_bytes(ram[a:a + sz], 'big')
+        if not state or 2 <= now <= 3:
+            out += [(site, g, now) for site in filled[g]]
+    return out
+
 def code(ram, addr):
     """Guarded GameShark lines: D1 on the instruction's upper half, then its low byte set to 0 (NOBLOCK)."""
     w = addr & 0x7FFFFC
     return 'D1%06X %04X' % (w, pf.u32(ram, w) >> 16), '80%06X 0000' % ((addr & 0xFFFFFF) + 3)
 
+def step_code(ram, addr):
+    """Guarded lines setting the immediate of addiu r,zero,N to 1."""
+    w = addr & 0x7FFFFC
+    return 'D1%06X %04X' % (w, pf.u32(ram, w) >> 16), '80%06X 0001' % ((addr & 0xFFFFFF) + 3)
+
 def report(path):
-    ram = pf.load_rom(path) if path.lower().endswith('.zip') else pf.load_state(path)
+    state = not path.lower().endswith('.zip')
+    ram = pf.load_state(path) if state else pf.load_rom(path)
     leads = scan(ram)
     print('== %s  leads %d' % (path, len(leads)))
     for addr, first, tgt, q in leads:
@@ -98,6 +165,10 @@ def report(path):
         print('  wait  %s  %s   # first wait at %08X, calls %08X, %s' % (guard, write, first, tgt, qs))
     if not leads:
         print('  no double wait found')
+        return
+    for site, g, now in steps(ram, state):
+        guard, write = step_code(ram, site)
+        print('  step  %s  %s   # fills loop bound %08X (now %d)' % (guard, write, g, now))
 
 if __name__ == '__main__':
     for p in sys.argv[1:]:
