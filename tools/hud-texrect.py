@@ -85,7 +85,13 @@ def Rt(fn, s, t, d, sh=0): return (R[s] << 21) | (R[t] << 16) | (R[d] << 11) | (
 # alpha compare put back to the last values the walk saw in the game's own list (else copy / point / none / ours).
 # The walk also follows segmented G_DL calls in copy mode (Mario Kart 64 switches to copy mode and back inside segment
 # 0x0D lists), keeping the segment table from G_MOVEWORD as it goes. Layout from the cave start (copy mode only):
-CP_STACK, CP_SEG, CP_FMUL, CP_CUR, CP_TPL, CP_DEF, CP_TAB, CP_BUF, CP_END = 0x800, 0x840, 0x880, 0x8F8, 0x900, 0x980, 0xA00, 0x1000, 0x9000
+CP_STACK, CP_SEG, CP_FMUL, CP_CUR, CP_TPL, CP_DEF, CP_TAB, CP_BUF, CP_END = 0x800, 0x840, 0x880, 0x8F8, 0x900, 0x980, 0xA00, 0x1000, 0xF700
+# Slots kept alive (2026-12-08, tool fault 1: Paper Mario's stray "116", Smash's stray "BACK"): a game that keeps a
+# display list across frames, or copies one it built earlier, still calls a ring slot after the ring has handed it to
+# another rect. Each slot's last word (the end command's unused second word) holds the walk count when it was last
+# handed out or met: a call into the ring renews it in place, and the ring skips slots met in the last PIN_WALKS walks.
+# The walk count sits at CP_BUF - 4. The ring stops 0x100 short of the top of RDRAM (462 slots; libultra's memory-size probe word sits at 0x807FFFFC).
+PIN_WALKS = 3
 TPL_CMDS = 16; SLOT = TPL_CMDS * 8; RECT, FCR = 6, 12     # slot command indexes: the rect, the combine put back
 # edge (2026-12-07, Joey: "Yeah" to a HUD pinned to the screen edges): the code outgrows 0x800, so everything above
 # moves up 0x800; CP_RA keeps the return address (the walk calls a subroutine), CP_ORT is set while a squeezed ortho
@@ -118,7 +124,7 @@ def tracked(dl):
 
 def build(base, entry, w0, w1, w2, dl, enddl, dscmd, centre, stack, mode='full', hook='entry', mtx=False, edge=False):
     CP_STACK, CP_SEG, CP_FMUL, CP_CUR, CP_TPL, CP_DEF, CP_TAB, CP_BUF, CP_END = layout(edge)
-    CP_RA, CP_ORT, CP_BOX = CP_CUR - 4, CP_CUR - 8, CP_TAB + 0x100
+    CP_RA, CP_ORT, CP_BOX, CP_GEN = CP_CUR - 4, CP_CUR - 8, CP_TAB + 0x100, CP_BUF - 4
     code, labels, fix = [], {}, []
     copy = mode == 'copy'
     if copy: mode = 'full'
@@ -131,7 +137,7 @@ def build(base, entry, w0, w1, w2, dl, enddl, dscmd, centre, stack, mode='full',
     def la(r, v): e(I(0x0F, 'zero', r, (v + 0x8000) >> 16 & 0xFFFF)); e(I(0x09, r, r, v & 0xFFFF))
     lw = lambda t, off, s: e(I(0x23, s, t, off)); sw = lambda t, off, s: e(I(0x2B, s, t, off))
     addiu = lambda t, s, v: e(I(0x09, s, t, v)); andi = lambda t, s, v: e(I(0x0C, s, t, v)); ori = lambda t, s, v: e(I(0x0D, s, t, v))
-    lui = lambda t, v: e(I(0x0F, 'zero', t, v)); slti = lambda t, s, v: e(I(0x0A, s, t, v))
+    lui = lambda t, v: e(I(0x0F, 'zero', t, v)); slti = lambda t, s, v: e(I(0x0A, s, t, v)); sltiu = lambda t, s, v: e(I(0x0B, s, t, v))
     srl = lambda d, t, sh: e(Rt(2, 'zero', t, d, sh)); sra = lambda d, t, sh: e(Rt(3, 'zero', t, d, sh)); sll = lambda d, t, sh: e(Rt(0, 'zero', t, d, sh))
     AND = lambda d, s, t: e(Rt(0x24, s, t, d)); OR = lambda d, s, t: e(Rt(0x25, s, t, d)); addu = lambda d, s, t: e(Rt(0x21, s, t, d)); subu = lambda d, s, t: e(Rt(0x23, s, t, d))
     mult = lambda s, t: e(Rt(0x18, s, t, 'zero')); mflo = lambda d: e(Rt(0x12, 'zero', 'zero', d))
@@ -145,14 +151,22 @@ def build(base, entry, w0, w1, w2, dl, enddl, dscmd, centre, stack, mode='full',
         else:
             for r in ('t2', 't3'): addiu(r, r, -centre); sll('v0', r, 1); addu(r, r, 'v0'); sra(r, r, 2); addiu(r, r, centre)
     lbu = lambda t, off, s: e(I(0x24, s, t, off)); sltu = lambda d, s, t: e(Rt(0x2B, s, t, d))
-    def copy30(src, dst, tag):                                     # 30 words src -> dst (both advance), uses v0 v1
-        li('v1', 2 * TPL_CMDS); L('cp' + tag); lw('v0', 0, src); addiu(src, src, 4); sw('v0', 0, dst); addiu('v1', 'v1', -1)
+    def copy30(src, dst, tag, n=2 * TPL_CMDS - 1):                 # n words src -> dst (both advance), uses v0 v1;
+        li('v1', n); L('cp' + tag)                                 # a slot's last word (its stamp) is left alone
+        lw('v0', 0, src); addiu(src, src, 4); sw('v0', 0, dst); addiu('v1', 'v1', -1)
         br(BNE, 'v1', 'zero', 'cp' + tag); addiu(dst, dst, 4)
-    def alloc(tag):                                                # a2 = next ring slot (cursor kept at cave + CP_CUR)
-        lw('a2', CP_CUR, 'a3'); br(BNE, 'a2', 'zero', 'al1' + tag); nop(); la('a2', base + CP_BUF)
-        L('al1' + tag); la('t3', base + CP_END - SLOT); sltu('v0', 't3', 'a2'); br(BEQ, 'v0', 'zero', 'al2' + tag); nop()
+    def alloc(tag):                                                # a2 = next free ring slot, stamped (subroutine
+        OR('at', 'ra', 'zero'); bal('alsub'); nop(); OR('ra', 'at', 'zero')   # 'alsub'; ra kept in at: the hook's at
+    def alloc_sub():                                               # is free here). Uses v0 v1 t3. A full ring hands
+        L('alsub'); li('v1', (CP_END - CP_BUF) // SLOT)            # out the next slot anyway.
+        L('al0'); lw('a2', CP_CUR, 'a3'); br(BNE, 'a2', 'zero', 'al1'); nop(); la('a2', base + CP_BUF)
+        L('al1'); la('t3', base + CP_END - SLOT); sltu('v0', 't3', 'a2'); br(BEQ, 'v0', 'zero', 'al2'); nop()
         la('a2', base + CP_BUF)
-        L('al2' + tag); addiu('t3', 'a2', SLOT); sw('t3', CP_CUR, 'a3')
+        L('al2'); addiu('t3', 'a2', SLOT); sw('t3', CP_CUR, 'a3')
+        lw('t3', SLOT - 4, 'a2'); br(BEQ, 't3', 'zero', 'al3'); lw('v0', CP_GEN, 'a3')             # never used: free
+        subu('t3', 'v0', 't3'); sltiu('t3', 't3', PIN_WALKS); br(BEQ, 't3', 'zero', 'al3'); addiu('v1', 'v1', -1)
+        br(BNE, 'v1', 'zero', 'al0'); nop()
+        L('al3'); lw('v0', CP_GEN, 'a3'); jr_ra(); sw('v0', SLOT - 4, 'a2')
     DLc, ENDc, NOOPc, SOH, SOL = gbi(dl)
     # entry: a0 = OSTask*. t/v/at registers are free at a function's entry (caller-saved), and so are a1-a3 and v1
     # (osSpTaskLoad takes one argument).
@@ -161,7 +175,8 @@ def build(base, entry, w0, w1, w2, dl, enddl, dscmd, centre, stack, mode='full',
     st = sw if mode == 'full' else (lambda t_, off, s: nop())
     lw('t1', 0, 'a0'); li('t2', 1); br(BNE, 't1', 't2', 'out0'); nop()
     if copy:                                                       # tracked modes start from the defaults each walk
-        lui('a3', base >> 16); addiu('a1', 'a3', CP_DEF); addiu('a2', 'a3', CP_TPL); copy30('a1', 'a2', 'def')
+        lui('a3', base >> 16); addiu('a1', 'a3', CP_DEF); addiu('a2', 'a3', CP_TPL); copy30('a1', 'a2', 'def', 2 * TPL_CMDS)
+        lw('v0', CP_GEN, 'a3'); addiu('v0', 'v0', 1); sw('v0', CP_GEN, 'a3')                     # one more walk
         if edge: sw('ra', CP_RA, 'a3')
     lw('t0', 0x30, 'a0')                                           # data_ptr
     lui('t3', 0x007F); ori('t3', 't3', 0xFFFF); AND('t0', 't0', 't3'); lui('t3', 0x8000); OR('t0', 't0', 't3')
@@ -212,7 +227,7 @@ def build(base, entry, w0, w1, w2, dl, enddl, dscmd, centre, stack, mode='full',
             lui('t3', 0x00FF); ori('t3', 't3', 0xFFFF); AND('t4', 't4', 't3'); addu('t4', 't4', 't5')
             lui('t3', 0x007F); ori('t3', 't3', 0xFFFF); AND('t4', 't4', 't3'); lui('t3', 0x8000); OR('t4', 't4', 't3')
             la('t3', base + CP_BUF); sltu('v0', 't4', 't3'); br(BNE, 'v0', 'zero', 'mtx1'); nop()
-            la('t3', base + CP_END); sltu('v0', 't4', 't3'); br(BNE, 'v0', 'zero', 'fwd'); nop()     # ours: move it up
+            la('t3', base + CP_END); sltu('v0', 't4', 't3'); br(BNE, 'v0', 'zero', 'fwd'); nop()     # ours: keep it
             L('mtx1')
             # ortho: m03 m13 m23 = 0 and m33 = 1 (low halves of words 1 3 5 7, fractions 9 11 13 15), m00's int half 0
             lw('v1', 28, 't4'); addiu('v1', 'v1', -1); lw('v0', 0, 't4'); srl('v0', 'v0', 16); OR('v1', 'v1', 'v0')
@@ -263,12 +278,11 @@ def build(base, entry, w0, w1, w2, dl, enddl, dscmd, centre, stack, mode='full',
         lw('t4', 4, 't0'); srl('t5', 't4', 22); andi('t5', 't5', 0x3C); addu('t5', 'a3', 't5'); lw('t5', CP_SEG, 't5')
         lui('t3', 0x00FF); ori('t3', 't3', 0xFFFF); AND('t4', 't4', 't3'); addu('t4', 't4', 't5')
         lui('t3', 0x007F); ori('t3', 't3', 0xFFFF); AND('t4', 't4', 't3'); lui('t3', 0x8000); OR('t4', 't4', 't3')
-        # a call into our own ring (a list the game keeps from frame to frame): move that slot up to the cursor, so the
-        # ring can't hand it to another rect while the list still calls it
+        # a call into our own ring (a list the game keeps from frame to frame, or a copy of one): renew the slot's stamp,
+        # so the ring can't hand it to another rect while a list still calls it
         la('t3', base + CP_BUF); sltu('v0', 't4', 't3'); br(BNE, 'v0', 'zero', 'dlok'); nop()
         la('t3', base + CP_END); sltu('v0', 't4', 't3'); br(BEQ, 'v0', 'zero', 'dlok'); nop()
-        L('fwd'); alloc('f'); OR('t6', 'a2', 'zero'); copy30('t4', 'a2', 'fwd')
-        lui('v0', 0x007F); ori('v0', 'v0', 0xFFFF); AND('v0', 't6', 'v0'); st('v0', 4, 't0'); b('next'); nop()
+        L('fwd'); lw('v0', CP_GEN, 'a3'); b('next'); st('v0', SLOT - 4, 't4')
     L('dlok')
     lui('t3', 0x007F); ori('t3', 't3', 0xFFFF); AND('t4', 't4', 't3'); lui('t3', 0x8000); OR('t4', 't4', 't3')
     srl('t5', 't1', 16); andi('t5', 't5', 0xFF); br(BNE, 't5', 'zero', 'go'); nop()    # flag 1 = branch (no push)
@@ -327,6 +341,7 @@ def build(base, entry, w0, w1, w2, dl, enddl, dscmd, centre, stack, mode='full',
         lui('v0', DLc << 8); st('v0', 0, 't0'); lui('v0', 0x007F); ori('v0', 'v0', 0xFFFF); AND('v0', 't4', 'v0'); st('v0', 4, 't0')
         lui('v0', NOOPc << 8); st('v0', 8, 't0'); st('zero', 12, 't0'); st('v0', 16, 't0'); st('zero', 20, 't0')
         b('loop'); addiu('t0', 't0', 24)
+        alloc_sub()
     if edge:
         # boxf: the first box holding x t3..t2 and y (t5 low 12)..(t1 low 12) gives t4 = k, t7 = d; none: centre, 0.
         # Uses v0 v1 a1 t4 t7.

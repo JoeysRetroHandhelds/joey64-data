@@ -793,3 +793,20 @@ show an in-game HUD (Turok, Olympic Hockey, Last Legion UX, Mario Golf: not comp
 more codes: (1) copy mode's ring slots must survive display lists kept across frames; (2) skip rectangles that tile a
 full-screen picture; (3) small point-sampled text needs the squeezed rectangles filtered (copy mode's converted ones
 already are, scalable ones keep the game's point sampling).
+
+Tool fault 1, stale ring slots (2026-12-08, no device; tools/hud-texrect.py): copy mode used to keep a list the game
+keeps across frames alive by copying the slot it calls up to the ring's cursor on each walk. That fails when the game
+replays a list it converted earlier but the walk never met in between, such as a copy of a cached list: by then the ring
+has handed the slot to another rect, so the old call draws someone else's digits (Paper Mario's stray "116"). Now each
+slot's last word (the end command's unused second word) holds the walk count when it was last handed out or met. A call
+or matrix load into the ring renews that stamp in place, and the ring skips slots stamped in the last 3 walks. The ring
+grew from 256 to 462 slots (up to 0x807FF700, short of libultra's memory-size probe word at 0x807FFFFC), and handing out
+a slot is one subroutine, so mtx mode still fits in 0x800 bytes (487 words). Checked in a simulator (keptsim.py: walk 1
+converts the frame, then fresh frames alternate with replays of walk 1's converted list, and each replay must draw walk
+1's rects with walk 1's modes): Paper Mario 5 of 13 replays wrong before, 0 after; Mario Tennis 3 of 9 before, 0 after.
+Smash and Wetrix don't reproduce it in this test (their HUDs are small, so the ring doesn't wrap in 9 walks); they need
+a device. Cruis'n Exotica draws 307 rects a frame: the old ring wrapped inside one frame, the new one doesn't, but with
+replays it still runs out (307 kept + 307 fresh is more than 462). Over the 63 HUD states from compat hud10-hud32, the
+new tool draws the same rects, modes, projections and fills as the old one after two walks in copy, mtx, mtxw and edge
+mode, except Cruis'n Exotica (the old wrap). The entries already in joey64/widescreen.txt keep the codes they were
+checked with; new entries get the new code.
