@@ -770,3 +770,26 @@ HUD pinned to the screen edges (2026-12-07, Joey: "Yeah", after asking whether t
 No crash in any run. The text is a little softer than copy mode's (bilinear at 3/4). The cave's walk costs about 95k
 emulated instructions a frame in MK64 (simulator). Codes come from attract/play states, so no entry in widescreen.txt
 until Joey's OK.
+
+**Device checks hud29-hud32 (2026-12-08, Retroid Pocket 5, Joey: "Let's do as much centered hud as we can first"):**
+widescreen code alone vs + HUD code from the same state, 16:9, Joey64 0.2.12-rc2 debug, no crash or stall in any of
+94 runs (compat/hud29-run.sh to hud32-run.sh, results/hud29-32).
+
+| Game | Code | Result |
+|---|---|---|
+| Wave Race 64 (USA) (Rev 1) | copy | Pass: speed, race HUD (time, rank, lap, racers, miss, power) and pause menu in their right shape. The tutorial's scrolling text runs a little past its box's left edge (the box is not squeezed). |
+| Paper Mario (USA) | copy | Fails: a stray copy of the coin number "116" at the top right and, once, a garbage block: the game keeps display lists across frames, which then point at ring slots the next frames reused. |
+| Paper Mario (USA) | full | Pass: the HP/FP/star/coin bar and the pause menu in their right shape, no stray pieces; the menu's smallest headings are rougher (point sampled at 3/4). |
+| Star Fox 64 (USA) | copy | Title and map right; the story text drops texel columns at 1x ("Venom" reads "Venox") and at 2x as well (parallel-RDP samples texture rectangles per native pixel). Flight HUD not reached by the presses. |
+| GoldenEye 007 (USA) | copy | Runs at full speed; the watch menu's small text is hard to read at 1x and still rough at 2x (same column loss). |
+| Chopper Attack (USA), Wild Choppers (Japan) | copy + mtxw | Pass on the state: score, shield, weapon boxes, radar and map in their right shape (2D drawn as triangles under a centred ortho, no texture rectangles: the new mtxw option). |
+| Nightmare Creatures (USA) | copy + mtxw | The intro text squeezed right. |
+| Extreme-G, Mystical Ninja Starring Goemon, San Francisco Rush, Triple Play 2000, NFL Quarterback Club 98 (Europe), Beetle Adventure Racing, Star Soldier, Diddy Kong Racing (title) | copy | HUD or menu text in its right shape in the attract/demo state. |
+| Paper Mario's fault also in Super Smash Bros. (stray "BACK" and panel copies), Mario Tennis, Wetrix, S.C.A.R.S. (junk at the sides) | copy | Stale ring slots. |
+| California Speed and S.C.A.R.S. (title pictures), Dual Heroes and Pokemon Stadium (backgrounds), 64 Trump Collection (text box frame) | copy | Full-screen pictures built from rectangles get squeezed. |
+
+Most of the 35 sweep states are attract or demo scenes, so with no presses the two runs drift apart and many never
+show an in-game HUD (Turok, Olympic Hockey, Last Legion UX, Mario Golf: not comparable). Three tool faults to fix before
+more codes: (1) copy mode's ring slots must survive display lists kept across frames; (2) skip rectangles that tile a
+full-screen picture; (3) small point-sampled text needs the squeezed rectangles filtered (copy mode's converted ones
+already are, scalable ones keep the game's point sampling).
