@@ -70,6 +70,13 @@ gn Flying Dragon (USA)
   81134352 0001
   81134382 0001
 
+crc 3E70E866-4438BAE8-C:4A
+gn Heiwa Pachinko World 64 (Japan)
+ cn 60 FPS
+  cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 36.9 new frames a second with it, 20.1 without; it may run too fast or glitch in places.
+  8107A3E2 0001
+  8107A412 0001
+
 crc 35FF8F1A-6E79E3BE-C:4A
 gn Hiryuu no Ken Twin (Japan)
  cn 60 FPS
@@ -133,6 +140,13 @@ gn PGA European Tour (USA)
   cd Experimental, not play-tested: from tools/divider-finder.py (ours). In an automatic test the game drew 20.3 new frames a second with it, 11.0 without; it may run too fast or glitch in places.
   D10D8FF8 2A42
   800D8FFB 0001
+
+crc D7A6DCFA-CCFEB6B7-C:4A
+gn Power League 64 (Japan)
+ cn 60 FPS
+  cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 20.2 new frames a second with it, 10.2 without; it may run too fast or glitch in places.
+  81130932 0001
+  81130962 0001
 
 crc EBF5F6B7-C956D739-C:4A
 gn SD Hiryuu no Ken Densetsu (Japan)
@@ -204,6 +218,32 @@ gn Tsumi to Batsu - Hoshi no Keishousha (Japan)
   cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 42.2 new frames a second with it, 22.4 without; it may run too fast or glitch in places.
   80060C03 0001
   80060C33 0001
+
+crc 66E4FA0F-DE88C7D0-C:44
+gn Turok - Legenden des Verlorenen Landes (Germany)
+ cn 60 FPS
+  cd Experimental, not play-tested: from tools/pacing-finder.py (ours). In an automatic test the game drew 50.1 new frames a second with it, 25.1 without; it may run too fast or glitch in places.
+  D1092B20 2402
+  80092B23 0001
+  D1092BA4 2402
+  80092BA7 0001
+  D1092CA0 2402
+  80092CA3 0001
+  D1092D24 2402
+  80092D27 0001
+
+crc 1EA26214-E790900F-C:50
+gn Turok - Rage Wars (Europe)
+ cn 60 FPS
+  cd Experimental, not play-tested: from tools/pacing-finder.py (ours). In an automatic test the game drew 50.2 new frames a second with it, 25.0 without; it may run too fast or glitch in places.
+  D1092C60 2402
+  80092C63 0001
+  D1092CE4 2402
+  80092CE7 0001
+  D1092DE0 2402
+  80092DE3 0001
+  D1092E64 2402
+  80092E67 0001
 
 crc B6BE20A5-FACAF66D-C:58
 gn Turok - Rage Wars (Europe) (En,Fr,It)
