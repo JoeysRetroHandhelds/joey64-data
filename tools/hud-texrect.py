@@ -34,6 +34,23 @@ def find_taskload(w):
                     break
     return sorted(hits)
 
+def family_nodl(w):
+    """family() for a state with no texture rectangles (mtx='wide' only, 2026-12-08): the microcode by which G_DL
+    form is commoner in RAM (F3D 0x06 / F3DEX2 0xDE, push or branch, a KSEG0 or segment address), the width from
+    G_SETCIMG as family() does."""
+    n = {0x06: 0, 0xDE: 0}
+    for i in range(0, len(w) - 2, 2):
+        a, b = w[i], w[i + 1]
+        if a >> 24 in n and a & 0x00FEFFFF == 0 and (0x80000000 <= b < 0x80800000 or (b >> 24) < 16 and b & 7 == 0): n[a >> 24] += 1
+    if not max(n.values()): return None
+    cw = collections.Counter()
+    for i in range(0, len(w) - 2, 2):
+        a = w[i]
+        if a >> 24 == 0xFF and (a >> 19) & 3 == 2 and (a & 0xFFF) + 1 in (256, 288, 292, 320, 400, 448, 480, 512, 576, 640):
+            if w[i + 1] < 0x00800000 or 0x80000000 <= w[i + 1] < 0x80800000: cw[(a & 0xFFF) + 1] += 1
+    width = cw.most_common(1)[0][0] if cw else 320
+    return (0xDE, 0xDF, 0xF1, width * 2, collections.Counter()) if n[0xDE] > n[0x06] else (0x06, 0xB8, 0xB3, width * 2, collections.Counter())
+
 def family(w):
     """(G_DL, G_ENDDL, dsdx command byte, centre in 10.2) from the texrects left in RAM."""
     c = collections.Counter(); mx = 0
@@ -202,8 +219,10 @@ def build(base, entry, w0, w1, w2, dl, enddl, dscmd, centre, stack, mode='full',
             for k in (1, 3, 5, 9, 11, 13, 15):
                 lw('v0', 4 * k, 't4'); OR('v1', 'v1', 'v0')
             andi('v1', 'v1', 0xFFFF); br(BNE, 'v1', 'zero', 'next'); lw('v0', 8, 't4')
-            andi('v0', 'v0', 0xFFFF); li('t3', 0xFFFF); br(BNE, 'v0', 't3', 'next'); lw('v0', 32, 't4')     # m11 < 0
+            if mtx == 'wide': lw('v0', 32, 't4')                    # y up or down
+            else: andi('v0', 'v0', 0xFFFF); li('t3', 0xFFFF); br(BNE, 'v0', 't3', 'next'); lw('v0', 32, 't4')     # m11 < 0
             lo, hi = (0x0180, 0x01B0) if centre <= 0x280 else (0x00C0, 0x00D8)                           # 2/320, 2/640
+            if mtx == 'wide': lo, hi = 0x00C0, 0x01B0                                                     # 2/640 .. 2/300
             srl('v0', 'v0', 16); slti('t3', 'v0', lo); br(BNE, 't3', 'zero', 'next'); nop()
             slti('t3', 'v0', hi + 1); br(BEQ, 't3', 'zero', 'next'); nop()
             if edge: li('v0', 1); sw('v0', CP_ORT, 'a3')
@@ -343,6 +362,7 @@ def codes_for(state, cave=None, mode='full', guard=False, hook='entry', fmul=(),
     tl = find_taskload(w)
     if len(tl) != 1: return None, 'osSpTaskLoad: %d found' % len(tl)
     fam = family(w)
+    if not fam and mtx == 'wide': fam = family_nodl(w)
     if not fam: return None, 'no texture rectangles in the state'
     dl, enddl, dscmd, centre, seen = fam
     s = tl[0]; entry = 0x80000000 + s * 4; w0, w1, w2 = w[s], w[s + 1], w[s + 2]
@@ -432,14 +452,15 @@ def codes_for(state, cave=None, mode='full', guard=False, hook='entry', fmul=(),
     return out, info
 
 if __name__ == '__main__':
-    # hud-texrect.py <state.raw> [cave hex or -] [full|copy|dry|noop] [guard|-] [entry|caller] [fmul=ADDR,ADDR] [mtx]
+    # hud-texrect.py <state.raw> [cave hex or -] [full|copy|dry|noop] [guard|-] [entry|caller] [fmul=ADDR,ADDR] [mtx|mtxw]
+    #   mtxw: mtx for any ortho 2/640 .. 2/300 wide, y up or down, and allowed with no texture rectangles in the state
     #   [edge=x0-x1:y0-y1:L,x0-x1:y0-y1:R] (pixels)
     if len(sys.argv) < 2: sys.exit(__doc__)
     cv = int(sys.argv[2], 16) if len(sys.argv) > 2 and sys.argv[2] != '-' else None
     c, info = codes_for(sys.argv[1], cv, sys.argv[3] if len(sys.argv) > 3 else 'full', len(sys.argv) > 4 and sys.argv[4] == 'guard',
                          sys.argv[5] if len(sys.argv) > 5 else 'entry',
                          [int(a, 16) for a in sys.argv[6][5:].split(',')] if len(sys.argv) > 6 and sys.argv[6].startswith('fmul=') else (),
-                         'mtx' in sys.argv[2:],
+                         'wide' if 'mtxw' in sys.argv[2:] else 'mtx' in sys.argv[2:],
                          [tuple(int(v) for v in b[:-2].replace(':', '-').split('-')) + (b[-1],) for a in sys.argv[2:] if a.startswith('edge=')
                           for b in a[5:].split(',')] or None)
     print(info)
