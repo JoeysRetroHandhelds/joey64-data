@@ -477,3 +477,34 @@ Shipped codes, first measurement:
 | Mystical Ninja 2 (E) Fifty Frames and Fifty Frames (ASM) | 25.0 | 13.7 | the game went back to its title screen with either code |
 
 Speed ("too fast") wasn't judged in this run: it counts new frames, not game speed.
+
+## 11. Wait-off finder (2026-12-08)
+
+Joey 2026-12-08 ("try 3"): `tools/waitoff-finder.py`, for Mario Kart 64's shape. Its frame routine calls the
+blocking message wait twice on one queue (before and after the screen swap), so it draws every second refresh; the
+known code turns the second wait non-blocking (`addiu a2,zero,1` to 0) and also sets the number of logic updates per
+drawn frame from 2 to 1 (`addiu t1,zero,2`, stored to a global that bounds the update loop). The finder looks for two
+or three blocking waits on the same lui-built queue within 48 words of one function, and for globals that bound a
+loop and are filled with an immediate 2 or 3 (in a state: holding 2 or 3 now); each such store is set to 1.
+
+Control on the RG477M (Mario Kart 64 (USA), attract state): wait line alone 31 to 22 (two updates per frame overload
+it); holding the step global at 1 with a constant write 27 (the game writes it again every frame); the finder's full
+output 32 to 58.5, the same as the known code (59).
+
+Over 1,220 ROMs and their newest states: 869 lines in 295 games, 67 step lines in 21 games. Batch (227 retail games
+without a 60 fps code, one combined code each; RG477M with app-contfrom1, release core 2f68bd40, and RP5):
+
+| result | games |
+|---|---|
+| raised | 8: Mario Kart 64 (Europe) 25 to 51, (Europe) (Rev 1) 25 to 52, (Japan) 31 to 61; Super Mario 64 (USA, Europe, Japan, Shindou) 27-31 to 41-60; PD Ultraman Battle Collection 64 3 to 33 |
+| no change | 181 |
+| still screen | 24 |
+| froze | 11 (San Francisco Rush x3, California Speed, Wayne Gretzky '98 x2, Robot Poncots, Xena E, ...) |
+| lower | 2 (Quake E, TG Rally 2 E) |
+
+Only Mario Kart 64's are real. Super Mario 64 runs its logic once a drawn frame and has no step loop, so with the code
+the attract demo raced to the title in 3 s (double speed). Ultraman went to a black screen with the code (a fade counted
+as new frames), and Battlezone (USA) left its Rumble Pak prompt with it; neither is a gain. Mario Kart 64's other
+regions are the only games built this way, so the shape is rare. The Mario Kart 64 lines the finder writes include the
+same two the Project64 USA code changes (the first wait and the 1-player step), plus the second wait and the 3- and
+4-player steps.
