@@ -732,3 +732,31 @@ set above 4 MB, South Park 394k, Turok 2/3 180-242k, Tony Hawk's 155-608k): the 
 now refuses a state with more than 64 words set above 4 MB. Lessons: a sweep number only says the code can run; each
 game still needs a play state with its HUD on screen, and squeezing every rectangle under 300 px also catches tiled
 full-screen pictures and HUDs that mix copy-mode and scaled pieces.
+
+**Copy-mode HUD squeeze (2026-12-07, Joey: "Yes, try it"):** copy-mode texture rectangles (dsdx 4.0) can't be scaled by
+numbers, so `hud-texrect.py <state> - copy` makes a bigger cave (341 words, 734 cheat lines with the slot template and
+a command table; the core takes 2000) that turns each copy rect under 300 px into a call to a display-list slot in a ring
+at cave+0x1000..0x9000. A slot sets 1-cycle, bilinear, no perspective, combine TEXEL0 and an XLU render mode, draws the
+rect squeezed about the centre (copy mode's right and bottom edges are inclusive: +1 px; dsdx 1.0 * 4/3 = 0x0555), then
+puts back the cycle type, filter, perspective, combine, render mode and alpha compare last seen in the walk (defaults
+when none was seen). The game's rect becomes G_DL + two no-ops. The walk now follows segmented lists through a segment
+table kept from G_MOVEWORD (Mario Kart 64 switches to copy mode and back in segment 0x0D lists). A list kept from frame
+to frame that already calls a slot gets that slot moved up to the ring cursor. Small fill rectangles (under 300 px wide,
+at most 32 px high) are squeezed too (F-Zero X's energy bar). The full mode's codes are unchanged. The Expansion Pak
+refusal now counts only the top 1 MB without the memory-size probe words: F-Zero X keeps 160 KB of code at 0x80400000
+and passes; Racer, Turok 2/3 and South Park (70000+ words up there) are still refused.
+
+Device check hud16 (Odin 3 Portal, 16:9, Joey's states, 20 s each): the first version made copy rects vanish (MK64 LAP
+and TIME, SM64's lives icon). Its slot set the render mode with one G_SETOTHERMODE_L of shift 0 / length 32, and the
+microcode's mask (1 << 32) - 1 wraps to 0 on the RSP, so nothing changed: copy mode's blender stayed and in 1-cycle it
+gave the framebuffer colour. With render mode (3, 29) and alpha compare (0, 2) as separate commands (run cp2):
+
+| Game | Squeezed now | Still stretched | fps |
+|---|---|---|---|
+| Mario Kart 64 (USA) | LAP, TIME (with the course map from before) | rank portraits, big place number, karts on the map | 30 as without |
+| F-Zero X (USA) | TIME, lap counter, energy bar and frame, now lined up | racer portraits, speed | 60 |
+| Super Mario 64 (USA) | lives (head, x, number), star counter | camera icons | 30 |
+
+No crash in any run. The text is a little softer than copy mode's (bilinear at 3/4). The cave's walk costs about 95k
+emulated instructions a frame in MK64 (simulator). Codes come from attract/play states, so no entry in widescreen.txt
+until Joey's OK.

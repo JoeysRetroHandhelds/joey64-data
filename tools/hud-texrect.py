@@ -69,7 +69,7 @@ def Rt(fn, s, t, d, sh=0): return (R[s] << 21) | (R[t] << 16) | (R[d] << 11) | (
 # The walk also follows segmented G_DL calls in copy mode (Mario Kart 64 switches to copy mode and back inside segment
 # 0x0D lists), keeping the segment table from G_MOVEWORD as it goes. Layout from the cave start (copy mode only):
 CP_STACK, CP_SEG, CP_FMUL, CP_CUR, CP_TPL, CP_DEF, CP_TAB, CP_BUF, CP_END = 0x800, 0x840, 0x880, 0x8F8, 0x900, 0x980, 0xA00, 0x1000, 0x9000
-TPL_CMDS = 15; SLOT = TPL_CMDS * 8
+TPL_CMDS = 16; SLOT = TPL_CMDS * 8; RECT, FCR = 6, 12     # slot command indexes: the rect, the combine put back
 def gbi(dl):
     """Encodings for the microcode family: (G_DL, G_ENDDL, NOOP, SOH(sh, ln) w0, SOL(sh, ln) w0)."""
     if dl == 0xDE:
@@ -79,16 +79,19 @@ FC_DECAL = (0xFCFFFFFF, 0xFFFCF279)                 # G_CC_DECALRGBA in both cyc
 RM_XLU = 0x00504240                                 # G_RM_XLU_SURF | G_RM_XLU_SURF2, alpha compare none, z source pixel
 def template(dl):
     DL, END, NOOP, SOH, SOL = gbi(dl)
-    t = [(SOH(20, 2), 0), (SOH(12, 2), 0x2000), (SOH(19, 1), 0), FC_DECAL, (SOL(0, 32), RM_XLU),
-         (0, 0), (0, 0), (0, 0),                                                    # 5-7: the rect, filled per rect
-         (SOH(20, 2), 0x00200000), (SOH(12, 2), 0), (SOH(19, 1), 0), FC_DECAL,     # 8-11 put back (tracked)
-         (SOL(3, 29), RM_XLU & ~7), (SOL(0, 2), 0), (END << 24, 0)]                # 12-13 put back (tracked), end
+    # render mode and alpha compare as two commands: one G_SETOTHERMODE_L with shift 0 / length 32 changed nothing (the
+    # microcode's mask (1 << 32) - 1 wraps to 0 on the RSP), so copy mode's blender stayed and the rects came out in the
+    # framebuffer's own colour: invisible (2026-12-07 hud16, MK64 LAP/TIME and SM64's lives icon gone)
+    t = [(SOH(20, 2), 0), (SOH(12, 2), 0x2000), (SOH(19, 1), 0), FC_DECAL, (SOL(3, 29), RM_XLU & ~7), (SOL(0, 2), 0),
+         (0, 0), (0, 0), (0, 0),                                                    # 6-8: the rect, filled per rect
+         (SOH(20, 2), 0x00200000), (SOH(12, 2), 0), (SOH(19, 1), 0), FC_DECAL,     # 9-12 put back (tracked)
+         (SOL(3, 29), RM_XLU & ~7), (SOL(0, 2), 0), (END << 24, 0)]                # 13-14 put back (tracked), end
     assert len(t) == TPL_CMDS
     return [x for c in t for x in c]
 # tracked commands: exact w0 the games' macros emit -> template slot whose w1 (or both words, for FC) takes its value
 def tracked(dl):
     DL, END, NOOP, SOH, SOL = gbi(dl)
-    return [(SOH(20, 2), 8), (SOH(12, 2), 9), (SOH(19, 1), 10), (SOL(3, 29), 12), (SOL(0, 2), 13)]
+    return [(SOH(20, 2), 9), (SOH(12, 2), 10), (SOH(19, 1), 11), (SOL(3, 29), 13), (SOL(0, 2), 14)]
 
 def build(base, entry, w0, w1, w2, dl, enddl, dscmd, centre, stack, mode='full', hook='entry'):
     code, labels, fix = [], {}, []
@@ -139,16 +142,27 @@ def build(base, entry, w0, w1, w2, dl, enddl, dscmd, centre, stack, mode='full',
     else:                                                          # byte table by command: 0 = nothing to do
         addu('v0', 'a3', 't2'); lbu('v0', CP_TAB, 'v0'); br(BEQ, 'v0', 'zero', 'next'); li('t3', 1)
         br(BEQ, 'v0', 't3', 'pop'); li('t3', 2); br(BEQ, 'v0', 't3', 'dl'); li('t3', 3); br(BEQ, 'v0', 't3', 'rect'); li('t3', 4)
-        br(BEQ, 'v0', 't3', 'mw'); li('t3', 6); br(BEQ, 'v0', 't3', 'fc'); nop()
+        br(BEQ, 'v0', 't3', 'mw'); li('t3', 6); br(BEQ, 'v0', 't3', 'fc'); li('t3', 7); br(BEQ, 'v0', 't3', 'fill'); nop()
         for k, (val, slot) in enumerate(tracked(dl)):              # 5: othermode H/L: the exact macros copy mode touches
             lui('t3', val >> 16); ori('t3', 't3', val & 0xFFFF); br(BNE, 't1', 't3', 'tr%d' % k); lw('v0', 4, 't0')
             sw('v0', CP_TPL + slot * 8 + 4, 'a3'); L('tr%d' % k)
         b('next'); nop()
-        L('fc'); lw('v0', 4, 't0'); sw('t1', CP_TPL + 11 * 8, 'a3'); b('next'); sw('v0', CP_TPL + 11 * 8 + 4, 'a3')
+        L('fc'); lw('v0', 4, 't0'); sw('t1', CP_TPL + FCR * 8, 'a3'); b('next'); sw('v0', CP_TPL + FCR * 8 + 4, 'a3')
         L('mw')                                                    # G_MOVEWORD G_MW_SEGMENT: keep the segment table
         if dl == 0xDE: srl('v0', 't1', 16); andi('v0', 'v0', 0xFF); li('t3', 6); br(BNE, 'v0', 't3', 'next'); andi('v0', 't1', 0x3C)
         else: andi('v0', 't1', 0xFF); li('t3', 6); br(BNE, 'v0', 't3', 'next'); srl('v0', 't1', 8); andi('v0', 'v0', 0x3C)
         addu('v0', 'a3', 'v0'); lw('t3', 4, 't0'); b('next'); sw('t3', CP_SEG, 'v0')
+        # 7: G_FILLRECT bars (F-Zero X's energy bar sat past its squeezed frame, 2026-12-07 hud16): under 300 px wide and
+        # at most 32 px high, so screen clears and split-screen viewports stay. Done mark: bit 31 of the second word.
+        L('fill'); lw('t5', 4, 't0'); br(BLTZ, 't5', 'zero', 'next'); srl('t2', 't1', 12)
+        andi('t2', 't2', 0xFFF); srl('t3', 't5', 12); andi('t3', 't3', 0xFFF); subu('v0', 't2', 't3'); slti('v0', 'v0', 1200)
+        br(BEQ, 'v0', 'zero', 'next'); andi('t4', 't1', 0xFFF)
+        andi('v0', 't5', 0xFFF); subu('v0', 't4', 'v0'); slti('v0', 'v0', 129); br(BEQ, 'v0', 'zero', 'next'); nop()
+        for r in ('t2', 't3'):
+            addiu(r, r, -centre); sll('v0', r, 1); addu(r, r, 'v0'); sra(r, r, 2); addiu(r, r, centre)
+        lui('v0', 0xFF00); ori('v0', 'v0', 0x0FFF); AND('t1', 't1', 'v0'); sll('t2', 't2', 12); OR('t1', 't1', 't2')
+        AND('t5', 't5', 'v0'); sll('t3', 't3', 12); OR('t5', 't5', 't3'); lui('v0', 0x8000); OR('t5', 't5', 'v0')
+        st('t1', 0, 't0'); b('next'); st('t5', 4, 't0')
     L('next'); b('loop'); addiu('t0', 't0', 8)
     L('pop'); la('t3', stack); br(BEQ, 't9', 't3', 'out'); nop(); addiu('t9', 't9', -4); b('loop'); lw('t0', 0, 't9')
     L('dl')
@@ -198,8 +212,9 @@ def build(base, entry, w0, w1, w2, dl, enddl, dscmd, centre, stack, mode='full',
         lui('v0', 0x8000); OR('t5', 't5', 'v0')
         andi('t6', 't6', 0xFFFF); lui('v0', 0x0555); OR('t6', 't6', 'v0')                       # dsdx 1.0 * 4/3
         alloc('r'); OR('t4', 'a2', 'zero'); addiu('a1', 'a3', CP_TPL); copy30('a1', 'a2', 'tpl')
-        sw('t1', 40, 't4'); sw('t5', 44, 't4'); lw('v0', 8, 't0'); sw('v0', 48, 't4'); lw('v0', 12, 't0'); sw('v0', 52, 't4')
-        lw('v0', 16, 't0'); sw('v0', 56, 't4'); sw('t6', 60, 't4')
+        R8 = RECT * 8
+        sw('t1', R8, 't4'); sw('t5', R8 + 4, 't4'); lw('v0', 8, 't0'); sw('v0', R8 + 8, 't4'); lw('v0', 12, 't0'); sw('v0', R8 + 12, 't4')
+        lw('v0', 16, 't0'); sw('v0', R8 + 16, 't4'); sw('t6', R8 + 20, 't4')
         # the game's rect becomes a call to the slot and two no-ops
         lui('v0', DLc << 8); st('v0', 0, 't0'); lui('v0', 0x007F); ori('v0', 'v0', 0xFFFF); AND('v0', 't4', 'v0'); st('v0', 4, 't0')
         lui('v0', NOOPc << 8); st('v0', 8, 't0'); st('zero', 12, 't0'); st('v0', 16, 't0'); st('zero', 20, 't0')
@@ -259,7 +274,7 @@ def codes_for(state, cave=None, mode='full', guard=False, hook='entry', fmul=())
         for i, x in enumerate(template(dl)):
             if x: out += w32(cave + CP_DEF + 4 * i, x)
         DLc, ENDc, NOOPc, SOH, SOL = gbi(dl)
-        tab = {enddl: 1, dl: 2, 0xE4: 3, 0xDB if dl == 0xDE else 0xBC: 4, SOH(0, 1) >> 24: 5, SOL(0, 1) >> 24: 5, 0xFC: 6}
+        tab = {enddl: 1, dl: 2, 0xE4: 3, 0xDB if dl == 0xDE else 0xBC: 4, SOH(0, 1) >> 24: 5, SOL(0, 1) >> 24: 5, 0xFC: 6, 0xF6: 7}
         for opc, v in sorted(tab.items()):
             out.append('80%06X 00%02X' % ((cave + CP_TAB + opc) & 0xFFFFFF, v))
     if hook == 'entry':
