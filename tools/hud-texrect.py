@@ -188,6 +188,7 @@ def build(base, entry, w0, w1, w2, dl, enddl, dscmd, centre, stack, mode='full',
     lw('t5', 4, 't0'); br(BLTZ, 't5', 'zero', 'skip'); lw('t6', 20, 't0')            # done mark (bit 31) -> skip
     lw('t7', 16, 't0'); srl('t7', 't7', 24); li('t3', dscmd); br(BNE, 't7', 't3', 'next'); srl('t7', 't6', 16)
     li('t3', 0x1000); br(BEQ, 't7', 't3', 'copy' if copy else 'skip'); nop()          # copy mode
+    L('scal')
     srl('t2', 't1', 12); andi('t2', 't2', 0xFFF); srl('t3', 't5', 12); andi('t3', 't3', 0xFFF)
     subu('v0', 't2', 't3'); slti('v0', 'v0', 1200); br(BEQ, 'v0', 'zero', 'skip'); nop()  # >= 300 px wide: leave
     for r in ('t2', 't3'):                                                            # x' = C + (x - C) * 3 / 4
@@ -195,12 +196,29 @@ def build(base, entry, w0, w1, w2, dl, enddl, dscmd, centre, stack, mode='full',
     lui('v0', 0xFF00); ori('v0', 'v0', 0x0FFF)
     AND('t1', 't1', 'v0'); sll('t2', 't2', 12); OR('t1', 't1', 't2')
     AND('t5', 't5', 'v0'); sll('t3', 't3', 12); OR('t5', 't5', 't3'); lui('v0', 0x8000); OR('t5', 't5', 'v0')
-    st('t1', 0, 't0'); st('t5', 4, 't0')
-    sra('t7', 't6', 16); li('v0', 0x5556); mult('t7', 'v0'); mflo('t7'); sra('t7', 't7', 14)   # dsdx * 4/3
-    andi('t6', 't6', 0xFFFF); sll('t7', 't7', 16); OR('t6', 't6', 't7'); st('t6', 20, 't0')
+    if not copy:
+        st('t1', 0, 't0'); st('t5', 4, 't0')
+        sra('t7', 't6', 16); li('v0', 0x5556); mult('t7', 'v0'); mflo('t7'); sra('t7', 't7', 14)   # dsdx * 4/3
+        andi('t6', 't6', 0xFFFF); sll('t7', 't7', 16); OR('t6', 't6', 't7'); st('t6', 20, 't0')
+    else:
+        sra('t7', 't6', 16); li('v0', 0x5556); mult('t7', 'v0'); mflo('t7'); sra('t7', 't7', 14)
+        andi('t6', 't6', 0xFFFF); sll('t7', 't7', 16); OR('t6', 't6', 't7')
+        # point-sampled text squeezed by 3/4 drops whole columns (F-Zero X's "ACCELERATION", 2026-12-07 hud17): with the
+        # filter last seen at point, the rect goes through a slot that turns bilinear on for it alone and back after
+        lw('v0', CP_TPL + 10 * 8 + 4, 'a3'); br(BEQ, 'v0', 'zero', 'pslot'); nop()
+        st('t1', 0, 't0'); st('t5', 4, 't0'); st('t6', 20, 't0')
     L('skip'); b('loop'); addiu('t0', 't0', 24)
     if copy:
+        L('pslot')
+        alloc('p'); OR('t4', 'a2', 'zero'); addiu('a1', 'a3', CP_TPL); copy30('a1', 'a2', 'ptl')
+        lui('v0', NOOPc << 8)
+        for k in (0, 2, 3, 4, 5, 9, 11, 12, 13, 14):               # keep only the filter's set (1) and put back (10)
+            sw('v0', k * 8, 't4'); sw('zero', k * 8 + 4, 't4')
+        b('sfill'); nop()
         L('copy')                                                  # t1 t5 = E4 words, t6 = dsdx | dtdy
+        # dsdx 4.0 is copy mode only if copy mode is what the walk last saw: a 1-cycle rect shrinking its texture 4x
+        # has it too (F-Zero X's trackside lattice came out 3x too big, 2026-12-07 hud17)
+        lw('v0', CP_TPL + 9 * 8 + 4, 'a3'); lui('t3', 0x0020); br(BNE, 'v0', 't3', 'scal'); nop()
         srl('t2', 't1', 12); andi('t2', 't2', 0xFFF); srl('t3', 't5', 12); andi('t3', 't3', 0xFFF)
         subu('v0', 't2', 't3'); slti('v0', 'v0', 1200); br(BEQ, 'v0', 'zero', 'skip'); nop()
         addiu('t2', 't2', 4)                                       # copy mode's right edge is inclusive
@@ -212,6 +230,7 @@ def build(base, entry, w0, w1, w2, dl, enddl, dscmd, centre, stack, mode='full',
         lui('v0', 0x8000); OR('t5', 't5', 'v0')
         andi('t6', 't6', 0xFFFF); lui('v0', 0x0555); OR('t6', 't6', 'v0')                       # dsdx 1.0 * 4/3
         alloc('r'); OR('t4', 'a2', 'zero'); addiu('a1', 'a3', CP_TPL); copy30('a1', 'a2', 'tpl')
+        L('sfill')
         R8 = RECT * 8
         sw('t1', R8, 't4'); sw('t5', R8 + 4, 't4'); lw('v0', 8, 't0'); sw('v0', R8 + 8, 't4'); lw('v0', 12, 't0'); sw('v0', R8 + 12, 't4')
         lw('v0', 16, 't0'); sw('v0', R8 + 16, 't4'); sw('t6', R8 + 20, 't4')
