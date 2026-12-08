@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joey64: delete your data</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap">
+<style>
+:root { --bg:#F4F5F9; --card:#FFFFFF; --fg:#1B2340; --muted:#545B76; --line:#E2E5EE; --band:#1B2340; --brand:#F9D036; --link:#1F4FA8;
+  --font: Rubik, system-ui, -apple-system, "Segoe UI", sans-serif; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0F1424; --card:#181E33; --fg:#E6E9F4; --muted:#A3AAC4; --line:#2A314A; --link:#8DB4FF; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 var(--font); }
+header { background:var(--band); color:#fff; padding:22px 20px; }
+header .in, main { max-width:760px; margin:0 auto; }
+header .in { display:flex; align-items:center; gap:14px; }
+.mark { width:42px; height:42px; border-radius:9px; background:var(--brand); color:var(--band); font:italic 800 16px var(--font);
+  display:flex; align-items:center; justify-content:center; flex:none; }
+h1 { margin:0; font-size:24px; font-weight:700; }
+main { background:var(--card); margin:24px auto; padding:8px 28px 24px; border-radius:12px; border:1px solid var(--line); }
+h2 { font-size:19px; margin:26px 0 6px; }
+p, li { color:var(--fg); }
+ul { padding-left:22px; }
+li { margin:4px 0; }
+a { color:var(--link); word-break:break-word; }
+@media (max-width:600px) { main { margin:0; border-radius:0; border:0; padding:4px 18px 20px; } }
+ol { padding-left:22px; } code { font-size:15px; }
+</style>
+</head>
+<body>
+<header><div class="in"><div class="mark">J64</div><h1>Joey64: delete your data</h1></div></header>
+<main>
+<p>Joey64 has no account of its own. What it sends to Joey64's servers is tied only to a random <b>Report ID</b> made
+on your device, so that ID is how you ask for your data to be deleted.</p>
+
+<h2>How to ask</h2>
+<ol>
+<li>In Joey64, open <b>Settings › About › Send reports</b>.</li>
+<li>Select <b>Report ID</b> to copy it (8 characters, like <code>3f2b8c1e</code>).</li>
+<li>Open an issue at <a href="https://github.com/JoeysRetroHandhelds/joey64/issues">https://github.com/JoeysRetroHandhelds/joey64/issues</a>
+with the title "Delete my data" and your Report ID. Issues there are public: write only the ID, never your name,
+email or anything else about you.</li>
+<li>We delete it and close the issue, normally within 30 days.</li>
+</ol>
+<p>To stop sending anything from now on, turn <b>Send reports</b> off in the same place. <b>Make a new ID</b> there
+cuts what you send next from what you sent before.</p>
+
+<h2>What is deleted</h2>
+<ul>
+<li>Every report sent with that Report ID: device details, the games played (by checksum), play times, speed figures,
+settings, crashes, covers and import counts.</li>
+<li>Every whole session log sent with those reports.</li>
+</ul>
+
+<h2>What is kept, and for how long</h2>
+<ul>
+<li>Sent save states and in-game saves carry no Report ID (only the game and the day), so we can't tell which are
+yours. They are deleted automatically after a year at the latest.</li>
+<li>Without a request, reports are deleted automatically after 2 years and whole session logs after 90 days.</li>
+<li>Public netplay room listings go about a minute after the room closes.</li>
+<li>Your RetroAchievements account and its data are kept by RetroAchievements, not Joey64: ask them at
+<a href="https://retroachievements.org">retroachievements.org</a>.</li>
+</ul>
+
+<p>The full <a href="../">Joey64 privacy policy</a> says everything Joey64 sends and why.</p>
+</main>
+</body>
+</html>

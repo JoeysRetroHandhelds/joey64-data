@@ -626,3 +626,143 @@ First pass: 100 of the 735 attract states and 24 of Joey's own states have a can
 Ocarina of Time (USA 1.0 and the other copies), Star Fox 64 (USA 1.0, 1.1, Lylat Wars), Wave Race 64, Mario Party 1-3,
 Pilotwings 64, Pokemon Stadium (Europe), Mischief Makers, Tetrisphere, Wipeout 64 and the Zelda hacks. Play test
 (widescreen code alone vs widescreen + HUD code, from Joey's states, 16:9 device) is next: compat/hud1-run.sh.
+
+**Play test 1 (2026-12-05, Odin 2 Portal, compat/hud1-run.sh):** Super Mario 64 (USA), Ocarina of Time (USA), Star Fox
+64 (USA 1.0 and 1.1), Wave Race 64 (USA Rev 1), Mario Party (USA) and Mario Party 2 (USA), each from Joey's own state:
+widescreen code alone vs widescreen + the ortho candidates. All 14 runs applied their codes and kept running, and nothing
+broke, but **no HUD changed**: Mario's lives/star counter and camera icons, Link's hearts/buttons/rupees/map, Wave Race's
+speed and text box, Star Fox's title text, and Mario Party's text boxes are the same width with and without. These games
+draw their HUD and text as texture rectangles; the guOrtho matrices the finder widened are used for other 2D (or not
+in these scenes). The Mario Party states went back to the Nintendo logo, so those two only showed the intro.
+Next step for (a): a texture-rectangle finder: the code sites that build G_TEXRECT commands (opcode 0xE4/0xE5 with
+the x/y in 10.2 fixed point), hooked to map x to 640 + (x - 640) * 3/4 and scale dsdx by 4/3, per game.
+
+**Texture-rectangle squeeze: `tools/hud-texrect.py` (2026-12-05).** Patching every place that writes a G_TEXRECT is a
+per-game job, so this works on the finished display list instead: it hooks libultra's osSpTaskLoad (found by the task
+DMA to SP_IMEM_START - 0x40) with a jump to a cave of 111 words at 0x807F0000 (RAM that is zero in the state; the stack
+is at +0x200). For a graphics task the cave walks the display list the RSP is about to run, follows G_DL into RDRAM
+(segment 0 / KSEG0, 16 deep, 30000 commands at most), and for every texture rectangle that is not copy mode (dsdx 4.0)
+and narrower than 300 px maps x to C + (x - C) * 3/4 about the frame's centre (from G_SETCIMG), scales dsdx by 4/3 and
+sets bit 31 of the second word as a done mark. Microcode family (F3D E4/B4/B3 or E4/B3/B2, F3DEX2 E4/E1/F1) comes from
+the state. Ours, GPL-3.0-or-later. Display lists in Joey's states: Ocarina of Time, Majora's Mask, GoldenEye,
+Banjo-Kazooie, Star Fox 64 and Wave Race 64 use mostly scalable rectangles; Paper Mario 304 scalable / 140 copy; Super
+Mario 64's counters (18 copy / 48 scalable) and most of Mario Kart 64 (50 copy / 14 scalable) are copy mode and can't be
+squeezed this way. Majora's Mask has no zero cave at 0x807F0000. In a MIPS interpreter on the states' RAM
+(scratchpad tr-sim.py) the cave squeezed about 30 rectangles in Ocarina of Time and about 10 in GoldenEye and Wave
+Race, and a second run over the same list squeezed none.
+
+**Play test 2 (2026-12-05, Odin 2 Portal, compat/hud2-run.sh):** Ocarina of Time, GoldenEye, Wave Race 64 (Rev 1),
+Banjo-Kazooie, Star Fox 64, Paper Mario, Mario Kart 64 and Super Mario 64 (all USA), widescreen code alone vs
+widescreen + the texrect code, 15 s from Joey's states. All 16 runs kept going with no errors, but **no HUD changed**
+(same hearts/buttons/rupees, GoldenEye's ammo, Wave Race's speed and text box, Star Fox's title text, Paper Mario's HP
+bar, Mario Kart's ranks/lap/time, Mario's counters). The test only checked that the first code line was given, so it
+can't tell whether the cave ever ran. Test 3 (compat/hud3-run.sh + hud3check.py) saves a state at frame 600 with the
+code on, to see whether the hook and cave are in RAM and whether any rectangle carries the done mark.
+
+**Test 3 (2026-12-06 00:13-00:16, Odin 2 Portal):** found the cause. In all 8 states only the first 128 code lines were
+in RAM: half the cave, and no hook, so the cave never ran. The test APK (main1129, 2026-11-29) has the old core cheat
+parser, whose fixed arrays held 256 parts (128 lines), fixed in joey64-core 0a28b3e (2026-12-01, in main and 0.2.12).
+So these HUD codes need Joey64 0.2.12 or later. Test 4 (compat/hud4-run.sh) repeats test 2 on the 0.2.12-rc2 debug APK,
+with a state saved at frame 600 for hud3check.py.
+
+**Play test 4 (2026-12-06 00:24-00:30, Retroid Pocket 5, Joey64 0.2.12-rc2 debug, compat/hud4-run.sh):** every code
+line was in RAM in all 8 states and the cave ran. Per game, widescreen alone vs widescreen + texrect code:
+
+| Game (USA) | Result |
+|---|---|
+| Paper Mario | Works: the HP/FP/star/coin bar comes out in its right shape. |
+| Star Fox 64 | Works on the title screen: logo, "Press START" and copyright in their right shape (no flight HUD tested yet). |
+| Wave Race 64 (Rev 1) | Works: speed readout and the tutorial text box in their right shape. |
+| Ocarina of Time | Partly: hearts, magic, rupees, B/C buttons and the minimap squeezed right, but the minimap's arrow and entrance marks (drawn another way) stay put and no longer line up. |
+| Mario Kart 64 | Partly: only the course map squeezes; the karts on it and the copy-mode ranks/lap/time stay stretched. |
+| GoldenEye 007 | Breaks: the game stops drawing (0 fps, frozen picture) with the code on. |
+| Super Mario 64 | No change (copy-mode counters, as expected). |
+| Banjo-Kazooie | No HUD in the tested scene; nothing broke. |
+
+So the approach works where a HUD is all scalable rectangles. Before any of these go into joey64/widescreen.txt: play
+them past the scenes tested (menus, pause screens, Star Fox in flight), and the list entry has to say it needs
+0.2.12 or later (an older core cuts the code at 128 lines: half a cave, harmless but no effect). OoT needs the minimap
+marks moved too; GoldenEye's freeze needs a look (likely a display list the walker misreads).
+
+**GoldenEye freeze (tests 5-11, 2026-12-06, Odin 3 Portal, compat/hud5-run.sh to hud11-run.sh):**
+
+| Test | Run | Result |
+|---|---|---|
+| 5 | widescreen code alone / hook + cave that returns at once (noop) / walk only (dry) / full | ws runs; noop, dry and full all freeze (0 fps, 60 VI/s) |
+| 6 | guard option (D3: write each word once, not every frame) | GoldenEye still freezes; Paper Mario with guarded codes works |
+| 7 | caller hook (patch the one `jal` at 0x800014EC instead of osSpTaskLoad) | still freezes; Paper Mario works |
+| 8 | cave at 0x80025100 | the emulator hangs (that RAM is in use) |
+| 9 | cave written with no hook; single words at 0x807F0000 / 0x80600000 | all run fine |
+| 10 | cave at 0x80600000 | void (not zero in the state; the tool refused) |
+| 11 | cave at 0x80700000, noop/full x caller/entry | all freeze |
+
+Test 11 looked like "GoldenEye freezes when it runs code in the upper 4 MB". **That was wrong; see test 12.**
+
+**Tests 12-13 (2026-12-06, Odin 3 Portal, compat/hud12-run.sh, hud13-run.sh): the cause, and the fix.** The noop cave
+froze GoldenEye on the cached and pure interpreters just as on the recompiler, so it is not a core bug. With
+`N64_EXC_LOG` the core logged a TLB refill at EPC 0x70700000: GoldenEye runs its code from TLB-mapped 0x70000000 (mapped
+to physical 0), and MIPS `j`/`jal` keep the top 4 bits of the PC, so the hook's `j 0x807F0000` went to 0x70700000, which
+has no mapping. A 3-word hook to the low gap (0x8000031C, reachable as 0x7000031C) ran fine; the same at 0x80700000
+froze. The hook is now `lui at, cave >> 16; jr at; nop` (a register jump reaches any address; the cave must sit on a
+64 KB boundary and runs osSpTaskLoad's three moved words before `j entry+12`). With it GoldenEye runs at 48-56 fps with
+the full code and its ammo clip and count come out narrower and nearer the centre, which is their right shape at 16:9;
+Paper Mario's HP bar still works. The caller hook (patching the `jal`) has the same 4-bit limit and can't reach the
+cave from GoldenEye's code.
+
+**State sweep and device check 2 (2026-12-07):** the texrect code was generated and run in a MIPS simulator (scratchpad
+hudsweep.py, from the hooked entry, jr followed) for every state we have: the 200 gameplay/launch states (151 games),
+the 771 attract-run states and 70 keyed states of the full compat run. Best result per game version (906): 305 squeeze
+30+ rectangles in some state, 216 squeeze 1-29, 215 none, 170 can't be hooked (no texture rectangles: HUD drawn another
+way; no osSpTaskLoad; no graphics task in RAM). Two tool fixes came out of it: list reads are kept inside 8 MB and the
+walk stops at the end of RDRAM (Rayman 2 Europe's attract state walked to 0x80800000; cave now 118 words).
+
+28 new games were then run on the Odin 3 Portal (compat/hud15-run.sh, 20 s from each state, 16:9 stretch alone vs +
+code). The states are mostly intros, logos and attract scenes, so most show text rather than a play HUD:
+
+| Result | Games (USA) |
+|---|---|
+| Text/logos come out in their right shape | WWF Attitude, WWF WrestleMania 2000, WCW-nWo Revenge, Cruis'n World, Goemon, Tony Hawk's 2 and 3 (but see below) |
+| Breaks | Star Wars Racer (CPU ran through a zeroed cave into 0x80800000: core stopped), Turok 3 and South Park (stop drawing), Turok 2 (black), Cruis'n Exotica (emulation hung in a CPU loop, cause not found) |
+| Mixed | F-Zero X: speed, energy and racer list squeezed, the lap counter disappears and "TIME" runs into its digits |
+| Full-screen pictures squeezed too | Gretzky '98 title, Superman legal screen (stray patch at the edge) |
+| No change seen in the scene | Turok, WWF War Zone, Earthworm Jim 3D, Mario Tennis, Pokemon Stadium 1/2, Spider-Man, Smash, Conker, WCW vs. nWo, Tony Hawk's 1, Mario Golf, DKR |
+
+Every break but Cruis'n Exotica is a game whose state has data all through the Expansion Pak's 4 MB (Racer 227k words
+set above 4 MB, South Park 394k, Turok 2/3 180-242k, Tony Hawk's 155-608k): the game writes over the cave. hud-texrect.py
+now refuses a state with more than 64 words set above 4 MB. Lessons: a sweep number only says the code can run; each
+game still needs a play state with its HUD on screen, and squeezing every rectangle under 300 px also catches tiled
+full-screen pictures and HUDs that mix copy-mode and scaled pieces.
+
+**Copy-mode HUD squeeze (2026-12-07, Joey: "Yes, try it"):** copy-mode texture rectangles (dsdx 4.0) can't be scaled by
+numbers, so `hud-texrect.py <state> - copy` makes a bigger cave (341 words, 734 cheat lines with the slot template and
+a command table; the core takes 2000) that turns each copy rect under 300 px into a call to a display-list slot in a ring
+at cave+0x1000..0x9000. A slot sets 1-cycle, bilinear, no perspective, combine TEXEL0 and an XLU render mode, draws the
+rect squeezed about the centre (copy mode's right and bottom edges are inclusive: +1 px; dsdx 1.0 * 4/3 = 0x0555), then
+puts back the cycle type, filter, perspective, combine, render mode and alpha compare last seen in the walk (defaults
+when none was seen). The game's rect becomes G_DL + two no-ops. The walk now follows segmented lists through a segment
+table kept from G_MOVEWORD (Mario Kart 64 switches to copy mode and back in segment 0x0D lists). A list kept from frame
+to frame that already calls a slot gets that slot moved up to the ring cursor. Small fill rectangles (under 300 px wide,
+at most 32 px high) are squeezed too (F-Zero X's energy bar). The full mode's codes are unchanged. The Expansion Pak
+refusal now counts only the top 1 MB without the memory-size probe words: F-Zero X keeps 160 KB of code at 0x80400000
+and passes; Racer, Turok 2/3 and South Park (70000+ words up there) are still refused.
+
+Device check hud16 (Odin 3 Portal, 16:9, Joey's states, 20 s each): the first version made copy rects vanish (MK64 LAP
+and TIME, SM64's lives icon). Its slot set the render mode with one G_SETOTHERMODE_L of shift 0 / length 32, and the
+microcode's mask (1 << 32) - 1 wraps to 0 on the RSP, so nothing changed: copy mode's blender stayed and in 1-cycle it
+gave the framebuffer colour. With render mode (3, 29) and alpha compare (0, 2) as separate commands (run cp2):
+
+Play check hud17/hud17b (Odin 3 Portal, about 4 minutes per game, button presses, pause menus): Mario Kart 64 and Super Mario 64 fine first time. F-Zero X showed two faults: the track lattice is a 1-cycle rectangle with dsdx 4.0, which the code took for a copy rectangle and redrew three times too big; and point-filtered scalable text came out garbled once squeezed. Fixes: a rectangle is only redrawn as copy when the tracked cycle type is copy (G_SETOTHERMODE_H shift 20), and point-filtered scalable rectangles go through a slot that only switches bilinear on and puts the filter back. hud17b with the fixed code: all three games alive at every shot, lattice normal, machine-select text readable, no crash.
+
+The hud17 runs gave the HUD code alone (the logs say "widescreen / 60 fps: none"), so the 3D was stretched there. Mario Kart 64 (USA)'s Widescreen 16:9 entry in `joey64/widescreen.txt` now carries the copy-mode code (2026-12-07, Joey: "Yes, add them"; the hook lines come last, so an older core that cuts the code at 128 lines never hooks). hud18 checked it end to end on the Odin 3 Portal: dist/ lists in files/cheatlists, Video's Widescreen on Auto, no dev codes; the app logged "widescreen Widescreen 16:9", the 3D widened with lap and time at their right shape, 4 minutes with the pause menu, no crash. Super Mario 64 and F-Zero X are not added: the widescreen code Joey64 gives them comes from Project64's list (GPL-2.0-only), and an entry of ours would replace it (the app takes a game's widescreen versions from the first source that has one, joey64 first), so their HUD codes need a widen code of our own or a HUD part the app adds to whichever code is picked.
+
+Own widen codes for Super Mario 64 (USA) and F-Zero X (USA) (2026-12-07, Joey: "Find our own widen codes"). `tools/widescreen-finder.py` on Joey's gameplay states: SM64 2 guPerspective calls (801A3E40, 8027BD20), 12 floats, 9 immediates; F-Zero X 4 projection hooks (8006C2F0, 8006C2FC, 8006D16C, 8006D340), 6 floats, 1 immediate. hud19 (Retroid Pocket 5, 32 s each, each lead with the HUD code): only SM64's 8027BD20 and F-Zero X's 8006D16C widen (Mario and the machines keep their shape, more at the sides); the others look as the HUD code alone. hud20: 4 minutes each, presses, pause, menus, machine select, no crash. Both went into `joey64/widescreen.txt` with the HUD code as their Widescreen 16:9 entries, and hud21 checked them end to end through the cheat lists. F-Zero X's race goes differently with the hook (place 14 against 20 at 32 s from the same state and presses); the three hooks that change nothing kept the race frame for frame, so it is the wider view, most likely more racers drawn and run in full. Being ours, they replace Project64's codes as the ones Joey64 gives these games.
+
+| Game | Squeezed now | Still stretched | fps |
+|---|---|---|---|
+| Mario Kart 64 (USA) | LAP, TIME (with the course map from before) | rank portraits, big place number, karts on the map | 30 as without |
+| F-Zero X (USA) | TIME, lap counter, energy bar and frame, now lined up | racer portraits, speed | 60 |
+| Super Mario 64 (USA) | lives (head, x, number), star counter | camera icons | 30 |
+
+No crash in any run. The text is a little softer than copy mode's (bilinear at 3/4). The cave's walk costs about 95k
+emulated instructions a frame in MK64 (simulator). Codes come from attract/play states, so no entry in widescreen.txt
+until Joey's OK.

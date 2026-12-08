@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joey64 privacy policy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap">
+<style>
+:root { --bg:#F4F5F9; --card:#FFFFFF; --fg:#1B2340; --muted:#545B76; --line:#E2E5EE; --band:#1B2340; --brand:#F9D036; --link:#1F4FA8;
+  --font: Rubik, system-ui, -apple-system, "Segoe UI", sans-serif; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0F1424; --card:#181E33; --fg:#E6E9F4; --muted:#A3AAC4; --line:#2A314A; --link:#8DB4FF; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 var(--font); }
+header { background:var(--band); color:#fff; padding:22px 20px; }
+header .in, main { max-width:760px; margin:0 auto; }
+header .in { display:flex; align-items:center; gap:14px; }
+.mark { width:42px; height:42px; border-radius:9px; background:var(--brand); color:var(--band); font:italic 800 16px var(--font);
+  display:flex; align-items:center; justify-content:center; flex:none; }
+h1 { margin:0; font-size:24px; font-weight:700; }
+main { background:var(--card); margin:24px auto; padding:8px 28px 24px; border-radius:12px; border:1px solid var(--line); }
+h2 { font-size:19px; margin:26px 0 6px; }
+p, li { color:var(--fg); }
+ul { padding-left:22px; }
+li { margin:4px 0; }
+a { color:var(--link); word-break:break-word; }
+@media (max-width:600px) { main { margin:0; border-radius:0; border:0; padding:4px 18px 20px; } }
+</style>
+</head>
+<body>
+<header><div class="in"><div class="mark">J64</div><h1>Joey64 privacy policy</h1></div></header>
+<main>
+<p>Last updated: December 7, 2026</p>
+<p>Joey64 is an N64 emulator. It has no account of its own, shows no ads and doesn't track you. Most of what it does stays on your device. This page lists everything it sends over the internet, when, and to whom.</p>
+<h2>What stays on your device</h2>
+<p>Your games, saves, save states, screenshots, settings and play times stay on your device, or in the folder you pick for them. Joey64 never uploads your games.</p>
+<h2>Things Joey64 sends, by feature</h2>
+<p><b>Box art.</b> To find covers, Joey64 sends ScreenScraper (screenscraper.fr) each game's MD5 checksum, its file name, size and CRC, or a search by its name. Covers then download from ScreenScraper. You can turn box art downloads off in Settings › Library.</p>
+<p><b>Joey64's own data.</b> Joey64 downloads cheat lists, extra covers, the list of wanted save states and its driver ranking from Joey64's public GitHub repository (raw.githubusercontent.com). Nothing about you is sent beyond what any download sends (see "What every connection shows" below).</p>
+<p><b>Update check (GitHub version only).</b> Joey64 from GitHub asks GitHub (api.github.com) whether a newer version is out. The Google Play version doesn't: Google Play updates it.</p>
+<p><b>Speech model (Hey You, Pikachu! only).</b> The first time you play a game that listens through the Voice Recognition Unit, Joey64 asks before downloading its speech model from Joey64's GitHub repository. Your voice is turned into words on your device and never leaves it; the microphone is used only while you hold the talk button in that game.</p>
+<p><b>RetroAchievements (only if you sign in).</b> Signing in sends your RetroAchievements username and password to retroachievements.org once; after that Joey64 keeps the sign-in token it gets back, not your password. While you play, it sends RetroAchievements which game you're playing (by its checksum), your unlocks, leaderboard scores, and, unless you turn Rich presence off, what you're doing in the game ("Racing on Mario Raceway"). It also sends Joey64's version, your Android version and the emulator's version, as RetroAchievements asks every emulator to. Badges and pictures download from media.retroachievements.org. RetroAchievements' own privacy policy covers what they keep. (<a href="https://retroachievements.org/terms">https://retroachievements.org/terms</a>, its Privacy Policy section)</p>
+<p><b>Send reports (Off unless you turn it on).</b> Once a day at most, Joey64 sends Joey64's reports server:</p>
+<ul><li>your device's maker, model, chip, GPU, graphics driver, Android version and screen size;</li><li>for each game you played: its checksum and header code, how long you played, how fast it ran, which renderer and driver it used, the settings you changed from the defaults, how the game ended (quit, crash...), and the netplay room's figures if you played in one;</li><li>games that had no cover, or whose cover you replaced (checksum and file name, without its folder);</li><li>crash details: the first lines of the error;</li><li>for a game that crashed, stopped answering, didn't get going, ran with many slow frames or played online (and for every game on a testing build), part of Joey64's log, and then that session's whole log (compressed), both with folder paths, IP addresses and player names removed;</li><li>when you copy saves in from another emulator (RetroArch, M64Plus FZ): counts only (how many games, saves and states were found, copied or skipped), never names.</li></ul>
+<p>Reports carry a random ID, not tied to you or your device; Settings › About › Send reports › Make a new ID makes a new one. Reports never include your RetroAchievements name or any account name, your files' folders, or your games. They are stored by the day they arrived, nothing finer. Turn them off any time in Settings › About.</p>
+<p><b>Save state requests (only when you say Yes).</b> Joey64 sometimes asks whether you'll send a save state of a game we need for testing. Only if you pick Yes, it sends that save state, the game's in-game save, the game's checksum and Joey64's version. They are kept privately for testing and never shared. Settings › About › Ask for save states turns the question off.</p>
+<p><b>Netplay.</b></p>
+<ul><li><i>Rooms on your Wi-Fi:</i> Joey64 announces your room to devices on the same network.</li><li><i>Joining with a code:</i> the room code holds the host's internet address and port, so anyone with the code can reach the room; the players in a room connect to each other directly and see each other's internet address.</li><li><i>Public rooms:</i> a public room is listed on Joey64's rooms server with your name (your Netplay name, else your RetroAchievements name, else the device's name), your device's model, the game's file name and checksum, and the room code. The listing goes away about a minute after the room closes. Private rooms are never listed.</li><li><i>Reach anywhere:</i> to let players outside your network in, Joey64 asks your router (UPnP or NAT-PMP) to open a port while the room is open.</li></ul>
+<h2>What every connection shows</h2>
+<p>Any connection shows the server your internet (IP) address, as with any app. Joey64's own servers (reports and rooms) run on Cloudflare. They don't store IP addresses: the reports server only counts posts per address block for the day, under a hash with a random key that's deleted the next day, to stop abuse. Cloudflare and GitHub may keep their own logs under their own policies. (<a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a>, <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement</a>)</p>
+<h2>Where it's kept, and for how long</h2>
+<p>Reports, logs and sent save states are stored with Cloudflare (D1 database and R2 storage) in the western United States. Public room listings are kept in the same place for about a minute after the room's last sign of life.</p>
+<ul><li>Reports: 2 years from the day they arrive.</li><li>Whole session logs: 90 days.</li><li>Sent save states and in-game saves: until the game is tested, at most 1 year.</li><li>Netplay room listings: about a minute after the room closes.</li><li>The per-day counts against abuse: deleted the next day.</li></ul>
+<h2>Your rights (GDPR and similar laws)</h2>
+<p>Reports carry no name, account or address, only a random Report ID made on your device. To have your reports and logs deleted, or to ask what is kept, contact us with that ID: Settings › About › Send reports shows it (A copies it). Sent save states carry no Report ID, only the game and the day, so we can't tell which are yours; they are deleted after a year at the latest. Turning Send reports off stops all sending at once; making a new Report ID cuts what you send next from what you sent before. The legal basis is your consent: reports and save states are sent only after you turn them on or say Yes, and you can withdraw it any time in Settings › About.</p>
+<h2>Logs</h2>
+<p>Joey64 keeps logs of your last few sessions on your device. They leave it only when you send them yourself (Settings › About › Share logs) or, with reports on, as the cleaned excerpt above.</p>
+<h2>Children</h2>
+<p>Joey64 isn't made for children under 13 and doesn't knowingly collect anything from them.</p>
+<h2>Changes</h2>
+<p>If this policy changes, the new version will be here with a new date.</p>
+<h2>Contact</h2>
+<p>Open an issue at <a href="https://github.com/JoeysRetroHandhelds/joey64/issues.">https://github.com/JoeysRetroHandhelds/joey64/issues.</a> Issues there are public: write only your Report ID, never your name, email or anything else about you.</p>
+</main>
+</body>
+</html>
