@@ -508,3 +508,8 @@ as new frames), and Battlezone (USA) left its Rumble Pak prompt with it; neither
 regions are the only games built this way, so the shape is rare. The Mario Kart 64 lines the finder writes include the
 same two the Project64 USA code changes (the first wait and the 1-player step), plus the second wait and the 3- and
 4-player steps.
+
+Two-line form checked the same day (RG477M): only the first wait and the 1-player step (`D1000FC0 2406`,
+`80000FC3 0000`, `D10014AC 2409`, `800014AF 0001`, the same addresses in all three) gives Europe 25 to 52, Europe
+Rev 1 24 to 51, Japan 31 to 61, as good as the 12 lines. Redo of three RP5 rows that may have overlapped another run:
+64 Oozumou 2 froze with its code, AI Shougi 3 and Aidyn Chronicles (Europe) no change.
