@@ -93,7 +93,7 @@ def tracked(dl):
     DL, END, NOOP, SOH, SOL = gbi(dl)
     return [(SOH(20, 2), 9), (SOH(12, 2), 10), (SOH(19, 1), 11), (SOL(3, 29), 13), (SOL(0, 2), 14)]
 
-def build(base, entry, w0, w1, w2, dl, enddl, dscmd, centre, stack, mode='full', hook='entry'):
+def build(base, entry, w0, w1, w2, dl, enddl, dscmd, centre, stack, mode='full', hook='entry', mtx=False):
     code, labels, fix = [], {}, []
     copy = mode == 'copy'
     if copy: mode = 'full'
@@ -142,7 +142,9 @@ def build(base, entry, w0, w1, w2, dl, enddl, dscmd, centre, stack, mode='full',
     else:                                                          # byte table by command: 0 = nothing to do
         addu('v0', 'a3', 't2'); lbu('v0', CP_TAB, 'v0'); br(BEQ, 'v0', 'zero', 'next'); li('t3', 1)
         br(BEQ, 'v0', 't3', 'pop'); li('t3', 2); br(BEQ, 'v0', 't3', 'dl'); li('t3', 3); br(BEQ, 'v0', 't3', 'rect'); li('t3', 4)
-        br(BEQ, 'v0', 't3', 'mw'); li('t3', 6); br(BEQ, 'v0', 't3', 'fc'); li('t3', 7); br(BEQ, 'v0', 't3', 'fill'); nop()
+        br(BEQ, 'v0', 't3', 'mw'); li('t3', 6); br(BEQ, 'v0', 't3', 'fc'); li('t3', 7); br(BEQ, 'v0', 't3', 'fill')
+        if mtx: li('t3', 8); br(BEQ, 'v0', 't3', 'mtx')
+        nop()
         for k, (val, slot) in enumerate(tracked(dl)):              # 5: othermode H/L: the exact macros copy mode touches
             lui('t3', val >> 16); ori('t3', 't3', val & 0xFFFF); br(BNE, 't1', 't3', 'tr%d' % k); lw('v0', 4, 't0')
             sw('v0', CP_TPL + slot * 8 + 4, 'a3'); L('tr%d' % k)
@@ -163,6 +165,37 @@ def build(base, entry, w0, w1, w2, dl, enddl, dscmd, centre, stack, mode='full',
         lui('v0', 0xFF00); ori('v0', 'v0', 0x0FFF); AND('t1', 't1', 'v0'); sll('t2', 't2', 12); OR('t1', 't1', 't2')
         AND('t5', 't5', 'v0'); sll('t3', 't3', 12); OR('t5', 't5', 't3'); lui('v0', 0x8000); OR('t5', 't5', 'v0')
         st('t1', 0, 't0'); b('next'); st('t5', 4, 't0')
+        # 8: G_MTX (2026-12-07, Mario Kart 64's rank portraits and place number are triangles under a screen-space
+        # ortho projection, not rects). A projection load of a y-down pixel ortho (w row 0 0 0 1, x scale 2/width,
+        # y scale negative) is pointed at a copy in the ring whose x scale and x translate are 3/4: everything drawn
+        # under it squeezes about the centre, as the rects do. The game's own matrix is left alone.
+        if mtx:
+            L('mtx')
+            if dl == 0xDE: andi('v0', 't1', 6); li('t3', 6); br(BNE, 'v0', 't3', 'next'); nop()       # projection | load
+            else: srl('v0', 't1', 16); andi('v0', 'v0', 3); li('t3', 3); br(BNE, 'v0', 't3', 'next'); nop()
+            lw('t4', 4, 't0'); srl('t5', 't4', 22); andi('t5', 't5', 0x3C); addu('t5', 'a3', 't5'); lw('t5', CP_SEG, 't5')
+            lui('t3', 0x00FF); ori('t3', 't3', 0xFFFF); AND('t4', 't4', 't3'); addu('t4', 't4', 't5')
+            lui('t3', 0x007F); ori('t3', 't3', 0xFFFF); AND('t4', 't4', 't3'); lui('t3', 0x8000); OR('t4', 't4', 't3')
+            la('t3', base + CP_BUF); sltu('v0', 't4', 't3'); br(BNE, 'v0', 'zero', 'mtx1'); nop()
+            la('t3', base + CP_END); sltu('v0', 't4', 't3'); br(BNE, 'v0', 'zero', 'fwd'); nop()     # ours: move it up
+            L('mtx1')
+            # ortho: m03 m13 m23 = 0 and m33 = 1 (low halves of words 1 3 5 7, fractions 9 11 13 15), m00's int half 0
+            lw('v1', 28, 't4'); addiu('v1', 'v1', -1); lw('v0', 0, 't4'); srl('v0', 'v0', 16); OR('v1', 'v1', 'v0')
+            for k in (1, 3, 5, 9, 11, 13, 15):
+                lw('v0', 4 * k, 't4'); OR('v1', 'v1', 'v0')
+            andi('v1', 'v1', 0xFFFF); br(BNE, 'v1', 'zero', 'next'); lw('v0', 8, 't4')
+            andi('v0', 'v0', 0xFFFF); li('t3', 0xFFFF); br(BNE, 'v0', 't3', 'next'); lw('v0', 32, 't4')     # m11 < 0
+            lo, hi = (0x0180, 0x01B0) if centre <= 0x280 else (0x00C0, 0x00D8)                           # 2/320, 2/640
+            srl('v0', 'v0', 16); slti('t3', 'v0', lo); br(BNE, 't3', 'zero', 'next'); nop()
+            slti('t3', 'v0', hi + 1); br(BEQ, 't3', 'zero', 'next'); nop()
+            alloc('m'); OR('t6', 'a2', 'zero'); copy30('t4', 'a2', 'mtx')
+            lw('v0', 32, 't6'); srl('t2', 'v0', 16); sll('t3', 't2', 1); addu('t2', 't2', 't3'); srl('t2', 't2', 2)   # m00 * 3/4
+            andi('v0', 'v0', 0xFFFF); sll('t2', 't2', 16); OR('v0', 'v0', 't2'); sw('v0', 32, 't6')
+            lw('t2', 24, 't6'); lw('t3', 56, 't6'); lui('v0', 0xFFFF); AND('t5', 't2', 'v0'); srl('t7', 't3', 16); OR('t5', 't5', 't7')
+            sll('t7', 't5', 1); addu('t5', 't5', 't7'); sra('t5', 't5', 2)                                # m30 * 3/4
+            AND('t7', 't5', 'v0'); andi('t2', 't2', 0xFFFF); OR('t2', 't2', 't7'); sw('t2', 24, 't6')
+            sll('t7', 't5', 16); andi('t3', 't3', 0xFFFF); OR('t3', 't3', 't7'); sw('t3', 56, 't6')
+            lui('v0', 0x007F); ori('v0', 'v0', 0xFFFF); AND('v0', 't6', 'v0'); st('v0', 4, 't0'); b('next'); nop()
     L('next'); b('loop'); addiu('t0', 't0', 8)
     L('pop'); la('t3', stack); br(BEQ, 't9', 't3', 'out'); nop(); addiu('t9', 't9', -4); b('loop'); lw('t0', 0, 't9')
     L('dl')
@@ -176,7 +209,7 @@ def build(base, entry, w0, w1, w2, dl, enddl, dscmd, centre, stack, mode='full',
         # ring can't hand it to another rect while the list still calls it
         la('t3', base + CP_BUF); sltu('v0', 't4', 't3'); br(BNE, 'v0', 'zero', 'dlok'); nop()
         la('t3', base + CP_END); sltu('v0', 't4', 't3'); br(BEQ, 'v0', 'zero', 'dlok'); nop()
-        alloc('f'); OR('t6', 'a2', 'zero'); copy30('t4', 'a2', 'fwd')
+        L('fwd'); alloc('f'); OR('t6', 'a2', 'zero'); copy30('t4', 'a2', 'fwd')
         lui('v0', 0x007F); ori('v0', 'v0', 0xFFFF); AND('v0', 't6', 'v0'); st('v0', 4, 't0'); b('next'); nop()
     L('dlok')
     lui('t3', 0x007F); ori('t3', 't3', 0xFFFF); AND('t4', 't4', 't3'); lui('t3', 0x8000); OR('t4', 't4', 't3')
@@ -252,7 +285,7 @@ def fmul_stub(cvt):
     fs, fd = (cvt >> 11) & 31, (cvt >> 6) & 31
     return [cvt, 0x3C013F40, 0x44810000 | fs << 11, 0x46000002 | fs << 16 | fd << 11 | fd << 6, 0x03E00008, 0]
 
-def codes_for(state, cave=None, mode='full', guard=False, hook='entry', fmul=()):
+def codes_for(state, cave=None, mode='full', guard=False, hook='entry', fmul=(), mtx=False):
     w = load(state)
     tl = find_taskload(w)
     if len(tl) != 1: return None, 'osSpTaskLoad: %d found' % len(tl)
@@ -281,7 +314,7 @@ def codes_for(state, cave=None, mode='full', guard=False, hook='entry', fmul=())
     up = sum(1 for x in w[0x1C0000:] if x and x not in (0x12345678, 0x87654321))
     if up > 64: return None, 'the game uses the Expansion Pak RAM (%d words set in the top 1 MB): the cave could be overwritten' % up
     if cave & 0xFFFF: return None, 'cave %08X must sit on a 64 KB boundary' % cave
-    code = build(cave, entry, w0, w1, w2, dl, enddl, dscmd, centre, cave + (CP_STACK if copy else 0x200), mode, hook)
+    code = build(cave, entry, w0, w1, w2, dl, enddl, dscmd, centre, cave + (CP_STACK if copy else 0x200), mode, hook, mtx)
     assert len(code) * 4 <= (CP_STACK if copy else 0x200), len(code)
     out = []
     w32 = lambda a, x: ['81%06X %04X' % (a & 0xFFFFFF, x >> 16), '81%06X %04X' % ((a + 2) & 0xFFFFFF, x & 0xFFFF)]
@@ -294,6 +327,7 @@ def codes_for(state, cave=None, mode='full', guard=False, hook='entry', fmul=())
             if x: out += w32(cave + CP_DEF + 4 * i, x)
         DLc, ENDc, NOOPc, SOH, SOL = gbi(dl)
         tab = {enddl: 1, dl: 2, 0xE4: 3, 0xDB if dl == 0xDE else 0xBC: 4, SOH(0, 1) >> 24: 5, SOL(0, 1) >> 24: 5, 0xFC: 6, 0xF6: 7}
+        if mtx: tab[0xDA if dl == 0xDE else 0x01] = 8
         for opc, v in sorted(tab.items()):
             out.append('80%06X 00%02X' % ((cave + CP_TAB + opc) & 0xFFFFFF, v))
     if hook == 'entry':
@@ -336,11 +370,12 @@ def codes_for(state, cave=None, mode='full', guard=False, hook='entry', fmul=())
     return out, info
 
 if __name__ == '__main__':
-    # hud-texrect.py <state.raw> [cave hex or -] [full|copy|dry|noop] [guard|-] [entry|caller] [fmul=ADDR,ADDR]
+    # hud-texrect.py <state.raw> [cave hex or -] [full|copy|dry|noop] [guard|-] [entry|caller] [fmul=ADDR,ADDR] [mtx]
     if len(sys.argv) < 2: sys.exit(__doc__)
     cv = int(sys.argv[2], 16) if len(sys.argv) > 2 and sys.argv[2] != '-' else None
     c, info = codes_for(sys.argv[1], cv, sys.argv[3] if len(sys.argv) > 3 else 'full', len(sys.argv) > 4 and sys.argv[4] == 'guard',
                          sys.argv[5] if len(sys.argv) > 5 else 'entry',
-                         [int(a, 16) for a in sys.argv[6][5:].split(',')] if len(sys.argv) > 6 and sys.argv[6].startswith('fmul=') else ())
+                         [int(a, 16) for a in sys.argv[6][5:].split(',')] if len(sys.argv) > 6 and sys.argv[6].startswith('fmul=') else (),
+                         'mtx' in sys.argv[2:])
     print(info)
     if c: print(','.join(c))
