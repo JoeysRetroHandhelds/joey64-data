@@ -218,10 +218,10 @@ Project64's code word for word; Tsumi to Batsu and Asteroids Hyper 64 are retrob
 | Game | Key | Lead (all `0001`) | rc | Note |
 |---|---|---|---|---|
 | All Star Tennis 99 (USA) | E185E291-4E50766D-45 | `81134582` `811345B2` | 2,2 | |
-| Chameleon Twist (USA) | 6420535A-50028062-45 | `811151C2` `811151F2` | 2,2 | |
+| Chameleon Twist (USA) | 6420535A-50028062-45 | `811151C2` `811151F2` | 2,2 | dropped 2026-12-09 with Rev 1 (same jump change) |
 | Chameleon Twist (USA) (Rev 1) | D81963C7-4271A3AA-45 | `81105CC2` `81105CF2` | 2,2 | dropped 2026-12-09: the jump is 1.4x quicker (section 12) |
-| Chameleon Twist (Europe) | B9AF8CC6-DEC9F19F-50 | `81115242` `81115272` | 2,2 | |
-| Chameleon Twist (Japan) | A4F2F521-F0EB168E-4A | `81109E32` `81109E62` | 2,2 | |
+| Chameleon Twist (Europe) | B9AF8CC6-DEC9F19F-50 | `81115242` `81115272` | 2,2 | dropped 2026-12-09 with Rev 1 (same jump change) |
+| Chameleon Twist (Japan) | A4F2F521-F0EB168E-4A | `81109E32` `81109E62` | 2,2 | dropped 2026-12-09 with Rev 1 (same jump change) |
 | Flying Dragon (USA) | A92D52E5-1D26B655-45 | `81134352` `81134382` | 2,2 | |
 | Hiryuu no Ken Twin (Japan) | 35FF8F1A-6E79E3BE-4A | `810E6F52` `810E6F82` | 2,2 | Flying Dragon's Japan version |
 | SD Hiryuu no Ken Densetsu (Japan) | EBF5F6B7-C956D739-4A | `8112DB12` `8112DB42` | 2,2 | |
@@ -566,4 +566,6 @@ it rises higher on screen. **With the code the jump is about 1.4x quicker and no
 physics change, so it may play too fast.** That needs Joey's eye before the code is pushed.
 **Joey 2026-12-09: drop it.** The Chameleon Twist (USA) (Rev 1) code is out of `joey64/60fps.txt` (38 codes);
 the Turok 2 kiosk demo (USA) code stays.
+Joey the same day: "Drop all three": the released USA, Europe and Japan codes (same finder, same pair of
+lines) are out too (35 codes); Chameleon Twist has no 60 fps code now.
 
