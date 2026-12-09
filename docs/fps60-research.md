@@ -219,7 +219,7 @@ Project64's code word for word; Tsumi to Batsu and Asteroids Hyper 64 are retrob
 |---|---|---|---|---|
 | All Star Tennis 99 (USA) | E185E291-4E50766D-45 | `81134582` `811345B2` | 2,2 | |
 | Chameleon Twist (USA) | 6420535A-50028062-45 | `811151C2` `811151F2` | 2,2 | |
-| Chameleon Twist (USA) (Rev 1) | D81963C7-4271A3AA-45 | `81105CC2` `81105CF2` | 2,2 | |
+| Chameleon Twist (USA) (Rev 1) | D81963C7-4271A3AA-45 | `81105CC2` `81105CF2` | 2,2 | dropped 2026-12-09: the jump is 1.4x quicker (section 12) |
 | Chameleon Twist (Europe) | B9AF8CC6-DEC9F19F-50 | `81115242` `81115272` | 2,2 | |
 | Chameleon Twist (Japan) | A4F2F521-F0EB168E-4A | `81109E32` `81109E62` | 2,2 | |
 | Flying Dragon (USA) | A92D52E5-1D26B655-45 | `81134352` `81134382` | 2,2 | |
@@ -540,7 +540,7 @@ Banjo-Tooie title screen 1.00 (20.7 to 55.2; Joey's own FZ state turned out to b
 
 | result | versions |
 |---|---|
-| raised, in play | 2: Chameleon Twist (USA) (Rev 1) 20.2 to 40.2 (fps-finder), Turok 2 kiosk demo (USA) 29.4 to 55.7 (pacing-finder); both added to `joey64/60fps.txt` (39 codes) |
+| raised, in play | 2: Chameleon Twist (USA) (Rev 1) 20.2 to 40.2 (fps-finder), Turok 2 kiosk demo (USA) 29.4 to 55.7 (pacing-finder); both added to `joey64/60fps.txt` (39 codes); Chameleon Twist later dropped (see below) |
 | no change, now in play | 12: Battlezone, C&C (E) (47 already), PGA European Tour x2, Top Gear Rally 2 (E) and (USA) beta (50 / 60 already), Xena (E) and (U), Manic Miner 64, O.D.T. (E) and (U), Tony Hawk 2 beta, Twintris (60 already), Viewpoint 2064 |
 | lower | PGA European Tour beta B.29, both codes: the picture stops (5 to 0.2) |
 | still or black | NHL 99 (E) x2 and (U) (a controller help screen at the faceoff), NHL Breakaway 98 (its controller setup screen), Sporting Clays demo (Press Start), Dinosaur Planet proto, South Park Rally betas x3, Turok 3 betas x6 (black at full emulation speed, with or without CountPerOp=1) |
@@ -564,4 +564,6 @@ Chameleon Twist (USA) (Rev 1), A every second (jump in place), the character tra
 each jump is in the air 26 frames (of 60 a second, 16 jumps all 26-28), with the code 19 frames (all 19-21), and
 it rises higher on screen. **With the code the jump is about 1.4x quicker and not the same shape: the game's
 physics change, so it may play too fast.** That needs Joey's eye before the code is pushed.
+**Joey 2026-12-09: drop it.** The Chameleon Twist (USA) (Rev 1) code is out of `joey64/60fps.txt` (38 codes);
+the Turok 2 kiosk demo (USA) code stays.
 

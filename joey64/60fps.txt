@@ -316,13 +316,6 @@ gn Mario Kart 64 (Japan)
   D10014AC 2409
   800014AF 0001
 
-crc D81963C7-4271A3AA-C:45
-gn Chameleon Twist (USA) (Rev 1)
- cn 60 FPS
-  cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test in play the game drew 40.2 new frames a second with it, 20.2 without; it may run too fast or glitch in places.
-  81105CC2 0001
-  81105CF2 0001
-
 crc E8C95AFC-35D121DA-C:45
 gn Turok 2 - Seeds of Evil (USA) (Demo) (Kiosk)
  cn 60 FPS
