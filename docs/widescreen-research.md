@@ -759,6 +759,8 @@ Own widen codes for Super Mario 64 (USA) and F-Zero X (USA) (2026-12-07, Joey: "
 
 What stayed wide (2026-12-07, Joey: "Yes, do it here"). Side by side with the stretched picture, F-Zero X's racer portraits and speed and Super Mario 64's camera icons are already squeezed by the copy-mode code (the earlier list was from hud16, before the hud17b fix). Mario Kart 64's rank portraits and "8th" are not rects: a state taken with the widescreen code (hud22) shows them drawn as triangles at the end of the frame under a y-down pixel ortho projection (x scale 2/320, a copy per frame in the graphics pool), modelview x 40 (portraits), 31 (their numbers), 52 at half size (the place number) and 282 (the map marker). `tools/hud-texrect.py ... copy - entry - mtx` adds a G_MTX case to the copy-mode walk: a projection load of an ortho matrix (w row 0 0 0 1) with x scale near 2/320 (2/640 for 640-wide games) and a negative y scale is pointed at a copy in the ring with the x scale and x translate times 3/4, so everything drawn under it squeezes about the centre like the rects; y-up orthos (Mario Kart 64's full-screen background) and perspective matrices are left alone. The code grows to 512 words (the most the layout holds); without mtx the output is byte-for-byte what it was. Simulated on Joey's state, then hud23 on the Retroid Pocket 5 with the widescreen code: portraits and "8th" at their right shape, the map marker now on the squeezed map, 4 minutes with the pause menu, no crash. Super Mario 64's and F-Zero X's states have no such projection, so the option changes nothing there.
 
+HUD pinned to the screen edges (2026-12-07, Joey: "Yeah", after asking whether the HUD can move like in widescreen GameCube games). Squeezing by 3/4 about the centre keeps the HUD in the old 4:3 area. `edge=x0-x1:y0-y1:L,...` gives per-game boxes (pixels): a rect or fill wholly inside a box gets x' = 3/4 x (left) or 3/4 x + W/4 (right) instead of the centre squeeze, so it keeps its margin from that edge; a modelview load under a squeezed ortho projection whose translate falls in a box gets a copy with x translate moved by -C/3 or +C/3 (Mario Kart 64's portraits, "8th" and map marker). The transform has to be one per HUD part: a word whose letters fall in different boxes tears (one per-rect rule can't both pin and keep a centred word whole), so boxes are drawn tight around the race HUD. The code grows past the 0x800 limit, so with edge the data layout sits 0x800 higher (cave code up to 1024 words); without it every output is byte-for-byte unchanged. Mario Kart 64: hud25 (boxes the full height of each half) pinned the race HUD but tore the pause menu's centred text; hud26 (top strip, portrait column 0-62, map corner) left only the "M" of "MUSHROOM" moved (the menu font is drawn like the portraits, its first letter at x 60); hud27 (column 0-56) is right: race and pause menu, 4 minutes on the Retroid Pocket 5, no errors. hud28 (quit to the menus and a new race, by button presses) found the limit of position boxes: other text sits in the same spots (the race intro's "MUSHROOM CUP" title split across the top strips, Game Select's "OPTION" label and 4-player tile and Map Select's left box moved), and the intro title overlaps Lap's spot exactly, so tighter boxes can't fix it. A rule by texture (the HUD's own pictures, from G_SETTIMG addresses) would; Joey kept the centred HUD instead (2026-12-08: "Keep it centred"). The edge option stays in the tool, unused.
+
 | Game | Squeezed now | Still stretched | fps |
 |---|---|---|---|
 | Mario Kart 64 (USA) | LAP, TIME (with the course map from before) | rank portraits, big place number, karts on the map | 30 as without |
@@ -768,3 +770,43 @@ What stayed wide (2026-12-07, Joey: "Yes, do it here"). Side by side with the st
 No crash in any run. The text is a little softer than copy mode's (bilinear at 3/4). The cave's walk costs about 95k
 emulated instructions a frame in MK64 (simulator). Codes come from attract/play states, so no entry in widescreen.txt
 until Joey's OK.
+
+**Device checks hud29-hud32 (2026-12-08, Retroid Pocket 5, Joey: "Let's do as much centered hud as we can first"):**
+widescreen code alone vs + HUD code from the same state, 16:9, Joey64 0.2.12-rc2 debug, no crash or stall in any of
+94 runs (compat/hud29-run.sh to hud32-run.sh, results/hud29-32).
+
+| Game | Code | Result |
+|---|---|---|
+| Wave Race 64 (USA) (Rev 1) | copy | Pass: speed, race HUD (time, rank, lap, racers, miss, power) and pause menu in their right shape. The tutorial's scrolling text runs a little past its box's left edge (the box is not squeezed). |
+| Paper Mario (USA) | copy | Fails: a stray copy of the coin number "116" at the top right and, once, a garbage block: the game keeps display lists across frames, which then point at ring slots the next frames reused. |
+| Paper Mario (USA) | full | Pass: the HP/FP/star/coin bar and the pause menu in their right shape, no stray pieces; the menu's smallest headings are rougher (point sampled at 3/4). |
+| Star Fox 64 (USA) | copy | Title and map right; the story text drops texel columns at 1x ("Venom" reads "Venox") and at 2x as well (parallel-RDP samples texture rectangles per native pixel). Flight HUD not reached by the presses. |
+| GoldenEye 007 (USA) | copy | Runs at full speed; the watch menu's small text is hard to read at 1x and still rough at 2x (same column loss). |
+| Chopper Attack (USA), Wild Choppers (Japan) | copy + mtxw | Pass on the state: score, shield, weapon boxes, radar and map in their right shape (2D drawn as triangles under a centred ortho, no texture rectangles: the new mtxw option). |
+| Nightmare Creatures (USA) | copy + mtxw | The intro text squeezed right. |
+| Extreme-G, Mystical Ninja Starring Goemon, San Francisco Rush, Triple Play 2000, NFL Quarterback Club 98 (Europe), Beetle Adventure Racing, Star Soldier, Diddy Kong Racing (title) | copy | HUD or menu text in its right shape in the attract/demo state. |
+| Paper Mario's fault also in Super Smash Bros. (stray "BACK" and panel copies), Mario Tennis, Wetrix, S.C.A.R.S. (junk at the sides) | copy | Stale ring slots. |
+| California Speed and S.C.A.R.S. (title pictures), Dual Heroes and Pokemon Stadium (backgrounds), 64 Trump Collection (text box frame) | copy | Full-screen pictures built from rectangles get squeezed. |
+
+Most of the 35 sweep states are attract or demo scenes, so with no presses the two runs drift apart and many never
+show an in-game HUD (Turok, Olympic Hockey, Last Legion UX, Mario Golf: not comparable). Three tool faults to fix before
+more codes: (1) copy mode's ring slots must survive display lists kept across frames; (2) skip rectangles that tile a
+full-screen picture; (3) small point-sampled text needs the squeezed rectangles filtered (copy mode's converted ones
+already are, scalable ones keep the game's point sampling).
+
+Tool fault 1, stale ring slots (2026-12-08, no device; tools/hud-texrect.py): copy mode used to keep a list the game
+keeps across frames alive by copying the slot it calls up to the ring's cursor on each walk. That fails when the game
+replays a list it converted earlier but the walk never met in between, such as a copy of a cached list: by then the ring
+has handed the slot to another rect, so the old call draws someone else's digits (Paper Mario's stray "116"). Now each
+slot's last word (the end command's unused second word) holds the walk count when it was last handed out or met. A call
+or matrix load into the ring renews that stamp in place, and the ring skips slots stamped in the last 3 walks. The ring
+grew from 256 to 462 slots (up to 0x807FF700, short of libultra's memory-size probe word at 0x807FFFFC), and handing out
+a slot is one subroutine, so mtx mode still fits in 0x800 bytes (487 words). Checked in a simulator (keptsim.py: walk 1
+converts the frame, then fresh frames alternate with replays of walk 1's converted list, and each replay must draw walk
+1's rects with walk 1's modes): Paper Mario 5 of 13 replays wrong before, 0 after; Mario Tennis 3 of 9 before, 0 after.
+Smash and Wetrix don't reproduce it in this test (their HUDs are small, so the ring doesn't wrap in 9 walks); they need
+a device. Cruis'n Exotica draws 307 rects a frame: the old ring wrapped inside one frame, the new one doesn't, but with
+replays it still runs out (307 kept + 307 fresh is more than 462). Over the 63 HUD states from compat hud10-hud32, the
+new tool draws the same rects, modes, projections and fills as the old one after two walks in copy, mtx, mtxw and edge
+mode, except Cruis'n Exotica (the old wrap). The entries already in joey64/widescreen.txt keep the codes they were
+checked with; new entries get the new code.

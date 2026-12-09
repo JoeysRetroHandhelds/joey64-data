@@ -27,7 +27,7 @@ BOOT = ("F0", "F1", "FF", "EE")
 # Codes that belong in their own menu spots, not Cheats (Joey, 2026-11-06): the picture made
 # wide, and the game run at 60 fps. Matched by name; "always off" ones turn a game's own
 # widescreen off, and stay cheats.
-WIDESCREEN = re.compile(r"wide ?screen|anamorphic|16[-:x]9", re.I)
+WIDESCREEN = re.compile(r"wide ?screen|anamorphic|16[-:x]9|21[-:x]9|ultra ?wide", re.I)
 SIXTY = re.compile(r"\b60 ?fps\b|\bsixty (frames|hack)|\bfifty frames|\b60 ?frames", re.I)
 # A libretro list with more than this many cheats of one name pattern ("Soldier #42") is a bulk
 # list: left out, and counted in the file's "left_out".
