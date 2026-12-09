@@ -288,3 +288,30 @@ gn Whack 'n' Roll (USA) (v0.8.2) (Beta) (1998-02-05)
   cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 60.0 new frames a second with it, 20.1 without; it may run too fast or glitch in places.
   8121A852 0001
   8121A882 0001
+
+crc C3B6DE9D-65D2DE76-C:50
+gn Mario Kart 64 (Europe)
+ cn 60 FPS
+  cd Experimental, 1 player: from tools/waitoff-finder.py (ours): the second refresh wait made non-blocking and the logic steps per frame set to 1. In an automatic test the game drew 51.9 new frames a second with it, 24.6 without; it may glitch in places.
+  D1000FC0 2406
+  80000FC3 0000
+  D10014AC 2409
+  800014AF 0001
+
+crc 2577C7D4-D18FAAAE-C:50
+gn Mario Kart 64 (Europe) (Rev 1)
+ cn 60 FPS
+  cd Experimental, 1 player: from tools/waitoff-finder.py (ours): the second refresh wait made non-blocking and the logic steps per frame set to 1. In an automatic test the game drew 51.1 new frames a second with it, 24.2 without; it may glitch in places.
+  D1000FC0 2406
+  80000FC3 0000
+  D10014AC 2409
+  800014AF 0001
+
+crc 6BFF4758-E5FF5D5E-C:4A
+gn Mario Kart 64 (Japan)
+ cn 60 FPS
+  cd Experimental, 1 player: from tools/waitoff-finder.py (ours): the second refresh wait made non-blocking and the logic steps per frame set to 1. In an automatic test the game drew 61.0 new frames a second with it, 31.2 without; it may glitch in places.
+  D1000FC0 2406
+  80000FC3 0000
+  D10014AC 2409
+  800014AF 0001
