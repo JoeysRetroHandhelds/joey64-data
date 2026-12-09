@@ -556,3 +556,12 @@ Violence Killer showed the same scene both ways. These need in-play states with 
 Speed checks with no input (20 s from in-play states) matched too few frames to read: Chameleon Twist 14 of 400,
 Turok 2 kiosk demo (USA) 18 of 399; both runs drift apart without input. Next: a speed check with a fixed press
 script (the same buttons both runs), or by eye.
+
+**Speed rerun with the same presses in both runs (Odin 3 Portal, 20 s from the in-play states):**
+Turok 2 kiosk demo (USA), C-Up held to walk forward from 1 s: the two runs show the same views, B about 1 s ahead
+after 12-17 s (frame-matched slope 1.08, 169 of 398 matches), so close to normal speed, not double.
+Chameleon Twist (USA) (Rev 1), A every second (jump in place), the character tracked by colour: without the code
+each jump is in the air 26 frames (of 60 a second, 16 jumps all 26-28), with the code 19 frames (all 19-21), and
+it rises higher on screen. **With the code the jump is about 1.4x quicker and not the same shape: the game's
+physics change, so it may play too fast.** That needs Joey's eye before the code is pushed.
+
