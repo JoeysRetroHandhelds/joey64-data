@@ -513,3 +513,28 @@ Two-line form checked the same day (RG477M): only the first wait and the 1-playe
 `80000FC3 0000`, `D10014AC 2409`, `800014AF 0001`, the same addresses in all three) gives Europe 25 to 52, Europe
 Rev 1 24 to 51, Japan 31 to 61, as good as the 12 lines. Redo of three RP5 rows that may have overlapped another run:
 64 Oozumou 2 froze with its code, AI Shougi 3 and Aidyn Chronicles (Europe) no change.
+
+## 12. Odin 3 Portal loan (2026-12-09): Goemon 2, speed checks, the 34 unjudged
+
+On the Odin 3 Portal (app-main1208, lent by the main session), one script (scratchpad o3p60.sh, 71 jobs):
+press runs from boot or from the old state to get past the screen a game stopped on, then the usual 15 s A/B.
+
+**Goemon 2 (E) "Fifty Frames" codes keep working.** From boot with either code on, the game reached the same
+room as without (no return to the title). From that in-play state: plain code 23.5 to 48.2, ASM code 23.3 to 48.5.
+The title screen seen on 12-07 came from an attract-demo state: the demo ends sooner with the code and goes back
+to the title. Both codes stay in the row.
+
+**Speed, without and with the code from the same state** (20 s recordings matched frame by frame, scratchpad
+speedcmp.py: 1.0 = same game speed): Gex 64 0.96 (30.5 to 57.2 frames a second), Gex 3 in play (Start pressed to
+leave the pause screen the old state was on) the idle loop is 0.8 s with and without the code (29.8 to 53.5),
+Banjo-Tooie title screen 1.00 (20.7 to 55.2; Joey's own FZ state turned out to be on the title). None runs fast.
+
+**The 34 unjudged:**
+
+| result | versions |
+|---|---|
+| raised, in play | 2: Chameleon Twist (USA) (Rev 1) 20.2 to 40.2 (fps-finder), Turok 2 kiosk demo (USA) 29.4 to 55.7 (pacing-finder); both added to `joey64/60fps.txt` (39 codes) |
+| no change, now in play | 12: Battlezone, C&C (E) (47 already), PGA European Tour x2, Top Gear Rally 2 (E) and (USA) beta (50 / 60 already), Xena (E) and (U), Manic Miner 64, O.D.T. (E) and (U), Tony Hawk 2 beta, Twintris (60 already), Viewpoint 2064 |
+| lower | PGA European Tour beta B.29, both codes: the picture stops (5 to 0.2) |
+| still or black | NHL 99 (E) x2 and (U) (a controller help screen at the faceoff), NHL Breakaway 98 (its controller setup screen), Sporting Clays demo (Press Start), Dinosaur Planet proto, South Park Rally betas x3, Turok 3 betas x6 (black at full emulation speed, with or without CountPerOp=1) |
+| hung | BattleTanx Global Assault (USA): hangs on its first frame with `mupen64plus-CountPerOp=1` (system driver and ARMSX2), runs without it; passed to the main session as a compat bug |
