@@ -24,27 +24,6 @@ gn Asteroids Hyper 64 (USA)
   80081FD3 0001
   80082003 0001
 
-crc B9AF8CC6-DEC9F19F-C:50
-gn Chameleon Twist (Europe)
- cn 60 FPS
-  cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 49.7 new frames a second with it, 14.8 without; it may run too fast or glitch in places.
-  81115242 0001
-  81115272 0001
-
-crc A4F2F521-F0EB168E-C:4A
-gn Chameleon Twist (Japan)
- cn 60 FPS
-  cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 57.7 new frames a second with it, 22.9 without; it may run too fast or glitch in places.
-  81109E32 0001
-  81109E62 0001
-
-crc 6420535A-50028062-C:45
-gn Chameleon Twist (USA)
- cn 60 FPS
-  cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 60.1 new frames a second with it, 4.5 without; it may run too fast or glitch in places.
-  811151C2 0001
-  811151F2 0001
-
 crc FB3C48D0-8D28F69F-C:50
 gn Charlie Blast's Territory (Europe)
  cn 60 FPS
@@ -315,3 +294,12 @@ gn Mario Kart 64 (Japan)
   80000FC3 0000
   D10014AC 2409
   800014AF 0001
+
+crc E8C95AFC-35D121DA-C:45
+gn Turok 2 - Seeds of Evil (USA) (Demo) (Kiosk)
+ cn 60 FPS
+  cd Experimental, not play-tested: from tools/pacing-finder.py (ours). In an automatic test in play the game drew 55.7 new frames a second with it, 29.4 without; it may run too fast or glitch in places.
+  D10999D0 2402
+  800999D3 0001
+  D1099A9C 2402
+  80099A9F 0001
