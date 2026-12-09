@@ -810,3 +810,58 @@ replays it still runs out (307 kept + 307 fresh is more than 462). Over the 63 H
 new tool draws the same rects, modes, projections and fills as the old one after two walks in copy, mtx, mtxw and edge
 mode, except Cruis'n Exotica (the old wrap). The entries already in joey64/widescreen.txt keep the codes they were
 checked with; new entries get the new code.
+
+Tool faults 2 and 3 (2026-12-08, no device; tools/hud-texrect.py):
+
+- Fault 3, the walk's modes: the walk followed only the exact othermode macros (G_SETOTHERMODE_H at shift 20 length 2
+  for the cycle type, and so on). Star Fox 64 sets the whole H word in one command (shift 0, length 24), Mario Tennis
+  the whole L word, and OoT, Conker, Turok and ISS 64 use G_RDPSETOTHERMODE (0xEF), so in those games the walk had the
+  filter and cycle type wrong. Star Fox's point-sampled story text skipped the bilinear slot ("Venom" read "Venox"),
+  and slots put back modes the game never set. The walk now keeps both othermode words the way the microcode does:
+  any G_SETOTHERMODE_H/_L is merged with the microcode's own mask (F3DEX2: 0x80000000 shifted right arithmetically by
+  len - 1, then logically by 32 - shift - len; F3D: ((1 << len) - 1) << shift; both shifts by register, so F3D's
+  length 32 still wraps to an empty mask as in hud16). 0xEF sets both words whole. A slot's put-back words (cycle
+  type, filter, perspective, render mode, alpha compare) are made from those two words only when the slot is filled.
+- Fault 2, pictures made of rectangles: a full-screen picture built from rects was squeezed rect by rect, so it shrank
+  into the middle with bars at its sides. A rect now stays as it is when the rects after it in the same list carry its
+  row on edge to edge (same top and bottom, each within 1 px of the last one's right edge, at most 24 commands apart)
+  until the row is wide. The row also needs three rects or more and must end no more than a quarter of the frame past
+  the frame's right edge. The row's later tiles then follow without a new search. The last two conditions keep Wave
+  Race 64's tutorial ticker squeezed: one strip of text in two rects, 0..435 px of a 320 frame.
+- The "wide" limit, for single rects and rows, and the fill-bar limits now follow the frame's width: 300 and 32 px in a
+  320 frame, 600 and 64 in a 640 one, 274 px in Conker's 292. 64 Trump Collection's and Pokemon Stadium's text box bars
+  (480-528 px in their 640 frames) used to stay wide while the box corners moved in.
+
+Size and cost: the code room grew from 0x800 to 0xA00 bytes (the ring is now 458 slots). mtx mode, the largest, is 564
+of its 640 words. The walk is a little cheaper than before overall: over 63 HUD states its second-walk cost went down
+in 49 (median -318 emulated instructions a frame, total -0.1%; Goemon 141.7k -> 136.9k, MK64 92.8k -> 90.2k), because
+an othermode command now costs one merge instead of five compares. The dearer ones are the pictures, one row search
+each: Knife Edge's title 59k -> 99k (291 tiles), BattleTanx +8k, Dual Heroes +3k.
+
+Simulator check (copysim8.py: copysim6 plus the merge, 0xEF and the shift-by-register ops; f23regress.py, scratchpad):
+the old and new tool on 70 HUD states from compat hud10-hud33, two walks, copy, mtx, mtxw and edge mode. 184 of 232
+comparable runs draw the same rects, modes, projections and fills. 48 runs are states the old tool can't take (cave
+not free, Expansion Pak RAM, no texture rectangles). Twelve states change, the same way in all four modes:
+
+| Game (state) | Old tool | New tool |
+|---|---|---|
+| Dual Heroes (attract) | backdrop (54 copy-mode tiles) squeezed into the middle | left whole |
+| BattleTanx (attract) | title picture (100 tiles of 32x24) squeezed | left whole |
+| Knife Edge (attract) | 640-wide title picture (291 tiles of 32 px) squeezed | left whole |
+| Conker's Bad Fur Day | a full-width line (292 px of its 292 frame) drawn in 1-cycle through a slot with a 4/3 step (garbled) | left whole; 23 HUD rects squeezed in place instead of through slots |
+| 64 Trump Collection, Pokemon Stadium | text box bars (2, 3) left wide | squeezed with the box corners |
+| WWF War Zone (legal screen) | the WWF and War Zone logos (8 strips, 384 px of a 512 frame) left stretched while the text around them was squeezed (hud30 shot) | squeezed like the text |
+| Diddy Kong Racing (state 19) | 17 point-sampled rects at 1:1 squeezed point-sampled (columns dropped) | through the bilinear slot |
+| Star Fox 64 (74), OoT, Conker | HUD rects through slots | squeezed in place, drawn the same |
+| Mario Tennis (both states) | through a bilinear slot | squeezed in place with the game's own "average" filter (looks the same, fewer slots) |
+
+Wave Race 64 draws as before. Fault 1's replay test still passes with the new tool (Paper Mario, both Mario Tennis
+states, Smash: 0 of 11 replays wrong). The five entries with HUD codes in joey64/widescreen.txt (Paper Mario, Super
+Mario 64, F-Zero X, Mario Kart 64, Wave Race 64) draw the same with the new tool from their states, so they keep their
+checked codes. California Speed's and S.C.A.R.S.'s title pictures have no state here; they need a device.
+
+Not a tool fault: small pixel-font text that is already filtered stays hard to read once squeezed. GoldenEye 007's
+watch text is bilinear in the game. Mario Party 2's speech text sits in the box's own texture, which already goes
+through the bilinear slot, yet on the device "Hello!" reads "Helb!": 1-texel strokes resampled at 3/4 smear into each
+other. That happens at 1x, and at 2x too, because parallel-RDP samples texture rectangles per native pixel (hud29-32).
+The options are in the queue.
