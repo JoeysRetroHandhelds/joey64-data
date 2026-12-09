@@ -545,3 +545,14 @@ Banjo-Tooie title screen 1.00 (20.7 to 55.2; Joey's own FZ state turned out to b
 | lower | PGA European Tour beta B.29, both codes: the picture stops (5 to 0.2) |
 | still or black | NHL 99 (E) x2 and (U) (a controller help screen at the faceoff), NHL Breakaway 98 (its controller setup screen), Sporting Clays demo (Press Start), Dinosaur Planet proto, South Park Rally betas x3, Turok 3 betas x6 (black at full emulation speed, with or without CountPerOp=1) |
 | hung | BattleTanx Global Assault (USA): hangs on its first frame with `mupen64plus-CountPerOp=1` (system driver and ARMSX2), runs without it; passed to the main session as a compat bug |
+
+**Second loan, same day (Odin 3 Portal, 15 s A/B from the attract-mode state each lead came from, no input):**
+the 9 field versions with all their sibling lines. South Park (Europe) 24.5 to 29.7, (Germany) 23.0 to 30.7;
+Turok Rage Wars (USA) 8.9 to 57.7, (USA) (Rev 1) 56.3 to 58.6; Turok 2 Europe kiosk demo 6.3 to 46.6, (Europe)
+(En,Fr,Es,It) 20.9 to 41.7, (Europe) 44.5 to 33.4, (Germany) 0.3 to 50.0; Violence Killer 30.2 to 60.2. **Not
+judged:** in most pairs the attract sequence was at a different point after 15 s (A on the title or a logo, B
+already in the demo: Rage Wars, Turok 2 Europe and Germany), which can mean the code also speeds the game up. Only
+Violence Killer showed the same scene both ways. These need in-play states with input before any goes in.
+Speed checks with no input (20 s from in-play states) matched too few frames to read: Chameleon Twist 14 of 400,
+Turok 2 kiosk demo (USA) 18 of 399; both runs drift apart without input. Next: a speed check with a fixed press
+script (the same buttons both runs), or by eye.
