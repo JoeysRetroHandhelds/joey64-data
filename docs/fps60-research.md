@@ -327,6 +327,13 @@ RAM (lui, addiu, ori, addu, sll and loads in the straight-line code above the co
 a third kind, "field", held at 1 when it is now 2 to 4. Check: on Armorines (USA) it finds `800F87CF`, one
 of the three lines of the known code. The other two are sibling structs not in use when the state was
 saved, so a field lead may need the same line at other copies of the struct.
+**Sibling structs (2026-12-09):** the finder now follows the pointer table the struct came from (the word
+load that gave the base) and writes the same field in every neighbouring entry that is a RAM pointer and
+holds 2 to 4 too. On Armorines (USA) it now gives all three lines of the known code (`800F8697`, `800F87CF`,
+`800F8907`) from one state, and every state of a game gives the same set (strides 0x108 to 0x280). In
+`docs/fps60-staging.txt` 9 field versions went from 1-2 lines to 3 (South Park Europe and Germany, Turok
+Rage Wars USA and Rev 1, Turok 2 Europe x3 and Germany, Violence Killer); 6 more are already in the row
+through a pacing code, so their field versions were left as they were.
 
 All 36 field leads are in Iguana / Acclaim engine games (Turok 1-3, Rage Wars, South Park, Armorines),
 which already had a code or a staged lead. So the run adds no new game. Instead, a divider lead for a game

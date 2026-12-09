@@ -75,7 +75,9 @@ def scan(ram, lo=0x400, hi=0x400000):
                     sz = SIZE[op]
                     if not 0 <= a <= len(ram) - sz or a % sz:
                         return None
-                    return int.from_bytes(ram[a:a + sz], 'big')
+                    x = int.from_bytes(ram[a:a + sz], 'big')
+                    loads.append((a, sz, x))
+                    return x
                 return None
         return None
 
@@ -98,6 +100,25 @@ def scan(ram, lo=0x400, hi=0x400000):
                 if p < len(blocking) and blocking[p] <= k + 1:
                     return True
         return False
+
+    loads = []  # (RAM offset, size, value) of each load value() read, for field leads' sibling structs
+
+    def siblings(base, fa):
+        """The same field in the struct's siblings: base came from a pointer table (a word load that gave base);
+        every neighbouring entry that is also a RAM pointer gives a sibling, up to 16 each way."""
+        t = next((a for a, sz, x in reversed(loads) if sz == 4 and x == base), None)
+        if t is None:
+            return []
+        out = []
+        for step in (-4, 4):
+            a = t + step
+            while 0 <= a <= len(ram) - 4 and abs(a - t) <= 64:
+                p = int.from_bytes(ram[a:a + 4], 'big')
+                if not 0x80000400 <= p < 0x80800000:
+                    break
+                out.append((p + fa - base) & 0xFFFFFFFF)
+                a += step
+        return out
 
     leads, seen = [], set()
     for i in range(n):
@@ -127,6 +148,7 @@ def scan(ram, lo=0x400, hi=0x400000):
                     src = next((q for q in range(i - 1, max(-1, i - 4), -1) if W[q] >> 26 in LOADS and rt(W[q]) == s), None)
                     if j is None or src is None or gload(src) is None or gload(j) is not None:
                         continue
+                    loads.clear()
                     base = value(rs(W[j]), j, 12)
                     if base is None:
                         continue
@@ -134,6 +156,7 @@ def scan(ram, lo=0x400, hi=0x400000):
                     if not 0x80000400 <= fa < 0x80800000:
                         continue
                     lim, kind = (fa, SIZE[W[j] >> 26]), 'field'
+                    sib = siblings(base, fa)
             elif op in (0x0A, 0x0B) and rs(v) == s and 2 <= (v & 0xFFFF) <= 4:
                 d, lim, kind = rt(v), None, 'imm'
             else:
@@ -149,6 +172,12 @@ def scan(ram, lo=0x400, hi=0x400000):
                 if 2 <= now <= 4 and (g, 'field') not in seen:
                     seen.add((g, 'field'))
                     leads.append(('field', g + sz - 1, now, A(c)))
+                    # sibling structs (not in use in this state): their copy of the field, if it holds 2..4 too
+                    for q in sib:
+                        b = q & 0x7FFFFF
+                        if b <= len(ram) - sz and 2 <= int.from_bytes(ram[b:b + sz], 'big') <= 4 and (q, 'field') not in seen:
+                            seen.add((q, 'field'))
+                            leads.append(('field', q + sz - 1, int.from_bytes(ram[b:b + sz], 'big'), A(c)))
                 break
             # the divider resets its counter when it fires (addu/or s,zero,zero or addiu s,zero,0 just after)
             if not any((W[q] >> 26 == 0 and (W[q] & 63) in (0x21, 0x25) and (W[q] >> 11) & 31 == s
