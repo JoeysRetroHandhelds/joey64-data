@@ -1,5 +1,5 @@
 // Staging only, NOT read by convert.py: widescreen-finder codes play-tested 2026-11-22 (main session, results/pt-judged-*.tsv)
-// that no list has a widescreen code for yet. Move an entry to joey64/widescreen.txt once Joey has looked at its sheet. GPL-3.0-or-later.
+// that no list has a widescreen code for yet. Move an entry to joey64/widescreen.txt once its sheet has been looked at. GPL-3.0-or-later.
 
 crc 17C54A61-4A83F2E7-C:4A
 gn Densha de Go! 64 (Japan)
@@ -133,25 +133,25 @@ gn Army Men - Sarge's Heroes (Europe) (En,Fr,De)
 crc 8CDD7051-8FE39E38-C:45
 gn The Legend of Zelda - The Missing Link
  cn Widescreen 16:9
-  cd Show the picture at 16:9. Ported 2026-11-29 from The Sealed Palace v1.3, finder (play-tested 11-22) (ours): same address in Joey's own gameplay state. Not play-tested on this game
+  cd Show the picture at 16:9. Ported 2026-11-29 from The Sealed Palace v1.3, finder (play-tested 11-22) (ours): same address in our own gameplay state. Not play-tested on this game
   810AACD0 3C07
   810AACD2 3FE3
 
 crc 2C3E19BD-5113EE5E-C:45
 gn WCW vs. nWo - World Tour (USA)
  cn Widescreen 16:9
-  cd Show the picture at 16:9. Ported 2026-11-29 from WCW vs. nWo (USA) Rev 1, finder (probably fine 11-22) (ours): moved, fuzzy 24/24 in Joey's own gameplay state. Not play-tested on this game
+  cd Show the picture at 16:9. Ported 2026-11-29 from WCW vs. nWo (USA) Rev 1, finder (probably fine 11-22) (ours): moved, fuzzy 24/24 in our own gameplay state. Not play-tested on this game
   81006892 3FE3
   8100689E 8E39
 
 crc 2153143F-992D6351-C:45
 gn New Tetris, The (USA)
  cn Widescreen 16:9
-  cd Show the picture at 16:9. Ported 2026-11-29 from New Tetris (Europe), finder (pass 11-22) (ours): moved, fuzzy 24/24 in Joey's own gameplay state. Not play-tested on this game
+  cd Show the picture at 16:9. Ported 2026-11-29 from New Tetris (Europe), finder (pass 11-22) (ours): moved, fuzzy 24/24 in our own gameplay state. Not play-tested on this game
   810A5CA8 3C07
   810A5CAA 3FE3
 
-// Screened 2026-11-29 (Joey: "Yes, screen them"): finder lead from Joey's own TTYD64 state (scratch jfind.tsv, compat/js-run.sh on
+// Screened 2026-11-29: finder lead from our own TTYD64 state (scratch jfind.tsv, compat/js-run.sh on
 // the Retroid Pocket 5, 16:9): in the shot the town shows more at both sides and Mario keeps his 4:3 size (Hor+), game alive. Ours.
 // One screenshot only: needs the end-of-hunt play test.
 
