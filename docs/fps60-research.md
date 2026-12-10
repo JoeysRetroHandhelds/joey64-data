@@ -568,3 +568,21 @@ the Turok 2 kiosk demo (USA) code stays.
 The same day the released USA, Europe and Japan codes (same finder, same pair of
 lines) are out too (35 codes); Chameleon Twist has no 60 fps code now.
 
+**Field versions from in-play states (Retroid Pocket Duo, 2026-12-09):** each ROM booted with the mash3 press script
+and saved at frames 5400 / 7200 / 9000 (the newest state whose screen moved was used), then 20 s A/B from it with C-Up
+held from 1 s, recorded and counted on the PC (new frames a second, A without the code, B with it).
+
+| version | state | A | B | reading |
+|---|---|---|---|---|
+| South Park (Europe) (En,Fr,Es) | in play (street) | 44.7 | 44.6 | no gain in play: not added |
+| South Park (Germany) | in play (street) | 44.6 | 44.6 | no gain in play: not added |
+| Turok 2 (Europe) (En,Fr,Es,It) | in play (first level) | 41.0 | 42.3 | no gain in play: not added |
+| Turok 2 (Europe) | in play (first level) | 40.8 | 41.8 | no gain in play: not added |
+| Turok 2 (Europe) (Demo) (Kiosk) | in play (first level) | 24.1 | 44.4 | raised; game speed not readable (the two walks split after 6 s, 16 frame matches) |
+| Turok Rage Wars (USA), (USA) (Rev 1) | character select | 28.4 / 28.2 | 53.3 / 53.5 | raised on the menu only; play not reached |
+| Turok 2 (Germany) | intro movie | 21.2 | 37.0 | raised; same pace as A (slope 1.00, 283 matches), play not reached |
+| Violence Killer (Japan) | red screen | 18.6 | 27.6 | play not reached |
+
+So four of the nine do nothing in play. The Europe kiosk demo looks like the USA kiosk demo code (in the list); Rage
+Wars, Turok 2 (Germany) and Violence Killer still need a state in play (the mash script does not get past their menus).
+
