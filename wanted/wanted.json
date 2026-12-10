@@ -18,14 +18,6 @@
    "enough": 3
   },
   {
-   "md5": "fa27089c425dbab99f19245c5c997613",
-   "title": "1080 Snowboarding",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
-   "why": "compat",
-   "enough": 3
-  },
-  {
    "md5": "0c7b165cf3553ef550067d0c46681097",
    "title": "2048",
    "kind": "gameplay",
@@ -218,22 +210,6 @@
    "enough": 3
   },
   {
-   "md5": "b29599651a13f681c9923d69354bf4a3",
-   "title": "Banjo-Kazooie",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
-   "why": "codes",
-   "enough": 5
-  },
-  {
-   "md5": "40e98faa24ac3ebe1d25cb5e5ddf49e4",
-   "title": "Banjo-Tooie",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
-   "why": "codes",
-   "enough": 5
-  },
-  {
    "md5": "61b5c5c3e5e1a81e5d37072c01b39b76",
    "title": "Banjo-Tooie",
    "kind": "gameplay",
@@ -370,28 +346,12 @@
    "enough": 3
   },
   {
-   "md5": "093058ece14c8cc1a887b2087eb5cfe9",
-   "title": "Bomberman 64",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
-   "why": "codes",
-   "enough": 5
-  },
-  {
    "md5": "d54fd7067bd774e32b57f9c2c0496899",
    "title": "Bomberman 64",
    "kind": "gameplay",
    "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
    "why": "compat",
    "enough": 3
-  },
-  {
-   "md5": "ef2453bff7ad0c4bfa9ab0bd6324ebf3",
-   "title": "Bomberman Hero",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
-   "why": "codes",
-   "enough": 5
   },
   {
    "md5": "fb19afd5e8c49978e6e6ae3622e0498a",
@@ -522,14 +482,6 @@
    "enough": 3
   },
   {
-   "md5": "25258460f98f567497b24844abe3a05b",
-   "title": "Castlevania - Legacy of Darkness",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
-   "why": "compat",
-   "enough": 3
-  },
-  {
    "md5": "78d5f8a98a5ed21d0817856bcd2ad750",
    "title": "Castlevania - Legacy of Darkness",
    "kind": "gameplay",
@@ -626,14 +578,6 @@
    "enough": 3
   },
   {
-   "md5": "00e2920665f2329b95797a7eaabc2390",
-   "title": "Conker's Bad Fur Day",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
-   "why": "codes",
-   "enough": 5
-  },
-  {
    "md5": "05194d49c14e52055df72a54d40791e1",
    "title": "Conker's Bad Fur Day",
    "kind": "gameplay",
@@ -714,28 +658,12 @@
    "enough": 3
   },
   {
-   "md5": "4f0e07f0eeac7e5d7ce3a75461888d03",
-   "title": "Diddy Kong Racing (USA) (En,Fr)",
-   "kind": "gameplay",
-   "need": "A save state in a race, partway round any track",
-   "why": "widescreen",
-   "enough": 5
-  },
-  {
    "md5": "49f7bb346ade39d1915c22e090ffd748",
    "title": "Dinosaur Planet",
    "kind": "gameplay",
    "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
    "why": "compat",
    "enough": 3
-  },
-  {
-   "md5": "9ec41abf2519fc386cadd0731f6e868c",
-   "title": "Donkey Kong 64",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
-   "why": "codes",
-   "enough": 5
   },
   {
    "md5": "3f345578242eb8c7f8f9710df6432abb",
@@ -784,14 +712,6 @@
    "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
    "why": "compat",
    "enough": 3
-  },
-  {
-   "md5": "c7f1a43764a26da2e43f2a36a5f76e4c",
-   "title": "Duke Nukem 64",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
-   "why": "codes",
-   "enough": 5
   },
   {
    "md5": "1830ede2557e8685e6f76d05cc65076a",
@@ -892,14 +812,6 @@
   {
    "md5": "bc0fd2468ac7769a37c3c58cd5699585",
    "title": "F-1 World Grand Prix II",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
-   "why": "codes",
-   "enough": 5
-  },
-  {
-   "md5": "753437d0d8ada1d12f3f9cf0f0a5171f",
-   "title": "F-Zero X",
    "kind": "gameplay",
    "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
    "why": "codes",
@@ -1154,14 +1066,6 @@
    "enough": 3
   },
   {
-   "md5": "70c525880240c1e838b8b1be35666c3b",
-   "title": "GoldenEye 007",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
-   "why": "codes",
-   "enough": 5
-  },
-  {
    "md5": "628aa3cd492559b705488f634797e045",
    "title": "GT 64 - Championship Edition",
    "kind": "gameplay",
@@ -1299,14 +1203,6 @@
   },
   {
    "md5": "63d7ab29ba3dfc5d5b12c1d9c5832355",
-   "title": "Indiana Jones and the Infernal Machine",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
-   "why": "compat",
-   "enough": 3
-  },
-  {
-   "md5": "70de1eab508596b6bbefd168b5d07194",
    "title": "Indiana Jones and the Infernal Machine",
    "kind": "gameplay",
    "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
@@ -1466,14 +1362,6 @@
    "enough": 5
   },
   {
-   "md5": "d33e4254336383a17ff4728360562ada",
-   "title": "Kirby 64 - The Crystal Shards",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
-   "why": "codes",
-   "enough": 5
-  },
-  {
    "md5": "008b473841ce4d9ac050d55f99b4b5d4",
    "title": "Knockout Kings 2000",
    "kind": "gameplay",
@@ -1504,14 +1392,6 @@
    "need": "A save state during a match, with the players on screen",
    "why": "widescreen",
    "enough": 5
-  },
-  {
-   "md5": "26b5eaa13dc5b5e35307fe8c0cf5b6ba",
-   "title": "LEGO Racers",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
-   "why": "compat",
-   "enough": 3
   },
   {
    "md5": "6310c7173385ed2b06020f3b90158e9e",
@@ -1682,22 +1562,6 @@
    "enough": 3
   },
   {
-   "md5": "903e6929666531d72d05d1e4c522e305",
-   "title": "Mario Golf",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
-   "why": "codes",
-   "enough": 5
-  },
-  {
-   "md5": "3a67d9986f54eb282924fca4cd5f6dff",
-   "title": "Mario Kart 64",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
-   "why": "codes",
-   "enough": 5
-  },
-  {
    "md5": "7f4ed2aaf94a2197b0ad63c6ece9dea9",
    "title": "Mario no Photopie",
    "kind": "gameplay",
@@ -1776,14 +1640,6 @@
    "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
    "why": "compat",
    "enough": 3
-  },
-  {
-   "md5": "759358fad1ed5ae31dcb2001a07f2fe5",
-   "title": "Mario Tennis",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
-   "why": "codes",
-   "enough": 5
   },
   {
    "md5": "d40fb0e87996af902eff9c194027fc3b",
@@ -2194,14 +2050,6 @@
    "enough": 5
   },
   {
-   "md5": "a722f8161ff489943191330bf8416496",
-   "title": "Paper Mario",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
-   "why": "codes",
-   "enough": 5
-  },
-  {
    "md5": "b7f2eb7989c9c00096655d087d72ec51",
    "title": "Paperboy",
    "kind": "gameplay",
@@ -2224,14 +2072,6 @@
    "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
    "why": "compat",
    "enough": 3
-  },
-  {
-   "md5": "e03b088b6ac9e0080440efed07c1e40f",
-   "title": "Perfect Dark",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
-   "why": "codes",
-   "enough": 5
   },
   {
    "md5": "617ceca1d2beffce943ef832326898bf",
@@ -2290,24 +2130,8 @@
    "enough": 5
   },
   {
-   "md5": "fc3c9329b7cdd67cf7650abf63b9a580",
-   "title": "Pokemon Snap",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
-   "why": "codes",
-   "enough": 5
-  },
-  {
    "md5": "ed1378bc12115f71209a77844965ba50",
    "title": "Pokemon Stadium (USA)",
-   "kind": "gameplay",
-   "need": "A save state during a match, with the players on screen",
-   "why": "widescreen",
-   "enough": 5
-  },
-  {
-   "md5": "1561c75d11cedf356a8ddb1a4a5f9d5d",
-   "title": "Pokemon Stadium 2 (USA)",
    "kind": "gameplay",
    "need": "A save state during a match, with the players on screen",
    "why": "widescreen",
@@ -2380,14 +2204,6 @@
   {
    "md5": "b98d8a94fe2f02384cb923fbb2f9d57e",
    "title": "Pyoro 64",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
-   "why": "compat",
-   "enough": 3
-  },
-  {
-   "md5": "097605021951024c3ecb2d502c0c2a9f",
-   "title": "Quake",
    "kind": "gameplay",
    "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
    "why": "compat",
@@ -2714,14 +2530,6 @@
    "enough": 5
   },
   {
-   "md5": "caf9a78db13ee00002ff63a3c0c5eabb",
-   "title": "Star Fox 64",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
-   "why": "codes",
-   "enough": 5
-  },
-  {
    "md5": "5cce8ad5f86e8a373a7525dc4c7e6705",
    "title": "Star Wars - Shadows of the Empire",
    "kind": "gameplay",
@@ -2850,27 +2658,11 @@
    "enough": 3
   },
   {
-   "md5": "20b854b239203baf6c961b850a4a51a2",
-   "title": "Super Mario 64",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
-   "why": "codes",
-   "enough": 5
-  },
-  {
    "md5": "193c195a5c5b28acd0d7346f050deea5",
    "title": "Super Mario 64 - Elise",
    "kind": "gameplay",
    "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
    "why": "widescreen",
-   "enough": 5
-  },
-  {
-   "md5": "f7c52568a31aadf26e14dc2b6416b2ed",
-   "title": "Super Smash Bros.",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
-   "why": "codes",
    "enough": 5
   },
   {
@@ -2976,22 +2768,6 @@
    "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
    "why": "compat",
    "enough": 3
-  },
-  {
-   "md5": "2a0a8acb61538235bc1094d297fb6556",
-   "title": "The Legend of Zelda - Majora's Mask",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
-   "why": "codes",
-   "enough": 5
-  },
-  {
-   "md5": "5bd1fe107bf8106b2ab6650abecd54d6",
-   "title": "The Legend of Zelda - Ocarina of Time",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
-   "why": "codes",
-   "enough": 5
   },
   {
    "md5": "da35577fe54579f6a266931cc75f512d",

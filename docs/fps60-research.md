@@ -40,7 +40,7 @@ these names already in Project64's Enhancements (all in `sources/project64/enhan
 
 The regex is right not to match "framerate" (GoldenEye's "Low Framerate" joke codes, Lamborghini's
 fix) or bare "fps" (Paper Mario's "Infinite FPs" = flower points). `50 ?fps` would be a safe
-addition for PAL names; nothing uses it yet. No change made to `tools/` (Joey's call).
+addition for PAL names; nothing uses it yet. No change made to `tools/`.
 
 **The app** (`video/GameExtras.kt`, `cheats/Cheats.kt`). For each kind, the first source in
 `SOURCES = joey64, project64, rmg-custom, fz-retroben, libretro` that has any flagged cheat wins
@@ -52,7 +52,7 @@ or a dev option sets it). Hardcore turns 60 fps off. The row says "50 fps" for P
 "- fps5", each one part of one routine (fps1 has the hook `810145EC 0C10 / 810145EE 0000`, a jump
 into 0x80400000; fps2-5 write the rest of the routine there). The app offers them as five separate
 versions; any one alone jumps into a half-written routine. (libretro's "Sixty Frames pt1-pt4" has the
-same shape but never shows, as Project64 comes first.) **Fixed 2026-11-29 (Joey: "Yes, join them"):**
+same shape but never shows, as Project64 comes first.) **Fixed 2026-11-29:**
 `convert.py` now joins numbered widescreen / 60 fps parts ("- fpsN", "ptN", "part N", numbered 1..N)
 into one cheat, codes in part order; Banjo-Tooie (U) is the only game it changes (Project64: one
 418-line "Sixty Frames", libretro: one 376-line one). Not yet on the `release` branch. retroben's one-cheat
@@ -159,7 +159,7 @@ Also mupen64plus-core issue 626 (Conker) and GLideN64 issue 1074 (DK64), and the
 
 **Licence: none stated** on any of these (forum posts; GitHub issue text is under GitHub's terms, not
 a repo licence; the gist has none). As with the widescreen page, they are recorded here and **not
-added**; adding them is Joey's call (or ask the authors). Code lines were copied by script from the
+added**; they have no licence, so they stay out unless the authors agree. Code lines were copied by script from the
 archived pages (scratchpad `web/`), not retyped. "Too fast" = game logic runs at double speed.
 Nearly all want CountPerOp 1 (the app sets it) and many an overclock or a higher VI rate.
 
@@ -218,10 +218,10 @@ Project64's code word for word; Tsumi to Batsu and Asteroids Hyper 64 are retrob
 | Game | Key | Lead (all `0001`) | rc | Note |
 |---|---|---|---|---|
 | All Star Tennis 99 (USA) | E185E291-4E50766D-45 | `81134582` `811345B2` | 2,2 | |
-| Chameleon Twist (USA) | 6420535A-50028062-45 | `811151C2` `811151F2` | 2,2 | |
-| Chameleon Twist (USA) (Rev 1) | D81963C7-4271A3AA-45 | `81105CC2` `81105CF2` | 2,2 | |
-| Chameleon Twist (Europe) | B9AF8CC6-DEC9F19F-50 | `81115242` `81115272` | 2,2 | |
-| Chameleon Twist (Japan) | A4F2F521-F0EB168E-4A | `81109E32` `81109E62` | 2,2 | |
+| Chameleon Twist (USA) | 6420535A-50028062-45 | `811151C2` `811151F2` | 2,2 | dropped 2026-12-09 with Rev 1 (same jump change) |
+| Chameleon Twist (USA) (Rev 1) | D81963C7-4271A3AA-45 | `81105CC2` `81105CF2` | 2,2 | dropped 2026-12-09: the jump is 1.4x quicker (section 12) |
+| Chameleon Twist (Europe) | B9AF8CC6-DEC9F19F-50 | `81115242` `81115272` | 2,2 | dropped 2026-12-09 with Rev 1 (same jump change) |
+| Chameleon Twist (Japan) | A4F2F521-F0EB168E-4A | `81109E32` `81109E62` | 2,2 | dropped 2026-12-09 with Rev 1 (same jump change) |
 | Flying Dragon (USA) | A92D52E5-1D26B655-45 | `81134352` `81134382` | 2,2 | |
 | Hiryuu no Ken Twin (Japan) | 35FF8F1A-6E79E3BE-4A | `810E6F52` `810E6F82` | 2,2 | Flying Dragon's Japan version |
 | SD Hiryuu no Ken Densetsu (Japan) | EBF5F6B7-C956D739-4A | `8112DB12` `8112DB42` | 2,2 | |
@@ -245,11 +245,11 @@ Project64's code word for word; Tsumi to Batsu and Asteroids Hyper 64 are retrob
 
 Where the two libultra contexts are already 1 and only a third struct holds 2 (marked weak), the
 game paces itself elsewhere; the third is likely a different message queue, so expect little.
-Kirby 64, Yoshi's Story and Conker (Europe), from Joey's FZ states, are all retraceCount 1: no lead.
+Kirby 64, Yoshi's Story and Conker (Europe), from FZ save states, are all retraceCount 1: no lead.
 
 ## 5b. Pacing finder: games that pace themselves (untested leads)
 
-Joey 2026-11-29 ("Yes, build it"): a second finder for the 944 states whose retraceCount is already
+2026-11-29: a second finder for the 944 states whose retraceCount is already
 1. These games get a frame message on every refresh and then decide in their own code how many
 refreshes one game frame takes. The known codes for such games change one of two code shapes, and
 the finder looks for those shapes in each state's RDRAM (code from 0x80000400 to 0x80400000):
@@ -278,10 +278,10 @@ and Hamster Monogatari 64's 85-site hit (too wide to mean anything). **175 new g
 (Turok Rage Wars, Armorines' engine, NFL Blitz, NHL Breakaway, Wayne Gretzky, South Park, Tony Hawk,
 Top Gear Rally 2, Rush, V-Rally, Excitebike's other copies, Perfect Dark Europe, Pokemon Stadium Europe).
 Expect many to do nothing or to double the game's speed; it's a list to try, not a list of codes. The
-finder is `tools/pacing-finder.py` (added on Joey's go, 2026-11-29; it prints the guarded lines).
+finder is `tools/pacing-finder.py` (added 2026-11-29; it prints the guarded lines).
 Codes we made, so GPL-3.0-or-later.
 
-**ROMs with no state** (Joey 2026-11-29, "Yes, run it"): of the 1,220 ROMs in our set, 315 have no attract
+**ROMs with no state** (2026-11-29): of the 1,220 ROMs in our set, 315 have no attract
 state, so the finder read each one's first 1 MB of boot code instead (code loaded later is missed, as for
 Gex 64 and Gex 3, which it found this way). 34 gave a lead; 28 are new games and are staged, marked "read
 from the ROM's boot code": Armorines (Europe, Germany), Command & Conquer (USA, Europe, Germany), StarCraft
@@ -291,7 +291,7 @@ from the ROM's boot code": Armorines (Europe, Germany), Command & Conquer (USA, 
 
 ## 5c. Divider finder: retrace dividers (untested leads)
 
-Joey 2026-11-29 ("Build the third finder"): `tools/divider-finder.py`, for codes that change a stored
+2026-11-29: `tools/divider-finder.py`, for codes that change a stored
 value instead of an instruction. The one with a shape we can look for is Forsaken 64 (USA)
 `800233C3 0001`: a loop that wakes on every refresh (it makes a blocking call, `jal` with a2 = 1, as
 `osRecvMesg(..., OS_MESG_BLOCK)`) does `s3 += 1`, compares s3 with the word at `800233C0` (2), sends the
@@ -315,18 +315,25 @@ Scavenger Hunt (four copies), Knockout Kings 2000 (USA, Europe), World Cup 98 (U
 Kombat Mythologies (USA, Europe), Bust-A-Move 2 (USA, Europe), Bottom of the 9th, and some Japanese,
 homebrew and test ROMs. Codes we made, so GPL-3.0-or-later.
 
-**Every state, not just the latest** (Joey 2026-11-29, "Yes, run it"): both finders were run again over
+**Every state, not just the latest** (2026-11-29): both finders were run again over
 all 1,302 state files, with each game's leads merged across its states. Only 87 of the 938 state ids have
 more than one state, and none of their earlier states showed a lead the latest one missed (one bc-flip test
 state did, but it has no ROM name). The staging file came out the same, line for line.
 
-**Limits through a pointer** (Joey 2026-11-29, "Yes, extend it"): Armorines keeps its limit in a struct.
+**Limits through a pointer** (2026-11-29): Armorines keeps its limit in a struct.
 Its loop does `lw v0,0x80115C38; addiu v0,v0,1; lw v1,0x124(a1); sltu v0,v0,v1`, where a1 comes from a
 table at `0x80115BC8` indexed by `0x80108564`. The finder now works such an address out from the state's
 RAM (lui, addiu, ori, addu, sll and loads in the straight-line code above the compare) and reports it as
 a third kind, "field", held at 1 when it is now 2 to 4. Check: on Armorines (USA) it finds `800F87CF`, one
 of the three lines of the known code. The other two are sibling structs not in use when the state was
 saved, so a field lead may need the same line at other copies of the struct.
+**Sibling structs (2026-12-09):** the finder now follows the pointer table the struct came from (the word
+load that gave the base) and writes the same field in every neighbouring entry that is a RAM pointer and
+holds 2 to 4 too. On Armorines (USA) it now gives all three lines of the known code (`800F8697`, `800F87CF`,
+`800F8907`) from one state, and every state of a game gives the same set (strides 0x108 to 0x280). In
+`docs/fps60-staging.txt` 9 field versions went from 1-2 lines to 3 (South Park Europe and Germany, Turok
+Rage Wars USA and Rev 1, Turok 2 Europe x3 and Germany, Violence Killer); 6 more are already in the row
+through a pacing code, so their field versions were left as they were.
 
 All 36 field leads are in Iguana / Acclaim engine games (Turok 1-3, Rage Wars, South Park, Armorines),
 which already had a code or a staged lead. So the run adds no new game. Instead, a divider lead for a game
@@ -394,21 +401,21 @@ Europe/Japan. A port of a code with no licence stated carries that code's status
 
 ## 8. Worth adding first
 
-Joey 2026-11-29: find as many as possible, then play-test them all in one batch at the end. So
+Plan (2026-11-29): find as many as possible, then play-test them all in one batch at the end. So
 everything found is in `docs/fps60-staging.txt` (355 keys and 391 versions, mupencheat format, not read by
 `convert.py`); the order below is for that batch.
 
 1. **Banjo-Tooie (U)'s five-part code** (section 1): joined in `convert.py` 2026-11-29; needs a
-   play-test of the joined code and then the `release` branch moved (Joey's go).
+   play-test of the joined code and then the `release` branch moved.
 2. **Play-test the region ports of codes with no "too fast" note** and move the passes into
    `joey64/60fps.txt`: Turok (USA Rev 1/2, Europe, Europe Rev 1/2, Japan), Turok 2 (Europe
    En,Fr,Es,It, Germany, Japan), Turok 3 (Europe), Mario Kart 64 (Europe, Europe Rev 1, Japan;
    1 player), Forsaken (Europe, Germany), Killer Instinct Gold (USA Rev 1, Rev 2, Europe). 17 keys,
    one short test each (does the rate double, does the game keep real-time speed).
-3. **Ask Joey about the forum and GameHacking.org codes.** The best are Doom 64 (USA) and Quake (USA)
+3. **The forum and GameHacking.org codes.** The best are Doom 64 (USA) and Quake (USA)
    (GameHacking.org, "60 FPS", no speed note), Conker (USA), DK64 Alt, Wave Race 64 (20 → 30),
-   Glover (20 → 30), Banjo-Kazooie (USA) (Rev 1). They have no licence, so Joey decides
-   whether to add them (or ask retroben). Each needs a play-test.
+   Glover (20 → 30), Banjo-Kazooie (USA) (Rev 1). They have no licence, so adding them
+   is a separate decision (or ask retroben). Each needs a play-test.
 4. **Play-test the strongest fps-finder leads:** Chameleon Twist (4 copies), Flying Dragon / Hiryuu
    no Ken Twin, All Star Tennis 99, Mike Piazza's Strike Zone, Toukon Road 1/2. Expect some to run
    too fast.
@@ -422,7 +429,7 @@ everything found is in `docs/fps60-staging.txt` (355 keys and 391 versions, mupe
 
 ## 9. Batch test (2026-11-30) and what went in
 
-Joey's go 2026-11-29 ("Yes, start it"). All 391 versions ran on the Odin 3 Portal and the RP5, each from its newest
+Run 2026-11-29. All 391 versions ran on the Odin 3 Portal and the RP5, each from its newest
 save state (or a ROM boot when it had none) for 15 s without the code and 15 s with it, at 1x with
 mupen64plus-CountPerOp=1 (what Settings > 60 fps adds). The app's own fps counts refreshes, not new game frames
 (Turok 2 reads 60 either way), so new frames a second were counted from a 4 s screen recording (ffmpeg mpdecimate,
@@ -437,20 +444,19 @@ the stats overlay cut off): Turok 2 (USA) (Rev 1) gave 30 without and 60 with th
 | didn't run either way | 2 (ROM boots of two betas) |
 | still screen, can't judge | 70 (64 ROMs; they need in-play states) |
 
-None of this says a game keeps real-time speed. Joey 2026-11-30: 60 fps is experimental, so players can test
+None of this says a game keeps real-time speed. Since 2026-11-30, 60 fps is marked experimental, so players can test
 them. `joey64/60fps.txt` now holds the 30 finder codes (ours, GPL-3.0-or-later) that raised the rate, one a game
 (South Park (USA)'s divider code 800C2867 0001 is left out; its pacing code went in), each marked "Experimental, not
-play-tested". The 25 forum and GameHacking.org codes that raised it went into `joey64/60fps-community.txt` on Joey's
-word 2026-11-30 ("add them, it's fine"): no licence stated, so they sit apart from our GPL files, each credited to its
+play-tested". The 25 forum and GameHacking.org codes that raised it went into `joey64/60fps-community.txt` on
+2026-11-30: no licence stated, so they sit apart from our GPL files, each credited to its
 poster and post, with the source's own notes kept (Donkey Kong 64, Majora's Mask and Star Fox 64 are noted "too fast",
 Conker "audio desync, some missions break"). The 11 Project64 ports stay out like the widescreen ports (GPL-2.0-only,
-Joey's widescreen decision 2026-11-29). `convert.py` used to keep only the last joey64 file's codes for a game in two
+the widescreen decision of 2026-11-29). `convert.py` used to keep only the last joey64 file's codes for a game in two
 files; it now keeps both (Star Fox 64 (J) and two 60 fps games had lost one to `widescreen.txt`).
 
 ## 10. Rerun from in-play states (2026-12-07)
 
-The 70 "still screen" versions needed states taken during play. On the RP5 (lent by the main session on Joey's
-word), each of 43 ROMs was booted with a scripted Start/A press run and saved at frames 4500 and 5400; 48 of the 70
+The 70 "still screen" versions needed states taken during play. On the RP5 (lent by the main session), each of 43 ROMs was booted with a scripted Start/A press run and saved at frames 4500 and 5400; 48 of the 70
 versions use those ROMs (the other 22 are protos, betas and demos with no state yet). They ran through the same
 15 s A/B test, plus the shipped codes that were never measured.
 
@@ -480,7 +486,7 @@ Speed ("too fast") wasn't judged in this run: it counts new frames, not game spe
 
 ## 11. Wait-off finder (2026-12-08)
 
-Joey 2026-12-08 ("try 3"): `tools/waitoff-finder.py`, for Mario Kart 64's shape. Its frame routine calls the
+2026-12-08: `tools/waitoff-finder.py`, for Mario Kart 64's shape. Its frame routine calls the
 blocking message wait twice on one queue (before and after the screen swap), so it draws every second refresh; the
 known code turns the second wait non-blocking (`addiu a2,zero,1` to 0) and also sets the number of logic updates per
 drawn frame from 2 to 1 (`addiu t1,zero,2`, stored to a global that bounds the update loop). The finder looks for two
@@ -513,3 +519,52 @@ Two-line form checked the same day (RG477M): only the first wait and the 1-playe
 `80000FC3 0000`, `D10014AC 2409`, `800014AF 0001`, the same addresses in all three) gives Europe 25 to 52, Europe
 Rev 1 24 to 51, Japan 31 to 61, as good as the 12 lines. Redo of three RP5 rows that may have overlapped another run:
 64 Oozumou 2 froze with its code, AI Shougi 3 and Aidyn Chronicles (Europe) no change.
+
+## 12. Odin 3 Portal loan (2026-12-09): Goemon 2, speed checks, the 34 unjudged
+
+On the Odin 3 Portal (app-main1208, lent by the main session), one script (scratchpad o3p60.sh, 71 jobs):
+press runs from boot or from the old state to get past the screen a game stopped on, then the usual 15 s A/B.
+
+**Goemon 2 (E) "Fifty Frames" codes keep working.** From boot with either code on, the game reached the same
+room as without (no return to the title). From that in-play state: plain code 23.5 to 48.2, ASM code 23.3 to 48.5.
+The title screen seen on 12-07 came from an attract-demo state: the demo ends sooner with the code and goes back
+to the title. Both codes stay in the row.
+
+**Speed, without and with the code from the same state** (20 s recordings matched frame by frame, scratchpad
+speedcmp.py: 1.0 = same game speed): Gex 64 0.96 (30.5 to 57.2 frames a second), Gex 3 in play (Start pressed to
+leave the pause screen the old state was on) the idle loop is 0.8 s with and without the code (29.8 to 53.5),
+Banjo-Tooie title screen 1.00 (20.7 to 55.2; the FZ save state turned out to be on the title). None runs fast.
+
+**The 34 unjudged:**
+
+| result | versions |
+|---|---|
+| raised, in play | 2: Chameleon Twist (USA) (Rev 1) 20.2 to 40.2 (fps-finder), Turok 2 kiosk demo (USA) 29.4 to 55.7 (pacing-finder); both added to `joey64/60fps.txt` (39 codes); Chameleon Twist later dropped (see below) |
+| no change, now in play | 12: Battlezone, C&C (E) (47 already), PGA European Tour x2, Top Gear Rally 2 (E) and (USA) beta (50 / 60 already), Xena (E) and (U), Manic Miner 64, O.D.T. (E) and (U), Tony Hawk 2 beta, Twintris (60 already), Viewpoint 2064 |
+| lower | PGA European Tour beta B.29, both codes: the picture stops (5 to 0.2) |
+| still or black | NHL 99 (E) x2 and (U) (a controller help screen at the faceoff), NHL Breakaway 98 (its controller setup screen), Sporting Clays demo (Press Start), Dinosaur Planet proto, South Park Rally betas x3, Turok 3 betas x6 (black at full emulation speed, with or without CountPerOp=1) |
+| hung | BattleTanx Global Assault (USA): hangs on its first frame with `mupen64plus-CountPerOp=1` (system driver and ARMSX2), runs without it; passed to the main session as a compat bug |
+
+**Second loan, same day (Odin 3 Portal, 15 s A/B from the attract-mode state each lead came from, no input):**
+the 9 field versions with all their sibling lines. South Park (Europe) 24.5 to 29.7, (Germany) 23.0 to 30.7;
+Turok Rage Wars (USA) 8.9 to 57.7, (USA) (Rev 1) 56.3 to 58.6; Turok 2 Europe kiosk demo 6.3 to 46.6, (Europe)
+(En,Fr,Es,It) 20.9 to 41.7, (Europe) 44.5 to 33.4, (Germany) 0.3 to 50.0; Violence Killer 30.2 to 60.2. **Not
+judged:** in most pairs the attract sequence was at a different point after 15 s (A on the title or a logo, B
+already in the demo: Rage Wars, Turok 2 Europe and Germany), which can mean the code also speeds the game up. Only
+Violence Killer showed the same scene both ways. These need in-play states with input before any goes in.
+Speed checks with no input (20 s from in-play states) matched too few frames to read: Chameleon Twist 14 of 400,
+Turok 2 kiosk demo (USA) 18 of 399; both runs drift apart without input. Next: a speed check with a fixed press
+script (the same buttons both runs), or by eye.
+
+**Speed rerun with the same presses in both runs (Odin 3 Portal, 20 s from the in-play states):**
+Turok 2 kiosk demo (USA), C-Up held to walk forward from 1 s: the two runs show the same views, B about 1 s ahead
+after 12-17 s (frame-matched slope 1.08, 169 of 398 matches), so close to normal speed, not double.
+Chameleon Twist (USA) (Rev 1), A every second (jump in place), the character tracked by colour: without the code
+each jump is in the air 26 frames (of 60 a second, 16 jumps all 26-28), with the code 19 frames (all 19-21), and
+it rises higher on screen. **With the code the jump is about 1.4x quicker and not the same shape: the game's
+physics change, so it may play too fast.** That needs a check by eye before the code is pushed.
+**Dropped 2026-12-09.** The Chameleon Twist (USA) (Rev 1) code is out of `joey64/60fps.txt` (38 codes);
+the Turok 2 kiosk demo (USA) code stays.
+The same day the released USA, Europe and Japan codes (same finder, same pair of
+lines) are out too (35 codes); Chameleon Twist has no 60 fps code now.
+

@@ -1,5 +1,5 @@
 // 60 fps codes posted by others (old Project64 forum, GameHacking.org) with no licence stated; each cd line credits
-// its poster and post. They are not ours and not covered by this repo's GPL (Joey 2026-11-30: add them). Ports to
+// its poster and post. They are not ours and not covered by this repo's GPL (added 2026-11-30). Ports to
 // other regions were made by matching code bytes (docs/fps60-research.md).
 // Experimental: each raised the frame rate in an automatic test (2026-11-30, Odin 3 Portal / RP5: new frames a
 // second counted from a screen recording, 15 s from a save state). None is play-tested: a game may run too fast,

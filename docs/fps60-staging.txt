@@ -1948,6 +1948,8 @@ crc 20B53662-7B61899F-C:50
 gn South Park (Europe) (En,Fr,Es)
  cn 60 FPS (divider)
   cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (field). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  800CC867 0001
+  800CC96F 0001
   800CCA77 0001
 
 crc 91B66D42-16AC4E46-C:44
@@ -1965,6 +1967,8 @@ crc 91B66D42-16AC4E46-C:44
 gn South Park (Germany)
  cn 60 FPS (divider)
   cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (field). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  800C4867 0001
+  800C496F 0001
   800C4A77 0001
 
 crc 7ECBE939-3C331795-C:45
@@ -2464,6 +2468,8 @@ crc ADB9498B-DAF28F55-C:45
 gn Turok - Rage Wars (USA)
  cn 60 FPS (divider)
   cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (field). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  80119B27 0001
+  80119C67 0001
   80119DA7 0001
 
 crc 2388984C-DA7B3CC5-C:45
@@ -2484,6 +2490,7 @@ gn Turok - Rage Wars (USA) (Rev 1)
  cn 60 FPS (divider)
   cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (field). Untested lead; may do nothing, run too fast or hang. Not play-tested.
   8011FBE7 0001
+  8011FD27 0001
   8011FE67 0001
 
 crc E0B92B94-80E87CBD-C:50
@@ -2506,6 +2513,8 @@ gn Turok 2 - Seeds of Evil (Europe)
  cn 60 FPS (divider)
   cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (field). Untested lead; may do nothing, run too fast or hang. Not play-tested.
   800FD877 0001
+  800FD9B7 0001
+  800FDAF7 0001
 
 crc E8C95AFC-35D121DA-C:50
 gn Turok 2 - Seeds of Evil (Europe) (Demo) (Kiosk)
@@ -2520,6 +2529,8 @@ crc E8C95AFC-35D121DA-C:50
 gn Turok 2 - Seeds of Evil (Europe) (Demo) (Kiosk)
  cn 60 FPS (divider)
   cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (field). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  80113CFF 0001
+  80113E97 0001
   8011402F 0001
 
 crc 2E0E7749-B8B49D59-C:58
@@ -2537,6 +2548,8 @@ gn Turok 2 - Seeds of Evil (Europe) (En,Fr,Es,It)
  cn 60 FPS (divider)
   cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (field). Untested lead; may do nothing, run too fast or hang. Not play-tested.
   80111887 0001
+  801119C7 0001
+  80111B07 0001
 
 crc FE05840B-9393320C-C:44
 gn Turok 2 - Seeds of Evil (Germany)
@@ -2552,6 +2565,8 @@ crc FE05840B-9393320C-C:44
 gn Turok 2 - Seeds of Evil (Germany)
  cn 60 FPS (divider)
   cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (field). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  800FD877 0001
+  800FD9B7 0001
   800FDAF7 0001
 
 crc E8C95AFC-35D121DA-C:45
@@ -2784,7 +2799,9 @@ crc 60006C98-2605A381-C:4A
 gn Violence Killer - Turok New Generation (Japan)
  cn 60 FPS (divider)
   cd From tools/divider-finder.py lead (ours, retrace divider limit set to 1) (field). Untested lead; may do nothing, run too fast or hang. Not play-tested.
+  800FD887 0001
   800FD9C7 0001
+  800FDB07 0001
 
 crc CD094235-88074B62-C:4A
 gn Virtual Pro Wrestling 2 - Oudou Keishou (Japan)

@@ -17,15 +17,15 @@ This page lists what we have, what the public code lists hold, and what is worth
   read by `convert.py`.
 - **Ports of those codes:** moved to 27 more copies of the same games (other regions and revisions) by matching their
   bytes in each copy's attract state (2026-11-29). Also staged; these copies are not play-tested yet.
-- **Joey's own gameplay states (2026-11-29):** 17 codes ported into hacks and other copies. 13 of those are ports of
-  Project64 codes (GPL-2.0-only) and were left out on Joey's word ("Leave them out"); 4 ports of our own codes stay staged.
+- **our own gameplay states (2026-11-29):** 17 codes ported into hacks and other copies. 13 of those are ports of
+  Project64 codes (GPL-2.0-only) and were left out; 4 ports of our own codes stay staged.
   Finder leads screened from those states gave Paper Mario - TTYD64.
 - **Mashing run:** in-play states for 22 games; screening their leads gave Super Mario 64 - Peach's Fury and WWF War Zone.
 - **New candidate kind, the x0.75 projection hook (2026-11-30):** the way of Project64's Kirby 64 / F-Zero X codes, now in
   `tools/widescreen-finder.py`. Over the full run's attract states it gave 11 more: four F-1 World Grand Prix copies,
   five Kirby 64 copies (Japan x4, USA LodgeNet), Star Wars Episode I: Racer (aftermarket) and Rush 2 (LodgeNet).
 - **Staged now: 94 codes**, all in `docs/widescreen-finder-staging.txt`, all waiting for one play-test batch at the end on
-  16:9 devices (Joey: "find as many widescreen codes as possible then one big batch of testing at the end").
+  16:9 devices.
 - **Name matching:** `convert.py` flags a cheat as widescreen when its name has `wide ?screen`, `anamorphic` or
   `16[-:x]9`. A sweep of every cheat in `dist/` for "wide", "aspect", "stretch", "letterbox", "field of view", "fov",
   "4:3" and "21:9" found no real widescreen code that it misses (details below).
@@ -57,7 +57,7 @@ This page lists what we have, what the public code lists hold, and what is worth
 
 **Not usable:** Dolphin / Wii VC widescreen codes are PowerPC (Gecko) codes for the Wii's emulator, not N64 RAM; Wii U
 VC's "hidden widescreen" is a VC emulator setting. ROM patches (IPS, Patcher64+) are not codes; turning one into
-codes would mean downloading it first (Joey's OK) and it has no licence stated.
+codes would mean downloading it first (needs approval) and it has no licence stated.
 
 ## Name matching (convert.py and the app)
 
@@ -211,8 +211,8 @@ The main session's widescreen finder (`tools/widescreen-finder.py`, runs 1 to 3 
 found these, and its play tests on 2026-11-22 judged them: N64 Start then A every 3 s from a state and from power-on,
 shots looked at by hand (`compat/results/pt-judged-o2p/o3p/rp5.tsv`). "Pass" means the 3D scene was wider with the
 right shapes and the HUD in place; 2D menus and text stretch, as with every code we have. Keys are read from our ROMs'
-headers. They are codes we made, so GPL-3.0-or-later, and can go in `joey64/widescreen.txt`. The queue says Joey sees
-a sheet before they go in (queue "Widescreen run 2 sorted"), so they are staged in `docs/widescreen-finder-staging.txt`,
+headers. They are codes we made, so GPL-3.0-or-later, and can go in `joey64/widescreen.txt`. The queue says a sheet is looked at
+before they go in (queue "Widescreen run 2 sorted"), so they are staged in `docs/widescreen-finder-staging.txt`,
 not added.
 
 The site column says how the finder found it: `callN` = a guPerspective call's aspect argument (`lui a3, 0x3FE3` =
@@ -300,7 +300,7 @@ race (fixed in 8572db2).
 
 ## Ports to other copies (2026-11-29)
 
-Joey's go ("Yes, start"): each staged code was looked for in the other copies of the same game that have an attract
+Each staged code was looked for in the other copies of the same game that have an attract
 state (the 1,200-game run's states) and no widescreen code yet. Method: `ws_port4.py`'s matcher (the source state's RAM
 around the code words, +-48 bytes, found in the target state's RAM), kept only when the target's original words equal
 the source's (scratchpad `port49.py`, `port49.tsv`, `port49.log`). 33 copies tried: 24 exact matches; 3 with two
@@ -345,9 +345,9 @@ Hybrid Heaven Europe and Japan); Penny Racers Europe left out (three matches, 24
 | Legend of Zelda, The - The Sealed Palace (World) (Aftermarket) (Pirate) | `BDCA05F6-5539FE20-45` | `810AACD0 3C07 810AACD2 3FE3` | port of Legend of Zelda, The - The Sealed Palace (USA) (v1.3) (Aftermarket) (Pirate) (passed) | no | ported, exact match; not play-tested |
 | NFL Quarterback Club 98 (Europe) | `4B629EF4-99B21D9B-50` | `81026CF4 3C07 81026CF6 3FE3` | port of NFL Quarterback Club 98 (USA) (passed) | no | ported, exact match; not play-tested |
 
-## Ports from Joey's own gameplay states (2026-11-29)
+## Ports from our own gameplay states (2026-11-29)
 
-Joey: "We have 1200+ save states to use for widescreen finding." Joey's own states (X: Joey64, RetroArch
+ our own states (X: Joey64, RetroArch
 Mupen64Plus-Next and M64Plus FZ folders) were unpacked to plain mupen64plus states (scratch `jstates.py`): 176 different
 states of 100 games, 70 of them with no widescreen code. The ROM md5 in each state's header gives the copy; the copies
 whose ROM is in `devtools/testdata/roms/compat` (hacks and retail) have a known header key. Each covered parent's code was
@@ -356,7 +356,7 @@ parent's RAM around the code words found in the target's RAM, and the target's o
 
 17 codes for 12 games ported, none play-tested. **13 of them are ports of Project64 codes** (Super Mario 64, Banjo-Kazooie,
 Super Smash Bros., Ocarina of Time 1.0) and keep Project64's GPL-2.0-only licence, which `joey64/widescreen.txt`
-(GPL-3.0-or-later) can't take. Joey's decision 2026-11-30: "Leave them out". They are listed below for the record only
+(GPL-3.0-or-later) can't take. Left out 2026-11-30. They are listed below for the record only
 and are not in the staging file: SM64 Last Impact, The Missing Stars, Super Mario Land 64 v1.1 and Star Road Final
 Deluxe (16:9 and 21:9 each), Jiggies of Time (16:9 and 21:9), Smash Remix, Master of Time and Dawn & Dusk. The other 4
 (The Missing Link, WCW vs. nWo World Tour, Pokemon Stadium 2 USA, The New Tetris USA) are ports of our own finder codes
@@ -390,7 +390,7 @@ F-Zero X Climax, Peach's Fury (Joey64's copy), The Missing Stars v1.1, SM64 Land
 
 ## Worth adding first
 
-From the staging file, once Joey has looked at the sheets. Picked for how many people play them and how clean the
+From the staging file, once the sheets have been looked at. Picked for how many people play them and how clean the
 test was (plain "pass" with gameplay seen, not only a menu):
 
 1. **Goemon's Great Adventure (USA)**, **Mystical Ninja 2 (Europe)**, **Ganbare Goemon Neo Momoyama / Dero Dero Douchuu (Japan)**: popular, "play, HUD" seen.
@@ -430,10 +430,10 @@ The finder runs already went over every game with an attract state (runs 1 to 6:
 left). New leads need gameplay states (the games on `wanted/wanted.json`) or a new kind of candidate, not another run
 over the same states, so no new finder run was made for this page.
 
-### Untested leads from Joey's own states (2026-11-29)
+### Untested leads from our own states (2026-11-29)
 
 The finder's two candidate kinds (`lui` call sites and 4:3 float data/immediates, `tools/widescreen-finder.py`) run
-over Joey's gameplay states for the 29 copies with no code and no port (scratch `jfind.py`, `jfind.tsv`, 566 candidates).
+over our gameplay states for the 29 copies with no code and no port (scratch `jfind.py`, `jfind.tsv`, 566 candidates).
 "New" means the attract runs never tried that site address for the same title; other regions' tries use other
 addresses, so "new" overstates it. **All of these are untested leads**: each needs a device screening run (shots with
 and without the candidate) before any goes into the final play-test batch.
@@ -470,7 +470,7 @@ and without the candidate) before any goes into the final play-test batch.
 | Tony Hawk's Pro Skater 2 (USA) | `99150E18-1266E6A5-45` | 11 | 5 | 0 |
 | WWF WrestleMania 2000 (USA) | `90A59003-31089864-45` | 9 | 3 | 0 |
 
-**Screening (2026-11-29, Joey: "Yes, screen them"):** the 535 leads never tried before ran on three 16:9 devices (Odin 2
+**Screening (2026-11-29):** the 535 leads never tried before ran on three 16:9 devices (Odin 2
 Portal, Retroid Pocket 5, RG 55G1; `compat/js-run.sh`, shots in `compat/results/js`, sort in scratch `jssort.py`). Each
 try loaded the state, applied its cheat and kept running. One hit: **Paper Mario - TTYD64**, `8102D5C8 3C07` +
 `8102D5CA 3FE3` (call site 8002D5CC): the town shows more at both sides and Mario keeps his 4:3 size. It is staged at
@@ -480,13 +480,13 @@ Why so few: 24 of the 29 states are not in play. Most are Joey64 `.state.auto` f
 they sit on a logo, licence, Expansion Pak, rumble or file-select screen (Glover, Bomberman 2nd Attack, Harvest Moon,
 Mario Party 3, Ogre Battle, Toy Story 2, Turok Rage Wars, the wrestling games, Spider-Man, THPS 2 and 3, and others),
 where a 3D widescreen code can't show. Only Cruis'n USA, TTYD64, THPS 1, Wipeout 64 and the Earthworm Jim 3D title were
-in 3D, and none of those leads (apart from TTYD64) looked like Hor+. A second pass (Joey: "Yes, screen those", Odin 2 Portal + RG 55G1, 134 tries) used the
+in 3D, and none of those leads (apart from TTYD64) looked like Hor+. A second pass (Odin 2 Portal + RG 55G1, 134 tries) used the
 other states: Body Harvest's FZ autosaves and the RetroArch states for Cruis'n Exotica, Cruis'n World, THPS 1 and
 Wipeout 64. The finder gives the same leads from them (it reads the game's code, which is the same in every state), but
 these states are startup screens too (the DMA logo, the Cruis'n Exotica tunnel intro, Eurocom's logo, the Expansion Pak
 screen, Wipeout's Pak warning). No hit. The leads for these games need a state saved in a race or a level.
 
-**Mashing run (2026-11-29, Joey: "Yes, try mashing"):** each of the 29 games booted at 16:9 with Start/A through the menus
+**Mashing run (2026-11-29):** each of the 29 games booted at 16:9 with Start/A through the menus
 and A held from 60 s, raw states at 60-180 s (`compat/jm-run.sh`, Odin 2 Portal + RG 55G1, `compat/results/jm`). 22 reached
 play (races, matches, 3D levels); 7 stayed on a menu or text screen (Harvest Moon 64, Mario Party 3, Pokemon Puzzle League,
 Chef's Luv Shack, Spider-Man, SM64 Elise, Turok Rage Wars; they stay on the wanted list). The 507 leads of the 22 were
@@ -503,7 +503,7 @@ widescreen needed a new kind of candidate: see the next section.
 
 ## New candidate kind: the x0.75 projection hook (2026-11-30)
 
-Joey: "Yes, add it". `tools/widescreen-finder.py` now has a fourth candidate kind, `hook` (`proj_hooks`), for games
+. `tools/widescreen-finder.py` now has a fourth candidate kind, `hook` (`proj_hooks`), for games
 that build their projection matrix themselves instead of calling libultra's `guPerspective`. It is the way of
 Project64's Kirby 64 and F-Zero X codes, written so the finder can place it in any game:
 
@@ -602,14 +602,14 @@ Likely passes:
 
 ## Widescreen without stretched 2D: HUD codes (2026-12-05)
 
-Joey 2026-12-06 picked option (a): per game, codes that also squeeze the HUD and text back to their right shape (the
+2026-12-06 picked option (a): per game, codes that also squeeze the HUD and text back to their right shape (the
 frontend stretches the whole 4:3 frame to 16:9, so 2D the game draws comes out 1.33x wide). No renderer change.
 
 **Public sources looked at:**
 
 | Source | Licence | What it has |
 |---|---|---|
-| Project64 Enhancements (our copy) | GPL-2.0-only | No HUD parts. Super Mario 64's note only says "Menu Misalignments". Record only (Joey: no Project64 ports). |
+| Project64 Enhancements (our copy) | GPL-2.0-only | No HUD parts. Super Mario 64's note only says "Menu Misalignments". Record only (no Project64 ports). |
 | libretro-database, RMG, FZ/retroben (our copies) | CC BY-SA 4.0 / GPL-3.0 | No HUD parts with any widescreen code. |
 | Patcher64+ Tool (github.com/Admentus64/Patcher64Plus-Tool, scripts read through the GitHub API 2026-12-05) | GPL-3.0 | Ocarina of Time and Majora's Mask "16:9 Widescreen (Advanced)": "true 16:9 widescreen with the HUD pushed to the edges" (credits Granny Story and others). It is binary .ppf ROM patches (widescreen_minimum.ppf and others) that need native framebuffer output (Admentus: not on Wii VC), so not something a cheat code can carry. Its Mario Kart 64, Super Mario 64, Smash, Banjo-Kazooie, Paper Mario and Bomberman Hero widescreen options are 3D-only (gamemasterplc's codes as ROM bytes). |
 | Dolphin forums, OoT/MM AR codes thread (page 51) | none stated | A "16:9 Widescreen + Unstretched HUD" code exists for the GameCube discs (PowerPC Gecko code, not N64 RAM): not usable. Points to Patcher64+ for N64. |
@@ -622,13 +622,13 @@ guOrtho / guOrthoF with left/right 0/320 or -160/160. The finder looks for calls
 -53.25..372, -160..160 -> -213..213), so everything drawn through that matrix comes out 3/4 as wide and looks right once
 stretched. Texture-rectangle HUDs (gSPTextureRectangle, most text) are not covered by this; they need a per-game look.
 
-First pass: 100 of the 735 attract states and 24 of Joey's own states have a candidate, among them Super Mario 64 (USA),
+First pass: 100 of the 735 attract states and 24 of our own states have a candidate, among them Super Mario 64 (USA),
 Ocarina of Time (USA 1.0 and the other copies), Star Fox 64 (USA 1.0, 1.1, Lylat Wars), Wave Race 64, Mario Party 1-3,
 Pilotwings 64, Pokemon Stadium (Europe), Mischief Makers, Tetrisphere, Wipeout 64 and the Zelda hacks. Play test
-(widescreen code alone vs widescreen + HUD code, from Joey's states, 16:9 device) is next: compat/hud1-run.sh.
+(widescreen code alone vs widescreen + HUD code, from our own states, 16:9 device) is next: compat/hud1-run.sh.
 
 **Play test 1 (2026-12-05, Odin 2 Portal, compat/hud1-run.sh):** Super Mario 64 (USA), Ocarina of Time (USA), Star Fox
-64 (USA 1.0 and 1.1), Wave Race 64 (USA Rev 1), Mario Party (USA) and Mario Party 2 (USA), each from Joey's own state:
+64 (USA 1.0 and 1.1), Wave Race 64 (USA Rev 1), Mario Party (USA) and Mario Party 2 (USA), each from our own state:
 widescreen code alone vs widescreen + the ortho candidates. All 14 runs applied their codes and kept running, and nothing
 broke, but **no HUD changed**: Mario's lives/star counter and camera icons, Link's hearts/buttons/rupees/map, Wave Race's
 speed and text box, Star Fox's title text, and Mario Party's text boxes are the same width with and without. These games
@@ -644,7 +644,7 @@ is at +0x200). For a graphics task the cave walks the display list the RSP is ab
 (segment 0 / KSEG0, 16 deep, 30000 commands at most), and for every texture rectangle that is not copy mode (dsdx 4.0)
 and narrower than 300 px maps x to C + (x - C) * 3/4 about the frame's centre (from G_SETCIMG), scales dsdx by 4/3 and
 sets bit 31 of the second word as a done mark. Microcode family (F3D E4/B4/B3 or E4/B3/B2, F3DEX2 E4/E1/F1) comes from
-the state. Ours, GPL-3.0-or-later. Display lists in Joey's states: Ocarina of Time, Majora's Mask, GoldenEye,
+the state. Ours, GPL-3.0-or-later. Display lists in our test states: Ocarina of Time, Majora's Mask, GoldenEye,
 Banjo-Kazooie, Star Fox 64 and Wave Race 64 use mostly scalable rectangles; Paper Mario 304 scalable / 140 copy; Super
 Mario 64's counters (18 copy / 48 scalable) and most of Mario Kart 64 (50 copy / 14 scalable) are copy mode and can't be
 squeezed this way. Majora's Mask has no zero cave at 0x807F0000. In a MIPS interpreter on the states' RAM
@@ -653,7 +653,7 @@ Race, and a second run over the same list squeezed none.
 
 **Play test 2 (2026-12-05, Odin 2 Portal, compat/hud2-run.sh):** Ocarina of Time, GoldenEye, Wave Race 64 (Rev 1),
 Banjo-Kazooie, Star Fox 64, Paper Mario, Mario Kart 64 and Super Mario 64 (all USA), widescreen code alone vs
-widescreen + the texrect code, 15 s from Joey's states. All 16 runs kept going with no errors, but **no HUD changed**
+widescreen + the texrect code, 15 s from our own states. All 16 runs kept going with no errors, but **no HUD changed**
 (same hearts/buttons/rupees, GoldenEye's ammo, Wave Race's speed and text box, Star Fox's title text, Paper Mario's HP
 bar, Mario Kart's ranks/lap/time, Mario's counters). The test only checked that the first code line was given, so it
 can't tell whether the cave ever ran. Test 3 (compat/hud3-run.sh + hud3check.py) saves a state at frame 600 with the
@@ -733,7 +733,7 @@ now refuses a state with more than 64 words set above 4 MB. Lessons: a sweep num
 game still needs a play state with its HUD on screen, and squeezing every rectangle under 300 px also catches tiled
 full-screen pictures and HUDs that mix copy-mode and scaled pieces.
 
-**Copy-mode HUD squeeze (2026-12-07, Joey: "Yes, try it"):** copy-mode texture rectangles (dsdx 4.0) can't be scaled by
+**Copy-mode HUD squeeze (2026-12-07):** copy-mode texture rectangles (dsdx 4.0) can't be scaled by
 numbers, so `hud-texrect.py <state> - copy` makes a bigger cave (341 words, 734 cheat lines with the slot template and
 a command table; the core takes 2000) that turns each copy rect under 300 px into a call to a display-list slot in a ring
 at cave+0x1000..0x9000. A slot sets 1-cycle, bilinear, no perspective, combine TEXEL0 and an XLU render mode, draws the
@@ -746,20 +746,20 @@ at most 32 px high) are squeezed too (F-Zero X's energy bar). The full mode's co
 refusal now counts only the top 1 MB without the memory-size probe words: F-Zero X keeps 160 KB of code at 0x80400000
 and passes; Racer, Turok 2/3 and South Park (70000+ words up there) are still refused.
 
-Device check hud16 (Odin 3 Portal, 16:9, Joey's states, 20 s each): the first version made copy rects vanish (MK64 LAP
+Device check hud16 (Odin 3 Portal, 16:9, our test states, 20 s each): the first version made copy rects vanish (MK64 LAP
 and TIME, SM64's lives icon). Its slot set the render mode with one G_SETOTHERMODE_L of shift 0 / length 32, and the
 microcode's mask (1 << 32) - 1 wraps to 0 on the RSP, so nothing changed: copy mode's blender stayed and in 1-cycle it
 gave the framebuffer colour. With render mode (3, 29) and alpha compare (0, 2) as separate commands (run cp2):
 
 Play check hud17/hud17b (Odin 3 Portal, about 4 minutes per game, button presses, pause menus): Mario Kart 64 and Super Mario 64 fine first time. F-Zero X showed two faults: the track lattice is a 1-cycle rectangle with dsdx 4.0, which the code took for a copy rectangle and redrew three times too big; and point-filtered scalable text came out garbled once squeezed. Fixes: a rectangle is only redrawn as copy when the tracked cycle type is copy (G_SETOTHERMODE_H shift 20), and point-filtered scalable rectangles go through a slot that only switches bilinear on and puts the filter back. hud17b with the fixed code: all three games alive at every shot, lattice normal, machine-select text readable, no crash.
 
-The hud17 runs gave the HUD code alone (the logs say "widescreen / 60 fps: none"), so the 3D was stretched there. Mario Kart 64 (USA)'s Widescreen 16:9 entry in `joey64/widescreen.txt` now carries the copy-mode code (2026-12-07, Joey: "Yes, add them"; the hook lines come last, so an older core that cuts the code at 128 lines never hooks). hud18 checked it end to end on the Odin 3 Portal: dist/ lists in files/cheatlists, Video's Widescreen on Auto, no dev codes; the app logged "widescreen Widescreen 16:9", the 3D widened with lap and time at their right shape, 4 minutes with the pause menu, no crash. Super Mario 64 and F-Zero X are not added: the widescreen code Joey64 gives them comes from Project64's list (GPL-2.0-only), and an entry of ours would replace it (the app takes a game's widescreen versions from the first source that has one, joey64 first), so their HUD codes need a widen code of our own or a HUD part the app adds to whichever code is picked.
+The hud17 runs gave the HUD code alone (the logs say "widescreen / 60 fps: none"), so the 3D was stretched there. Mario Kart 64 (USA)'s Widescreen 16:9 entry in `joey64/widescreen.txt` now carries the copy-mode code (2026-12-07, the hook lines come last, so an older core that cuts the code at 128 lines never hooks). hud18 checked it end to end on the Odin 3 Portal: dist/ lists in files/cheatlists, Video's Widescreen on Auto, no dev codes; the app logged "widescreen Widescreen 16:9", the 3D widened with lap and time at their right shape, 4 minutes with the pause menu, no crash. Super Mario 64 and F-Zero X are not added: the widescreen code Joey64 gives them comes from Project64's list (GPL-2.0-only), and an entry of ours would replace it (the app takes a game's widescreen versions from the first source that has one, joey64 first), so their HUD codes need a widen code of our own or a HUD part the app adds to whichever code is picked.
 
-Own widen codes for Super Mario 64 (USA) and F-Zero X (USA) (2026-12-07, Joey: "Find our own widen codes"). `tools/widescreen-finder.py` on Joey's gameplay states: SM64 2 guPerspective calls (801A3E40, 8027BD20), 12 floats, 9 immediates; F-Zero X 4 projection hooks (8006C2F0, 8006C2FC, 8006D16C, 8006D340), 6 floats, 1 immediate. hud19 (Retroid Pocket 5, 32 s each, each lead with the HUD code): only SM64's 8027BD20 and F-Zero X's 8006D16C widen (Mario and the machines keep their shape, more at the sides); the others look as the HUD code alone. hud20: 4 minutes each, presses, pause, menus, machine select, no crash. Both went into `joey64/widescreen.txt` with the HUD code as their Widescreen 16:9 entries, and hud21 checked them end to end through the cheat lists. F-Zero X's race goes differently with the hook (place 14 against 20 at 32 s from the same state and presses); the three hooks that change nothing kept the race frame for frame, so it is the wider view, most likely more racers drawn and run in full. Being ours, they replace Project64's codes as the ones Joey64 gives these games.
+Own widen codes for Super Mario 64 (USA) and F-Zero X (USA) (2026-12-07). `tools/widescreen-finder.py` on our gameplay states: SM64 2 guPerspective calls (801A3E40, 8027BD20), 12 floats, 9 immediates; F-Zero X 4 projection hooks (8006C2F0, 8006C2FC, 8006D16C, 8006D340), 6 floats, 1 immediate. hud19 (Retroid Pocket 5, 32 s each, each lead with the HUD code): only SM64's 8027BD20 and F-Zero X's 8006D16C widen (Mario and the machines keep their shape, more at the sides); the others look as the HUD code alone. hud20: 4 minutes each, presses, pause, menus, machine select, no crash. Both went into `joey64/widescreen.txt` with the HUD code as their Widescreen 16:9 entries, and hud21 checked them end to end through the cheat lists. F-Zero X's race goes differently with the hook (place 14 against 20 at 32 s from the same state and presses); the three hooks that change nothing kept the race frame for frame, so it is the wider view, most likely more racers drawn and run in full. Being ours, they replace Project64's codes as the ones Joey64 gives these games.
 
-What stayed wide (2026-12-07, Joey: "Yes, do it here"). Side by side with the stretched picture, F-Zero X's racer portraits and speed and Super Mario 64's camera icons are already squeezed by the copy-mode code (the earlier list was from hud16, before the hud17b fix). Mario Kart 64's rank portraits and "8th" are not rects: a state taken with the widescreen code (hud22) shows them drawn as triangles at the end of the frame under a y-down pixel ortho projection (x scale 2/320, a copy per frame in the graphics pool), modelview x 40 (portraits), 31 (their numbers), 52 at half size (the place number) and 282 (the map marker). `tools/hud-texrect.py ... copy - entry - mtx` adds a G_MTX case to the copy-mode walk: a projection load of an ortho matrix (w row 0 0 0 1) with x scale near 2/320 (2/640 for 640-wide games) and a negative y scale is pointed at a copy in the ring with the x scale and x translate times 3/4, so everything drawn under it squeezes about the centre like the rects; y-up orthos (Mario Kart 64's full-screen background) and perspective matrices are left alone. The code grows to 512 words (the most the layout holds); without mtx the output is byte-for-byte what it was. Simulated on Joey's state, then hud23 on the Retroid Pocket 5 with the widescreen code: portraits and "8th" at their right shape, the map marker now on the squeezed map, 4 minutes with the pause menu, no crash. Super Mario 64's and F-Zero X's states have no such projection, so the option changes nothing there.
+What stayed wide (2026-12-07). Side by side with the stretched picture, F-Zero X's racer portraits and speed and Super Mario 64's camera icons are already squeezed by the copy-mode code (the earlier list was from hud16, before the hud17b fix). Mario Kart 64's rank portraits and "8th" are not rects: a state taken with the widescreen code (hud22) shows them drawn as triangles at the end of the frame under a y-down pixel ortho projection (x scale 2/320, a copy per frame in the graphics pool), modelview x 40 (portraits), 31 (their numbers), 52 at half size (the place number) and 282 (the map marker). `tools/hud-texrect.py ... copy - entry - mtx` adds a G_MTX case to the copy-mode walk: a projection load of an ortho matrix (w row 0 0 0 1) with x scale near 2/320 (2/640 for 640-wide games) and a negative y scale is pointed at a copy in the ring with the x scale and x translate times 3/4, so everything drawn under it squeezes about the centre like the rects; y-up orthos (Mario Kart 64's full-screen background) and perspective matrices are left alone. The code grows to 512 words (the most the layout holds); without mtx the output is byte-for-byte what it was. Simulated on our test state, then hud23 on the Retroid Pocket 5 with the widescreen code: portraits and "8th" at their right shape, the map marker now on the squeezed map, 4 minutes with the pause menu, no crash. Super Mario 64's and F-Zero X's states have no such projection, so the option changes nothing there.
 
-HUD pinned to the screen edges (2026-12-07, Joey: "Yeah", after asking whether the HUD can move like in widescreen GameCube games). Squeezing by 3/4 about the centre keeps the HUD in the old 4:3 area. `edge=x0-x1:y0-y1:L,...` gives per-game boxes (pixels): a rect or fill wholly inside a box gets x' = 3/4 x (left) or 3/4 x + W/4 (right) instead of the centre squeeze, so it keeps its margin from that edge; a modelview load under a squeezed ortho projection whose translate falls in a box gets a copy with x translate moved by -C/3 or +C/3 (Mario Kart 64's portraits, "8th" and map marker). The transform has to be one per HUD part: a word whose letters fall in different boxes tears (one per-rect rule can't both pin and keep a centred word whole), so boxes are drawn tight around the race HUD. The code grows past the 0x800 limit, so with edge the data layout sits 0x800 higher (cave code up to 1024 words); without it every output is byte-for-byte unchanged. Mario Kart 64: hud25 (boxes the full height of each half) pinned the race HUD but tore the pause menu's centred text; hud26 (top strip, portrait column 0-62, map corner) left only the "M" of "MUSHROOM" moved (the menu font is drawn like the portraits, its first letter at x 60); hud27 (column 0-56) is right: race and pause menu, 4 minutes on the Retroid Pocket 5, no errors. hud28 (quit to the menus and a new race, by button presses) found the limit of position boxes: other text sits in the same spots (the race intro's "MUSHROOM CUP" title split across the top strips, Game Select's "OPTION" label and 4-player tile and Map Select's left box moved), and the intro title overlaps Lap's spot exactly, so tighter boxes can't fix it. A rule by texture (the HUD's own pictures, from G_SETTIMG addresses) would; Joey kept the centred HUD instead (2026-12-08: "Keep it centred"). The edge option stays in the tool, unused.
+HUD pinned to the screen edges (2026-12-07, after asking whether the HUD can move like in widescreen GameCube games). Squeezing by 3/4 about the centre keeps the HUD in the old 4:3 area. `edge=x0-x1:y0-y1:L,...` gives per-game boxes (pixels): a rect or fill wholly inside a box gets x' = 3/4 x (left) or 3/4 x + W/4 (right) instead of the centre squeeze, so it keeps its margin from that edge; a modelview load under a squeezed ortho projection whose translate falls in a box gets a copy with x translate moved by -C/3 or +C/3 (Mario Kart 64's portraits, "8th" and map marker). The transform has to be one per HUD part: a word whose letters fall in different boxes tears (one per-rect rule can't both pin and keep a centred word whole), so boxes are drawn tight around the race HUD. The code grows past the 0x800 limit, so with edge the data layout sits 0x800 higher (cave code up to 1024 words); without it every output is byte-for-byte unchanged. Mario Kart 64: hud25 (boxes the full height of each half) pinned the race HUD but tore the pause menu's centred text; hud26 (top strip, portrait column 0-62, map corner) left only the "M" of "MUSHROOM" moved (the menu font is drawn like the portraits, its first letter at x 60); hud27 (column 0-56) is right: race and pause menu, 4 minutes on the Retroid Pocket 5, no errors. hud28 (quit to the menus and a new race, by button presses) found the limit of position boxes: other text sits in the same spots (the race intro's "MUSHROOM CUP" title split across the top strips, Game Select's "OPTION" label and 4-player tile and Map Select's left box moved), and the intro title overlaps Lap's spot exactly, so tighter boxes can't fix it. A rule by texture (the HUD's own pictures, from G_SETTIMG addresses) would; kept the centred HUD instead (2026-12-08: "Keep it centred"). The edge option stays in the tool, unused.
 
 | Game | Squeezed now | Still stretched | fps |
 |---|---|---|---|
@@ -769,9 +769,9 @@ HUD pinned to the screen edges (2026-12-07, Joey: "Yeah", after asking whether t
 
 No crash in any run. The text is a little softer than copy mode's (bilinear at 3/4). The cave's walk costs about 95k
 emulated instructions a frame in MK64 (simulator). Codes come from attract/play states, so no entry in widescreen.txt
-until Joey's OK.
+until approved.
 
-**Device checks hud29-hud32 (2026-12-08, Retroid Pocket 5, Joey: "Let's do as much centered hud as we can first"):**
+**Device checks hud29-hud32 (2026-12-08, Retroid Pocket 5):**
 widescreen code alone vs + HUD code from the same state, 16:9, Joey64 0.2.12-rc2 debug, no crash or stall in any of
 94 runs (compat/hud29-run.sh to hud32-run.sh, results/hud29-32).
 
@@ -810,3 +810,58 @@ replays it still runs out (307 kept + 307 fresh is more than 462). Over the 63 H
 new tool draws the same rects, modes, projections and fills as the old one after two walks in copy, mtx, mtxw and edge
 mode, except Cruis'n Exotica (the old wrap). The entries already in joey64/widescreen.txt keep the codes they were
 checked with; new entries get the new code.
+
+Tool faults 2 and 3 (2026-12-08, no device; tools/hud-texrect.py):
+
+- Fault 3, the walk's modes: the walk followed only the exact othermode macros (G_SETOTHERMODE_H at shift 20 length 2
+  for the cycle type, and so on). Star Fox 64 sets the whole H word in one command (shift 0, length 24), Mario Tennis
+  the whole L word, and OoT, Conker, Turok and ISS 64 use G_RDPSETOTHERMODE (0xEF), so in those games the walk had the
+  filter and cycle type wrong. Star Fox's point-sampled story text skipped the bilinear slot ("Venom" read "Venox"),
+  and slots put back modes the game never set. The walk now keeps both othermode words the way the microcode does:
+  any G_SETOTHERMODE_H/_L is merged with the microcode's own mask (F3DEX2: 0x80000000 shifted right arithmetically by
+  len - 1, then logically by 32 - shift - len; F3D: ((1 << len) - 1) << shift; both shifts by register, so F3D's
+  length 32 still wraps to an empty mask as in hud16). 0xEF sets both words whole. A slot's put-back words (cycle
+  type, filter, perspective, render mode, alpha compare) are made from those two words only when the slot is filled.
+- Fault 2, pictures made of rectangles: a full-screen picture built from rects was squeezed rect by rect, so it shrank
+  into the middle with bars at its sides. A rect now stays as it is when the rects after it in the same list carry its
+  row on edge to edge (same top and bottom, each within 1 px of the last one's right edge, at most 24 commands apart)
+  until the row is wide. The row also needs three rects or more and must end no more than a quarter of the frame past
+  the frame's right edge. The row's later tiles then follow without a new search. The last two conditions keep Wave
+  Race 64's tutorial ticker squeezed: one strip of text in two rects, 0..435 px of a 320 frame.
+- The "wide" limit, for single rects and rows, and the fill-bar limits now follow the frame's width: 300 and 32 px in a
+  320 frame, 600 and 64 in a 640 one, 274 px in Conker's 292. 64 Trump Collection's and Pokemon Stadium's text box bars
+  (480-528 px in their 640 frames) used to stay wide while the box corners moved in.
+
+Size and cost: the code room grew from 0x800 to 0xA00 bytes (the ring is now 458 slots). mtx mode, the largest, is 564
+of its 640 words. The walk is a little cheaper than before overall: over 63 HUD states its second-walk cost went down
+in 49 (median -318 emulated instructions a frame, total -0.1%; Goemon 141.7k -> 136.9k, MK64 92.8k -> 90.2k), because
+an othermode command now costs one merge instead of five compares. The dearer ones are the pictures, one row search
+each: Knife Edge's title 59k -> 99k (291 tiles), BattleTanx +8k, Dual Heroes +3k.
+
+Simulator check (copysim8.py: copysim6 plus the merge, 0xEF and the shift-by-register ops; f23regress.py, scratchpad):
+the old and new tool on 70 HUD states from compat hud10-hud33, two walks, copy, mtx, mtxw and edge mode. 184 of 232
+comparable runs draw the same rects, modes, projections and fills. 48 runs are states the old tool can't take (cave
+not free, Expansion Pak RAM, no texture rectangles). Twelve states change, the same way in all four modes:
+
+| Game (state) | Old tool | New tool |
+|---|---|---|
+| Dual Heroes (attract) | backdrop (54 copy-mode tiles) squeezed into the middle | left whole |
+| BattleTanx (attract) | title picture (100 tiles of 32x24) squeezed | left whole |
+| Knife Edge (attract) | 640-wide title picture (291 tiles of 32 px) squeezed | left whole |
+| Conker's Bad Fur Day | a full-width line (292 px of its 292 frame) drawn in 1-cycle through a slot with a 4/3 step (garbled) | left whole; 23 HUD rects squeezed in place instead of through slots |
+| 64 Trump Collection, Pokemon Stadium | text box bars (2, 3) left wide | squeezed with the box corners |
+| WWF War Zone (legal screen) | the WWF and War Zone logos (8 strips, 384 px of a 512 frame) left stretched while the text around them was squeezed (hud30 shot) | squeezed like the text |
+| Diddy Kong Racing (state 19) | 17 point-sampled rects at 1:1 squeezed point-sampled (columns dropped) | through the bilinear slot |
+| Star Fox 64 (74), OoT, Conker | HUD rects through slots | squeezed in place, drawn the same |
+| Mario Tennis (both states) | through a bilinear slot | squeezed in place with the game's own "average" filter (looks the same, fewer slots) |
+
+Wave Race 64 draws as before. Fault 1's replay test still passes with the new tool (Paper Mario, both Mario Tennis
+states, Smash: 0 of 11 replays wrong). The five entries with HUD codes in joey64/widescreen.txt (Paper Mario, Super
+Mario 64, F-Zero X, Mario Kart 64, Wave Race 64) draw the same with the new tool from their states, so they keep their
+checked codes. California Speed's and S.C.A.R.S.'s title pictures have no state here; they need a device.
+
+Not a tool fault: small pixel-font text that is already filtered stays hard to read once squeezed. GoldenEye 007's
+watch text is bilinear in the game. Mario Party 2's speech text sits in the box's own texture, which already goes
+through the bilinear slot, yet on the device "Hello!" reads "Helb!": 1-texel strokes resampled at 3/4 smear into each
+other. That happens at 1x, and at 2x too, because parallel-RDP samples texture rectangles per native pixel (hud29-32).
+The options are in the queue.
