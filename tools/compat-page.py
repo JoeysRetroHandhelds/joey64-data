@@ -17,7 +17,7 @@ index's 24 60 fps games).
 
 Statuses: runs (passed the scripted in-game check, or a 3D scene was seen), starts (draws, no 3D seen yet),
 broken (crashes, hangs or draws wrong), notyet (not run yet), notgame (in the set but not a game: BIOS dumps, the
-64DD modem; only from notes.tsv, 2026-11-12). notes.tsv overrides any of them.
+64DD modem; only from notes.tsv, Joey 2026-11-12). notes.tsv overrides any of them.
 """
 import argparse, glob, hashlib, json, os, re, zipfile, datetime
 
@@ -46,7 +46,7 @@ COMPAT_RUNS = [
     ('o2p', 'odin2p-cf30-compat'), ('o2p', 'odin2p-cf30-rerun'),
     # 2026-11-12: main 3a5caf0 (core rel2 247364e)
     ('flip', 'flip-golf-compat'), ('duo', 'duo-golf-compat'), ('o2p', 'o2p-golf-compat'),
-    # 2026-11-17: 0.2.3 (main 0460ca2, core 6fd1c56), the 21-game short list on five devices; the Flip's
+    # 2026-11-17: 0.2.3 (main 0460ca2, core 6fd1c56), Joey's 21-game short list on five devices; the Flip's
     # rerun on the fence-wait retry build wins over its first run (Perfect Dark lost the GPU there)
     ('o3p', 'o3p-rc023'), ('o3', 'o3-rc023'), ('o2p', 'o2p-rc023'), ('duo', 'duo-rc023'),
     ('flip', 'flip-rc023'), ('flip', 'flip-rc023b'),

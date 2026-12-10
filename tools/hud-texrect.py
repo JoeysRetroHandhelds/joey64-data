@@ -6,8 +6,7 @@ SP_IMEM_START - 0x40) and, for a graphics task, walks the display list it is abo
   - follows G_DL calls/branches into RDRAM (segment 0 / KSEG0 addresses only: segmented ones are mostly static data),
     with a 16-deep return stack and a 30000-command cap;
   - for every G_TEXRECT whose dsdx is not 4.0 (copy mode can't be scaled by numbers) and that is narrower than 300 px
-    (backgrounds and fills stay; 600 px in a 640-wide frame, and in copy mode a rect whose row of tiles spans that
-    much stays too), maps x about the centre: x' = C + (x - C) * 3/4 (C = 160 px, 320 for 640-wide games),
+    (backgrounds and fills stay), maps x about the centre: x' = C + (x - C) * 3/4 (C = 160 px, 320 for 640-wide games),
     scales dsdx by 4/3, and sets bit 31 of the rectangle's second word as a done mark (the RDP ignores it), so a
     display list kept from frame to frame is squeezed once.
 The routine (a cave of about 80 words) goes in RAM that is zero in the state (default: the top of the 8 MB, so the game
@@ -47,12 +46,11 @@ def family_nodl(w):
     cw = collections.Counter()
     for i in range(0, len(w) - 2, 2):
         a = w[i]
-        if a >> 24 == 0xFF and (a >> 19) & 3 == 2 and (a & 0xFFF) + 1 in SCREEN_W:
+        if a >> 24 == 0xFF and (a >> 19) & 3 == 2 and (a & 0xFFF) + 1 in (256, 288, 292, 320, 400, 448, 480, 512, 576, 640):
             if w[i + 1] < 0x00800000 or 0x80000000 <= w[i + 1] < 0x80800000: cw[(a & 0xFFF) + 1] += 1
     width = cw.most_common(1)[0][0] if cw else 320
     return (0xDE, 0xDF, 0xF1, width * 2, collections.Counter()) if n[0xDE] > n[0x06] else (0x06, 0xB8, 0xB3, width * 2, collections.Counter())
 
-SCREEN_W = (256, 288, 292, 320, 400, 448, 480, 512, 576, 640)
 def family(w):
     """(G_DL, G_ENDDL, dsdx command byte, centre in 10.2) from the texrects left in RAM."""
     c = collections.Counter(); mx = 0
@@ -69,7 +67,7 @@ def family(w):
     cw = collections.Counter()
     for i in range(0, len(w) - 2, 2):
         a = w[i]
-        if a >> 24 == 0xFF and (a >> 19) & 3 == 2 and (a & 0xFFF) + 1 in SCREEN_W:
+        if a >> 24 == 0xFF and (a >> 19) & 3 == 2 and (a & 0xFFF) + 1 in (256, 288, 292, 320, 400, 448, 480, 512, 576, 640):
             if 0x00000000 <= w[i + 1] < 0x00800000 or 0x80000000 <= w[i + 1] < 0x80800000: cw[(a & 0xFFF) + 1] += 1
     width = cw.most_common(1)[0][0] if cw else 320
     centre = width * 2  # half the width, in 10.2
@@ -80,32 +78,22 @@ R = {n: i for i, n in enumerate('zero at v0 v1 a0 a1 a2 a3 t0 t1 t2 t3 t4 t5 t6 
 def I(o, s, t, imm): return (o << 26) | (R[s] << 21) | (R[t] << 16) | (imm & 0xFFFF)
 def Rt(fn, s, t, d, sh=0): return (R[s] << 21) | (R[t] << 16) | (R[d] << 11) | (sh << 6) | fn
 
-# --- copy mode (2026-12-07): copy-mode rectangles (dsdx 4.0: Super Mario 64's counters, most of Mario
+# --- copy mode (2026-12-07, Joey "Yes, try it"): copy-mode rectangles (dsdx 4.0: Super Mario 64's counters, most of Mario
 # Kart 64's HUD) can't be scaled, so each one becomes a call to a small display list the cave writes into a ring buffer:
 # 1-cycle, bilinear, no perspective, combine TEXEL0 (what copy mode shows), XLU blend (texel alpha), the rect squeezed
 # (copy mode's lower-right edge is inclusive: +1 px), then the cycle type, filter, perspective, combine, render mode and
 # alpha compare put back to the last values the walk saw in the game's own list (else copy / point / none / ours).
 # The walk also follows segmented G_DL calls in copy mode (Mario Kart 64 switches to copy mode and back inside segment
 # 0x0D lists), keeping the segment table from G_MOVEWORD as it goes. Layout from the cave start (copy mode only):
-CP_STACK, CP_SEG, CP_FMUL, CP_CUR, CP_TPL, CP_DEF, CP_TAB, CP_BUF, CP_END = 0xA00, 0xA40, 0xA80, 0xAF8, 0xB00, 0xC00, 0xD00, 0x1200, 0xF700
-# (code room 0xA00 since 2026-12-08: the othermode tracker and the tile check of tool faults 2 and 3 took mtx mode
-# past 0x800)
+CP_STACK, CP_SEG, CP_FMUL, CP_CUR, CP_TPL, CP_DEF, CP_TAB, CP_BUF, CP_END = 0x800, 0x840, 0x880, 0x8F8, 0x900, 0x980, 0xA00, 0x1000, 0xF700
 # Slots kept alive (2026-12-08, tool fault 1: Paper Mario's stray "116", Smash's stray "BACK"): a game that keeps a
 # display list across frames, or copies one it built earlier, still calls a ring slot after the ring has handed it to
 # another rect. Each slot's last word (the end command's unused second word) holds the walk count when it was last
 # handed out or met: a call into the ring renews it in place, and the ring skips slots met in the last PIN_WALKS walks.
-# The walk count sits at CP_BUF - 4. The ring stops 0x100 short of the top of RDRAM (458 slots; libultra's memory-size
-# probe word sits at 0x807FFFFC).
+# The walk count sits at CP_BUF - 4. The ring stops 0x100 short of the top of RDRAM (462 slots; libultra's memory-size probe word sits at 0x807FFFFC).
 PIN_WALKS = 3
 TPL_CMDS = 16; SLOT = TPL_CMDS * 8; RECT, FCR = 6, 12     # slot command indexes: the rect, the combine put back
-# After the template, and like it copied from CP_DEF at each walk: the othermode words as the microcode holds them
-# (H, L; a filled slot's put-back words are made from them) and the tile run the walk is in (its row's top << 12 | bottom, the last tile's right edge). Tool fault 3
-# (2026-12-08): the walk used to copy only the exact macros (G_SETOTHERMODE_H shift 20 length 2 and so on), but Star
-# Fox 64 sets the whole H word (shift 0, length 24), Mario Tennis the whole L word, and OoT, Conker, Turok and ISS 64
-# use G_RDPSETOTHERMODE, so the walk's filter and cycle type were wrong there: Star Fox's point-sampled story text
-# missed the bilinear slot (texel columns dropped, "Venom" read "Venox"), and slots put back modes the game never set.
-TPL_X = 4; OM_H, OM_L, RUN_Y, RUN_E = 0x80, 0x84, 0x88, 0x8C       # offsets from CP_TPL (and from CP_DEF)
-# edge (2026-12-07, a HUD pinned to the screen edges): the code outgrows its room, so everything above
+# edge (2026-12-07, Joey: "Yeah" to a HUD pinned to the screen edges): the code outgrows 0x800, so everything above
 # moves up 0x800; CP_RA keeps the return address (the walk calls a subroutine), CP_ORT is set while a squeezed ortho
 # projection is loaded, CP_BOX holds the game's boxes (count, then x0<<16|x1, y0<<16|y1 in 10.2, k in 10.2, d in 16.16).
 def layout(edge):
@@ -129,23 +117,17 @@ def template(dl):
          (SOL(3, 29), RM_XLU & ~7), (SOL(0, 2), 0), (END << 24, 0)]                # 13-14 put back (tracked), end
     assert len(t) == TPL_CMDS
     return [x for c in t for x in c]
+# tracked commands: exact w0 the games' macros emit -> template slot whose w1 (or both words, for FC) takes its value
+def tracked(dl):
+    DL, END, NOOP, SOH, SOL = gbi(dl)
+    return [(SOH(20, 2), 9), (SOH(12, 2), 10), (SOH(19, 1), 11), (SOL(3, 29), 13), (SOL(0, 2), 14)]
+
 def build(base, entry, w0, w1, w2, dl, enddl, dscmd, centre, stack, mode='full', hook='entry', mtx=False, edge=False):
     CP_STACK, CP_SEG, CP_FMUL, CP_CUR, CP_TPL, CP_DEF, CP_TAB, CP_BUF, CP_END = layout(edge)
     CP_RA, CP_ORT, CP_BOX, CP_GEN = CP_CUR - 4, CP_CUR - 8, CP_TAB + 0x100, CP_BUF - 4
-    # left alone from this width (10.2): 300 px of a 320-wide frame, 600 of a 640 one (64 Trump's and Pokemon Stadium's
-    # text box bars, 480-528 px in their 640 frames, stayed wide while the box corners moved in: tool fault 2); fill
-    # bars squeezed up to this height plus one (32 px of 240 lines, 64 of 480)
-    WIDE = centre * 15 // 8; FILLH = centre // 5 + 1
     code, labels, fix = [], {}, []
     copy = mode == 'copy'
     if copy: mode = 'full'
-    # fix B (2026-12-09): copy mode without edge boxes keeps the frame's centre, WIDE and FILLH in s0 s1 s2, set from each
-    # G_SETCIMG the walk meets (Pokemon Stadium draws 320- and 640-wide images, one fixed centre squeezed its 320 menu
-    # about x 320); the state's most common width is the start. s0-s2 are the caller's: kept at CP_TPL + SV and put back.
-    # PARKED 2026-12-09: on the RP5 it centred Stadium and DKR right but drew a second, unsqueezed copy of Smash's
-    # character select (hud42-hud44); off until that's found. Turn on: DYN = copy and not edge, tab[0xFF] = 10.
-    DYN = False; SV = 0x90
-    LOOK = 48       # fix C1: commands the tile rule looks ahead for a row's next tile (was 24)
     def L(name): labels[name] = len(code)
     def e(x): code.append(x)
     def br(o, s, t, lab): fix.append((len(code), lab)); e(I(o, s, t, 0))
@@ -159,12 +141,7 @@ def build(base, entry, w0, w1, w2, dl, enddl, dscmd, centre, stack, mode='full',
     srl = lambda d, t, sh: e(Rt(2, 'zero', t, d, sh)); sra = lambda d, t, sh: e(Rt(3, 'zero', t, d, sh)); sll = lambda d, t, sh: e(Rt(0, 'zero', t, d, sh))
     AND = lambda d, s, t: e(Rt(0x24, s, t, d)); OR = lambda d, s, t: e(Rt(0x25, s, t, d)); addu = lambda d, s, t: e(Rt(0x21, s, t, d)); subu = lambda d, s, t: e(Rt(0x23, s, t, d))
     mult = lambda s, t: e(Rt(0x18, s, t, 'zero')); mflo = lambda d: e(Rt(0x12, 'zero', 'zero', d))
-    NOR = lambda d, s, t: e(Rt(0x27, s, t, d))
-    sllv = lambda d, t, s: e(Rt(4, s, t, d)); srlv = lambda d, t, s: e(Rt(6, s, t, d)); srav = lambda d, t, s: e(Rt(7, s, t, d))
     nop = lambda: e(0)
-    slt = lambda d, s_, t: e(Rt(0x2A, s_, t, d))
-    wide_lt = lambda: slt('v0', 'v0', 's1') if DYN else slti('v0', 'v0', WIDE)      # v0 = v0 < WIDE
-    fillh_lt = lambda: slt('v0', 'v0', 's2') if DYN else slti('v0', 'v0', FILLH)
     def bal(lab): fix.append((len(code), lab)); e(0x04110000)   # bgezal zero: links ra
     jr_ra = lambda: e(Rt(8, 'ra', 'zero', 'zero'))
     def sqx():                                                     # t2 t3 (x in 10.2) squeezed: about the centre,
@@ -172,9 +149,7 @@ def build(base, entry, w0, w1, w2, dl, enddl, dscmd, centre, stack, mode='full',
             bal('boxf'); nop()
             for r in ('t2', 't3'): sll('v0', r, 1); addu(r, r, 'v0'); sra(r, r, 2); addu(r, r, 't4')
         else:
-            for r in ('t2', 't3'):
-                if DYN: subu(r, r, 's0'); sll('v0', r, 1); addu(r, r, 'v0'); sra(r, r, 2); addu(r, r, 's0')
-                else: addiu(r, r, -centre); sll('v0', r, 1); addu(r, r, 'v0'); sra(r, r, 2); addiu(r, r, centre)
+            for r in ('t2', 't3'): addiu(r, r, -centre); sll('v0', r, 1); addu(r, r, 'v0'); sra(r, r, 2); addiu(r, r, centre)
     lbu = lambda t, off, s: e(I(0x24, s, t, off)); sltu = lambda d, s, t: e(Rt(0x2B, s, t, d))
     def copy30(src, dst, tag, n=2 * TPL_CMDS - 1):                 # n words src -> dst (both advance), uses v0 v1;
         li('v1', n); L('cp' + tag)                                 # a slot's last word (its stamp) is left alone
@@ -200,12 +175,9 @@ def build(base, entry, w0, w1, w2, dl, enddl, dscmd, centre, stack, mode='full',
     st = sw if mode == 'full' else (lambda t_, off, s: nop())
     lw('t1', 0, 'a0'); li('t2', 1); br(BNE, 't1', 't2', 'out0'); nop()
     if copy:                                                       # tracked modes start from the defaults each walk
-        lui('a3', base >> 16); addiu('a1', 'a3', CP_DEF); addiu('a2', 'a3', CP_TPL); copy30('a1', 'a2', 'def', 2 * TPL_CMDS + TPL_X)
+        lui('a3', base >> 16); addiu('a1', 'a3', CP_DEF); addiu('a2', 'a3', CP_TPL); copy30('a1', 'a2', 'def', 2 * TPL_CMDS)
         lw('v0', CP_GEN, 'a3'); addiu('v0', 'v0', 1); sw('v0', CP_GEN, 'a3')                     # one more walk
         if edge: sw('ra', CP_RA, 'a3')
-        if DYN:
-            sw('s0', CP_TPL + SV, 'a3'); sw('s1', CP_TPL + SV + 4, 'a3'); sw('s2', CP_TPL + SV + 8, 'a3')
-            li('s0', centre); li('s1', WIDE); li('s2', FILLH)
     lw('t0', 0x30, 'a0')                                           # data_ptr
     lui('t3', 0x007F); ori('t3', 't3', 0xFFFF); AND('t0', 't0', 't3'); lui('t3', 0x8000); OR('t0', 't0', 't3')
     la('t9', stack); li('t8', 30000)
@@ -219,45 +191,24 @@ def build(base, entry, w0, w1, w2, dl, enddl, dscmd, centre, stack, mode='full',
     else:                                                          # byte table by command: 0 = nothing to do
         addu('v0', 'a3', 't2'); lbu('v0', CP_TAB, 'v0'); br(BEQ, 'v0', 'zero', 'next'); li('t3', 1)
         br(BEQ, 'v0', 't3', 'pop'); li('t3', 2); br(BEQ, 'v0', 't3', 'dl'); li('t3', 3); br(BEQ, 'v0', 't3', 'rect'); li('t3', 4)
-        br(BEQ, 'v0', 't3', 'mw'); li('t3', 6); br(BEQ, 'v0', 't3', 'fc'); li('t3', 7); br(BEQ, 'v0', 't3', 'fill'); li('t3', 9)
-        br(BEQ, 'v0', 't3', 'ef')
-        if DYN: li('t3', 10); br(BEQ, 'v0', 't3', 'ci')
+        br(BEQ, 'v0', 't3', 'mw'); li('t3', 6); br(BEQ, 'v0', 't3', 'fc'); li('t3', 7); br(BEQ, 'v0', 't3', 'fill')
         if mtx: li('t3', 8); br(BEQ, 'v0', 't3', 'mtx')
         nop()
-        # 5: G_SETOTHERMODE_H / _L of any shift and length, merged into our copy of the word as the microcode does:
-        # F3DEX2's mask is (0x80000000 >> (len - 1), arithmetic) >> (32 - shift - len), F3D's ((1 << len) - 1) << shift,
-        # both shifts by register (5 bits, so F3D's length 32 wraps to an empty mask, hud16); then word & ~mask | w1
-        lw('v0', 4, 't0')
-        if dl == 0xDE: lui('v1', 0x8000); srav('v1', 'v1', 't1'); srl('t3', 't1', 8); srlv('v1', 'v1', 't3')
-        else: li('v1', 1); sllv('v1', 'v1', 't1'); addiu('v1', 'v1', -1); srl('t3', 't1', 8); sllv('v1', 'v1', 't3')
-        NOR('v1', 'v1', 'zero'); li('t3', SOH(0, 1) >> 24); br(BNE, 't2', 't3', 'om1'); addiu('t4', 'a3', CP_TPL + OM_L)
-        addiu('t4', 'a3', CP_TPL + OM_H)
-        L('om1'); lw('t3', 0, 't4'); AND('t3', 't3', 'v1'); OR('t3', 't3', 'v0'); b('next'); sw('t3', 0, 't4')
-        L('ef'); lui('v0', 0x00FF); ori('v0', 'v0', 0xFFFF); AND('v0', 't1', 'v0'); sw('v0', CP_TPL + OM_H, 'a3')   # 9: both
-        lw('v0', 4, 't0'); b('next'); sw('v0', CP_TPL + OM_L, 'a3')                                                 # words whole
-        if DYN:
-            # 10: G_SETCIMG, 16 or 32 bit, a screen width (SCREEN_W; others are images drawn off screen or wider than what
-            # shows, Mario Tennis's 384): centre = width * 2 (10.2), WIDE = width * 15 / 4, FILLH =
-            # centre / 5 + 1
-            L('ci'); srl('v0', 't1', 19); andi('v0', 'v0', 3); slti('v0', 'v0', 2); br(BNE, 'v0', 'zero', 'next'); andi('v0', 't1', 0xFFF)
-            addiu('v0', 'v0', 1)
-            for k in SCREEN_W: li('t3', k); br(BEQ, 'v0', 't3', 'cio')
-            nop(); b('next'); nop()
-            L('cio')
-            sll('s0', 'v0', 1); sll('s1', 'v0', 4); subu('s1', 's1', 'v0'); sra('s1', 's1', 2)
-            li('t3', 0x3334); mult('s0', 't3'); mflo('s2'); sra('s2', 's2', 16); b('next'); addiu('s2', 's2', 1)
+        for k, (val, slot) in enumerate(tracked(dl)):              # 5: othermode H/L: the exact macros copy mode touches
+            lui('t3', val >> 16); ori('t3', 't3', val & 0xFFFF); br(BNE, 't1', 't3', 'tr%d' % k); lw('v0', 4, 't0')
+            sw('v0', CP_TPL + slot * 8 + 4, 'a3'); L('tr%d' % k)
+        b('next'); nop()
         L('fc'); lw('v0', 4, 't0'); sw('t1', CP_TPL + FCR * 8, 'a3'); b('next'); sw('v0', CP_TPL + FCR * 8 + 4, 'a3')
         L('mw')                                                    # G_MOVEWORD G_MW_SEGMENT: keep the segment table
         if dl == 0xDE: srl('v0', 't1', 16); andi('v0', 'v0', 0xFF); li('t3', 6); br(BNE, 'v0', 't3', 'next'); andi('v0', 't1', 0x3C)
         else: andi('v0', 't1', 0xFF); li('t3', 6); br(BNE, 'v0', 't3', 'next'); srl('v0', 't1', 8); andi('v0', 'v0', 0x3C)
         addu('v0', 'a3', 'v0'); lw('t3', 4, 't0'); b('next'); sw('t3', CP_SEG, 'v0')
         # 7: G_FILLRECT bars (F-Zero X's energy bar sat past its squeezed frame, 2026-12-07 hud16): under 300 px wide and
-        # at most 32 px high in a 320 frame (in step with the frame's width: twice both in a 640 one), so screen clears
-        # and split-screen viewports stay. Done mark: bit 31 of the second word.
+        # at most 32 px high, so screen clears and split-screen viewports stay. Done mark: bit 31 of the second word.
         L('fill'); lw('t5', 4, 't0'); br(BLTZ, 't5', 'zero', 'next'); srl('t2', 't1', 12)
-        andi('t2', 't2', 0xFFF); srl('t3', 't5', 12); andi('t3', 't3', 0xFFF); subu('v0', 't2', 't3'); wide_lt()
+        andi('t2', 't2', 0xFFF); srl('t3', 't5', 12); andi('t3', 't3', 0xFFF); subu('v0', 't2', 't3'); slti('v0', 'v0', 1200)
         br(BEQ, 'v0', 'zero', 'next'); andi('t4', 't1', 0xFFF)
-        andi('v0', 't5', 0xFFF); subu('v0', 't4', 'v0'); fillh_lt(); br(BEQ, 'v0', 'zero', 'next'); nop()
+        andi('v0', 't5', 0xFFF); subu('v0', 't4', 'v0'); slti('v0', 'v0', 129); br(BEQ, 'v0', 'zero', 'next'); nop()
         sqx()
         lui('v0', 0xFF00); ori('v0', 'v0', 0x0FFF); AND('t1', 't1', 'v0'); sll('t2', 't2', 12); OR('t1', 't1', 't2')
         AND('t5', 't5', 'v0'); sll('t3', 't3', 12); OR('t5', 't5', 't3'); lui('v0', 0x8000); OR('t5', 't5', 'v0')
@@ -338,59 +289,13 @@ def build(base, entry, w0, w1, w2, dl, enddl, dscmd, centre, stack, mode='full',
     la('t3', stack + 64); br(BEQ, 't9', 't3', 'next'); addiu('t6', 't0', 8)           # too deep: skip the call
     sw('t6', 0, 't9'); addiu('t9', 't9', 4)
     L('go'); b('loop'); OR('t0', 't4', 'zero')
-    def tiles():
-        # tool fault 2 (2026-12-08): a full-screen picture built from rects (Dual Heroes' backdrop: rows of six 64 px
-        # tiles in copy mode; California Speed's and S.C.A.R.S.'s titles, Pokemon Stadium's backdrop) was squeezed tile
-        # by tile, so it shrank into the middle with bars at its sides. A rect stays as it is when it is WIDE, or when
-        # at least two rects after it in this list go on along its row edge to edge (the same top and bottom, each
-        # starting within 1 px of the last one's right edge, at most 24 commands apart) until the row is WIDE, and the
-        # row ends no more than a quarter of the frame past the frame's right edge (tiles may hang over it); the tiles
-        # after it then follow it (RUN_Y, RUN_E). Wave Race 64's tutorial ticker, one text strip in two rects 0..435 px
-        # of a 320 frame, is no picture. Uses v0 v1 a1 a2 t2 t3 t4 t7 at, and t6 (read back).
-        # 2026-12-09 (S.C.A.R.S.'s title, tiles in bands of two rows; Powerpuff Girls' backdrop, column by column): the
-        # look goes LOOK commands both ways from the rect and passes over rects that aren't the row's next tile, so
-        # every tile of a row sees the whole row and they all decide alike.
-        srl('t2', 't1', 12); andi('t2', 't2', 0xFFF); srl('t3', 't5', 12); andi('t3', 't3', 0xFFF)    # right, left
-        andi('a1', 't5', 0xFFF); sll('a1', 'a1', 12); andi('v0', 't1', 0xFFF); OR('a1', 'a1', 'v0')  # top << 12 | bottom
-        subu('v0', 't2', 't3'); wide_lt(); br(BEQ, 'v0', 'zero', 'tl3'); nop()
-        lw('v0', CP_TPL + RUN_Y, 'a3'); br(BNE, 'v0', 'a1', 'tl2'); lw('v0', CP_TPL + RUN_E, 'a3')
-        subu('v0', 't3', 'v0'); addiu('v0', 'v0', 4); sltiu('v0', 'v0', 9); br(BNE, 'v0', 'zero', 'tl3'); nop()
-        # t4: the row's right edge so far; at: rects found after this one; a2: commands left to look through
-        L('tl2'); OR('t4', 't2', 'zero'); addiu('v1', 't0', 24); li('a2', LOOK); OR('at', 'zero', 'zero')
-        L('tl4'); addiu('a2', 'a2', -1); br(BLEZ, 'a2', 'zero', 'tl5'); lw('t7', 0, 'v1')
-        srl('v0', 't7', 24); li('t6', enddl); br(BEQ, 'v0', 't6', 'tl5'); li('t6', dl); br(BEQ, 'v0', 't6', 'tl5'); li('t6', 0xE4)
-        br(BNE, 'v0', 't6', 'tl4'); addiu('v1', 'v1', 8)
-        lw('t6', -4, 'v1')                                                                     # a rect's second word
-        srl('v0', 't6', 12); andi('v0', 'v0', 0xFFF); subu('v0', 'v0', 't4'); addiu('v0', 'v0', 4); sltiu('v0', 'v0', 9)
-        br(BEQ, 'v0', 'zero', 'tl4'); andi('v0', 't6', 0xFFF)                                  # not next to the row: look on
-        sll('v0', 'v0', 12); andi('t6', 't7', 0xFFF); OR('v0', 'v0', 't6'); br(BNE, 'v0', 'a1', 'tl4'); srl('t7', 't7', 12)
-        andi('t4', 't7', 0xFFF); li('a2', LOOK); addiu('at', 'at', 1); b('tl4'); addiu('v1', 'v1', 16)   # one more tile
-        # a picture: a WIDE row, two rects or more after this one, and an end within a quarter frame past the frame
-        # back: t2 = the row's left edge so far (fix C3)
-        L('tl5'); OR('t2', 't3', 'zero'); addiu('v1', 't0', -8); li('a2', LOOK)
-        L('tb4'); addiu('a2', 'a2', -1); br(BLEZ, 'a2', 'zero', 'tb5'); lw('t7', 0, 'v1')
-        srl('v0', 't7', 24); li('t6', enddl); br(BEQ, 'v0', 't6', 'tb5'); li('t6', dl); br(BEQ, 'v0', 't6', 'tb5'); li('t6', 0xE4)
-        br(BNE, 'v0', 't6', 'tb4'); addiu('v1', 'v1', -8)                                    # the rect is at v1 + 8
-        srl('v0', 't7', 12); andi('v0', 'v0', 0xFFF); subu('v0', 'v0', 't2'); addiu('v0', 'v0', 4); sltiu('v0', 'v0', 9)
-        br(BEQ, 'v0', 'zero', 'tb4'); lw('t6', 12, 'v1')                                      # its right edge at ours?
-        andi('v0', 't6', 0xFFF); sll('v0', 'v0', 12); andi('t7', 't7', 0xFFF); OR('v0', 'v0', 't7'); br(BNE, 'v0', 'a1', 'tb4'); srl('t6', 't6', 12)
-        andi('t2', 't6', 0xFFF); li('a2', LOOK); b('tb4'); addiu('at', 'at', 1)              # one more tile
-        L('tb5'); subu('v0', 't4', 't2'); wide_lt(); br(BNE, 'v0', 'zero', 'tl6'); slti('v0', 'at', 2)
-        br(BNE, 'v0', 'zero', 'tl6'); nop()
-        if DYN: sll('v0', 's0', 2); addu('v0', 'v0', 's0'); sra('v0', 'v0', 1); addiu('v0', 'v0', 5); slt('v0', 't4', 'v0')
-        else: slti('v0', 't4', centre * 5 // 2 + 5)
-        br(BEQ, 'v0', 'zero', 'tl6'); nop()
-        srl('t2', 't1', 12); andi('t2', 't2', 0xFFF)                                         # right edge again
-        L('tl3'); sw('a1', CP_TPL + RUN_Y, 'a3'); b('skip'); sw('t2', CP_TPL + RUN_E, 'a3')       # stays as it is
-        L('tl6'); sw('zero', CP_TPL + RUN_Y, 'a3'); lw('t6', 20, 't0')
     L('rect')
     lw('t5', 4, 't0'); br(BLTZ, 't5', 'zero', 'skip'); lw('t6', 20, 't0')            # done mark (bit 31) -> skip
-    lw('t7', 16, 't0'); srl('t7', 't7', 24); li('t3', dscmd); br(BNE, 't7', 't3', 'next'); nop()
-    if copy: tiles()
-    srl('t7', 't6', 16); li('t3', 0x1000); br(BEQ, 't7', 't3', 'copy' if copy else 'skip'); nop()          # copy mode
+    lw('t7', 16, 't0'); srl('t7', 't7', 24); li('t3', dscmd); br(BNE, 't7', 't3', 'next'); srl('t7', 't6', 16)
+    li('t3', 0x1000); br(BEQ, 't7', 't3', 'copy' if copy else 'skip'); nop()          # copy mode
     L('scal')
     srl('t2', 't1', 12); andi('t2', 't2', 0xFFF); srl('t3', 't5', 12); andi('t3', 't3', 0xFFF)
-    if not copy: subu('v0', 't2', 't3'); wide_lt(); br(BEQ, 'v0', 'zero', 'skip'); nop()  # wide: leave
+    subu('v0', 't2', 't3'); slti('v0', 'v0', 1200); br(BEQ, 'v0', 'zero', 'skip'); nop()  # >= 300 px wide: leave
     sqx()                                                                             # x' = C + (x - C) * 3 / 4
     lui('v0', 0xFF00); ori('v0', 'v0', 0x0FFF)
     AND('t1', 't1', 'v0'); sll('t2', 't2', 12); OR('t1', 't1', 't2')
@@ -404,24 +309,22 @@ def build(base, entry, w0, w1, w2, dl, enddl, dscmd, centre, stack, mode='full',
         andi('t6', 't6', 0xFFFF); sll('t7', 't7', 16); OR('t6', 't6', 't7')
         # point-sampled text squeezed by 3/4 drops whole columns (F-Zero X's "ACCELERATION", 2026-12-07 hud17): with the
         # filter last seen at point, the rect goes through a slot that turns bilinear on for it alone and back after
-        lw('v0', CP_TPL + OM_H, 'a3'); andi('v0', 'v0', 0x3000); br(BEQ, 'v0', 'zero', 'pslot'); nop()
+        lw('v0', CP_TPL + 10 * 8 + 4, 'a3'); br(BEQ, 'v0', 'zero', 'pslot'); nop()
         st('t1', 0, 't0'); st('t5', 4, 't0'); st('t6', 20, 't0')
     L('skip'); b('loop'); addiu('t0', 't0', 24)
     if copy:
         L('pslot')
         alloc('p'); OR('t4', 'a2', 'zero'); addiu('a1', 'a3', CP_TPL); copy30('a1', 'a2', 'ptl')
         lui('v0', NOOPc << 8)
-        # keep only the filter's set (1) and put back (10); Diddy Kong Racing's microcode (texrect halves B3/B2) keeps
-        # neither (2026-12-09 RP5 hud39/hud40: with them its title logo and menu vanished; the rect alone draws them)
-        for k in ((0, 1, 2, 3, 4, 5, 9, 10, 11, 12, 13, 14) if dscmd == 0xB2 else (0, 2, 3, 4, 5, 9, 11, 12, 13, 14)):
+        for k in (0, 2, 3, 4, 5, 9, 11, 12, 13, 14):               # keep only the filter's set (1) and put back (10)
             sw('v0', k * 8, 't4'); sw('zero', k * 8 + 4, 't4')
-        lw('v0', CP_TPL + OM_H, 'a3'); andi('v0', 'v0', 0x3000); b('sfill'); sw('v0', 10 * 8 + 4, 't4')
+        b('sfill'); nop()
         L('copy')                                                  # t1 t5 = E4 words, t6 = dsdx | dtdy
         # dsdx 4.0 is copy mode only if copy mode is what the walk last saw: a 1-cycle rect shrinking its texture 4x
         # has it too (F-Zero X's trackside lattice came out 3x too big, 2026-12-07 hud17)
-        lw('v0', CP_TPL + OM_H, 'a3'); lui('t3', 0x0030); AND('v0', 'v0', 't3'); lui('t3', 0x0020)
-        br(BNE, 'v0', 't3', 'scal'); nop()
+        lw('v0', CP_TPL + 9 * 8 + 4, 'a3'); lui('t3', 0x0020); br(BNE, 'v0', 't3', 'scal'); nop()
         srl('t2', 't1', 12); andi('t2', 't2', 0xFFF); srl('t3', 't5', 12); andi('t3', 't3', 0xFFF)
+        subu('v0', 't2', 't3'); slti('v0', 'v0', 1200); br(BEQ, 'v0', 'zero', 'skip'); nop()
         addiu('t2', 't2', 4)                                       # copy mode's right edge is inclusive
         sqx()
         andi('v0', 't1', 0xFFF); addiu('v0', 'v0', 4); lui('t1', 0xE400); OR('t1', 't1', 'v0')   # and the bottom edge
@@ -430,12 +333,6 @@ def build(base, entry, w0, w1, w2, dl, enddl, dscmd, centre, stack, mode='full',
         lui('v0', 0x8000); OR('t5', 't5', 'v0')
         andi('t6', 't6', 0xFFFF); lui('v0', 0x0555); OR('t6', 't6', 'v0')                       # dsdx 1.0 * 4/3
         alloc('r'); OR('t4', 'a2', 'zero'); addiu('a1', 'a3', CP_TPL); copy30('a1', 'a2', 'tpl')
-        # the put-back words from the tracked othermode words: cycle type, filter, perspective (H), render mode, alpha
-        # compare (L). Made here, not at each othermode command (Goemon's list has hundreds a frame).
-        lw('v0', CP_TPL + OM_H, 'a3'); lui('t3', 0x0030); AND('t3', 'v0', 't3'); sw('t3', 9 * 8 + 4, 't4')
-        andi('t3', 'v0', 0x3000); sw('t3', 10 * 8 + 4, 't4'); lui('t3', 0x0008); AND('t3', 'v0', 't3'); sw('t3', 11 * 8 + 4, 't4')
-        lw('v0', CP_TPL + OM_L, 'a3'); addiu('t3', 'zero', -8); AND('t3', 'v0', 't3'); sw('t3', 13 * 8 + 4, 't4')
-        andi('t3', 'v0', 3); sw('t3', 14 * 8 + 4, 't4')
         L('sfill')
         R8 = RECT * 8
         sw('t1', R8, 't4'); sw('t5', R8 + 4, 't4'); lw('v0', 8, 't0'); sw('v0', R8 + 8, 't4'); lw('v0', 12, 't0'); sw('v0', R8 + 12, 't4')
@@ -459,7 +356,6 @@ def build(base, entry, w0, w1, w2, dl, enddl, dscmd, centre, stack, mode='full',
         L('bxd'); li('t4', centre >> 2); jr_ra(); OR('t7', 'zero', 'zero')
     L('out')
     if edge: lw('ra', CP_RA, 'a3')
-    if DYN: lw('s0', CP_TPL + SV, 'a3'); lw('s1', CP_TPL + SV + 4, 'a3'); lw('s2', CP_TPL + SV + 8, 'a3')
     L('out0')
     if hook == 'entry':
         e(w0); e(w1); e(w2); e((2 << 26) | (((entry + 12) >> 2) & 0x3FFFFFF)); nop()  # original three words, j entry+12
@@ -518,11 +414,8 @@ def codes_for(state, cave=None, mode='full', guard=False, hook='entry', fmul=(),
         # command table (8-bit writes)
         for i, x in enumerate(template(dl)):
             if x: out += w32(cave + CP_DEF + 4 * i, x)
-        for i, x in enumerate((0x00200000, RM_XLU & ~7)):          # the othermode words' defaults, as the template's
-            out += w32(cave + CP_DEF + OM_H + 4 * i, x)            # put-back ones: copy, point, no perspective; ours
         DLc, ENDc, NOOPc, SOH, SOL = gbi(dl)
-        tab = {enddl: 1, dl: 2, 0xE4: 3, 0xDB if dl == 0xDE else 0xBC: 4, SOH(0, 1) >> 24: 5, SOL(0, 1) >> 24: 5, 0xFC: 6, 0xF6: 7,
-               0xEF: 9}
+        tab = {enddl: 1, dl: 2, 0xE4: 3, 0xDB if dl == 0xDE else 0xBC: 4, SOH(0, 1) >> 24: 5, SOL(0, 1) >> 24: 5, 0xFC: 6, 0xF6: 7}
         if mtx: tab[0xDA if dl == 0xDE else 0x01] = 8
         if edge:
             bx = [len(edge)]

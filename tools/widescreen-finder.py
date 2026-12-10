@@ -5,7 +5,7 @@ RDRAM from a mupen64plus M64+SAVE state, then three kinds of candidate, best fir
           aspect argument) is replaced with lui a3,0x3FE3 (1.7734, 16:9 rounded as Project64's SM64 code).
   data  - floats within 1.25..1.41 that code loads (lui + lwc1/lw at that address): x 4/3 in place.
   imm   - lui/ori|addiu pairs building such a float: x 4/3 in place.
-  hook  - (2026-11-29) the way of Project64's Kirby 64 / F-Zero X codes, for games that build their
+  hook  - (2026-11-29, Joey: "Yes, add it") the way of Project64's Kirby 64 / F-Zero X codes, for games that build their
           projection matrix themselves: a float store of a just-multiplied/divided value to X(base), with another float
           store to X+0x14(base) (the matrix's [1][1]) within 16 instructions either way, and
           stores to X+0x28 and X+0x38 (the perspective terms) within 48, is replaced by a jump to a 6-word cave at 0x800003A0

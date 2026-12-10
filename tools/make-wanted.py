@@ -1,6 +1,6 @@
 """Builds wanted/wanted.json, the games the app asks players to send a save state for (StateRequests; the server's
-POST /v1/state takes only these). Made 2026-11-12; rebuilt from the day's gaps
-2026-11-29 (it had stayed at 11-12's 339 and no state had arrived).
+POST /v1/state takes only these). Joey 2026-11-12: "yes do all the games we need"; rebuilt from the day's gaps
+2026-11-29 (Joey: "Yes, rebuild it"; it had stayed at 11-12's 339 and no state had arrived).
 
   python -I tools/make-wanted.py --roms <folder of the full-run .zip ROMs> --map <fullmap.tsv: id, zip, name>
       [--add <why>=<file> ...] [--drop <file>] [--compat-starts]
