@@ -574,15 +574,30 @@ held from 1 s, recorded and counted on the PC (new frames a second, A without th
 
 | version | state | A | B | reading |
 |---|---|---|---|---|
-| South Park (Europe) (En,Fr,Es) | in play (street) | 44.7 | 44.6 | no gain in play: not added |
-| South Park (Germany) | in play (street) | 44.6 | 44.6 | no gain in play: not added |
-| Turok 2 (Europe) (En,Fr,Es,It) | in play (first level) | 41.0 | 42.3 | no gain in play: not added |
-| Turok 2 (Europe) | in play (first level) | 40.8 | 41.8 | no gain in play: not added |
+| South Park (Europe) (En,Fr,Es) | in play (street) | 44.7 | 44.6 | not added (twice as fast, below) |
+| South Park (Germany) | in play (street) | 44.6 | 44.6 | not added (twice as fast, below) |
+| Turok 2 (Europe) (En,Fr,Es,It) | in play (first level) | 41.0 | 42.3 | not added (twice as fast, below) |
+| Turok 2 (Europe) | in play (first level) | 40.8 | 41.8 | not added (twice as fast, below) |
 | Turok 2 (Europe) (Demo) (Kiosk) | in play (first level) | 24.1 | 44.4 | raised; game speed not readable (the two walks split after 6 s, 16 frame matches) |
 | Turok Rage Wars (USA), (USA) (Rev 1) | character select | 28.4 / 28.2 | 53.3 / 53.5 | raised on the menu only; play not reached |
 | Turok 2 (Germany) | intro movie | 21.2 | 37.0 | raised; same pace as A (slope 1.00, 283 matches), play not reached |
 | Violence Killer (Japan) | red screen | 18.6 | 27.6 | play not reached |
 
-So four of the nine do nothing in play. The Europe kiosk demo looks like the USA kiosk demo code (in the list); Rage
-Wars, Turok 2 (Germany) and Violence Killer still need a state in play (the mash script does not get past their menus).
+**Turning check, same day (Duo):** walking forward ends at a wall, which hides new frames, so each version was run
+again from its in-play state with the stick held to one side (a dev STICK broadcast, 17.5 s) and the time for one full
+turn read from the recording (the first lag at which the picture repeats). Turok 2 (Germany) and Violence Killer got
+into play with A every half second from their menu states; Rage Wars only got back to its main menu (left).
+
+| version | new frames a second A / B | full turn A / B | reading |
+|---|---|---|---|
+| South Park (Europe), (Germany) | 44.4 / 44.5, 44.5 / 44.3 | 4.40 s / 2.20 s | game runs twice as fast with the code |
+| Turok 2 (Europe), (Europe) (En,Fr,Es,It) | 39.2 / 40.9, 39.3 / 40.8 | 11.3 s / 5.65 s | twice as fast |
+| Turok 2 (Europe) (Demo) (Kiosk) | 23.5 / 43.5 | 2.65 s / 1.30 s | twice as fast |
+| Violence Killer (Japan) | 46.0 / 49.1 | 11.3 s / 5.65 s | twice as fast |
+| Turok 2 (Germany) | 30.2 / 36.6 | no clear repeat | not judged |
+| Turok 2 (USA) (Demo) (Kiosk), the code in the list (pacing) | 27.4 / 47.8 | 2.60 s / 2.70 s | same speed: right |
+
+So the staged field versions (the divider-finder's struct-field codes with their sibling lines) make these games run
+twice as fast in play, and none goes in. The first pass's "no gain in play" read the frame count only. The released
+pacing code for the USA kiosk demo keeps the game's speed.
 
