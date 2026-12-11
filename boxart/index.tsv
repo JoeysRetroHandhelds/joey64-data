@@ -55,6 +55,7 @@
 15d688de0d23bb437d95c358c635465f	ed2164850ce929fc87617f8b7e008f56	Super Mario 74
 15ef7a55eba99eac60df91835b8e7eb2	9035ed75073ce32d86537cfb759bec8e	Mario vs. Wario Ware
 15febb341ca9f23960ac7e7f361e2575	165e932787896ad8812d097e8dbb5bd2	The Dark Stars (SM64)
+1632cfe00a20ab50339ccb7d7df50537	d9ab75f90b8b18a81f85d98a83706038	Super Mario Apocalypse '21 (SM64)
 167d82e5aed4d9c9e649a8ee6fc9fb4f	d2d048ad234ed652945beb7a06c54c75	King Boo's Revenge X (SM64)
 175bfdfceacabe171dbe9c2a77a8beb8	e02aea1b9e0026ecd948baab2415c470	WCW Saturday Night Remastered (USA) (v1.0)
 17663dc7e08b9b4a04898a691c0b5d5f	30e744188820e05307575af283b3a082	Star Revenge 3.5 - Vacation of Cursed Dreams
@@ -153,6 +154,7 @@
 3eba56d724a9b0c540ed62b9c878425a	fdb6059fe0effa504fb5018920be1bac	LoZOoT - Hero of Law (v1.10) (Newer Team) (Hack)
 3f6f8a405bd953f617781f82f6cc9cd5	282bc7ae45c1e4185fae0c5aa287efac	Star Revenge 6.9 (SM64)
 4084bf7ca2c17a0f5c31075efe5cbbff	9231475c5f7f7fb1c225876e0d31e1ed	Sunset Ceremony (SM64)
+40df76b2655a91fb6b7a1286baca4636	3495dcb1f6770c6264174087fce618c9	Super Mario Apocalypse Green Salvation (SM64)
 4107c51a84956e8e2bb22995aa95bef6	da023b6c2240b93d28901d1d5b376f2c	Super Klonoa 64
 417093542cb77e2b6c1c74dac65a9079	dd46fcc9fb94632e587b72ae50c37573	SM64 Decades Later (SM64)
 41761f3fd502459df105e421a91d56fe	317823dced101cf167476aa7d2c63486	Junk Runner 64
@@ -178,6 +180,7 @@
 49d7e05b4b35d19616659945a76346f8	725f13dc616f8c49ec575ba84ad3bb82	Banjo-Kazooie The Legend of the Crystal Jiggy
 4a2efce26ec5f52d40aa5843b7917c98	886ddecc315198738305c38ca0d5c947	Paper Mario - The Black Pit
 4aa811cf67bba152ca6f2505fe2dbcf3	7cf2bfaea01095a5b53ed4d030665070	WWF No Mercy Plus V3
+4c58c94e64c1da963c330fed2855e550	4f840f471903c861d9a825bd5c265a42	Mario's Treasure Dome - The Revival (SM64)
 4c865321f5e83384c327d46f7e8eded9	842ddf66b9ec87ee55926195415ce0f3	SM64 - Eureka (v1.1) (GooseDaJuice) (Hack)
 4c8d85eaae470dc4b6b8ca7b6cb0e089	c60466191a29a7f042b3ace85a8ee3d1	Blossoming Buds (SM64)
 4d62cb128d949c1b319fa1cce7e31d91	3dc31cf8a55d023958dc4897ba827f17	Luigi's Mansion 64
@@ -185,12 +188,14 @@
 4ea619869ccb85ca67e7aafcbcb0beaf	90ac1f063283e1f9150df97afbce2903	?
 4f47ca26d2a40ea1f977ac319ef6e60a	18f50fd6c34e0b6427a27cf1a0944675	The Legend of Zelda - Ocarina of Time 1.2 [Widescreen]
 4fcc91c6c815dd367328865114b6e184	c245e48e21a62685fcf7ba364b218e3e	SM64 - Star Revenge 0.5 - Unused Levels (v1.1.1)
+4ff87f73ab520e3e0689aaf69366e0de	d6a97838f27b9ebec321af94185dd2f9	Smart Spheres 0 (SM64)
 5104073c930d866287e733c1e7b1c7f5	f45026e8faa10ad6dca11a782bc28d12	Shotgun Mario 64 (v1.0.5)
 515c86480a7fc1238bfe252bd2c53b36	b80a7fb4546908670d7b9151d7f0d309	Sporting Clays (World) (Demo) (Unl)
 51673e5b10c074ecc2220869864d52db	4f48479ea6ffde1a4270170f3c176886	Paper Mario Dark Star Edition v1.5.3h5
 5193aadabf362ab0ae097388135360b5	ab415b75e13048d332c81089b812a755	Funnel Cube (World) (Demo) (Aftermarket) (Unl)
 523f1e999190579444b0d6e213b8e4f9	99b7b68f4f7f224fcb9b6915bd1f6f05	Substance Wars (SM64)
 533597ee2bd2495560d2522c277a8eb9	8942796854ec8466e1767d71dd95a3af	The Legend of Zelda Fortress of Agony
+5428590ee7c3edb23f7d27d04b0b3e6e	ac67ea309b0be0fc27d5f883cafe7bf8	Shining Stars 3 - Sanctuary of the Star Comet
 55b74c8553ac10651ea022d51c690e2d	a9567643d7f1063d9baa142e0add39ac	Ultimate Trial (v1.0.2)
 55ccfc193e4b483e6694680ed4d25abf	281fdd01adefbdef358404c8d0abf2e1	DimensiOne (SM64)
 5603a0a2b362980d9fdca8749e17934c	f45026e8faa10ad6dca11a782bc28d12	Shotgun Mario 64
@@ -198,12 +203,15 @@
 5897fa6ee04cf442b07ec60c67e5edc1	1e5e80c4cf459965a6b0e7bf50d9c561	Smash_Remix_1.2.2
 5929c8fddd38468003175da777b32b88	83a9b5138f494c2874d693d4c392a79f	Craftwithcookies Level Pack (SM64)
 59d5064c903e9f945568924d9a2f89a6	b8fa01138b72e39dc0794cf1d2304160	All-Japan Pro Wrestling 64
+5ac9f73e0c81d8959ae08fe876940599	7a72a5ea1eb1e2c4358b4a8281ea03ab	Cascade Slide (SM64)
 5af4c2d24411375d529f0af026e60db9	390f0799f60eb20269586de7da87f647	Beyond the Cursed Mirror v1.0 (Rovert)
 5b2b61510edd902f200101ff4ca410e4	a88510949924957eb8a9757c4c8c4f56	SM64 - lanayxy's landscapes (v1.0) (lanayxy) (Hack)
+5bb5f6f63ed7e5a28c5b67f84d54e543	c608062b7c856d126a40c66ecc12e924	Gauntlet 64 (SM64)
 5bbc0ab79ef26479f226a0aadf2e5be3	0adcbc3a22006ade0f0c11ca7159f737	F-Zero ZX Overdrive
 5c71cec59736d53a060f5ab68d5bd9a2	2273b37605d4c35d4aad8c041be44aea	SM64 - TsucnenT Boss Battle TesT (v1.0) (Rambi Rampage) (Hack)
 5cec2ea484464baf61aed4db439557a9	ead311bfd6cdea0da6709488c0de90ca	BK - Fort Fun (v5.0) (Kurko Mods) (Hack)
 5dc5b84eb86f1b7326fcea7430b55310	68760e39ac3d82dbb5c2c5672eae9a0c	Christmasplex Mall (SM64)
+602b7178bc7339cde6766170752200c0	146e33b47308d1799f90e35f85b48cb7	Mario and the Magic Wand (SM64)
 605c74e34d0302707723b191ea30ae44	22e3d1b00aaa3b6ab041dac2cb95e3c7	Super Mario 64 - Peach's Fury
 60d0264b38e22ef0d6b9549e4c81c29f	5906b3be172b5ab8546e29a28135da03	GameBooster 64 (USA) (v1.1) (Unl)
 6192a0354694377cb8852a4368638345	317823dced101cf167476aa7d2c63486	junkrunner64-v2.1
@@ -216,6 +224,7 @@
 65779e8a2ef841267b46728275375386	22d1678fd0408cc75092a1184c3e9d5b	SM64 - Mario Breaks Every Bone in His Body (v2.0) (CowQuack) (Hack)
 65aa42a72b273e43c93a6e87694bb398	79e9ebe777b9ad3b7cc092c0601e5b8b	WCW Saturday Night SK Edition
 667b79732887523125e5ec564a9a674c	320657bdf01bf274fa830e094c80be24	SM64_Pro_Skater
+670c678d16e54b5d356b4f9f923e04e3	23778cab2b7db60af0ed8bf44de30d4f	SM64 Multiplayer 1.4
 6794d95b896a9a5bb889fc28bfc7a48f	dd46fcc9fb94632e587b72ae50c37573	Super Mario 64 Decades Later
 67afa5df80a5cfc91fce1dc918ea0a4f	0d4c7049ca5b433912aba8ef407a519d	Action Replay Pro 64 V3.3 (Unl)
 687efc6dca0ba56f429125c4201836e3	45bc5a4b837410088f1c1b1af5e963f3	Crash Bandicoot 64
@@ -224,11 +233,13 @@
 6961232f7370e154db9395a0537ddeaa	ebda91a20a78ca619e998f0209a06632	Five Nights at Freddy's 64
 698123492c5efefcab76336e6d62d0ee	527262bdcc4028593d1c3fd03a3ba07b	The Epic 24 (SM64)
 6a6fdd79fa13c95cc786261329a5982a	b4864f12adb4e614e9f36d6b52711ba3	Now It's Mario's Turn! (SM64)
+6b788ecaa4cb1ad53a6f84216dcdd1db	3c29d876e7c604afbce959f847015698	SM64 - Lug's Tiny Torture (Hardcore) (En) (v1.0) (Lugmillord) (Hack)
 6b89b87157023f8fec585ab57b96b12b	4f4354bdd2dafbaeb74eeb372f72898d	Paper Mario Cake Chaos
 6bbf30e75a6c2fa2b71ae1e9009cbc4e	741e7ac4953452810df9c9fc1aaa55c6	Star Revenge 1 - Star Takeover
 6c80e13ad5d7815194a13a718fa5f8c4	b744f9aa06d53427054a1670b4ea2917	WCW-nWo Revenge Starrcade 2.0
 6d57a396c64872cf5d283341ca71ac06	050d7f5bf969bf2c489bdaf715e49da7	SM64 - All Star Adventure - Extreme Edition (v1.1) (Various) (Hack)
 6dfebc4bf33824071326ae9a6e6eb74b	9d16afc3dca47676f5c17eff894e3ad2	Portal 64.z64
+6e679497d534845155f48f2ce1bdc297	b3c4561d877112cd8b571e0ce925c96b	Luigi's Mansion 64.5 (SM64)
 6e7ba926f5709088a900b8ff3eb9ee6e	ed2164850ce929fc87617f8b7e008f56	Super Mario 74 (v1.12) (Hotfix 5)
 6ebbbe58d717b3b41985be70a8dfe1be	22d72939f634fdf51077e4ef3ac26e4b	Nintendo 64 Modem (Japan) (Add-on) (1)
 6f8824eda3a52e901a7e6a6abd7e51fa	e6d0c0a881d5638341ec8ec61514d5c4	indigo-(DEMO)patch-v0.3.15
@@ -240,6 +251,7 @@
 709a491d7550de07a6ba5368b7ee2def	05b3c8665876cb72773f79d1a793e1a5	SM64 - Dog Collab (v1.1.1) (Various)
 70a61772b2123879367011a5e2900569	1e5e80c4cf459965a6b0e7bf50d9c561	smashremix1.1.1
 71037f3bc6fea565172d5a35410052d1	22580ae679b123d3a7b241ca9d8c42f0	Super Mario 64 Shadow Edition Plus
+713f43093ff8f9e42071d9934b976e4c	97fdc0dfe287ebbc5b1fa6ffbf8b8e34	Green Star Revenge 4 (SM64)
 732556723f46102eaa62958da4995af4	01fc4f8c7bee1d13b482c277dccc1d2c	Super Donkey Kong 64
 734ad3d98ab8ab33464d13924788a878	3d6208cf2a87b324edbae22370caaaf1	Mario's New Earth
 73c98457bc230b6e9d8db6f11b293b52	932bb8af687d348edb42ecb0a2bc47b8	Dead Ritual
@@ -287,9 +299,11 @@
 848d65e7d58492aefc585ce7f201381e	4acc7886e134737da1ef55c3311abb58	Zelda 64 Dawn & Dusk
 85350c5c06832eb5d6be40e6e4dd4422	22a0661b85403b1bae9da6ff22eaf4c1	SM64 - Chaos Edition (v4.0) (Kaze Emanuar) (Hack)
 8576188d08785f0806ef5c3cbc7c6105	b156d715bb27d4907ca96bc7f97fd8b6	SM64 - A Simple Christmas Eve (Hack)
+8589fa684fcbc4e3793ae5657011f710	146e2fe90f19cb4469c338af5daff38d	SM64 - Adventure in the Snow Globe (Hack)
 85991eb4c0bb9af051c32f2df2ed9790	c1b4b4780a9ad736ed72afc2fb7942e2	SM64 - Super Mario 74 - Ten Years After (v3.74)
 85df1b60c9d127604eb64161ab6a04d6	b5e88121ccc0206300eb0d20bd0014a3	The Legend of Zelda - Master of Time (Revisited v1.4.2)
 8695e099b11170876e7a64f84a2f7ef8	d8aad6466b6836692544dc7e61037e7c	Sere Quietude 64 (SM64)
+87104ad54ec2db14860292c9609eef7e	51ef10287bb41aa45bcb124fc076ae46	SM64 - Super Spooky Mario 666 (Hack)
 87ef6db345cb9c97c8089b7fdf6300ac	dd46fcc9fb94632e587b72ae50c37573	SM64 - Decades Later (v1.1h2) (BroDute) (Hack)
 8854af579a0d076e22107f1fcf2606bc	e38f2f6efcb947a031b09d8a45dd1a5a	Mario in the Multiverse
 8905b2f0badc5dba1e4255ca459abafe	24934bfa54ddb43a7d6792f987039834	SM64 - Mario Goes Skateboarding 64 (En) (v2.0) (AphidKirby) (Hack)
@@ -314,8 +328,10 @@
 94ddc73d312b9eab80521a207d6d78de	95b92d7566e4bfccf89c8a90ba8c8e0e	SM64 - Rocky Mountain Revisited (v1.0) (DavidHolandaOne) (Hack)
 96b26a8c1df0827162fa327b996d4f76	fa860294b8797981802cde6ae42d8967	SM64 - Eternal Realm (v1.0.1) (SomeBro) (Hack)
 96d2a961c1b245f6b60e2029886e04cf	cad411392df193186dd5ca989e3f9180	Lug's Delightful Dioramas
+9729128f20c0fbf88cee43bc35be75da	ec78a5199c773a2fdc7fa617275ac069	SM64 - Acquiring Pets 64 (Hack)
 9792a65c286987ef0039414608ebb2bc	c4ee8840af556ae763da17067ef6f33e	Mario in GoldenEye 007
 9826962bc624f01e5e93a58feaf1f6a3	a2338cb27a77279a35221fc404b1906f	Super Mario Sunshine 64 2.0
+98e45392192ef52662dbdb6077bb463f	ed357f4a7af79d3c4bc2b760bedc943d	Shining Stars 4 - Elephant Star Adventure (SM64)
 990df549928d08cb0a873f3a87bbd64f	dacf3ded95c687c41a82efa0729cebe9	SM64 - Preservation Project, The (Second Release)
 99638256f1b1fb83ee72c15d1d977e9a	84e2cc5db0b2dc840427af6a817c854c	~Hack~Super Mario Colorless
 99bab500a714669f9b04deba33fc9914	7c391598bb80a6c1f2127f60d5c094d5	Lucy's Levitation
@@ -323,10 +339,12 @@
 9a1eac3d6af50e642f7b8ea028ba7690	b35244ebaa2ad905ee9c088751d618ae	Pokemon Snap - Custom Levels
 9af314dee4a62f1a7b8263eadcf8aa67	5e9176be36b29367f2115317cf9e9aca	Luigi and the Forest Ruins Rebooted (SM64)
 9b2c83251a288ddfe37810330cca73ff	a4f0e003151b6df80a4e2049488d6f5e	Battle Kart 64 v3
+9b7782ab2ea8a320d8c36eacaf3cb0cf	fa2c05f80a439b04f29a204c104e26b5	SM64 - Gamma64 (v1.10) (iPrograminCpp) (Hack)
 9db0d57d858c51e120be9ffbe31ac6f4	0773933779f35ca2995f61dc7a41c2f9	Banjo-Kongzooie v1.0 (GloriousLiar)
 9e0dde295ceb0e82fbaa74aad99aefbb	7d05dd91c6a9919f062e2948934e6194	Ocarina of Time - Gold Quest (v1.1)
 9e587d74f44d5a38e216f7918fba7425	b5e88121ccc0206300eb0d20bd0014a3	The Legend of Zelda - Master of Time
 9f556d184d945369ddd11b5f815814a8	2bbbd6c68fec28660e05a4d21bf2b7fd	GameShark Pro V3.3 (Unl) [!]
+9f5fad79a6765a7316067fa697ef9aee	ada0d9c1c2284271d95aa25817b4fed7	Operation Christmas (SM64)
 9feee5da895fb2e115bb15d1c4a9f906	fbcfd1362a30567ee335f99364591cbc	Super Mario Land 64 v1.1
 a00f77225f439e6c1a5d2dc0b57f9225	065ed6cdf20cb4d4229ab0062a4227af	Super Mario 64 - Through the Ages
 a04ee74e8420416dda9583123d9a3c3c	3d01a3ab668ca8ac0455da8a86c377d8	Mario in Clock Town (SM64)
@@ -355,6 +373,8 @@ ad5bb37e2c329b9f92ae54febe0dcabf	4e2e0d92a8d935c9dc7b4ecf5bf57a1c	Super Joan Bro
 adae9361e00f24c8684bb750194b18cf	92a56b1276f1274e19a441121f5b214c	Super Mario 64 - The Slideverse
 adb7d6991b6d9a06a9412c79650abf63	62b7a9018dc7dd18e6f33ff94a4001a5	Brutal Mario 64
 add2d6080374ea8bef4ec9ab3b967371	b0484effd489d6128fd3c8d8185af569	Insanity Cauldron (SM64)
+aef3961d3e7e1d3acf17ee85b686907c	d4634a1925ed1bc8e1ae195e60571f43	Interstellar Legacy (SM64)
+af4e6b6ae78cfd2d909d494a0648f625	d454727ad865eb0460ee7b63def042ea	SM64 - Mario's Little Odyssey (v2021-05-04) (Kaze Emanuar) (Hack)
 afd66341a292568ea1a849de523089a9	741e7ac4953452810df9c9fc1aaa55c6	SM64 - Star Revenge 1 - Star Takeover (v1.2.1)
 afd9e28ea5580d3a38e1f9f543d35e1a	2ed539e0a62daaf969cf6328ec977f65	SM64 - Tower of Delight (v1.1.0) (various) (Hack)
 afe2400a7f239e693e20592c2a61e19f	b00e501a32e2a95679ed6d3fe700faed	Conker Bad's fur Day (Español)
@@ -368,6 +388,7 @@ b186b69d767a5d9b9cb82325d1ec9d4e	7fc1ea2792d2ab782dd2a397f4524c80	SM64 - Another
 b18bc60ea6b9c72048fd84a2b8f182d4	71122258c53e815a780011c677aacd0e	Manic Miner 64 (World) (Summer64) (Unl)
 b2048ba13abf530fe6efa5cb0cd1b245	5ec82a302a010b984244c1d2800e9e56	Super Mario 64 Randomizer
 b2c9f2588078a5fcb7d9edfde1de5258	b122f916f65986ec6b8c388b19921314	SM64 - Sm64Kitty's Kaizo Hack (v1.1)
+b3c7cb6be888bed7ee95341bbe654497	401cd9ad7db9fcb897e8038fdb41bad7	Bell Tower Forest 1.1
 b462d28ff29e50a1781a90d875c049a3	7b44f6df9465b1b4ec076b0cfa14903d	?
 b49d89a585d9fb46d88828805fcc13f2	1e5e80c4cf459965a6b0e7bf50d9c561	Super Smash Bros. Remix
 b5490ac87a3467b11baa2b586a310f4d	86bb888e5074b2dc137b96b72d595c6e	Super Mario 64 - Ocarina of Time
@@ -389,6 +410,7 @@ be3951d5b46e6670aa95c212d7dbda4b	8087f6dc4d056e487236597a4d06b355	Star Revenge 4
 be66ce406e5c07633c3cdf4b8ca43152	dc48af83b07d05c474e8a2ae9992046d	WCW vs. nWo - 9 Underground
 beaf6363d4a0de5d3aa27623db1e0ebb	dd17f0392e459a549ac756a25174b28d	Planet Stardust's Rampage (SM64)
 bf2486d7caaa99a485474c09ef80e92c	0a53554898950cb9b1a189943cac0b27	BOARD (SM64)
+bf6375a46bd4db949760d4e03f13dc32	3352c6c006e23007c2c35c49e1f3018b	Star Revenge 5.5 - Destroyed Memories v1.3
 bfbefe2f4363a199c5409e6820dd99e9	3b173252b8d5d553e94d01f6271a126a	Super Mario 64 - Sonic Edition (v4.2)
 c038bf80235e6a058f657886b8d72342	9058c0a8f0a08df6352c469dd0c31d9b	?
 c044aaabff1d587d8456c031b4ca9667	92e6c56ba8c6875ca9530d2899648bf0	Star Revenge 2.5 - Remnant of Doom
@@ -429,11 +451,13 @@ d162804fbae2b4cf24c81c8057f70b6c	11c083bb46ff4edd8f1115372497f6e4	Silver Stars o
 d18eb3dcdf403b53c750cc95d5a6beef	fc2149f6c896bc7148d33a7320c8a355	Sunshine Secret Book 64
 d1aeb0c39c347b8cb654cf799873be7c	4ac406b86f9a29599b4c7706e5b9ae44	MariOf Time (SM64)
 d47d71b6c04d2f781b369f6d1ac05cc5	3bf175c4a56dca76c227eebbaed145cd	SM64 - Mario Aimlessly Drives a Car Around the City 64 (RTA Edition) (CowQuack) (Hack)
+d5841c83aa370b1815b9cce68236c0a9	aa81d756c525655b41542b0b135b1a46	Super Mario 64 Into Bowser's Castle
 d59e5e01fe30a3cb0ba1cf8b6de791ca	11a842f02913cf95974a9900e64a9d66	Super Mario 64 - Peach's Memory (2019)
 d5b4678f51c868a4c254892bb914d8bd	0c357364f9d9cca836d5c9a7738892d8	The Painting Replacements (SM64)
 d5eb760efb5d6bf9d1ccebbc3b8e48ef	9e9791f863a3518d41effa72835faa1a	Ztar Attack Rebooted
 d64919dbab9109d2fed9f6667521db38	11c083bb46ff4edd8f1115372497f6e4	Silver Stars of Wisdom (SM64)
 d6aacff825aa5f9ccb34230eee593ddb	56e3e115bea1186067287dbe7615048a	Stellato (SM64)
+d6cd75a7aaacf7cff33dc2670eb3cebb	7561a23d1388d7f4c11383a465bd9278	Ztar Attack 2- A Blast to the Past
 d6dfc46c0cd78a658e04ebcb0fce54ff	981b52d6f0bbdabcccfe976a7ae5d222	SM64 - Despair Mario's Gambit 64 (v1.1 Final) (GMDDoesDMG) (Hack)
 d715d5691efe6abe9a82c1ef40cf30dc	076d9df92de66b5f973bea7a18f49aa2	Star Revenge 0 (SM64)
 d77d20bdea051ba613723be9b931b4ae	10ad44a1886f651fab6384c19b5b6f2b	The Missing Link
@@ -445,6 +469,7 @@ da78afa0d3b8f2bacf61308829079156	5f626721baffbd294f3f3d1e1ca853d7	Detective Luig
 dad0568062f55f701f10049853a9a3a2	8a35c6bf37012affd3002dc133625b3e	Luigi & The Violet Stars (SM64)
 db241dac800fa6612ab62253b524900f	592c559f23fccfcecd29f7714b3cf422	SM64 - Traumatic Tick Tock Tower (v1.0) (Kaze Emanuar)
 ddcd931064532813f5a5abcddb4984cc	f45026e8faa10ad6dca11a782bc28d12	Shotgun Mario 64 (SM64)
+de1e8ddfdbb94c47c06e22f6886e34dc	c3216311d735880d0543e6724f610809	SM64 - Luigi's Mansion 64.5 Super Player Mode (v1.4) (LinCrash) (Hack)
 dfbe9b84c87f918b6024ee5f22f33fae	7be3759ff3274ee9f4a7ee929de0cd3d	Super Mario 64 - The Green Stars
 e0b966ecbccd70702962342a057f1a9f	1e5e80c4cf459965a6b0e7bf50d9c561	Super Smash Bros Remix.z64
 e0c18949c34e86576405944fa616f56c	aa2d4af157772c40ce9ac4ade710e298	SM64 - The Phantom's Call (English) (v2.0) (PhantomPhire) (Hack)
@@ -467,6 +492,7 @@ ed4f2bf915aad4333c46e7b5c3d0e411	fe440654ba17d28f469bc1477c6f2167	Quasi-Spatial 
 edef9b384da501c80a75cbbcfeb7fa20	ead311bfd6cdea0da6709488c0de90ca	fort_fun_v1.0
 ee02da3b07f5fca1b36ac1b26673421f	9c913b6dbed5a59112449e69d82b6eb3	Mario Adventure (SM64)
 ee2fb774be08e80abee832e7f1fce545	a151d401a1461b97b3f4a072ecfc7663	SM64 - Wii Fit 64 (Hack)
+ee55cbe8c2055ebbc9311dc6b1d4b6fb	8df1bf09ef1ac1bbb74da31ba3252c58	Green Star Revenge 2 - To the Galaxy
 ee7673685f78ab9a6990b4f36eea1df3	6b27439e884a2e2515a6c0efa10b2775	Super Mario 74 - Extreme Edition
 eeb09bf997beed91df6b8c4c783ed9ff	6bba6f76467ea527214f2222a2c0c5fa	Quest 64 French Vanilla (QoL) (v48)
 ef7d0da9b95e0b5e2b1c09ec71f90e53	390f0799f60eb20269586de7da87f647	Beyond the Cursed Mirror (SM64)
@@ -478,6 +504,7 @@ f0b7f35375f9cc8ca1b2d59d78e35405	9281528aea077703364759b213d252d6	zelda_ocarina_
 f0c52c1ba2e7de713ed33ddb21bc0c59	9c8f4faadd01345d9fd7e70e945444c2	Portal 3 (SM64)
 f0fda00624915655c4ac593d93c778b1	227783a3bf5fc0e141cd6c67a26d5d60	SM64 - Surge of Starlight
 f1e6f4acb88c9e2950e173c1697f10f1	f51b772c2262fbfd1c0f9bbbcb064382	Simpson Kart 64
+f2006e902bea8392f73de4c21a09b49a	f8633ff5a3b71a713afbf627cd7ebcd2	Star Revenge 5 Neo Blue Realm v1.3
 f289bf0fac7238e6ffd30456a6c1e91b	4b666c20db50745cb6879c4ad0573ee9	Pokemon Cross Stadium (Seohaine, Chy Games)
 f35a2dc007a90e2ec27c8a2a8d5f6758	59c82905e1946368cbefb79f51637b3e	Super CAEC 64 (SM64)
 f4ba203179a5c12f4a4bcac88bbce70e	30e744188820e05307575af283b3a082	Star Revenge 3.5 - Vacation of Cursed Dreams
@@ -508,6 +535,7 @@ fc9d7d08bbea3c15c97b166b42645524	a99ce471a53779b91633d0e4f30ec9fe	gz-oot-1.0-u
 fcc30542649d1c53d2175b6ede369e16	a9567643d7f1063d9baa142e0add39ac	The Legend of Zelda - Ultimate Trial
 fd16b7bbfa78dfc4f91089bf27f117c1	6e7173f47761c6881f0dec7668d85d42	You BLJ'd to the wrong hack
 fd4b82d6f930681dd56d59007d9141ca	a9567643d7f1063d9baa142e0add39ac	The Legend of Zelda - Ultimate Trial
+fdcb859892b5d896ae967ef19f968a86	f5cac5849eaba31cbc767b6edee08b2e	Night of Doom - The Green Comet (SM64)
 fe1fe0168c157831b4f61a38e6ecb021	ed2164850ce929fc87617f8b7e008f56	Super Mario 74
 fef736a110ad3203c2d29ebe83a12744	f1baab0dfe72585698852f6596fb353a	Super Cream 64
 ff0007aabfe69b51f339e3f126ce2e06	7ba85f717eee35f584f302e0ee200c6c	Super Mario 64 Land
