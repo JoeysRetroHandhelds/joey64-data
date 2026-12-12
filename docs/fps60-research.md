@@ -568,6 +568,10 @@ the Turok 2 kiosk demo (USA) code stays.
 The same day the released USA, Europe and Japan codes (same finder, same pair of
 lines) are out too (35 codes); Chameleon Twist has no 60 fps code now.
 
+Cruis'n Exotica (USA) is out too (2026-12-11, 34 codes): a player's session hung 7 s in with its pacing code
+(`D1015DA8 2842`), and on the Retroid Pocket Duo at 2x, from boot with a Start/A press run, 3 of 3 runs with the code
+hung 6.5 s in (the emulation thread looping in recompiled code), 0 of 2 without it (still racing at 95 s).
+
 **Field versions from in-play states (Retroid Pocket Duo, 2026-12-09):** each ROM booted with the mash3 press script
 and saved at frames 5400 / 7200 / 9000 (the newest state whose screen moved was used), then 20 s A/B from it with C-Up
 held from 1 s, recorded and counted on the PC (new frames a second, A without the code, B with it).
