@@ -572,6 +572,13 @@ Cruis'n Exotica (USA) is out too (2026-12-11, 34 codes): a player's session hung
 (`D1015DA8 2842`), and on the Retroid Pocket Duo at 2x, from boot with a Start/A press run, 3 of 3 runs with the code
 hung 6.5 s in (the emulation thread looping in recompiled code), 0 of 2 without it (still racing at 95 s).
 
+Eight more are out (2026-12-12, 26 codes): a game-speed check (attract and in-play states on the Flip, Pocket Block and
+Retroid Pocket 5, 20 s from the same state with and without the code, frames compared side by side, timers read where
+shown) found the game itself running faster with them, not only drawing more frames: Flying Dragon (USA), Hiryuu no Ken
+Twin (Japan), Ide Yosuke no Mahjong Juku (Japan), Last Legion UX (Japan) (match timer about 2x), Mike Piazza's Strike
+Zone (USA), Toukon Road 2 (Japan), Tsumi to Batsu (Japan) and Whack 'n' Roll (USA) (Beta). Toukon Road 1 and both All
+Star Tennis '99 codes looked faster too (about 1.5x) but stay for now.
+
 **Field versions from in-play states (Retroid Pocket Duo, 2026-12-09):** each ROM booted with the mash3 press script
 and saved at frames 5400 / 7200 / 9000 (the newest state whose screen moved was used), then 20 s A/B from it with C-Up
 held from 1 s, recorded and counted on the PC (new frames a second, A without the code, B with it).
