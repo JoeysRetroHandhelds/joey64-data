@@ -2322,14 +2322,6 @@
    "enough": 5
   },
   {
-   "md5": "af5be0adff51a8e9c6d771282c295810",
-   "title": "San Francisco Rush 2049",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
-   "why": "widescreen",
-   "enough": 5
-  },
-  {
    "md5": "cd52af02bfc2e7d088f0306157ff9774",
    "title": "Sand Castle Clamour",
    "kind": "gameplay",
