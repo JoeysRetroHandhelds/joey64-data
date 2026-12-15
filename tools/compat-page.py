@@ -325,6 +325,11 @@ def main():
                 st = nt[0]
             if len(nt) > 1 and nt[1]:
                 g['note'] = nt[1]
+            # Devices checked by hand (the third column) add to the runs' for every game, not only those no run has: a
+            # rebuild dropped Hey You, Pikachu!'s RG477M and Retroid Pocket 5 (2026-12-14).
+            hand = [d for d in (nt[2].split(',') if len(nt) > 2 else []) if d in DEVICES and d not in g['on']]
+            if hand:
+                g['on'] = sorted(g['on'] + hand, key=list(DEVICES).index)
         g['status'], g['ev'] = st, ev
         if flag == 'compat-only':
             g['type'] = g['type'] if g['type'] != 'Retail' else 'Hack'
