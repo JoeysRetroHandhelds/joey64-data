@@ -642,14 +642,6 @@
    "enough": 3
   },
   {
-   "md5": "7fccb47498eec06e96ae9372247d1e90",
-   "title": "Destruction Derby 64",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
-   "why": "widescreen",
-   "enough": 5
-  },
-  {
    "md5": "bda717ecc8434f12f313342485828b58",
    "title": "Destruction Derby 64",
    "kind": "gameplay",
@@ -2112,14 +2104,6 @@
    "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
    "why": "compat",
    "enough": 3
-  },
-  {
-   "md5": "e722576a15182cfed6782379ce4bc8be",
-   "title": "Pokemon Puzzle League",
-   "kind": "gameplay",
-   "need": "A save state while playing, out in a level, a race or a match (not a menu, a title screen or a cut scene)",
-   "why": "widescreen",
-   "enough": 5
   },
   {
    "md5": "031775e93a108f310c8242f3e7e1e8b0",
