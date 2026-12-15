@@ -33,33 +33,12 @@ gn Charlie Blast's Territory (Europe)
   D10007B8 2C42
   800007BB 0001
 
-crc A92D52E5-1D26B655-C:45
-gn Flying Dragon (USA)
- cn 60 FPS
-  cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 56.3 new frames a second with it, 31.6 without; it may run too fast or glitch in places.
-  81134352 0001
-  81134382 0001
-
 crc 3E70E866-4438BAE8-C:4A
 gn Heiwa Pachinko World 64 (Japan)
  cn 60 FPS
   cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 36.9 new frames a second with it, 20.1 without; it may run too fast or glitch in places.
   8107A3E2 0001
   8107A412 0001
-
-crc 35FF8F1A-6E79E3BE-C:4A
-gn Hiryuu no Ken Twin (Japan)
- cn 60 FPS
-  cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 59.9 new frames a second with it, 31.2 without; it may run too fast or glitch in places.
-  810E6F52 0001
-  810E6F82 0001
-
-crc 77DA3B8D-162B0D7C-C:4A
-gn Ide Yosuke no Mahjong Juku (Japan)
- cn 60 FPS
-  cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 24.7 new frames a second with it, 5.8 without; it may run too fast or glitch in places.
-  81063412 0001
-  81063442 0001
 
 crc D692CC5E-EC58D072-C:50
 gn Iggy's Reckin' Balls (Europe)
@@ -90,20 +69,6 @@ gn Iggy-kun no Bura Bura Poyon (Japan)
   D1091640 2402
   80091643 0001
 
-crc 7F304099-52CF5276-C:4A
-gn Last Legion UX (Japan)
- cn 60 FPS
-  cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 59.9 new frames a second with it, 30.9 without; it may run too fast or glitch in places.
-  810A50D2 0001
-  810A5102 0001
-
-crc 09D53E16-3AB268B9-C:45
-gn Mike Piazza's Strike Zone (USA)
- cn 60 FPS
-  cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 60.1 new frames a second with it, 31.2 without; it may run too fast or glitch in places.
-  810E0E82 0001
-  810E0EB2 0001
-
 crc B54CE881-BCCB6126-C:45
 gn PGA European Tour (USA)
  cn 60 FPS
@@ -131,13 +96,6 @@ gn Shin Nihon Pro Wrestling Toukon Road - Brave Spirits (Japan)
   cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 60.2 new frames a second with it, 30.0 without; it may run too fast or glitch in places.
   810DE9D2 0001
   810DEA02 0001
-
-crc 551C7F43-9149831C-C:4A
-gn Shin Nihon Pro Wrestling Toukon Road 2 - The Next Generation (Japan)
- cn 60 FPS
-  cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 59.1 new frames a second with it, 30.8 without; it may run too fast or glitch in places.
-  810AE8A2 0001
-  810AE8D2 0001
 
 crc AB398996-7FF61235-C:00
 gn SimCopter 64 (USA) (Proto) (E3 1997)
@@ -181,13 +139,6 @@ gn Tecto (World) (v1.1) (Aftermarket) (Unl)
   cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 60.0 new frames a second with it, 30.1 without; it may run too fast or glitch in places.
   81013F72 0001
   81013FA2 0001
-
-crc B6BC0FB0-E3812198-C:4A
-gn Tsumi to Batsu - Hoshi no Keishousha (Japan)
- cn 60 FPS
-  cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 42.2 new frames a second with it, 22.4 without; it may run too fast or glitch in places.
-  80060C03 0001
-  80060C33 0001
 
 crc 66E4FA0F-DE88C7D0-C:44
 gn Turok - Legenden des Verlorenen Landes (Germany)
@@ -251,13 +202,6 @@ gn Turok 3 - Shadow of Oblivion (Europe) (Beta) (2000-07-18)
   80085903 0001
   D10859CC 2402
   800859CF 0001
-
-crc 99DEEFD1-3F86CD83-C:00
-gn Whack 'n' Roll (USA) (v0.8.2) (Beta) (1998-02-05)
- cn 60 FPS
-  cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 60.0 new frames a second with it, 20.1 without; it may run too fast or glitch in places.
-  8121A852 0001
-  8121A882 0001
 
 crc C3B6DE9D-65D2DE76-C:50
 gn Mario Kart 64 (Europe)
