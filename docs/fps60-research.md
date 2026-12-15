@@ -579,6 +579,13 @@ Twin (Japan), Ide Yosuke no Mahjong Juku (Japan), Last Legion UX (Japan) (match 
 Zone (USA), Toukon Road 2 (Japan), Tsumi to Batsu (Japan) and Whack 'n' Roll (USA) (Beta). Toukon Road 1 and both All
 Star Tennis '99 codes looked faster too (about 1.5x) but stay for now.
 
+Six more are out (2026-12-15, 20 codes): the last unjudged codes were played in on the Retroid Pocket Duo (menus
+driven by hand, 20 s from one in-play state with and without the code). Power League 64 (Japan) (about 1.7x in a
+CPU-vs-CPU game), SimCopter 64 (USA) (Proto) (E3 1997) (about 2x, a pedestrian's walk) and SD Hiryuu no Ken Densetsu
+(Japan) (the round timer exactly 2x) ran the game faster; they go with Toukon Road 1 (Shin Nihon Pro Wrestling Toukon
+Road - Brave Spirits) and both All Star Tennis '99 codes. Heiwa Pachinko World 64 (in-game clock), both Turok Rage Wars
+(Europe) codes and Turok - Legenden des Verlorenen Landes (Germany) (held-stick turn) kept the game's speed and stay.
+
 **Field versions from in-play states (Retroid Pocket Duo, 2026-12-09):** each ROM booted with the mash3 press script
 and saved at frames 5400 / 7200 / 9000 (the newest state whose screen moved was used), then 20 s A/B from it with C-Up
 held from 1 s, recorded and counted on the PC (new frames a second, A without the code, B with it).
