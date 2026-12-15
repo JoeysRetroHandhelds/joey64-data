@@ -3,20 +3,6 @@
 // second counted from a screen recording, 15 s from a save state). None is play-tested: a game may run too fast,
 // glitch or stop in places the test didn't reach.
 
-crc DFD784AD-AE426603-C:50
-gn All Star Tennis '99 (Europe) (En,Fr,De,Es,It)
- cn 60 FPS
-  cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 50.4 new frames a second with it, 25.4 without; it may run too fast or glitch in places.
-  81133442 0001
-  81133472 0001
-
-crc E185E291-4E50766D-C:45
-gn All Star Tennis 99 (USA)
- cn 60 FPS
-  cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 60.1 new frames a second with it, 30.1 without; it may run too fast or glitch in places.
-  81134582 0001
-  811345B2 0001
-
 crc D1F7D8AB-293B0446-C:45
 gn Asteroids Hyper 64 (USA)
  cn 60 FPS
@@ -75,34 +61,6 @@ gn PGA European Tour (USA)
   cd Experimental, not play-tested: from tools/divider-finder.py (ours). In an automatic test the game drew 20.3 new frames a second with it, 11.0 without; it may run too fast or glitch in places.
   D10D8FF8 2A42
   800D8FFB 0001
-
-crc D7A6DCFA-CCFEB6B7-C:4A
-gn Power League 64 (Japan)
- cn 60 FPS
-  cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 20.2 new frames a second with it, 10.2 without; it may run too fast or glitch in places.
-  81130932 0001
-  81130962 0001
-
-crc EBF5F6B7-C956D739-C:4A
-gn SD Hiryuu no Ken Densetsu (Japan)
- cn 60 FPS
-  cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 60.3 new frames a second with it, 30.2 without; it may run too fast or glitch in places.
-  8112DB12 0001
-  8112DB42 0001
-
-crc EF703CA4-4D4A9AC9-C:4A
-gn Shin Nihon Pro Wrestling Toukon Road - Brave Spirits (Japan)
- cn 60 FPS
-  cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 60.2 new frames a second with it, 30.0 without; it may run too fast or glitch in places.
-  810DE9D2 0001
-  810DEA02 0001
-
-crc AB398996-7FF61235-C:00
-gn SimCopter 64 (USA) (Proto) (E3 1997)
- cn 60 FPS
-  cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 14.7 new frames a second with it, 7.6 without; it may run too fast or glitch in places.
-  81086062 0001
-  81086092 0001
 
 crc D21AF769-DE1A0E3D-C:42
 gn South Park (Brazil)
