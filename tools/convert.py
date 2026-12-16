@@ -24,11 +24,24 @@ CODE = re.compile(r"^([0-9A-Fa-f]{8}) ([0-9A-Fa-f?]{4})$")
 # Codes Joey64 can't run as they are (README: Flags).
 GS_BUTTON = ("88", "89", "A8", "A9", "D8", "D9", "DA", "DB")
 BOOT = ("F0", "F1", "FF", "EE")
-# Codes that belong in their own menu spots, not Cheats (Joey, 2026-11-06): the picture made
+# Codes that belong in their own menu spots, not Cheats (2026-11-06): the picture made
 # wide, and the game run at 60 fps. Matched by name; "always off" ones turn a game's own
 # widescreen off, and stay cheats.
 WIDESCREEN = re.compile(r"wide ?screen|anamorphic|16[-:x]9|21[-:x]9|ultra ?wide", re.I)
 SIXTY = re.compile(r"\b60 ?fps\b|\bsixty (frames|hack)|\bfifty frames|\b60 ?frames", re.I)
+# 60 fps codes from other lists show only once checked by us (2026-12-16: imported ones were offered unchecked,
+# and some speed the game up or freeze). joey64/60fps-approved.tsv: source <tab> key <tab> cheat name, one a line.
+APPROVED_60 = os.path.join(JOEY, "60fps-approved.tsv")
+
+
+def approved_60():
+    ok = set()
+    if os.path.exists(APPROVED_60):
+        for line in open(APPROVED_60, encoding="utf-8"):
+            f = line.rstrip("\r\n").split("\t")
+            if len(f) >= 3 and not line.startswith("#"):
+                ok.add((f[0], f[1].upper(), f[2]))
+    return ok
 # A libretro list with more than this many cheats of one name pattern ("Soldier #42") is a bulk
 # list: left out, and counted in the file's "left_out".
 BULK = 40
@@ -83,7 +96,7 @@ def cheat(name, codes, options=None, note=None):
 # A widescreen / 60 fps code a list splits into numbered parts ("Sixty Frames - fps1" to "- fps5", "Sixty
 # Frames pt1" to "pt4") is one code: every part must be on (Banjo-Tooie's part 1 jumps into a routine the
 # others write). Joey64 offers each flagged cheat as a version on its own, so the parts are joined into one
-# cheat named without the number (Joey, 2026-11-29).
+# cheat named without the number (2026-11-29).
 PART = re.compile(r"^(.*?)\s*(?:-\s*fps|\bpt|\bpart\s*)(\d+)$", re.I)
 
 
@@ -410,6 +423,7 @@ def main():
         for f in glob.glob(os.path.join(DIST, "*", "*.json")) + glob.glob(os.path.join(DIST, "*.json")):
             os.remove(f)
     index = {}
+    ok60 = approved_60()
     for src, games in found.items():
         if not games:
             continue
@@ -418,6 +432,10 @@ def main():
             if not g["cheats"]:
                 continue
             g["cheats"] = join_parts(g["cheats"])
+            if src != "joey64":
+                g["cheats"] = [c for c in g["cheats"] if "60fps" not in c.get("flags", []) or (src, k, c["name"]) in ok60]
+                if not g["cheats"]:
+                    continue
             out = {"source": src, "license": SOURCES[src], "key": k, "game": g["name"], "cheats": g["cheats"]}
             if g.get("left_out"):
                 out["left_out"] = g["left_out"]
