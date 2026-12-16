@@ -29,6 +29,19 @@ BOOT = ("F0", "F1", "FF", "EE")
 # widescreen off, and stay cheats.
 WIDESCREEN = re.compile(r"wide ?screen|anamorphic|16[-:x]9|21[-:x]9|ultra ?wide", re.I)
 SIXTY = re.compile(r"\b60 ?fps\b|\bsixty (frames|hack)|\bfifty frames|\b60 ?frames", re.I)
+# 60 fps codes from other lists show only once checked by us (2026-12-16: imported ones were offered unchecked,
+# and some speed the game up or freeze). joey64/60fps-approved.tsv: source <tab> key <tab> cheat name, one a line.
+APPROVED_60 = os.path.join(JOEY, "60fps-approved.tsv")
+
+
+def approved_60():
+    ok = set()
+    if os.path.exists(APPROVED_60):
+        for line in open(APPROVED_60, encoding="utf-8"):
+            f = line.rstrip("\r\n").split("\t")
+            if len(f) >= 3 and not line.startswith("#"):
+                ok.add((f[0], f[1].upper(), f[2]))
+    return ok
 # A libretro list with more than this many cheats of one name pattern ("Soldier #42") is a bulk
 # list: left out, and counted in the file's "left_out".
 BULK = 40
@@ -410,6 +423,7 @@ def main():
         for f in glob.glob(os.path.join(DIST, "*", "*.json")) + glob.glob(os.path.join(DIST, "*.json")):
             os.remove(f)
     index = {}
+    ok60 = approved_60()
     for src, games in found.items():
         if not games:
             continue
@@ -418,6 +432,10 @@ def main():
             if not g["cheats"]:
                 continue
             g["cheats"] = join_parts(g["cheats"])
+            if src != "joey64":
+                g["cheats"] = [c for c in g["cheats"] if "60fps" not in c.get("flags", []) or (src, k, c["name"]) in ok60]
+                if not g["cheats"]:
+                    continue
             out = {"source": src, "license": SOURCES[src], "key": k, "game": g["name"], "cheats": g["cheats"]}
             if g.get("left_out"):
                 out["left_out"] = g["left_out"]

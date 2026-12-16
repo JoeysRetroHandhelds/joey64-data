@@ -92,6 +92,11 @@ retroben's in `fz-retroben` for the two Banjo games. "Notes" are the list's own 
 Already in the 60 fps row with "too fast" notes: Body Harvest, F-1, Gex 3, Gex 64, Goemon 2, NHL 99,
 S.C.A.R.S. Worth a play-test each; a code that doubles game speed may be worse than none.
 
+**Out until checked (2026-12-16):** none of these 31 imported codes (24 keys) was play-tested by us, and Diddy Kong
+Racing's showed in the app's 60 fps menu as two options. `tools/convert.py` now leaves every 60 fps code from another
+list out of `dist/` unless `joey64/60fps-approved.tsv` names it (empty for now). Each goes back by that file once it
+passes the in-play speed check (same game speed with and without, no freeze); the compat page's 60 fps flag follows.
+
 Every upstream source is current: Project64 c2c0dcb (2026-11-19) is its head; RMG d16e254 is its
 head; FZ 33bf702 is its head; mupen64plus-core's own `mupencheat.txt` has no frame-rate cheats;
 libretro-database has one newer commit (2026-11-28) but no N64 cheat change since our copy.

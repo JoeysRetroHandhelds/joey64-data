@@ -1,0 +1,2 @@
+# 60 fps codes from other lists (project64, libretro, fz-retroben, rmg-custom) that passed our in-play check.
+# source<TAB>key<TAB>cheat name (as in dist). Codes not listed here stay out of dist (tools/convert.py).
