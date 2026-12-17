@@ -724,3 +724,39 @@ Joey64 reads `boxart/index.tsv` from the `release` branch (at most once a week) 
 | fe2aee5d639169a787a320071e5d328c | WWF No Mercy Plus V3 | the WWF No Mercy Plus V3 cover (4aa811cf...), another dump of the same hack; 2026-12-17 (12-17 reports) |
 | 2c50f6f3cb7a9fcbf8af16fdc9eacc35 | WWF Saturday Night's Main Event (USA) (v1.1) | the WWF Saturday Night's Main Event (USA) (v1.0) cover (4e02753f...), another version of the same hack; 2026-12-17 (12-17 reports) |
 | 1e748f97d1c04e2947b257f7da4ac602 | WWF Prime Time Wrestling (USA) (v1.1) | the hack's own N64-style box from the LaunchBox Games Database (game 441924 WWF Prime Time Wrestling, Fanart - Box - Front 686x386): its picture part (left of its strip) in Joey's N64 box template, as its 16:9 shape is too far from 640x444; 2026-12-17 (12-17 reports) |
+| 1955ee1e77ad3331eaf8a4acedb6db70 | junkrunner64-v3.1-pal | the junkrunner64-v2.1 cover (6192a035...), another version of the same homebrew; 2026-12-17 (no-cover sweep) |
+| 380021200b7a545fcb16edd0d6c50deb | junkrunner64-3.0 | the junkrunner64-v2.1 cover (6192a035...), another version of the same homebrew; 2026-12-17 (no-cover sweep) |
+| 98781be45ef8ea6e5e4acb1371dd7423 | junkrunner64-3.2.1 | the junkrunner64-v2.1 cover (6192a035...), another version of the same homebrew; 2026-12-17 (no-cover sweep) |
+| ef9cdfa191c6e08d4040fe51c7991e33 | junkrunner64 | the junkrunner64-v2.1 cover (6192a035...), another version of the same homebrew; 2026-12-17 (no-cover sweep) |
+| 2d400b7651b44be4fadf0d5109dd562a | cut_throat_coast_v1.4 | the Banjo-Kazooie Cut-Throat Coast (RH) cover (da465858...), another version of the same hack; 2026-12-17 (no-cover sweep) |
+| 3318d1da41ec7f0e11230b4b2dd31614 | legend_of_the_crystal_jiggy_v1.0 | the Banjo-Kazooie The Legend of the Crystal Jiggy cover (49d7e05b...), another version of the same hack; 2026-12-17 (no-cover sweep) |
+| 3e3023d8fce7afbe474d2f915ea28d26 | Child Quest Pro Redux v1.0.3 Beta (Admentus) | the Child Quest (v3.0.0 Beta 7 #0 2025-04-01) (Admentus) cover (f6c6aa13...), another version or quest mode of the same mod; 2026-12-17 (no-cover sweep) |
+| 4ad72ee3fd051370bb382729384f0499 | Child Quest Classic Redux v1.0.4 Beta(Admentus) | the Child Quest (v3.0.0 Beta 7 #0 2025-04-01) (Admentus) cover (f6c6aa13...), another version or quest mode of the same mod; 2026-12-17 (no-cover sweep) |
+| 87f3165c64343055ed963aa14da8d23b | Child Quest v3.0.0 Final (Admentus) | the Child Quest (v3.0.0 Beta 7 #0 2025-04-01) (Admentus) cover (f6c6aa13...), another version or quest mode of the same mod; 2026-12-17 (no-cover sweep) |
+| a8c9b52544afe97609cf1a1fd97bcf25 | Child Quest v3.0.0 Final - Ura Quest (Admentus) | the Child Quest (v3.0.0 Beta 7 #0 2025-04-01) (Admentus) cover (f6c6aa13...), another version or quest mode of the same mod; 2026-12-17 (no-cover sweep) |
+| d848e769deba9977ce6122413877261d | Child Quest v3.0.0 Final - Master Quest (Admentus) | the Child Quest (v3.0.0 Beta 7 #0 2025-04-01) (Admentus) cover (f6c6aa13...), another version or quest mode of the same mod; 2026-12-17 (no-cover sweep) |
+| 45c2e352bdda1b3a75a1b2b6baca52f7 | Banjo Kazooie_Stay At Home V1_4 (2) | the Banjo-Kazooie - Stay at Home cover (bb98ff34...), another version of the same hack; 2026-12-17 (no-cover sweep) |
+| 8c444c52d5d2533a12e3d7e0b9ebc6ed | Banjo Kazooie_Stay At Home V1_5 [Banjo-Kazooie hack] | the Banjo-Kazooie - Stay at Home cover (bb98ff34...), another version of the same hack; 2026-12-17 (no-cover sweep) |
+| 4cfe28845fe1c08961c8115a4e27c3d4 | bingo64.0.0a | the bingo64.0.4a cover (e391c2c0...), another version of the same hack; 2026-12-17 (no-cover sweep) |
+| 6f9476d767e61960c1dafbb006d4923a | The Legend of Zelda Hero of Law (v1.04) | the Hero of Law (v1.21) cover (1f126f1a...), another version of the same mod; 2026-12-17 (no-cover sweep) |
+| e4c10794ef915c4679ee24a76028155a | HeroOfLaw | the Hero of Law (v1.21) cover (1f126f1a...), another version of the same mod; 2026-12-17 (no-cover sweep) |
+| 78036e7d8c9e6b3e91ec65ecbed22d02 | Project Indigo | the indigo-(DEMO)patch-v0.3.15 cover (6f8824ed...), another version of the same mod (Indigo); 2026-12-17 (no-cover sweep) |
+| 082b3c371c75a5887eceae27fc97733f | The Legend of Zelda - Indigo Chapter 1 | the indigo-(DEMO)patch-v0.3.15 cover (6f8824ed...), another version of the same mod (Indigo); 2026-12-17 (no-cover sweep) |
+| 8eb091a2b587e4ed80b8f6b12229b8f7 | AEW N64 1.4 | the AEW cover (48554a76...), another version of the same mod; 2026-12-17 (no-cover sweep) |
+| 9320865e5538a3ea5f2f3c4ab892aa4f | SM64 - Shining Stars 3 - Sanctuary of the Star Comet (v2.0 optimized + Minor Enhancements) (sm64pie) (Hack) | the Shining Stars 3 - Sanctuary of the Star Comet cover (5428590e...), another version of the same hack; 2026-12-17 (no-cover sweep) |
+| 9807b1c373ccba95da57b5cb820a86f8 | MK64 - Hooting Time (v1.2) | the Mario Kart 64 Hooting Time (RH) cover (e3dd77e7...), another version of the same hack; 2026-12-17 (no-cover sweep) |
+| ad56f0f4484428038f5dd328a2b830e3 | Horrors of Arcadia | the Horrors of Arcadia (OoT mod) cover (8acac6f2...), another version of the same mod; 2026-12-17 (no-cover sweep) |
+| b9d4fb1265600da46153fe89b113bd6c | ~Hack~ Mario's Little Odyssey | the SM64 - Mario's Little Odyssey (v2021-05-04) (Kaze Emanuar) (Hack) cover (af4e6b6a...), another version of the same hack; 2026-12-17 (no-cover sweep) |
+| bdc91828ef10ce0cc615ffe7d4df9aa3 | another mario adventure-widescreen-d | the Another Mario Adventure cover (e4800b57...), another version of the same hack (widescreen build); 2026-12-17 (no-cover sweep) |
+| c3707316baebcfb1ad6e7ffc01bcebf9 | Luigi's Mansion 64.5.z64 | the Luigi's Mansion 64.5 (SM64) cover (6e679497...), another dump of the same hack; 2026-12-17 (no-cover sweep) |
+| cfee45887085c169770bc2c9f524832a | Super Mario Star Road - Enhanced Console Port v1.0 (Nintendo 64 Wizard) | the Super Mario 64 Star Road (USA) cover (7dd6ef44...), a port of the same hack; 2026-12-17 (no-cover sweep) |
+| e788f03bf53589bfc7e15a3ce7d8a7b1 | Return To Yoshi's Island Demo 2 (SM64) | the Return to Yoshi's Island [DEMO 2] (v1.0.3) (U) [!] cover (fbb34fc9...), another version of the same demo; 2026-12-17 (no-cover sweep) |
+| ed73bff9b4332df69bf503a6e56567f0 | Super Mario 64 - Shadow Edition (v4.2) | the Super Mario 64 Shadow Edition (SE 4.1) cover (c2947729...), another version of the same hack; 2026-12-17 (no-cover sweep) |
+| f2dbe063d9b4e47839333af2b404736a | Mario_Kart_Amped_Up_v3.02 | the mario kart 64 amped up 3.20 (usa) cover (a11c1237...), another version of the same hack; 2026-12-17 (no-cover sweep) |
+| f4210b439abeb24d412f9546ab9fba61 | Mystery of the Capsmith Demo (SM64) | the Mystery of the Capsmith Demo cover (b52f89bf...), another dump of the same demo; 2026-12-17 (no-cover sweep) |
+| fc3135cff82ef17854c7c42133b71f00 | Legend of Zelda, The - Reality Estate | the Reality Estate (OoT mod) cover (ae46ecc5...), another version of the same mod; 2026-12-17 (no-cover sweep) |
+| 5e31a1ef913383285c14a5fe02fd13ac | halo-campaign | the Halo 64 (campaign) cover (8585ea05...), another build of the same port; 2026-12-17 (no-cover sweep) |
+| 7161e15d0ad3d5091656cd43a572a677 | halo-n64 | the Halo 64 cover (b838c429...), another build of the same port; 2026-12-17 (no-cover sweep) |
+| fed65b4299dd3d899916dcb926be2eee | corruptions-embrace-patch-0.0.9 | the Corruption's Embrace (OoT mod) cover (b14068cf...), another version of the same mod; 2026-12-17 (no-cover sweep) |
+| 0364703ea861a5cf8beddb4a54ac3dac | The Legend of Zelda - Survival | the Zelda Revival (MM mod) cover (7bc07409...), the same mod (its v1.1 patch on Majora's Mask (USA) builds this exact ROM); 2026-12-17 (no-cover sweep) |
+| 46e799a012b2576e894341521dd04f58 | smashremix0.9.2 | the Smash_Remix_1.2.2 cover (5897fa6e...), another version of the same game; 2026-12-17 (no-cover sweep) |
