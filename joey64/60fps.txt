@@ -1,19 +1,20 @@
 // 60 fps codes found by Joey64's own finders (README; docs/fps60-research.md). GPL-3.0-or-later.
-// Experimental: each raised the frame rate in an automatic test (2026-11-30, Odin 3 Portal / RP5: new frames a
-// second counted from a screen recording, 15 s from a save state). None is play-tested: a game may run too fast,
-// glitch or stop in places the test didn't reach.
+// Each raised the frame rate in an automatic test (2026-11-30, Odin 3 Portal / RP5: new frames a second counted
+// from a screen recording, 15 s from a save state), then had its game speed checked (2026-12-10 to 12-15: 20 s with
+// and without from the same state, timers or a held-stick turn compared; each cd line says how). Codes that made the
+// game itself run faster were taken out. Not every level or mode was played.
 
 crc D1F7D8AB-293B0446-C:45
 gn Asteroids Hyper 64 (USA)
  cn 60 FPS
-  cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 42.4 new frames a second with it, 21.0 without; it may run too fast or glitch in places.
+  cd Game speed checked 2026-12-12 in play: the game keeps its speed with it. From tools/fps-finder.py (ours); in an automatic test the game drew 42.4 new frames a second with it, 21.0 without.
   80081FD3 0001
   80082003 0001
 
 crc FB3C48D0-8D28F69F-C:50
 gn Charlie Blast's Territory (Europe)
  cn 60 FPS
-  cd Experimental, not play-tested: from tools/pacing-finder.py (ours). In an automatic test the game drew 25.8 new frames a second with it, 18.2 without; it may run too fast or glitch in places.
+  cd Game speed checked 2026-12-12 in play: the game keeps its speed with it. From tools/pacing-finder.py (ours); in an automatic test the game drew 25.8 new frames a second with it, 18.2 without.
   D10007A4 2C42
   800007A7 0001
   D10007B8 2C42
@@ -22,14 +23,14 @@ gn Charlie Blast's Territory (Europe)
 crc 3E70E866-4438BAE8-C:4A
 gn Heiwa Pachinko World 64 (Japan)
  cn 60 FPS
-  cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 36.9 new frames a second with it, 20.1 without; it may run too fast or glitch in places.
+  cd Game speed checked 2026-12-15 at a machine (the in-game clock runs at the same rate): the game keeps its speed with it. From tools/fps-finder.py (ours); in an automatic test the game drew 36.9 new frames a second with it, 20.1 without.
   8107A3E2 0001
   8107A412 0001
 
 crc D692CC5E-EC58D072-C:50
 gn Iggy's Reckin' Balls (Europe)
  cn 60 FPS
-  cd Experimental, not play-tested: from tools/pacing-finder.py (ours). In an automatic test the game drew 46.6 new frames a second with it, 26.2 without; it may run too fast or glitch in places.
+  cd Game speed checked 2026-12-12 in a race (the countdown ticks once a second either way): the game keeps its speed with it. From tools/pacing-finder.py (ours); in an automatic test the game drew 46.6 new frames a second with it, 26.2 without.
   D1022E30 2402
   80022E33 0001
   D10915E8 2402
@@ -38,7 +39,7 @@ gn Iggy's Reckin' Balls (Europe)
 crc E616B5BC-C9658B88-C:45
 gn Iggy's Reckin' Balls (USA)
  cn 60 FPS
-  cd Experimental, not play-tested: from tools/pacing-finder.py (ours). In an automatic test the game drew 60.1 new frames a second with it, 30.1 without; it may run too fast or glitch in places.
+  cd Game speed checked 2026-12-12 in a race (the countdown ticks once a second either way): the game keeps its speed with it. From tools/pacing-finder.py (ours); in an automatic test the game drew 60.1 new frames a second with it, 30.1 without.
   D1022E50 2402
   80022E53 0001
   D1085FA0 2402
@@ -49,7 +50,7 @@ gn Iggy's Reckin' Balls (USA)
 crc 69458B9E-FC95F936-C:4A
 gn Iggy-kun no Bura Bura Poyon (Japan)
  cn 60 FPS
-  cd Experimental, not play-tested: from tools/pacing-finder.py (ours). In an automatic test the game drew 60.1 new frames a second with it, 31.2 without; it may run too fast or glitch in places.
+  cd Game speed checked 2026-12-12 in a race (the countdown ticks once a second either way): the game keeps its speed with it. From tools/pacing-finder.py (ours); in an automatic test the game drew 60.1 new frames a second with it, 31.2 without.
   D10230C8 2402
   800230CB 0001
   D1091640 2402
@@ -58,14 +59,14 @@ gn Iggy-kun no Bura Bura Poyon (Japan)
 crc B54CE881-BCCB6126-C:45
 gn PGA European Tour (USA)
  cn 60 FPS
-  cd Experimental, not play-tested: from tools/divider-finder.py (ours). In an automatic test the game drew 20.3 new frames a second with it, 11.0 without; it may run too fast or glitch in places.
+  cd Game speed checked 2026-12-12 on its attract demo: the game keeps its speed with it. From tools/divider-finder.py (ours); in an automatic test the game drew 20.3 new frames a second with it, 11.0 without.
   D10D8FF8 2A42
   800D8FFB 0001
 
 crc D21AF769-DE1A0E3D-C:42
 gn South Park (Brazil)
  cn 60 FPS
-  cd Experimental, not play-tested: from tools/pacing-finder.py (ours). In an automatic test the game drew 52.2 new frames a second with it, 25.5 without; it may run too fast or glitch in places.
+  cd Game speed checked 2026-12-12 in play (a held-stick turn matches): the game keeps its speed with it. From tools/pacing-finder.py (ours); in an automatic test the game drew 52.2 new frames a second with it, 25.5 without.
   D10076F4 2403
   800076F7 0001
   D10077C8 2402
@@ -76,7 +77,7 @@ gn South Park (Brazil)
 crc 7ECBE939-3C331795-C:45
 gn South Park (USA)
  cn 60 FPS
-  cd Experimental, not play-tested: from tools/pacing-finder.py (ours). In an automatic test the game drew 59.9 new frames a second with it, 40.7 without; it may run too fast or glitch in places.
+  cd Game speed checked 2026-12-12 in play (a held-stick turn matches): the game keeps its speed with it. From tools/pacing-finder.py (ours); in an automatic test the game drew 59.9 new frames a second with it, 40.7 without.
   D10076C4 2403
   800076C7 0001
   D1007798 2402
@@ -87,21 +88,21 @@ gn South Park (USA)
 crc 9BF7486D-F686C269-C:45
 gn Tecto (World) (v1.0) (N64brew Game Jam 2020) (Aftermarket) (Unl)
  cn 60 FPS
-  cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 60.1 new frames a second with it, 30.7 without; it may run too fast or glitch in places.
+  cd Game speed checked 2026-12-12 on its attract demo: the game keeps its speed with it. From tools/fps-finder.py (ours); in an automatic test the game drew 60.1 new frames a second with it, 30.7 without.
   81013F32 0001
   81013F62 0001
 
 crc 61B31599-C5C01857-C:45
 gn Tecto (World) (v1.1) (Aftermarket) (Unl)
  cn 60 FPS
-  cd Experimental, not play-tested: from tools/fps-finder.py (ours). In an automatic test the game drew 60.0 new frames a second with it, 30.1 without; it may run too fast or glitch in places.
+  cd Game speed checked 2026-12-12 on its attract demo: the game keeps its speed with it. From tools/fps-finder.py (ours); in an automatic test the game drew 60.0 new frames a second with it, 30.1 without.
   81013F72 0001
   81013FA2 0001
 
 crc 66E4FA0F-DE88C7D0-C:44
 gn Turok - Legenden des Verlorenen Landes (Germany)
  cn 60 FPS
-  cd Experimental, not play-tested: from tools/pacing-finder.py (ours). In an automatic test the game drew 50.1 new frames a second with it, 25.1 without; it may run too fast or glitch in places.
+  cd Game speed checked 2026-12-15 in play (a held-stick turn matches): the game keeps its speed with it. From tools/pacing-finder.py (ours); in an automatic test the game drew 50.1 new frames a second with it, 25.1 without.
   D1092B20 2402
   80092B23 0001
   D1092BA4 2402
@@ -114,7 +115,7 @@ gn Turok - Legenden des Verlorenen Landes (Germany)
 crc 1EA26214-E790900F-C:50
 gn Turok - Rage Wars (Europe)
  cn 60 FPS
-  cd Experimental, not play-tested: from tools/pacing-finder.py (ours). In an automatic test the game drew 50.2 new frames a second with it, 25.0 without; it may run too fast or glitch in places.
+  cd Game speed checked 2026-12-15 in play (a held-stick turn matches): the game keeps its speed with it. From tools/pacing-finder.py (ours); in an automatic test the game drew 50.2 new frames a second with it, 25.0 without.
   D1092C60 2402
   80092C63 0001
   D1092CE4 2402
@@ -127,7 +128,7 @@ gn Turok - Rage Wars (Europe)
 crc B6BE20A5-FACAF66D-C:58
 gn Turok - Rage Wars (Europe) (En,Fr,It)
  cn 60 FPS
-  cd Experimental, not play-tested: from tools/pacing-finder.py (ours). In an automatic test the game drew 50.4 new frames a second with it, 26.3 without; it may run too fast or glitch in places.
+  cd Game speed checked 2026-12-15 in play (a held-stick turn matches): the game keeps its speed with it. From tools/pacing-finder.py (ours); in an automatic test the game drew 50.4 new frames a second with it, 26.3 without.
   D1092C90 2402
   80092C93 0001
   D1092D14 2402
@@ -140,7 +141,7 @@ gn Turok - Rage Wars (Europe) (En,Fr,It)
 crc E0B92B94-B9A7E025-C:45
 gn Turok 2 - Seeds of Evil (USA) (Rev 1)
  cn 60 FPS
-  cd Experimental, not play-tested: from tools/pacing-finder.py (ours). In an automatic test the game drew 60.1 new frames a second with it, 30.3 without; it may run too fast or glitch in places.
+  cd Game speed checked 2026-12-12 on its intro scene (not yet in play): the game keeps its speed with it. From tools/pacing-finder.py (ours); in an automatic test the game drew 60.1 new frames a second with it, 30.3 without.
   D1089D74 2402
   80089D77 0001
   D1089DF8 2403
@@ -155,7 +156,7 @@ gn Turok 2 - Seeds of Evil (USA) (Rev 1)
 crc 723E85ED-4CF633F7-C:44
 gn Turok 3 - Shadow of Oblivion (Europe) (Beta) (2000-07-18)
  cn 60 FPS
-  cd Experimental, not play-tested: from tools/pacing-finder.py (ours). In an automatic test the game drew 44.9 new frames a second with it, 25.0 without; it may run too fast or glitch in places.
+  cd Game speed checked 2026-12-12 on its attract demo: the game keeps its speed with it. From tools/pacing-finder.py (ours); in an automatic test the game drew 44.9 new frames a second with it, 25.0 without.
   D1085900 2402
   80085903 0001
   D10859CC 2402
@@ -164,7 +165,7 @@ gn Turok 3 - Shadow of Oblivion (Europe) (Beta) (2000-07-18)
 crc C3B6DE9D-65D2DE76-C:50
 gn Mario Kart 64 (Europe)
  cn 60 FPS
-  cd Experimental, 1 player: from tools/waitoff-finder.py (ours): the second refresh wait made non-blocking and the logic steps per frame set to 1. In an automatic test the game drew 51.9 new frames a second with it, 24.6 without; it may glitch in places.
+  cd 1 player. Game speed checked 2026-12-12 in a race (the lap timer runs at the same rate): the game keeps its speed with it. From tools/waitoff-finder.py (ours): the second refresh wait made non-blocking and the logic steps per frame set to 1; in an automatic test the game drew 51.9 new frames a second with it, 24.6 without.
   D1000FC0 2406
   80000FC3 0000
   D10014AC 2409
@@ -173,7 +174,7 @@ gn Mario Kart 64 (Europe)
 crc 2577C7D4-D18FAAAE-C:50
 gn Mario Kart 64 (Europe) (Rev 1)
  cn 60 FPS
-  cd Experimental, 1 player: from tools/waitoff-finder.py (ours): the second refresh wait made non-blocking and the logic steps per frame set to 1. In an automatic test the game drew 51.1 new frames a second with it, 24.2 without; it may glitch in places.
+  cd 1 player. Game speed checked 2026-12-12 in a race (the lap timer runs at the same rate): the game keeps its speed with it. From tools/waitoff-finder.py (ours): the second refresh wait made non-blocking and the logic steps per frame set to 1; in an automatic test the game drew 51.1 new frames a second with it, 24.2 without.
   D1000FC0 2406
   80000FC3 0000
   D10014AC 2409
@@ -182,7 +183,7 @@ gn Mario Kart 64 (Europe) (Rev 1)
 crc 6BFF4758-E5FF5D5E-C:4A
 gn Mario Kart 64 (Japan)
  cn 60 FPS
-  cd Experimental, 1 player: from tools/waitoff-finder.py (ours): the second refresh wait made non-blocking and the logic steps per frame set to 1. In an automatic test the game drew 61.0 new frames a second with it, 31.2 without; it may glitch in places.
+  cd 1 player. Game speed checked 2026-12-12 on its demo race: the game keeps its speed with it. From tools/waitoff-finder.py (ours): the second refresh wait made non-blocking and the logic steps per frame set to 1; in an automatic test the game drew 61.0 new frames a second with it, 31.2 without.
   D1000FC0 2406
   80000FC3 0000
   D10014AC 2409
@@ -191,7 +192,7 @@ gn Mario Kart 64 (Japan)
 crc E8C95AFC-35D121DA-C:45
 gn Turok 2 - Seeds of Evil (USA) (Demo) (Kiosk)
  cn 60 FPS
-  cd Experimental, not play-tested: from tools/pacing-finder.py (ours). In an automatic test in play the game drew 55.7 new frames a second with it, 29.4 without; it may run too fast or glitch in places.
+  cd Game speed checked 2026-12-10 in play (a held-stick turn matches): the game keeps its speed with it. From tools/pacing-finder.py (ours); in an automatic test in play the game drew 55.7 new frames a second with it, 29.4 without.
   D10999D0 2402
   800999D3 0001
   D1099A9C 2402
