@@ -272,3 +272,5 @@ Super Mario 64 - Disk Version (Japan) (Proto)	runs	64DD disk tested with the Jap
 Super Mario Star Road Final - Deluxe Edition (Hack by Skelux)			duol
 Tsumi to Batsu - Hoshi no Keishousha (Japan) (patched)			duol
 Yoshi's Story (USA) (En,Ja)			duol
+Snatcher64 (v1.1) (Homebrew)	starts	On Odin 2 Portal, Joey64 0.2.17 froze after five frames. The signed 0.2.18 build started normally. In a separate test with the same fix, I reached the first investigation and could choose dialogue options. Later scenes are untested.	o2p
+Indiana Jones and the Infernal Machine (USA)		The original automated check on Odin 3 Portal saw no 3D scene. A later scripted check on Odin 2 Portal reached the 3D canyon and waterfall at 2x with one frame of run-ahead. Play beyond that scene remains unverified.	o2p
