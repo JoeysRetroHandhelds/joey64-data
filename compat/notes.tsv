@@ -237,3 +237,6 @@ SD Hiryuu no Ken Densetsu (Japan)	runs	Stopped after the main menu with the reco
 Racing Simulation 2 (Germany)		Before 0.2.16 it couldn't save: the game list gave it no save chip, though it reads and writes a 4 Kbit EEPROM. Fixed in 0.2.16 (checked on the Retroid Pocket Duo: the save is written).
 Space Dynamites (Japan)		Before 0.2.16 its options weren't saved: the game list gave it no save chip, though it writes its options to a 4 Kbit EEPROM and reads them back. Fixed in 0.2.16 (checked on the Odin 3 Portal: a changed difficulty is kept after a restart).
 Smash Remix		Version 2.0.1 on Odin 3 Portal: a short C-Up tap gave Mario a lower jump than a hold. A one-player match against Link at Hyrule Castle reached the Continue screen after three stocks.
+Sand City (World) (N64brew Game Jam 2023) (Aftermarket) (Unl)		The game ran at about 21 fps in a November 2026 check on the Anbernic RG477M with the interrupt fixes included in 0.2.9. Full gameplay remains unverified.	477
+Stunt Racer 64 (USA)		Version 0.2.2 could freeze about six seconds after startup. Fixed in 0.2.9. The game ran past that point on the Anbernic RG477M.	477
+World Driver Championship (USA)		Version 0.2.2 could freeze about six seconds after startup. Fixed in 0.2.9. The game ran past that point on the Anbernic RG477M.	477
