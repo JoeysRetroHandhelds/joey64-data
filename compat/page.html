@@ -254,8 +254,13 @@ main.wrap { padding-block: 20px 40px; display: flex; flex-direction: column; gap
   function detail(g) {
     var out = [];
     var how = esc(g.ev || 'Not run yet.');
-    out.push(box('How it was checked', how));
-    if (g.note) out.push(box('Notes', esc(g.note)));
+    if (g.status === 'runs' && g.note && g.ev === 'No progress in 300 s.') {
+      out.push(box('How it was checked', esc(g.note)));
+      out.push(box('Automated test', how));
+    } else {
+      out.push(box('How it was checked', how));
+      if (g.note) out.push(box('Notes', esc(g.note)));
+    }
     if (g.want) out.push(box('Help wanted', esc(g.want) + '. After you play this game for a while, Joey64 asks once whether it can send us one; you can say no, or never be asked again.'));
     if (g.set && g.set.length) out.push(box('What Joey64 sets for it', g.set.map(esc).join('<br>')));
     if (g.on.length) out.push(box('Tested on', g.on.map(function (d) { var x = D.devices[d]; return esc(x.name + ' (' + x.gpu + ')'); }).join('<br>')));
