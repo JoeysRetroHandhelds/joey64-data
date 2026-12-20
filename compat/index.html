@@ -261,7 +261,8 @@ main.wrap { padding-block: 20px 40px; display: flex; flex-direction: column; gap
   function detail(g) {
     var out = [];
     var how = esc(g.ev || 'Not run yet.');
-    if (g.status === 'runs' && g.note && g.ev === 'No progress in 300 s.') {
+    var failedRun = g.ev === 'No progress in 300 s.' || /^The app closed [0-9]+ s in\.$/.test(g.ev);
+    if (g.status === 'runs' && g.note && failedRun) {
       out.push(box('How it was checked', esc(g.note)));
       out.push(box('Automated test', how));
     } else {
