@@ -73,7 +73,7 @@ It can also have:
 
 - **`gs_button`:** needs the GameShark's own button (codes starting 88, 89, A8, A9, D8 to DB). Joey64 has none, so it hides these.
 - **`boot`:** a boot-time code (F0, F1, FF, EE). It works only from the game's start, so turning it on needs a reset.
-- **`widescreen`, `60fps`:** codes that make the picture wide or run the game at 60 fps (50 for PAL games), matched by name. Most come from Project64's Enhancements, where only these are taken: its other enhancements are fixes for its own plugins, mostly on by default there. "Always off" codes are left out: they turn a game's own widescreen off. These belong in their own menu spots, not Cheats (Joey, 2026-11-06), so Joey64 keeps them off the Cheats page. `index.json` lists them per game in `"extras"`.
+- **`widescreen`, `60fps`:** codes that make the picture wide or run the game at 60 fps (50 for PAL games), matched by name. Most come from Project64's Enhancements, where only these are taken: its other enhancements are fixes for its own plugins, mostly on by default there. "Always off" codes are left out: they turn a game's own widescreen off. The 60 fps setting uses the `60fps` flag. Codes from `joey64/60fps-community.txt` omit this flag so players can enable them manually in Cheats and read the warnings. The checked codes in `joey64/60fps.txt` retain it. `index.json` lists them per game in `"extras"`.
 - **`needs_value`:** a `?` or `X` value with no options to pick from. Joey64 hides these for now.
 
 **Parts.** A widescreen or 60 fps code that a list splits into numbered parts ("Sixty Frames - fps1" to "- fps5",

@@ -379,6 +379,14 @@ def main():
     # one topic a file (widescreen.txt, 60fps.txt, ...): a game in two files keeps the codes of both
     for f in sorted(glob.glob(os.path.join(JOEY, "*.txt"))):
         for k, g in parse_mupen(open(f, encoding="utf-8", errors="replace").read()).items():
+            # Keep these unverified codes in Cheats with their original names and notes.
+            # Only the checked list may supply automatic 60 fps from joey64.
+            if os.path.basename(f) == "60fps-community.txt":
+                for c in g["cheats"]:
+                    if "60fps" in c.get("flags", []):
+                        c["flags"].remove("60fps")
+                        if not c["flags"]:
+                            del c["flags"]
             if k in found["joey64"]:
                 found["joey64"][k]["cheats"] += g["cheats"]
             else:
