@@ -856,7 +856,6 @@ Joey64 reads `boxart/index.tsv` from the `release` branch (at most once a week) 
 | 443f23ea81c635531af03b03dd62bb9f | Chameleon Twist J to E (eng v1.0) | Joey64's own cover: the base game's title screen (Chameleon Twist, ScreenScraper 5512) in Joey's N64 box template (no art of this ROM's own found; not the retail box); 2026-12-22 |
 | 017b58fc1056fae9b0e547c1f0259e7d | BK - The Jiggies of Time | the cover of df983e90..., the same game or its base game; 2026-12-22 |
 | 6d5ab16eab758df4e9c06f50718df677 | ddpdoj-v1.0 | fan-made box art (porter teanscosmos, itch.io page); 2026-12-22 |
-| 017e44a878fe97415da5f54faa956f41 | 6. Sub-Par Frankie 65 (PurpleStars) [a] | Joey64's own cover: its own title screen (own emulator capture of this exact md5) in Joey's N64 box template; 2026-12-22 |
 | 55cc8cf58c635cbb5dd3ac68f9c8f637 | bingo64.0.6a | Joey64's own cover: its own title screen, which keeps the Super Mario 64 logo (own emulator capture of this exact md5) in Joey's N64 box template; 2026-12-22 |
 | 448db0fdf3252ff5cb20b0d6c1f7c121 | Bounce-High Skyland | Joey64's own cover: a screenshot from its romhacking.com page (romhacking.com/hack/bounce-high-skyland, snap0037.jpg; the patch there builds this exact md5) in Joey's N64 box template; 2026-12-22 |
 | 71f3e986c1e7e4a40772a3d7d98654ab | Bowser's Dank Dave | Joey64's own cover: the Super Mario 64 title screen (own emulator capture) in Joey's N64 box template (no art of this ROM's own found; not the retail box); 2026-12-22 |
@@ -915,7 +914,6 @@ Joey64 reads `boxart/index.tsv` from the `release` branch (at most once a week) 
 | e961db605d0e9349d9cb4465b16d19c9 | EAGLE DUNGEON 2019 | the cover of dcb14616..., the same game or its base game; 2026-12-22 |
 | 3eeec7aa862fa039357a59b029d015d1 | EchidnaFinalRelease | the cover of 556e4ed1..., the same game or its base game; 2026-12-22 |
 | 962486cf7d4b811b305c6dae2dabc911 | Eis Lagune (Ger) (SM64 Hack by Pilzinsel64) | Joey64's own cover: the hack's title screen (own emulator capture of its eis-lagune v1.0 release, a different build from this md5) in Joey's N64 box template; 2026-12-22 |
-| 5bded603ea8e59aee3ee50b5df690ec0 | Emote Challenge 64 2 1.0.2 | Joey64's own cover: its own title screen (own emulator capture of this exact md5) in Joey's N64 box template; 2026-12-22 |
 | e4bfc73d400a4beee1c847fae39430e4 | Evi Australians (PD) v1 gameblabla | the cover of affd2c50..., the same game or its base game; 2026-12-22 |
 | a674665131ab6bca2b1c6a3d7d208aee | eviltest-demo1v2 | Joey64's own cover: the hack's title screen (own emulator capture of its bowsers-evil-test Demo 1 release, a different build from this md5) in Joey's N64 box template; 2026-12-22 |
 | 2667085f26f16eba450082fe66197fd5 | Fairy Fountain | Joey64's own cover: the Super Mario 64 title screen (own emulator capture) in Joey's N64 box template (no art of this ROM's own found; not the retail box); 2026-12-22 |
