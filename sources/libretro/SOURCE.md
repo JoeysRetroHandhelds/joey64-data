@@ -1,2 +1,2 @@
-Copied from https://github.com/libretro/libretro-database, `cht/Nintendo - Nintendo 64/*.cht`, commit 493bd57d76085920649f3e2e07fb14c766fc638b (2026-12-07).
+Copied from https://github.com/libretro/libretro-database, `cht/Nintendo - Nintendo 64/*.cht`, commit 2e90a30e1d9c97d254d4a8cf1a73c0c92a33c6d8 (2026-12-18).
 libretro-database's cheat files are under the Creative Commons Attribution-ShareAlike 4.0 International licence (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/ . By the libretro team and contributors. Unchanged copies; dist/libretro is an adapted form (converted to JSON, bulk lists left out) shared under the same licence.
