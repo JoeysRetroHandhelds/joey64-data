@@ -1141,3 +1141,8 @@ Joey64 reads `boxart/index.tsv` from the `release` branch (at most once a week) 
 | 3d1c459ce24bd534907684bf6e01632a | microhack-asm29 | Joey64's own cover: the hack's published picture, romhacking.com mega-microlevels (a patch from romhacking.com or sm64romhacks.com builds this exact md5) in Joey's N64 box template; 2026-12-23 |
 | 86d47fdee9c4aff948caa36cb7dfe3be | NB Hack | Joey64's own cover: the hack's published picture, romhacking.com nb-hack (a patch from romhacking.com or sm64romhacks.com builds this exact md5) in Joey's N64 box template; 2026-12-23 |
 | 71dd35d192a86df43ca2c9bfeabc3134 | NBFrickenBandy | Joey64's own cover: the base game's title screen (Super Mario 64, our own capture) in Joey's N64 box template (no usable art of its own; not the retail box); 2026-12-23 |
+| f8a8c5470a34888eb9e93dfca996822a | 64drive menu no | Joey64's own cover: 64drive's own boot logo, YouTube PYnJmnKtTsI, video picture in Joey's N64 box template; 2026-12-23 |
+| 905afe7263677a44e29c9f6bae11120e | 64drive Menu v1.05 [a] no | Joey64's own cover: 64drive's own boot logo, YouTube PYnJmnKtTsI, video picture in Joey's N64 box template; 2026-12-23 |
+| 3cba7599d09b08656704509716f6d360 | 64drive Menu v1.08 [a] no | Joey64's own cover: 64drive's own boot logo, YouTube PYnJmnKtTsI, video picture in Joey's N64 box template; 2026-12-23 |
+| e9595f427c10d640cb23e82b86589c4e | 64drive Menu v1.09 [a] no | Joey64's own cover: 64drive's own boot logo, YouTube PYnJmnKtTsI, video picture in Joey's N64 box template; 2026-12-23 |
+| 5901624099bbb8f73c6f9229260d18c7 | 3D Model RGB Test Program (USA) (Test Program) | Joey64's own cover: YouTube R0Loc3Egu98, matched by name, video picture in Joey's N64 box template; 2026-12-23 |
