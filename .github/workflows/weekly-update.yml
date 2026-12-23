@@ -34,7 +34,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -z "$(git status --porcelain)" ]; then
+          # SOURCE.md alone only says when the sources were last looked at: no pull request for that
+          if [ -z "$(git status --porcelain -- . ':(exclude)sources/*/SOURCE.md')" ]; then
             echo "Nothing changed."; exit 0
           fi
           git config user.name "github-actions[bot]"
