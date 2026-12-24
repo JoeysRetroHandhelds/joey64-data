@@ -1280,7 +1280,7 @@ Joey64 reads `boxart/index.tsv` from the `release` branch (at most once a week) 
 | 99be52e895441fc32b42775af53ba560 | Captain 64 V1.1.1 | Joey64's own cover: the base game's title screen (Super Mario 64, our own capture) in Joey's N64 box template (no usable art of its own; not the retail box); 2026-12-24 |
 | 603a93a18f6ef507f07b30ae1684d404 | SM64 hack | Joey64's own cover: the base game's title screen (Super Mario 64, our own capture) in Joey's N64 box template (no usable art of its own; not the retail box); 2026-12-24 |
 | 7028b3a1a5e422c6879d1ad202dafc6c | bdr8 | Joey64's own cover: the base game's title screen (Super Mario 64, our own capture) in Joey's N64 box template (no usable art of its own; not the retail box); 2026-12-24 |
-| a794dc6d7cb2a7e68ea7094d82850da5 | GBJ 2 64 | Joey64's own cover: the base game's title screen (Super Mario 64, our own capture) in Joey's N64 box template (not the retail box); 2026-12-24 |
+| a794dc6d7cb2a7e68ea7094d82850da5 | GBJ 2 64 | Joey64's own cover: its own title screen (own emulator capture of this exact md5) in Joey's N64 box template; 2026-12-24 |
 | e864355c01d3d73264818764ea12c3e7 | bdr65 | Joey64's own cover: the base game's title screen (Super Mario 64, our own capture) in Joey's N64 box template (no usable art of its own; not the retail box); 2026-12-24 |
 | e052907573a0e7d0a69f7b8813715c31 | The Backrooms 64 (v1.1) | Joey64's own cover: its own title screen (own emulator capture of this exact md5) in Joey's N64 box template; 2026-12-24 |
 | e495a0db2c5e114fee92518459f09875 | Zelda - Ocarina of Time Gateway Demo | Joey64's own cover: the base game's title screen (Ocarina of Time) in Joey's N64 box template (no usable art of its own; not the retail box); 2026-12-24 |
@@ -1404,7 +1404,7 @@ Joey64 reads `boxart/index.tsv` from the `release` branch (at most once a week) 
 | 354aa4a45fa4237330c240e878faa998 | SM64 - MARIO EXE (Hack) | Joey64's own cover: its own title screen (own emulator capture of this exact md5) in Joey's N64 box template; 2026-12-24 |
 | 389b9cd772a2f289965c4bd34010155a | SM64 - NB (Blue64) (Hack) | Joey64's own cover: its own title screen (own emulator capture of this exact md5) in Joey's N64 box template; 2026-12-24 |
 | 404996a834f8d98c1b9be2af3f12c0a9 | SM64 - Mario Odyssey (Bubby64) (Hack) | Joey64's own cover: its own title screen (own emulator capture of this exact md5) in Joey's N64 box template; 2026-12-24 |
-| 41722362d8b0736408eac5c0ad4a81cb | SM64 - Gay Baby Jail the Prequel (Hack) | Joey64's own cover: the base game's title screen (Super Mario 64, our own capture) in Joey's N64 box template (not the retail box); 2026-12-24 |
+| 41722362d8b0736408eac5c0ad4a81cb | SM64 - Gay Baby Jail the Prequel (Hack) | Joey64's own cover: its own title screen (own emulator capture of this exact md5) in Joey's N64 box template; 2026-12-24 |
 | 478588303d8314fc011c5eb9417ae7d4 | SM64 - DS64 (Hack) | Joey64's own cover: the base game's title screen (Super Mario 64, our own capture) in Joey's N64 box template (no usable art of its own; not the retail box); 2026-12-24 |
 | 51245f9dc0c4b43705f04b269c91f7ae | SM64 - My First ROM (Hack) | Joey64's own cover: its own title screen (own emulator capture of this exact md5) in Joey's N64 box template; 2026-12-24 |
 | 6b6394d9e1567e4b2569ad8092c5bd60 | SM64 - Nathan Bandy (Hack) | Joey64's own cover: the base game's title screen (Super Mario 64, our own capture) in Joey's N64 box template (no usable art of its own; not the retail box); 2026-12-24 |
