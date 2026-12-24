@@ -106,9 +106,10 @@ A code it finds goes into `joey64/` only after it has been play-tested.
 
 ## Compatibility page
 
-`compat/` is how each game ran in Joey64's test runs on four handhelds (Adreno 8xx, 7xx and Mali):
+`compat/` is how each game ran in Joey64's test runs on 16 handhelds (Adreno 8xx, 7xx, 6xx and Mali):
 `tools/compat-page.py` builds `games.json` and `index.html` from the runs' results; `notes.tsv` holds hand-written
-status and notes by No-Intro name. Statuses: Runs, Starts, Broken, Not a game, Not checked yet. Games on the wanted
+status and notes by No-Intro name; `release-check.tsv` holds the games run on the latest release, by device, with their
+speeds. The Widescreen column comes from the app's own lists (automatic widescreen, a game's own 16:9 mode) and the cheats. Statuses: Runs, Starts, Broken, Not a game, Not checked yet. Games on the wanted
 list get a Help wanted line and filter.
 
 ## Wanted states

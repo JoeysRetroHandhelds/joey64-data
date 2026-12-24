@@ -8,14 +8,16 @@ Inputs (all read-only):
   --map      fullmap.tsv: n, zip, No-Intro name, "compat" for games in the compat set
   --roms     the test library (BigEndian .z64 zips); only the first 64 bytes and the MD5 of each ROM are read
   --gamedb   joey64/gamedb/games.json (per-game settings and issues)
-  --app      the joey64 checkout (per-game lists in the app's code: own 16:9 modes, Expansion Pak)
-Kept in this repo: compat/notes.tsv (hand-written status and notes, by No-Intro name), tools/mupen64plus.ini
+  --app      the joey64 checkout (per-game lists in the app's code: own 16:9 modes, automatic widescreen, Expansion Pak)
+Kept in this repo: compat/notes.tsv (hand-written status and notes, by No-Intro name), compat/release-check.tsv (the
+games run on the latest release, by device, with their speeds), tools/mupen64plus.ini
 (players, save type, paks by MD5), dist/ and joey64/widescreen.txt (widescreen and 60 fps codes). The Widescreen
 and 60 fps columns come from dist/index.json's extras flags, the same ones the app's Has widescreen / Has 60 fps
 filters and Picture rows use (queue 5aa, 2026-11-28; they were found by cheat names before, which found 4 of the
-index's 24 60 fps games).
+index's 24 60 fps games). Since 0.2.19 the widescreen codes are only in Cheats: a game's own 16:9 mode comes first, then
+automatic widescreen (AutoWideGames.kt, by MD5), then a code.
 
-Statuses: runs (passed the scripted in-game check, or a 3D scene was seen), starts (draws, no 3D seen yet),
+Statuses: runs (passed the scripted in-game check, or a 3D scene was seen, or play in a 2D game), starts (draws, no play seen yet),
 broken (crashes, hangs or draws wrong), notyet (not run yet), notgame (in the set but not a game: BIOS dumps, the
 64DD modem; only from notes.tsv, 2026-11-12). notes.tsv overrides any of them.
 """
@@ -38,6 +40,11 @@ DEVICES = {
     'kb': {'name': 'KONKR Pocket Block', 'gpu': 'Mali-G52', 'family': 'Mali'},
     # 2026-11-29: GammaOS Next Lite, checked by hand (games launched through GammaOS Nano's app handoff)
     'duol': {'name': 'Retroid Pocket Duo Lite (GammaOS Next Lite)', 'gpu': 'Adreno 610', 'family': 'Adreno 6xx'},
+    # 2026-12-24: the devices added to the release check for 0.2.19
+    'dds': {'name': 'Anbernic RG DDS', 'gpu': 'Adreno 735', 'family': 'Adreno 7xx'},
+    'tg': {'name': 'TRIMUI TG4070', 'gpu': 'Adreno 710', 'family': 'Adreno 7xx'},
+    'airx': {'name': 'Mangmi AIR X Pro', 'gpu': 'Adreno 650', 'family': 'Adreno 6xx'},
+    '47g1': {'name': 'Anbernic RG 47G1', 'gpu': 'Adreno 613', 'family': 'Adreno 6xx'},
 }
 # The 82-game compat runs that count, per device (later runs of a device win per game).
 COMPAT_RUNS = [
@@ -184,6 +191,48 @@ def app_lists(app):
     return own, exp
 
 
+# The app's per-game settings lines in a player's words, where its own are only for developers.
+PLAIN = [
+    (re.compile(r'^USA \(NB[QX]E\): Overclock 2x / 4x play at Normal'), 'Overclock 2x and 4x run at Normal speed (USA version)'),
+    (re.compile(r'^parallel-RSP waits for the CPU to resume'), 'The faster RSP waits for the game between its tasks'),
+    (re.compile(r'^its audio tasks run on the RSP'), 'Its sound is made on the emulated RSP'),
+]
+
+
+def plain(what):
+    return next((t for rx, t in PLAIN if rx.match(what)), what)
+
+
+def auto_wide(app):
+    """Automatic widescreen's games in the app: MD5 -> (its name there, the group), and the MD5s it leaves at 4:3 in Hardcore."""
+    d = os.path.join(app, 'app/src/main/java/com/joeysretro/joey64/video')
+    p, c = os.path.join(d, 'AutoWideGames.kt'), os.path.join(d, 'AutoWide.kt')
+    if not os.path.exists(p):
+        return {}, set()
+    games = {}
+    for m in re.finditer(r'val (\w+) = mapOf\((.*?)\n    \)', open(p, encoding='utf-8').read(), re.S):
+        if m.group(1) in ('RELEASE', 'THIN_TEXT', 'ROUGH_TEXT', 'BRIEF', 'UNOFFICIAL'):
+            for md5, name in re.findall(r'"([0-9a-f]{32})" to "([^"]*)"', m.group(2)):
+                games[md5.upper()] = (name, m.group(1))
+    t = open(c, encoding='utf-8').read()
+    i = t.find('val CAMERA_GAMES')
+    return games, {x.upper() for x in re.findall(r'"([0-9a-f]{32})" to', t[i:t.index('\n    )', i)])}
+
+
+def release_check(path):
+    """compat/release-check.tsv: the release it ran on, and name -> [[device, resolutions, fps or None], ...]."""
+    build, out = '', {}
+    for r in tsv(path):
+        if r[0].startswith('#'):
+            if r[0] == '# build':
+                build = r[1]
+            continue
+        out.setdefault(r[0], []).append([r[1], r[2], int(r[3]) if len(r) > 3 and r[3] else None])
+    for v in out.values():
+        v.sort(key=lambda x: list(DEVICES).index(x[0]))
+    return build, out
+
+
 def notes_only(notes, seen):
     """Rows for notes.tsv names no run or map row has: games checked by hand (a player's romhack, 2026-11-29: "we
     should be marking all games and romhacks as we come across them"). Columns: name, status, note, and optionally
@@ -217,6 +266,9 @@ def main():
     ini = load_ini(os.path.join(HERE, 'tools', 'mupen64plus.ini'))
     cheats, ours = load_cheats()
     own16, exppak = app_lists(a.app)
+    wide, wide_hc = auto_wide(a.app)
+    wide_seen = set()
+    rel_build, rel = release_check(os.path.join(HERE, 'compat', 'release-check.tsv'))
     gamedb = json.load(open(a.gamedb, encoding='utf-8'))['games']
     notes = {r[0]: r[1:] for r in tsv(os.path.join(HERE, 'compat', 'notes.tsv')) if r and not r[0].startswith('#')}
     # wanted/wanted.json: games Joey64 asks players for a save state of (the state-request popup, 2026-11-12)
@@ -275,7 +327,9 @@ def main():
             key = '%s-%s-%02X' % (info['crc1'], info['crc2'], info['cc'])
             ex = cheats.get(key) or cheats.get('%s-%s' % (info['crc1'], info['crc2'])) or set()
             ws = 'widescreen' in ex or (info['crc1'], info['crc2']) in ours
-            g['ws'] = 'own' if gid in own16 else ('code' if ws else '')
+            g['ws'] = 'own' if gid in own16 else 'auto' if info['md5'] in wide else ('code' if ws else '')
+            if ws and g['ws'] in ('own', 'auto'):
+                g['wsCode'] = True
             if gid in own16 and own16[gid]:
                 g['wsWhere'] = own16[gid].split(', ', 1)[-1]
             g['f60'] = '60fps' in ex
@@ -284,9 +338,23 @@ def main():
                 g['want'] = wanted[info['md5']]['need']
             for d in gamedb:
                 if d.get('id') == gid and (not d.get('crc') or d['crc'].upper() == info['crc1'] + info['crc2']):
-                    g['set'] += [s['what'] for s in d.get('settings', [])]
+                    # The own 16:9 mode has its own line on the page (ws, wsWhere).
+                    g['set'] += [plain(s['what']) for s in d.get('settings', []) if not s['what'].startswith("Widescreen's ")]
+            md5 = info['md5']
         else:
             g.update({'players': '', 'save': '', 'paks': [], 'ws': '', 'f60': False, 'exp': False})
+            # No ROM in the library: a hack is known by its name, which the page may follow with who made it.
+            md5 = next((k for k, v in wide.items() if stem == v[0] or stem.startswith(v[0] + ' (')), '')
+            if md5:
+                g['ws'] = 'auto'
+        if md5 in wide:
+            wide_seen.add(md5)
+        if g['ws'] == 'auto':
+            group = {'THIN_TEXT': 'thin', 'ROUGH_TEXT': 'rough', 'BRIEF': 'brief'}.get(wide[md5][1])
+            if group:
+                g['wsNote'] = group
+            if md5 in wide_hc:
+                g['wsHc'] = True
         # status
         cs = compat.get(stem, {})
         t = times.get(n) if n else None
@@ -330,14 +398,23 @@ def main():
             hand = [d for d in (nt[2].split(',') if len(nt) > 2 else []) if d in DEVICES and d not in g['on']]
             if hand:
                 g['on'] = sorted(g['on'] + hand, key=list(DEVICES).index)
+            if len(nt) > 3 and nt[3]:
+                ev = nt[3]
+        if stem in rel:
+            g['rel'] = rel[stem]
+            g['on'] = sorted(set(g['on']) | {r[0] for r in rel[stem]}, key=list(DEVICES).index)
         g['status'], g['ev'] = st, ev
         if flag == 'compat-only':
             g['type'] = g['type'] if g['type'] != 'Retail' else 'Hack'
         games.append(g)
 
     games += notes_only(notes, seen)
+    for md5 in set(wide) - wide_seen:
+        print('automatic widescreen, not on the page:', wide[md5][0])
+    for name in set(rel) - {g['name'] for g in games}:
+        print('release check, not on the page:', name)
     games.sort(key=lambda g: (re.sub(r'^the ', '', g['title'].lower()), g['region'], g['name']))
-    out = {'generated': datetime.date.today().isoformat(), 'build': a.build, 'devices': DEVICES,
+    out = {'generated': datetime.date.today().isoformat(), 'build': a.build, 'relBuild': rel_build, 'devices': DEVICES,
            'counts': {s: sum(1 for g in games if g['status'] == s) for s in ('runs', 'starts', 'broken', 'notyet', 'notgame')},
            'games': games}
     os.makedirs(os.path.join(HERE, 'compat'), exist_ok=True)

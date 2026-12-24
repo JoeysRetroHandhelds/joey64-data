@@ -1,0 +1,392 @@
+# compat/release-check.tsv: the check before the latest release, one row a game, device and run. Tab-separated: name,
+# device key (tools/compat-page.py DEVICES), the resolutions it ran at, and the speed in a short scene from a save state, in
+# frames a second at normal speed (empty: ran, speed not measured). The build line names the release.
+# build	0.2.19
+Automobili Lamborghini (USA)	476	1x 2x 4x	
+Automobili Lamborghini (USA)	477	1x 2x 4x 8x	
+Automobili Lamborghini (USA)	47g1	1x 2x 4x	
+Automobili Lamborghini (USA)	airx	1x 2x 4x	
+Automobili Lamborghini (USA)	dds	1x 2x 4x	
+Automobili Lamborghini (USA)	duo	1x 2x 4x	
+Automobili Lamborghini (USA)	flip	1x 2x 4x	
+Automobili Lamborghini (USA)	kb	1x 2x 4x	
+Automobili Lamborghini (USA)	o2p	1x 2x 4x	
+Automobili Lamborghini (USA)	o3	1x 2x 4x 8x	
+Automobili Lamborghini (USA)	tg	1x 2x 4x	
+Banjo-Kazooie (USA)	476	1x 2x 4x	
+Banjo-Kazooie (USA)	476	2x	60
+Banjo-Kazooie (USA)	477	1x 2x 4x 8x	
+Banjo-Kazooie (USA)	477	2x	60
+Banjo-Kazooie (USA)	47g1	1x 2x 4x	
+Banjo-Kazooie (USA)	55g1	2x	51
+Banjo-Kazooie (USA)	airx	1x 2x 4x	
+Banjo-Kazooie (USA)	airx	2x	60
+Banjo-Kazooie (USA)	dds	1x 2x 4x	
+Banjo-Kazooie (USA)	dds	2x	60
+Banjo-Kazooie (USA)	duo	1x 2x 4x	
+Banjo-Kazooie (USA)	duo	2x	60
+Banjo-Kazooie (USA)	flip	1x 2x 4x	
+Banjo-Kazooie (USA)	flip	2x	60
+Banjo-Kazooie (USA)	kb	1x 2x 4x	
+Banjo-Kazooie (USA)	kb	2x	60
+Banjo-Kazooie (USA)	o2p	1x 2x 4x	
+Banjo-Kazooie (USA)	o2p	4x	60
+Banjo-Kazooie (USA)	o3	1x 2x 4x 8x	
+Banjo-Kazooie (USA)	o3	4x	60
+Banjo-Kazooie (USA)	tg	1x 2x 4x	
+Banjo-Kazooie (USA)	tg	2x	60
+Conker's Bad Fur Day (USA)	476	2x	60
+Conker's Bad Fur Day (USA)	477	2x	60
+Conker's Bad Fur Day (USA)	55g1	2x	26
+Conker's Bad Fur Day (USA)	airx	2x	60
+Conker's Bad Fur Day (USA)	dds	2x	60
+Conker's Bad Fur Day (USA)	duo	2x	60
+Conker's Bad Fur Day (USA)	flip	2x	54
+Conker's Bad Fur Day (USA)	kb	2x	51
+Conker's Bad Fur Day (USA)	o2p	4x	60
+Conker's Bad Fur Day (USA)	o3	4x	60
+Conker's Bad Fur Day (USA)	tg	2x	60
+Cruis'n USA (USA)	476	2x	60
+Cruis'n USA (USA)	477	2x	60
+Cruis'n USA (USA)	55g1	2x	32
+Cruis'n USA (USA)	airx	2x	60
+Cruis'n USA (USA)	dds	2x	60
+Cruis'n USA (USA)	duo	2x	60
+Cruis'n USA (USA)	flip	2x	60
+Cruis'n USA (USA)	kb	2x	54
+Cruis'n USA (USA)	o2p	4x	60
+Cruis'n USA (USA)	o3	4x	60
+Cruis'n USA (USA)	tg	2x	60
+Diddy Kong Racing (USA) (En,Fr)	476	1x 2x 4x	
+Diddy Kong Racing (USA) (En,Fr)	477	1x 2x 4x 8x	
+Diddy Kong Racing (USA) (En,Fr)	47g1	1x 2x 4x	
+Diddy Kong Racing (USA) (En,Fr)	airx	1x 2x 4x	
+Diddy Kong Racing (USA) (En,Fr)	dds	1x 2x 4x	
+Diddy Kong Racing (USA) (En,Fr)	duo	1x 2x 4x	
+Diddy Kong Racing (USA) (En,Fr)	flip	1x 2x 4x	
+Diddy Kong Racing (USA) (En,Fr)	kb	1x 2x 4x	
+Diddy Kong Racing (USA) (En,Fr)	o2p	1x 2x 4x	
+Diddy Kong Racing (USA) (En,Fr)	o3	1x 2x 4x 8x	
+Diddy Kong Racing (USA) (En,Fr)	tg	1x 2x 4x	
+Donkey Kong 64 (USA)	476	2x	60
+Donkey Kong 64 (USA)	477	2x	60
+Donkey Kong 64 (USA)	55g1	2x	28
+Donkey Kong 64 (USA)	airx	2x	60
+Donkey Kong 64 (USA)	dds	2x	60
+Donkey Kong 64 (USA)	duo	2x	60
+Donkey Kong 64 (USA)	flip	2x	53
+Donkey Kong 64 (USA)	kb	2x	49
+Donkey Kong 64 (USA)	o2p	4x	60
+Donkey Kong 64 (USA)	o3	4x	60
+Donkey Kong 64 (USA)	tg	2x	60
+Doubutsu Banchou (Japan) (Proto)	47g1	1x	
+F-Zero X (USA)	476	2x	60
+F-Zero X (USA)	477	2x	60
+F-Zero X (USA)	55g1	2x	25
+F-Zero X (USA)	airx	2x	60
+F-Zero X (USA)	dds	2x	60
+F-Zero X (USA)	duo	2x	60
+F-Zero X (USA)	flip	2x	44
+F-Zero X (USA)	kb	2x	35
+F-Zero X (USA)	o2p	4x	60
+F-Zero X (USA)	o3	4x	60
+F-Zero X (USA)	tg	2x	60
+Fighters Destiny (USA)	476	1x 2x 4x	
+Fighters Destiny (USA)	477	1x 2x 4x 8x	
+Fighters Destiny (USA)	47g1	1x 2x 4x	
+Fighters Destiny (USA)	airx	1x 2x 4x	
+Fighters Destiny (USA)	dds	1x 2x 4x	
+Fighters Destiny (USA)	duo	1x 2x 4x	
+Fighters Destiny (USA)	flip	1x 2x 4x	
+Fighters Destiny (USA)	kb	1x 2x 4x	
+Fighters Destiny (USA)	o2p	1x 2x 4x	
+Fighters Destiny (USA)	o3	1x 2x 4x 8x	
+Fighters Destiny (USA)	tg	1x 2x 4x	
+Gauntlet Legends (USA)	476	1x 2x 4x	
+Gauntlet Legends (USA)	477	1x 2x 4x 8x	
+Gauntlet Legends (USA)	47g1	1x 2x 4x	
+Gauntlet Legends (USA)	airx	1x 2x 4x	
+Gauntlet Legends (USA)	dds	1x 2x 4x	
+Gauntlet Legends (USA)	duo	1x 2x 4x	
+Gauntlet Legends (USA)	flip	1x 2x 4x	
+Gauntlet Legends (USA)	kb	1x 2x 4x	
+Gauntlet Legends (USA)	o2p	1x 2x 4x	
+Gauntlet Legends (USA)	o3	1x 2x 4x 8x	
+Gauntlet Legends (USA)	tg	1x 2x 4x	
+Goemon's Great Adventure (USA)	476	1x 2x 4x	
+Goemon's Great Adventure (USA)	477	1x 2x 4x 8x	
+Goemon's Great Adventure (USA)	47g1	1x 2x 4x	
+Goemon's Great Adventure (USA)	airx	1x 2x 4x	
+Goemon's Great Adventure (USA)	dds	1x 2x 4x	
+Goemon's Great Adventure (USA)	duo	1x 2x 4x	
+Goemon's Great Adventure (USA)	flip	1x 2x 4x	
+Goemon's Great Adventure (USA)	kb	1x 2x 4x	
+Goemon's Great Adventure (USA)	o2p	1x 2x 4x	
+Goemon's Great Adventure (USA)	o3	1x 2x 4x 8x	
+Goemon's Great Adventure (USA)	tg	1x 2x 4x	
+GoldenEye 007 (USA)	476	2x	60
+GoldenEye 007 (USA)	477	2x	60
+GoldenEye 007 (USA)	55g1	2x	26
+GoldenEye 007 (USA)	airx	2x	60
+GoldenEye 007 (USA)	dds	2x	60
+GoldenEye 007 (USA)	duo	2x	60
+GoldenEye 007 (USA)	flip	2x	56
+GoldenEye 007 (USA)	kb	2x	51
+GoldenEye 007 (USA)	o2p	4x	60
+GoldenEye 007 (USA)	o3	4x	60
+GoldenEye 007 (USA)	tg	2x	60
+Hexen (USA)	476	1x 2x 4x	
+Hexen (USA)	477	1x 2x 4x 8x	
+Hexen (USA)	47g1	1x 2x 4x	
+Hexen (USA)	airx	1x 2x 4x	
+Hexen (USA)	dds	1x 2x 4x	
+Hexen (USA)	duo	1x 2x 4x	
+Hexen (USA)	flip	1x 2x 4x	
+Hexen (USA)	kb	1x 2x 4x	
+Hexen (USA)	o2p	1x 2x 4x	
+Hexen (USA)	o3	1x 2x 4x 8x	
+Hexen (USA)	tg	1x 2x 4x	
+Jet Force Gemini (USA)	476	2x	60
+Jet Force Gemini (USA)	477	2x	60
+Jet Force Gemini (USA)	55g1	2x	60
+Jet Force Gemini (USA)	airx	2x	60
+Jet Force Gemini (USA)	dds	2x	60
+Jet Force Gemini (USA)	duo	2x	60
+Jet Force Gemini (USA)	flip	2x	60
+Jet Force Gemini (USA)	kb	2x	59
+Jet Force Gemini (USA)	o2p	4x	60
+Jet Force Gemini (USA)	o3	4x	60
+Jet Force Gemini (USA)	tg	2x	60
+Legend of Zelda, The - Majora's Mask (USA)	476	1x 2x 4x	
+Legend of Zelda, The - Majora's Mask (USA)	477	1x 2x 4x 8x	
+Legend of Zelda, The - Majora's Mask (USA)	47g1	1x 2x 4x	
+Legend of Zelda, The - Majora's Mask (USA)	airx	1x 2x 4x	
+Legend of Zelda, The - Majora's Mask (USA)	dds	1x 2x 4x	
+Legend of Zelda, The - Majora's Mask (USA)	duo	1x 2x 4x	
+Legend of Zelda, The - Majora's Mask (USA)	flip	1x 2x 4x	
+Legend of Zelda, The - Majora's Mask (USA)	kb	1x 2x 4x	
+Legend of Zelda, The - Majora's Mask (USA)	o2p	1x 2x 4x	
+Legend of Zelda, The - Majora's Mask (USA)	o3	1x 2x 4x 8x	
+Legend of Zelda, The - Majora's Mask (USA)	tg	1x 2x 4x	
+Legend of Zelda, The - Ocarina of Time (USA)	476	2x	60
+Legend of Zelda, The - Ocarina of Time (USA)	477	2x	60
+Legend of Zelda, The - Ocarina of Time (USA)	55g1	2x	45
+Legend of Zelda, The - Ocarina of Time (USA)	airx	2x	60
+Legend of Zelda, The - Ocarina of Time (USA)	dds	2x	60
+Legend of Zelda, The - Ocarina of Time (USA)	duo	2x	60
+Legend of Zelda, The - Ocarina of Time (USA)	flip	2x	60
+Legend of Zelda, The - Ocarina of Time (USA)	kb	2x	60
+Legend of Zelda, The - Ocarina of Time (USA)	o2p	4x	60
+Legend of Zelda, The - Ocarina of Time (USA)	o3	4x	60
+Legend of Zelda, The - Ocarina of Time (USA)	tg	2x	60
+Mario Kart 64 (USA)	476	1x 2x 4x	
+Mario Kart 64 (USA)	477	1x 2x 4x 8x	
+Mario Kart 64 (USA)	47g1	1x 2x 4x	
+Mario Kart 64 (USA)	airx	1x 2x 4x	
+Mario Kart 64 (USA)	dds	1x 2x 4x	
+Mario Kart 64 (USA)	duo	1x 2x 4x	
+Mario Kart 64 (USA)	flip	1x 2x 4x	
+Mario Kart 64 (USA)	kb	1x 2x 4x	
+Mario Kart 64 (USA)	o2p	1x 2x 4x	
+Mario Kart 64 (USA)	o3	1x 2x 4x 8x	
+Mario Kart 64 (USA)	tg	1x 2x 4x	
+Mario Kart 64 - Amped Up	476	2x	60
+Mario Kart 64 - Amped Up	477	2x	60
+Mario Kart 64 - Amped Up	55g1	2x	35
+Mario Kart 64 - Amped Up	airx	2x	60
+Mario Kart 64 - Amped Up	dds	2x	60
+Mario Kart 64 - Amped Up	duo	2x	60
+Mario Kart 64 - Amped Up	flip	2x	60
+Mario Kart 64 - Amped Up	kb	2x	53
+Mario Kart 64 - Amped Up	o2p	4x	60
+Mario Kart 64 - Amped Up	o3	4x	60
+Mario Kart 64 - Amped Up	tg	2x	60
+Mini Racers (USA) (Ja) (Proto)	47g1	1x	
+Mystical Ninja Starring Goemon (USA)	476	1x 2x 4x	
+Mystical Ninja Starring Goemon (USA)	477	1x 2x 4x 8x	
+Mystical Ninja Starring Goemon (USA)	47g1	1x 2x 4x	
+Mystical Ninja Starring Goemon (USA)	airx	1x 2x 4x	
+Mystical Ninja Starring Goemon (USA)	dds	1x 2x 4x	
+Mystical Ninja Starring Goemon (USA)	duo	1x 2x 4x	
+Mystical Ninja Starring Goemon (USA)	flip	1x 2x 4x	
+Mystical Ninja Starring Goemon (USA)	kb	1x 2x 4x	
+Mystical Ninja Starring Goemon (USA)	o2p	1x 2x 4x	
+Mystical Ninja Starring Goemon (USA)	o3	1x 2x 4x 8x	
+Mystical Ninja Starring Goemon (USA)	tg	1x 2x 4x	
+New Tetris, The (USA)	476	2x	60
+New Tetris, The (USA)	477	2x	60
+New Tetris, The (USA)	55g1	2x	18
+New Tetris, The (USA)	airx	2x	60
+New Tetris, The (USA)	dds	2x	60
+New Tetris, The (USA)	duo	2x	60
+New Tetris, The (USA)	flip	2x	31
+New Tetris, The (USA)	kb	2x	28
+New Tetris, The (USA)	o2p	4x	60
+New Tetris, The (USA)	o3	4x	60
+New Tetris, The (USA)	tg	2x	60
+Paper Mario (USA)	476	2x	60
+Paper Mario (USA)	477	2x	60
+Paper Mario (USA)	55g1	2x	36
+Paper Mario (USA)	airx	2x	60
+Paper Mario (USA)	dds	2x	60
+Paper Mario (USA)	duo	2x	60
+Paper Mario (USA)	flip	2x	60
+Paper Mario (USA)	kb	2x	60
+Paper Mario (USA)	o2p	4x	60
+Paper Mario (USA)	o3	4x	60
+Paper Mario (USA)	tg	2x	60
+Perfect Dark (USA) (Rev 1)	476	2x	60
+Perfect Dark (USA) (Rev 1)	477	2x	60
+Perfect Dark (USA) (Rev 1)	55g1	2x	28
+Perfect Dark (USA) (Rev 1)	airx	2x	60
+Perfect Dark (USA) (Rev 1)	dds	2x	60
+Perfect Dark (USA) (Rev 1)	duo	2x	60
+Perfect Dark (USA) (Rev 1)	flip	2x	42
+Perfect Dark (USA) (Rev 1)	kb	2x	40
+Perfect Dark (USA) (Rev 1)	o2p	4x	60
+Perfect Dark (USA) (Rev 1)	o3	4x	60
+Perfect Dark (USA) (Rev 1)	tg	2x	60
+Pokemon Snap (USA)	476	2x	60
+Pokemon Snap (USA)	477	2x	60
+Pokemon Snap (USA)	55g1	2x	37
+Pokemon Snap (USA)	airx	2x	60
+Pokemon Snap (USA)	dds	2x	60
+Pokemon Snap (USA)	duo	2x	60
+Pokemon Snap (USA)	flip	2x	59
+Pokemon Snap (USA)	kb	2x	47
+Pokemon Snap (USA)	o2p	4x	60
+Pokemon Snap (USA)	o3	4x	60
+Pokemon Snap (USA)	tg	2x	60
+Resident Evil 2 (USA)	476	2x	60
+Resident Evil 2 (USA)	477	2x	60
+Resident Evil 2 (USA)	55g1	2x	35
+Resident Evil 2 (USA)	airx	2x	60
+Resident Evil 2 (USA)	dds	2x	60
+Resident Evil 2 (USA)	duo	2x	60
+Resident Evil 2 (USA)	flip	2x	60
+Resident Evil 2 (USA)	kb	2x	60
+Resident Evil 2 (USA)	o2p	4x	60
+Resident Evil 2 (USA)	o3	4x	60
+Resident Evil 2 (USA)	tg	2x	60
+SM64 Last Impact	476	2x	60
+SM64 Last Impact	477	2x	60
+SM64 Last Impact	55g1	2x	45
+SM64 Last Impact	airx	2x	60
+SM64 Last Impact	dds	2x	60
+SM64 Last Impact	duo	2x	60
+SM64 Last Impact	flip	2x	60
+SM64 Last Impact	kb	2x	60
+SM64 Last Impact	o2p	4x	60
+SM64 Last Impact	o3	4x	60
+SM64 Last Impact	tg	2x	60
+Star Fox 64 (USA)	476	1x 2x 4x	
+Star Fox 64 (USA)	477	1x 2x 4x 8x	
+Star Fox 64 (USA)	47g1	1x 2x 4x	
+Star Fox 64 (USA)	airx	1x 2x 4x	
+Star Fox 64 (USA)	dds	1x 2x 4x	
+Star Fox 64 (USA)	duo	1x 2x 4x	
+Star Fox 64 (USA)	flip	1x 2x 4x	
+Star Fox 64 (USA)	kb	1x 2x 4x	
+Star Fox 64 (USA)	o2p	1x 2x 4x	
+Star Fox 64 (USA)	o3	1x 2x 4x 8x	
+Star Fox 64 (USA)	tg	1x 2x 4x	
+Stunt Racer 64 (USA)	476	2x	60
+Stunt Racer 64 (USA)	477	2x	60
+Stunt Racer 64 (USA)	55g1	2x	30
+Stunt Racer 64 (USA)	airx	2x	60
+Stunt Racer 64 (USA)	dds	2x	60
+Stunt Racer 64 (USA)	duo	2x	60
+Stunt Racer 64 (USA)	flip	2x	52
+Stunt Racer 64 (USA)	kb	2x	49
+Stunt Racer 64 (USA)	o2p	4x	60
+Stunt Racer 64 (USA)	o3	4x	60
+Stunt Racer 64 (USA)	tg	2x	60
+Super Mario 64 (USA)	476	2x	60
+Super Mario 64 (USA)	477	2x	60
+Super Mario 64 (USA)	55g1	2x	36
+Super Mario 64 (USA)	airx	2x	60
+Super Mario 64 (USA)	dds	2x	60
+Super Mario 64 (USA)	duo	2x	60
+Super Mario 64 (USA)	flip	2x	60
+Super Mario 64 (USA)	kb	2x	53
+Super Mario 64 (USA)	o2p	4x	60
+Super Mario 64 (USA)	o3	4x	60
+Super Mario 64 (USA)	tg	2x	60
+Super Mario 64 - Elise	476	2x	60
+Super Mario 64 - Elise	477	2x	60
+Super Mario 64 - Elise	55g1	2x	60
+Super Mario 64 - Elise	airx	2x	60
+Super Mario 64 - Elise	dds	2x	60
+Super Mario 64 - Elise	duo	2x	60
+Super Mario 64 - Elise	flip	2x	60
+Super Mario 64 - Elise	kb	2x	60
+Super Mario 64 - Elise	o2p	4x	60
+Super Mario 64 - Elise	o3	4x	60
+Super Mario 64 - Elise	tg	2x	60
+Super Mario Star Road Final - Deluxe Edition (Hack by Skelux)	476	2x	60
+Super Mario Star Road Final - Deluxe Edition (Hack by Skelux)	477	2x	60
+Super Mario Star Road Final - Deluxe Edition (Hack by Skelux)	55g1	2x	30
+Super Mario Star Road Final - Deluxe Edition (Hack by Skelux)	airx	2x	60
+Super Mario Star Road Final - Deluxe Edition (Hack by Skelux)	dds	2x	60
+Super Mario Star Road Final - Deluxe Edition (Hack by Skelux)	duo	2x	60
+Super Mario Star Road Final - Deluxe Edition (Hack by Skelux)	flip	2x	49
+Super Mario Star Road Final - Deluxe Edition (Hack by Skelux)	kb	2x	45
+Super Mario Star Road Final - Deluxe Edition (Hack by Skelux)	o2p	4x	60
+Super Mario Star Road Final - Deluxe Edition (Hack by Skelux)	o3	4x	60
+Super Mario Star Road Final - Deluxe Edition (Hack by Skelux)	tg	2x	60
+Tony Hawk's Pro Skater 2 (USA)	476	2x	60
+Tony Hawk's Pro Skater 2 (USA)	477	2x	60
+Tony Hawk's Pro Skater 2 (USA)	55g1	2x	30
+Tony Hawk's Pro Skater 2 (USA)	airx	2x	60
+Tony Hawk's Pro Skater 2 (USA)	dds	2x	60
+Tony Hawk's Pro Skater 2 (USA)	duo	2x	60
+Tony Hawk's Pro Skater 2 (USA)	flip	2x	50
+Tony Hawk's Pro Skater 2 (USA)	kb	2x	44
+Tony Hawk's Pro Skater 2 (USA)	o2p	4x	60
+Tony Hawk's Pro Skater 2 (USA)	o3	4x	60
+Tony Hawk's Pro Skater 2 (USA)	tg	2x	60
+Tony Hawk's Pro Skater 3 (USA)	476	1x 2x 4x	
+Tony Hawk's Pro Skater 3 (USA)	477	1x 2x 4x 8x	
+Tony Hawk's Pro Skater 3 (USA)	47g1	1x 2x 4x	
+Tony Hawk's Pro Skater 3 (USA)	airx	1x 2x 4x	
+Tony Hawk's Pro Skater 3 (USA)	dds	1x 2x 4x	
+Tony Hawk's Pro Skater 3 (USA)	duo	1x 2x 4x	
+Tony Hawk's Pro Skater 3 (USA)	flip	1x 2x 4x	
+Tony Hawk's Pro Skater 3 (USA)	kb	1x 2x 4x	
+Tony Hawk's Pro Skater 3 (USA)	o2p	1x 2x 4x	
+Tony Hawk's Pro Skater 3 (USA)	o3	1x 2x 4x 8x	
+Tony Hawk's Pro Skater 3 (USA)	tg	1x 2x 4x	
+Tsumi to Batsu - Hoshi no Keishousha (Japan) (patched)	476	2x	60
+Tsumi to Batsu - Hoshi no Keishousha (Japan) (patched)	477	2x	60
+Tsumi to Batsu - Hoshi no Keishousha (Japan) (patched)	55g1	2x	35
+Tsumi to Batsu - Hoshi no Keishousha (Japan) (patched)	airx	2x	60
+Tsumi to Batsu - Hoshi no Keishousha (Japan) (patched)	dds	2x	60
+Tsumi to Batsu - Hoshi no Keishousha (Japan) (patched)	duo	2x	60
+Tsumi to Batsu - Hoshi no Keishousha (Japan) (patched)	flip	2x	55
+Tsumi to Batsu - Hoshi no Keishousha (Japan) (patched)	kb	2x	48
+Tsumi to Batsu - Hoshi no Keishousha (Japan) (patched)	o2p	4x	60
+Tsumi to Batsu - Hoshi no Keishousha (Japan) (patched)	o3	4x	60
+Tsumi to Batsu - Hoshi no Keishousha (Japan) (patched)	tg	2x	60
+Wave Race 64 - Kawasaki Jet Ski (USA) (LodgeNet)	47g1	1x	
+World Driver Championship (USA)	476	2x	60
+World Driver Championship (USA)	477	2x	60
+World Driver Championship (USA)	55g1	2x	24
+World Driver Championship (USA)	airx	2x	60
+World Driver Championship (USA)	dds	2x	60
+World Driver Championship (USA)	duo	2x	60
+World Driver Championship (USA)	flip	2x	38
+World Driver Championship (USA)	kb	2x	37
+World Driver Championship (USA)	o2p	4x	60
+World Driver Championship (USA)	o3	4x	60
+World Driver Championship (USA)	tg	2x	60
+Yoshi's Story (USA) (En,Ja)	476	2x	60
+Yoshi's Story (USA) (En,Ja)	477	2x	60
+Yoshi's Story (USA) (En,Ja)	55g1	2x	31
+Yoshi's Story (USA) (En,Ja)	airx	2x	60
+Yoshi's Story (USA) (En,Ja)	dds	2x	60
+Yoshi's Story (USA) (En,Ja)	duo	2x	60
+Yoshi's Story (USA) (En,Ja)	flip	2x	54
+Yoshi's Story (USA) (En,Ja)	kb	2x	44
+Yoshi's Story (USA) (En,Ja)	o2p	4x	60
+Yoshi's Story (USA) (En,Ja)	o3	4x	60
+Yoshi's Story (USA) (En,Ja)	tg	2x	60
