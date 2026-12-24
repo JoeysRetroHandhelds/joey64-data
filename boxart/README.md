@@ -1146,3 +1146,80 @@ Joey64 reads `boxart/index.tsv` from the `release` branch (at most once a week) 
 | 3cba7599d09b08656704509716f6d360 | 64drive Menu v1.08 [a] no | Joey64's own cover: 64drive's own boot logo, YouTube PYnJmnKtTsI, video picture in Joey's N64 box template; 2026-12-23 |
 | e9595f427c10d640cb23e82b86589c4e | 64drive Menu v1.09 [a] no | Joey64's own cover: 64drive's own boot logo, YouTube PYnJmnKtTsI, video picture in Joey's N64 box template; 2026-12-23 |
 | 5901624099bbb8f73c6f9229260d18c7 | 3D Model RGB Test Program (USA) (Test Program) | Joey64's own cover: YouTube R0Loc3Egu98, matched by name, video picture in Joey's N64 box template; 2026-12-23 |
+| 18856426d971617ab4cffb331763e797 | Remute - R64 (World) (Audio) (Aftermarket) (Unl) | Joey64's own cover: YouTube qmmgMVTF6XA, its own song screen (the album art shows the artist) in Joey's N64 box template; 2026-12-24 |
+| 69264d7ac69937642ae0393fd5b227fd | BK Cave of Dreams | Joey64's own cover: YouTube RuQ4HxzGtOo, the hack's title screen in the author's own video in Joey's N64 box template; 2026-12-24 |
+| d81760c53417ea97b04f311b02558aae | MK_64_(BR)_(Kamppello)_(T1.0)_(www.romsportugues.com) | the cover of be4c6bd08e6fea3544a253a17015a402, the base game's title screen (Portuguese translation); 2026-12-24 |
+| be2af406b3149dd629745f3c9abee34a | 1910002 | Joey64's own cover: the base game's title screen (Zelda no Densetsu - Mujura no Kamen, LaunchBox 167) in Joey's N64 box template (no usable art of its own; not the retail box); 2026-12-24 |
+| b7008583ad689c0da912803f4252bfff | Mario Kart 64 Deluxe [The Lionel] | Joey64's own cover: YouTube PRtkY7RbsdU, the hack's banner picture in Joey's N64 box template; 2026-12-24 |
+| d527971e3280938a8441117d79e6c8d2 | bstone64-aog | Joey64's own cover: Blake Stone: Aliens of Gold (MS-DOS) title screen, LaunchBox 2160 in Joey's N64 box template; 2026-12-24 |
+| 7ff4b9e0dade8a898daaf63bad2a41fb | raptor64 | Joey64's own cover: Raptor: Call of the Shadows (MS-DOS) title menu, LaunchBox 22020 in Joey's N64 box template; 2026-12-24 |
+| 58633604f1e9d4bab3c377b90ec426b8 | crystal_dreams_on_deaths_wing_1.1 | Joey64's own cover: team-disposable.itch.io picture in Joey's N64 box template; 2026-12-24 |
+| 50f5fe7ff1c16527789075af26768d5e | Phazer 64 (World) (v1.1) (Aftermarket) (Unl) | Joey64's own cover: the game's banner, n64squid.com/homebrew/roms/phazer-64 in Joey's N64 box template; 2026-12-24 |
+| c06c965863e45ea8cc07edf841accb10 | Hulkamania 64 - Beta 2 Release | Joey64's own cover: YouTube ACysSSkLoiA, the logo from the author's own video, cropped so that no wrestler shows in Joey's N64 box template; 2026-12-24 |
+| e4f24d56eec461c45440185e9f0a1063 | Street Fighter Zero 3 - N64 | box art, not made by us (the porter's box art, teanscosmos.itch.io/street-fighter-zero-3-n64), resized to 640x444; 2026-12-24 |
+| a78e1ed3159e43f113234a2d32aeb1bf | 18. Ogre Battle 64 - Person of Lordly Caliber (USA) (Rev 1) | box art, not made by us (the retail box, Ogre Battle 64 (USA), libretro-thumbnails), resized to 640x444; 2026-12-24 |
+| 876aca4f42d53c50d0b90c835a48b598 | 42. Pokemon Stadium 2 (USA) | box art, not made by us (the retail box, Pokemon Stadium 2 (USA), libretro-thumbnails), resized to 640x444; 2026-12-24 |
+| 1d75c7873406391ece74bd66268edbcd | 59. Quest 64 (USA) | box art, not made by us (the retail box, Quest 64 (USA), libretro-thumbnails), resized to 640x444; 2026-12-24 |
+| db2286b07aa6e70d502372da791ef361 | Chao Bandstand (v1.1) | Joey64's own cover: its own title screen (own emulator capture of this exact md5) in Joey's N64 box template; 2026-12-24 |
+| ae30e050b8961a1c08be8f73f27e5959 | F-ZERO CXR Ultimate Rush by customracer209 (Hack) | Joey64's own cover: the base game's title screen (F-Zero X, libretro-thumbnails) in Joey's N64 box template (no usable art of its own; not the retail box); 2026-12-24 |
+| 3cba68d73f32d5b7504632a9fb0b10b8 | F-ZERO GX 64 - Part 1 by adel (Hack) | Joey64's own cover: YouTube 9EaKLzRWbZI, title picture in the author's own GX 64 video in Joey's N64 box template; 2026-12-24 |
+| 6b9a842543e6b78ecd82da65d47d473d | F-ZERO GX 64 - Part 2 by adel (Hack) | Joey64's own cover: YouTube 9EaKLzRWbZI, title picture in the author's own GX 64 video in Joey's N64 box template; 2026-12-24 |
+| af89e664c8592bc589b18361d946602e | F-ZERO PXB - Part 1 by Philippe Brodier (Hack) | Joey64's own cover: the base game's title screen (F-Zero X, libretro-thumbnails) in Joey's N64 box template (no usable art of its own; not the retail box); 2026-12-24 |
+| 49df1078b20806e3b4225433a8e57985 | F-ZERO PXB - Part 2 - RR & DD Tracks by Philippe Brodier (Hack) | Joey64's own cover: the base game's title screen (F-Zero X, libretro-thumbnails) in Joey's N64 box template (no usable art of its own; not the retail box); 2026-12-24 |
+| 85e06ffaea6c589ef4faf32bbae9cadb | Legend of Zelda, The - Ocarina of Time Chaos by Kaze Emanuar (Hack) | the cover of a36570b7acca0ac975c44c9376272572, the same game; 2026-12-24 |
+| 78d4d3321919a42e5ef55bdb63c15081 | Mario Kart 64 Deluxe [The Lionel] | Joey64's own cover: YouTube PRtkY7RbsdU, the hack's banner picture in Joey's N64 box template; 2026-12-24 |
+| 44de1f9ed1fa35b72d31a1f809285b01 | Smash Remix 1.2.0 | the cover of b49d89a585d9fb46d88828805fcc13f2, another version of the same hack; 2026-12-24 |
+| d6d6eff3c6da16f30aea10dd15e818c2 | Smash_Remix_1.3.0 | the cover of b49d89a585d9fb46d88828805fcc13f2, another version of the same hack; 2026-12-24 |
+| 6cf86b37a803fe7fcbeff8efd6b9af43 | Star Revenge 0.5 - Unused Levels by BroDute (V1.0.1bEng) (SM64 Hack) | the cover of 4fcc91c6c815dd367328865114b6e184, another version of the same hack (its title screen reads v1.1); 2026-12-24 |
+| 674aa5af73416579f36237090ccd6af2 | Star Revenge 0.5 - Unused Levels by BroDute (V1.0.1bEng) (SM64 Hack) | the cover of 4fcc91c6c815dd367328865114b6e184, another version of the same hack (its title screen reads v1.1); 2026-12-24 |
+| 966942137142a58a161c8338ee63435b | Star Revenge 0.5 by BroDute (SM64 Hack) | the cover of 4fcc91c6c815dd367328865114b6e184, another version of the same hack (its title screen reads v1.1); 2026-12-24 |
+| 6160523e38f6952170b4d1fb39c3165f | Star Revenge 2.5 - Remnant of Doom by BroDute (V1.0.3) (SM64 Hack) | Joey64's own cover: its own title screen (own emulator capture of this exact md5) in Joey's N64 box template; 2026-12-24 |
+| 4f30bf0701a8640c23622bfa549132c0 | Star Revenge 2.5 - Remnant of Doom by BroDute (V1.0.3) (SM64 Hack) | Joey64's own cover: our capture of the title screen of 6160523e, the same version (v1.0.3) in Joey's N64 box template; 2026-12-24 |
+| 9267081e0d61eb10801c41d821c14a2b | Star Revenge 5 Neo Blue Realm v1.1 | Joey64's own cover: its own title screen (own emulator capture of this exact md5) in Joey's N64 box template; 2026-12-24 |
+| 438c757329dfb671e060864498ae5504 | Star Revenge 5 Neo Blue Realm v1.1 | Joey64's own cover: our capture of the title screen of 9267081e, the same version (v1.1) in Joey's N64 box template; 2026-12-24 |
+| e1a853ce04077640bfa813c156409866 | Star Revenge 6 - Luigi's Adventure by BroDute (V1.1) (SM64 Hack) | the cover of a5be14bd122f4e157cb93010ad72f6bf, another version of the same hack (its title screen reads v1.3); 2026-12-24 |
+| b5feb64b795b6b508138290f38e1b570 | Star Revenge 6 - Luigi's Adventure by BroDute (V1.1) (SM64 Hack) | the cover of a5be14bd122f4e157cb93010ad72f6bf, another version of the same hack (its title screen reads v1.3); 2026-12-24 |
+| b30e0c300b9dc9adb2983b863757b4ea | Star Revenge 6.5 - Wrath of the Dim. Flower by BroDute (SM64 Hack) | the cover of 32cb417c8c8953728905ffdaf9f3a579, another version of the same hack (its title screen reads v1.1); 2026-12-24 |
+| f3532764777c164f2eef5f7570e01f0a | Star Revenge 6.5 - Wrath of the Dim. Flower by BroDute (SM64 Hack) | the cover of 32cb417c8c8953728905ffdaf9f3a579, another version of the same hack (its title screen reads v1.1); 2026-12-24 |
+| 105ae6c73c73129c067458bb57974112 | Star Revenge 6.9 - Luigi Lost in Time by BroDute (SM64 Hack) | Joey64's own cover: its own title screen (own emulator capture of this exact md5) in Joey's N64 box template; 2026-12-24 |
+| 9e6a7c177da73c79bc8534840578ea6e | Star Revenge 7 - Park of Time by BroDute (SM64 Hack) | the cover of 1491df5f012df05ee2d92c65b6eca6f2, another version of the same hack (its title screen reads v1.1); 2026-12-24 |
+| 8dd6bcc09b621ae38484e5fe019cd64b | Star Revenge 7 - Park of Time by BroDute (SM64 Hack) | the cover of 1491df5f012df05ee2d92c65b6eca6f2, another version of the same hack (its title screen reads v1.1); 2026-12-24 |
+| a3535b64e232d9da99c5cef8350942e7 | Star Revenge 8 Scepter of Hope v1.2 | Joey64's own cover: our capture of the title screen of v1.2, built from the sm64romhacks.com patch 1.2b (not this exact md5) in Joey's N64 box template; 2026-12-24 |
+| 3383538bbac4a185718b49f32c063760 | Star Revenge by BroDute (V1.1_ENG) (SM64 Hack) | the cover of cda13697230873b048fe86ea1febe8e6, the same version, 1.1 English; 2026-12-24 |
+| d422455fdae491b3894b8eaa04686465 | Star Revenge Redone v2.0.1 | the cover of fa3598d383ab5042e61d359c20687d66, another version of the same hack; 2026-12-24 |
+| 46d79bec85d3944250792ce2c63c5f63 | Super Mario 74 by Lugmillord (V1.4) (SM64 Hack) [T+Eng][h1] (Mario's Shading) | the cover of 15d688de0d23bb437d95c358c635465f, the same hack, v1.4; 2026-12-24 |
+| d60541c26cfe7b88f1a253795ed5612e | Super Mario Star Road Final - Deluxe Edition by Skelux (SM64 Hack) [T+Fra_Biobak] | the cover of a9d7dc8b2f15070feed110b08fb7cfe8, the same game; 2026-12-24 |
+| a06abdbc415cd11dbe8717301d2ec1cb | The Green Stars by Kampel125 (V2.01) (SM64 Hack) | the cover of dfbe9b84c87f918b6024ee5f22f33fae, the same game; 2026-12-24 |
+| 744e007cb5bee8029a006867e87441b8 | Yoshi's Adventure 64 v1.2 | Joey64's own cover: its own title screen (own emulator capture of this exact md5) in Joey's N64 box template; 2026-12-24 |
+| fe7eb7c6763747bda1158a5b1fc529a7 | Zelda no Densetsu - Mujura no Kamen - Play as Adult Link (FDL) with BackWeapons by fkualol (V1.1) (Hack) | Joey64's own cover: the base game's title screen (Zelda no Densetsu - Mujura no Kamen, LaunchBox 167) in Joey's N64 box template (no usable art of its own; not the retail box); 2026-12-24 |
+| 0978cef42a05824178820d5aeab385ed | Star Fox 64 Doblaje Voces Castellano v1.2 ESP | Joey64's own cover: YouTube JOe0nWRbrLw, the Spanish title screen in Joey's N64 box template; 2026-12-24 |
+| 83044e8ed6bd875d9a2d4b247dba8124 | LoZ Zelda's Birthday | the cover of 64115bc52c5ad23c019f7217f2431ec0, the same game; 2026-12-24 |
+| 8a06b8749b58e1cfb1b1e5c8566414a0 | Banjo Kazooie 4 Quest for Kurkoins | the cover of 1e4d9444d7fe87f7126d4aae9d20492e, the same game; 2026-12-24 |
+| baf8b5c28be80a9e97dfa3978a9c2513 | Banjo Kazooie Gruntilda's Mask | the cover of 4c9eeb6146d9ae1ed06b8c4cda8db888, the same game; 2026-12-24 |
+| 9093402ea00065e7a566077de7e2a16a | Donkey Kong 64 Tag Anywhere plus Krusha | the cover of 3296f0787cc274372ced292cf1acf065, the hack it is built on; 2026-12-24 |
+| a195bccb68ba6cf6b1e0bafccf87b15f | Takua 64 | the cover of 63d412a8281eb379c563fa4e2fb3594e, another version of the same hack; 2026-12-24 |
+| 3e2ad600bd89b21531f59a84839fe732 | Kuru Kuru Fever [Aleck64] | the cover of 07df09ac697aeb6a6bb74b3e1a4e5aa0, the same game; 2026-12-24 |
+| 4beec9e600fa61e8f220eab2b2c50ac5 | Magical Tetris Challenge Arcade [Aleck64] | Joey64's own cover: Magical Tetris Challenge (arcade) title screen, LaunchBox 37323 in Joey's N64 box template; 2026-12-24 |
+| a5d2cc7226d6d166b7efe1dffb125544 | Mayjinsen 3 [Aleck64] | Joey64's own cover: YouTube s9A-h0ZXy0I, its title screen in Joey's N64 box template; 2026-12-24 |
+| 3213a5c84683c2196633d81cddb2f2af | OoT_BC896_RG7VWGEZXV-comp | the cover of 1e4c0d33430890a8629f72fb99469301, the same randomizer (the project's own logo); 2026-12-24 |
+| 4509c7ead3410a8b09969eca5993914a | OoTR_183207_XACUX8PWU1 | the cover of 1e4c0d33430890a8629f72fb99469301, the same randomizer (the project's own logo); 2026-12-24 |
+| ddbde148e803b11203e9949d8d5622b0 | OoTR_2 | the cover of 1e4c0d33430890a8629f72fb99469301, the same randomizer (the project's own logo); 2026-12-24 |
+| 22c0428e77ec884854c3ff5abc6df602 | SM64 60fps V2 | Joey64's own cover: the base game's title screen (Super Mario 64, our own capture) in Joey's N64 box template (no usable art of its own; not the retail box); 2026-12-24 |
+| 3a6a81a9860eba95a00d36f920cf98b6 | smashremix0.9.3 | the cover of b49d89a585d9fb46d88828805fcc13f2, another version of the same hack; 2026-12-24 |
+| 03c71c0f7ad7127a1ab216fcc99ef46f | smashremix0.9.3c | the cover of b49d89a585d9fb46d88828805fcc13f2, another version of the same hack; 2026-12-24 |
+| 5aac6e652c5cf1e37a466ac0073e88ca | smashremix0.9.4 | the cover of b49d89a585d9fb46d88828805fcc13f2, another version of the same hack; 2026-12-24 |
+| d8d02e6f920e95047071e04420bb7d8f | smashremix0.9.7 | the cover of b49d89a585d9fb46d88828805fcc13f2, another version of the same hack; 2026-12-24 |
+| 8ec29958e0e3eb8c20ab7c9b3acb07d8 | smashremix1.0.0 | the cover of b49d89a585d9fb46d88828805fcc13f2, another version of the same hack; 2026-12-24 |
+| 0a6715a80957dd7c58f12e1f33d75f43 | smashremix1.0.1 | the cover of b49d89a585d9fb46d88828805fcc13f2, another version of the same hack; 2026-12-24 |
+| afcd9045f65a9f0535f99714532c04a0 | Super Real Mahjong VS [Aleck 64] | the cover of 765b1a16edd3affdd82a7c4d137e0f9f, the same game; 2026-12-24 |
+| f5f76eab23c88577d285f1998fea3ba7 | That Time I Became Friends With The Royal Scuttlebug Family And Fell From Space | Joey64's own cover: the hack's published title picture, romhacking.com that-time-i-became-friends-with-the-royal-scuttlebug-family-and-fell-from-space (a patch from romhacking.com or sm64romhacks.com builds this exact md5) in Joey's N64 box template; 2026-12-24 |
+| ccc45cdad63690eeb3e8b5a479495c62 | Turok3_5.8.2000_patched | box art, not made by us (the retail box, Turok 3 (USA), libretro-thumbnails), resized to 640x444; 2026-12-24 |
+| 00cd26e09d4140e3f00623b203b3e408 | ZELOOTMA | the cover of 53e09e6b72f114440b389fa8549e8f97, the base game's title screen (salvador235's Zelootma hack by its name; no picture of its own found); 2026-12-24 |
+| 0e641878bbeb77c6212e6ded2a9d07d6 | Custom Mario Party | Joey64's own cover: the base game's title screen (Mario Party 3 by its game code NMVE, libretro-thumbnails) in Joey's N64 box template (no usable art of its own; not the retail box); 2026-12-24 |
+| 05d3d6557d57a5e7916a58bb153176ce | Legend of Zelda, The - Majora's Mask Redux | the cover of 3c92befdeb15dccaace26385283a4227, the same game; 2026-12-24 |
+| 3141a1ee8dcde0f772e915e629823f13 | Don-chan Puzzle Hanabi de Doon! (Aleck 64) | the cover of a32632512c44776b87f16c4a80ce7dee, the same game; 2026-12-24 |
+| 9040b5a1a6cdd1dbe9eed03e93142b71 | The Legend Of Zelda Ocarina Of Time Master Quest (ESP) (Project 64) | the cover of 9e090d038cd65dda1556079a9d43687a, the same game, a Spanish translation; 2026-12-24 |
+| ba6b387492e148f5397d678f0eb471cb | 1910001 | Joey64's own cover: the base game's title screen (Zelda no Densetsu - Toki no Ocarina, by its game code CZLJ, libretro-thumbnails) in Joey's N64 box template (no usable art of its own; not the retail box); 2026-12-24 |
+| b5ae14c8973591df1edeb3aca59d9bc8 | SM64 - Twisted Adventures (v2.2) (Lincrash, SomeRussianMarioDude) | box art, not made by us (N64-style box, TheGamesDB 139277), resized to 640x444; 2026-12-24 |
+| 19ae7e5056c25477e94c060d55ae0dda | Super Luigi 64 | box art, not made by us (N64-style box, TheGamesDB 118237), resized to 640x444; 2026-12-24 |
+| b8d9edc42a0c58547469514b3b8e8234 | STAR ROAD LOADED ON RETROARCH | the cover of a9d7dc8b2f15070feed110b08fb7cfe8, the same game; 2026-12-24 |
