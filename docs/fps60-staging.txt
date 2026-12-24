@@ -1,6 +1,6 @@
 // Staging only, NOT read by convert.py: every 60 fps / frame-rate candidate from docs/fps60-research.md
 // (2026-11-29), for one batch play test. Move an entry to joey64/60fps.txt only after it passes, and only
-// where its licence allows ("no licence stated" ones wait on Joey). Codes we made (ports, fps-finder) are
+// where its licence allows ("no licence stated" ones wait). Codes we made (ports, fps-finder) are
 // GPL-3.0-or-later. Keys are read from our ROMs' headers. Each entry's first cd line says where it is from.
 
 crc 449F60CC-32080C16-C:45
