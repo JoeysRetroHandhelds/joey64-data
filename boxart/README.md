@@ -1054,7 +1054,7 @@ Joey64 reads `boxart/index.tsv` from the `release` branch (at most once a week) 
 | 2c4cbef6d33ec9a77eabb02a6202b2cc | Courtyard by BMW (GE Hack) | Joey64's own cover: N64 Vault page ge-multi-levels:courtyard, image.jpg in Joey's N64 box template; 2026-12-23 |
 | b5252a36f1fbddcda40190925b4fc1b1 | Crab's Carniva | Joey64's own cover: the hack's published picture, romhacking.com crabs-carniva (a patch from romhacking.com or sm64romhacks.com builds this exact md5) in Joey's N64 box template; 2026-12-23 |
 | f9c8581c70e306a1d5056d03dd7e7e84 | Custom Dungeon | Joey64's own cover: YouTube Xa19j9aF-5M, video picture in Joey's N64 box template; 2026-12-23 |
-| bd3565b8ddce5f9b1da5e56eff7b54ce | GoldenEye 007 - All Bonds by Wreck and SubDrag (V_USA)(GE Hack) | the cover of 1e9661d4206a34fcf93ebc631ffbed8c, the base game's title screen (no usable art of its own found); 2026-12-23 |
+| bd3565b8ddce5f9b1da5e56eff7b54ce | GoldenEye 007 - All Bonds by Wreck and SubDrag (V_USA)(GE Hack) | Joey64's own cover: N64 Vault page ge-misc:all-bonds, image.jpg in Joey's N64 box template; 2026-12-24 |
 | 25b99ea114a260db852a506e806d05c4 | GoldenEye 007 - Banjo-Kazooie Levels (GE Hack) | Joey64's own cover: N64 Vault page ge-multi-levels:bk-map-pack-1-1, image.jpg in Joey's N64 box template; 2026-12-23 |
 | 73a05f528c1b9a9f9f6a67670d3b4987 | GoldenEye 007 - Chicago (GE Hack) | Joey64's own cover: N64 Vault page ge-multi-levels:chicago-multi, image.jpg in Joey's N64 box template; 2026-12-23 |
 | ecab0839d3ed0e3aa8516ef1c077cf0d | GoldenEye 007 - Citadel (V_NTSC) (GE Hack) | Joey64's own cover: N64 Vault page ge-multi-levels:citadel, image.jpg in Joey's N64 box template; 2026-12-23 |
@@ -1146,7 +1146,7 @@ Joey64 reads `boxart/index.tsv` from the `release` branch (at most once a week) 
 | 3cba7599d09b08656704509716f6d360 | 64drive Menu v1.08 [a] no | Joey64's own cover: 64drive's own boot logo, YouTube PYnJmnKtTsI, video picture in Joey's N64 box template; 2026-12-23 |
 | e9595f427c10d640cb23e82b86589c4e | 64drive Menu v1.09 [a] no | Joey64's own cover: 64drive's own boot logo, YouTube PYnJmnKtTsI, video picture in Joey's N64 box template; 2026-12-23 |
 | 5901624099bbb8f73c6f9229260d18c7 | 3D Model RGB Test Program (USA) (Test Program) | Joey64's own cover: YouTube R0Loc3Egu98, matched by name, video picture in Joey's N64 box template; 2026-12-23 |
-| 18856426d971617ab4cffb331763e797 | Remute - R64 (World) (Audio) (Aftermarket) (Unl) | Joey64's own cover: YouTube qmmgMVTF6XA, its own song screen (the album art shows the artist) in Joey's N64 box template; 2026-12-24 |
+| 18856426d971617ab4cffb331763e797 | Remute - R64 (World) (Audio) (Aftermarket) (Unl) | Joey64's own cover: its album cover, Apple Music in Joey's N64 box template; 2026-12-24 |
 | 69264d7ac69937642ae0393fd5b227fd | BK Cave of Dreams | Joey64's own cover: YouTube RuQ4HxzGtOo, the hack's title screen in the author's own video in Joey's N64 box template; 2026-12-24 |
 | d81760c53417ea97b04f311b02558aae | MK_64_(BR)_(Kamppello)_(T1.0)_(www.romsportugues.com) | the cover of be4c6bd08e6fea3544a253a17015a402, the base game's title screen (Portuguese translation); 2026-12-24 |
 | be2af406b3149dd629745f3c9abee34a | 1910002 | Joey64's own cover: the base game's title screen (Zelda no Densetsu - Mujura no Kamen, LaunchBox 167) in Joey's N64 box template (no usable art of its own; not the retail box); 2026-12-24 |
@@ -1155,7 +1155,7 @@ Joey64 reads `boxart/index.tsv` from the `release` branch (at most once a week) 
 | 7ff4b9e0dade8a898daaf63bad2a41fb | raptor64 | Joey64's own cover: Raptor: Call of the Shadows (MS-DOS) title menu, LaunchBox 22020 in Joey's N64 box template; 2026-12-24 |
 | 58633604f1e9d4bab3c377b90ec426b8 | crystal_dreams_on_deaths_wing_1.1 | Joey64's own cover: team-disposable.itch.io picture in Joey's N64 box template; 2026-12-24 |
 | 50f5fe7ff1c16527789075af26768d5e | Phazer 64 (World) (v1.1) (Aftermarket) (Unl) | Joey64's own cover: the game's banner, n64squid.com/homebrew/roms/phazer-64 in Joey's N64 box template; 2026-12-24 |
-| c06c965863e45ea8cc07edf841accb10 | Hulkamania 64 - Beta 2 Release | Joey64's own cover: YouTube ACysSSkLoiA, the logo from the author's own video, cropped so that no wrestler shows in Joey's N64 box template; 2026-12-24 |
+| c06c965863e45ea8cc07edf841accb10 | Hulkamania 64 - Beta 2 Release | the cover of b462d28ff29e50a1781a90d875c049a3, another version of the same mod; 2026-12-24 |
 | e4f24d56eec461c45440185e9f0a1063 | Street Fighter Zero 3 - N64 | box art, not made by us (the porter's box art, teanscosmos.itch.io/street-fighter-zero-3-n64), resized to 640x444; 2026-12-24 |
 | a78e1ed3159e43f113234a2d32aeb1bf | 18. Ogre Battle 64 - Person of Lordly Caliber (USA) (Rev 1) | box art, not made by us (the retail box, Ogre Battle 64 (USA), libretro-thumbnails), resized to 640x444; 2026-12-24 |
 | 876aca4f42d53c50d0b90c835a48b598 | 42. Pokemon Stadium 2 (USA) | box art, not made by us (the retail box, Pokemon Stadium 2 (USA), libretro-thumbnails), resized to 640x444; 2026-12-24 |
@@ -1230,10 +1230,10 @@ Joey64 reads `boxart/index.tsv` from the `release` branch (at most once a week) 
 | 4975a1a8870e0f39f272e7fd20690c84 | Chip8 C64 Emulator (World) (Aftermarket) (Unl) | Joey64's own cover: its own screen (own emulator capture of this exact md5) in Joey's N64 box template; 2026-12-24 |
 | 811c63082903c1984b5ba060487c64c0 | SM64 - Super Mario Land 2 - Sixty Four Golden Coins (Hack) | Joey64's own cover: a screenshot of the hack, romhacking.com super-mario-land-2-sixty-four-golden-coins (a patch from romhacking.com or sm64romhacks.com builds this exact md5) in Joey's N64 box template; 2026-12-24 |
 | 20897007193c2ac449ebc98084354988 | Wide-Boy64 AGB (World) (v0.02c) | Joey64's own cover: its own screen (own emulator capture of this exact md5) in Joey's N64 box template; 2026-12-24 |
-| dede97a58459203234f4540686dea80d | 007 - Tomorrow Never Dies 64 | Joey64's own cover: its title screen, TheGamesDB (the box shows a real face) in Joey's N64 box template; 2026-12-24 |
+| dede97a58459203234f4540686dea80d | 007 - Tomorrow Never Dies 64 | box art, not made by us (the mod's own N64-style box, TheGamesDB, resized to 640x444); 2026-12-24 |
 | 2aa31e563ba8ad2b02e902fed72dd652 | Half-Life 64 (v1.1) | box art, not made by us (N64-style box, LaunchBox 448866), resized to 640x444; 2026-12-24 |
 | 934d700e97c84b05c87e1e8fedc35004 | Super Smash Bros. 2 (Alpha) (SSB Hack by L.Y.R) | Joey64's own cover: the base game's title screen (Super Smash Bros.) in Joey's N64 box template (no usable art of its own; not the retail box); 2026-12-24 |
-| 402361589cdd7071e73371893b46ff06 | WWF Wrestlefest 64 | Joey64's own cover: YouTube ghDtb9HGIYA, arcade title screen (cropped to the logo, no wrestler shows) in Joey's N64 box template; 2026-12-24 |
+| 402361589cdd7071e73371893b46ff06 | WWF Wrestlefest 64 | Joey64's own cover: YouTube ghDtb9HGIYA, the arcade title picture with its wrestlers in Joey's N64 box template; 2026-12-24 |
 | 026cc0f16babcc4f45852a2ceff2ff5b | Paper Mario 64 TTYD | box art, not made by us (N64-style box, LaunchBox 371208), resized to 640x444; 2026-12-24 |
 | c235e9cf2fff7cefadb46477566d7f9f | SL64 The Flower Cup | Joey64's own cover: its own title screen (own emulator capture of this exact md5) in Joey's N64 box template; 2026-12-24 |
 | 42f8e2099041ce38942b887ce39b7478 | Banjo-Kazooie Cheato's Challenges (RH) | box art, not made by us (N64-style box, LaunchBox 447814), resized to 640x444; 2026-12-24 |
@@ -1259,8 +1259,8 @@ Joey64 reads `boxart/index.tsv` from the `release` branch (at most once a week) 
 | 7886caef4427b47e95ce06df1a407bcf | ~Hack~The 2000 IQ Super Quiz! | Joey64's own cover: its own title screen (own emulator capture of this exact md5) in Joey's N64 box template; 2026-12-24 |
 | 7ea2660aa957cf88f96f74746488e91e | Palmsear Sands (SM64) | Joey64's own cover: a screenshot of the hack, romhacking.com palmsear-sands (a patch from romhacking.com or sm64romhacks.com builds this exact md5) in Joey's N64 box template; 2026-12-24 |
 | f1531d805b8917b18da17be2acc210a9 | ~Hack~Softboy's Playground | Joey64's own cover: the base game's title screen (Super Mario 64, our own capture) in Joey's N64 box template (no usable art of its own; not the retail box); 2026-12-24 |
-| 27c4beb621d5c255bcef4733ab5f6ef4 | WWF Primetime (WM2000 Mod).z64 | Joey64's own cover: the base game's title screen (WWF WrestleMania 2000) in Joey's N64 box template (no usable art of its own; not the retail box); 2026-12-24 |
-| 3286c8740ae65518b26ba0468fe0ee34 | WCW-nWo Revenji | Joey64's own cover: the base game's title screen (WCW/nWo Revenge) in Joey's N64 box template (no usable art of its own; not the retail box); 2026-12-24 |
+| 27c4beb621d5c255bcef4733ab5f6ef4 | WWF Primetime (WM2000 Mod).z64 | the cover of c2acedd6d779490ae8e9e0b145459221, another version of the same mod; 2026-12-24 |
+| 3286c8740ae65518b26ba0468fe0ee34 | WCW-nWo Revenji | Joey64's own cover: the mod's own title screen, LaunchBox 390581 in Joey's N64 box template; 2026-12-24 |
 | 23863fb57bf85f32e8cc289073629bd4 | Paper Mario - BlackPit_v1.4.0 | the cover of 4a78448fd29ebb349f303603763df930, another version of the same game; 2026-12-24 |
 | 45fa00992d7db6529edd8e74bddf8500 | Pokemon Stadium 2 Mords Moveset Hack | Joey64's own cover: the base game's title screen (Pokemon Stadium 2) in Joey's N64 box template (no usable art of its own; not the retail box); 2026-12-24 |
 | a1d47db4c6b93c78fe55cbfc1bb28d28 | DIDDY | the cover of 1e40caee6530444cc20b10b0ab01314d, the Diddy Kong Racing title cover; 2026-12-24 |
@@ -1302,7 +1302,7 @@ Joey64 reads `boxart/index.tsv` from the `release` branch (at most once a week) 
 | a95157806b2520088f2ae2540d112ba0 | Mario Artist Talent Studio mod hack | box art, not made by us (the retail box, Mario Artist Talent Studio), resized to 640x444; 2026-12-24 |
 | d5256b0109704a33f824d9fe0e412021 | Tomte Trouble (World) (Aftermarket) (Unl) | Joey64's own cover: the game's own picture, nextdaygames.itch.io/tomtetrouble in Joey's N64 box template; 2026-12-24 |
 | 38ca0fdfb96df7c7be5dab816a8d9c2a | Gannons Resuresction (Zelda 64) | Joey64's own cover: YouTube t4FB0qUadto, its picture in Joey's N64 box template; 2026-12-24 |
-| 435d75d07878d305293ec4d591b86303 | Goldeneye Perfect Dark | Joey64's own cover: GoldenEye X title screen, LaunchBox 127951 (its game code NX7E is GoldenEye X) in Joey's N64 box template; 2026-12-24 |
+| 435d75d07878d305293ec4d591b86303 | Goldeneye Perfect Dark | box art, not made by us (the mod's own N64-style box, LaunchBox 127951 (its game code NX7E is GoldenEye X), resized to 640x444); 2026-12-24 |
 | 575911f1783aeeadef5b73f3563f019b | Ocarina Of Time DX (WS) | the cover of 0d0e83eb27e5e19109d56230f7b648b2, another version of the same game; 2026-12-24 |
 | 60a9bcbaddf7064ce39cfe0df52a016f | Dark Souls Ocarina | Joey64's own cover: the base game's title screen (Ocarina of Time) in Joey's N64 box template (no usable art of its own; not the retail box); 2026-12-24 |
 | 6da4045ee6db062723bc6ace426b1354 | Temple Demo 2 Ocarina of Time | Joey64's own cover: YouTube ySS1Nl6w1oA, its picture in Joey's N64 box template; 2026-12-24 |
@@ -1332,7 +1332,7 @@ Joey64 reads `boxart/index.tsv` from the `release` branch (at most once a week) 
 | c3299e1f0c41975fea66970031bb3abd | SM64 - Super Mario 64 (modded 8019C828) (Hack) | Joey64's own cover: the base game's title screen (Super Mario 64, our own capture) in Joey's N64 box template (no usable art of its own; not the retail box); 2026-12-24 |
 | c965af1e7add1305648067f70829a1b7 | SM64_RandoROM (v0.10.3) (seed 370480721464) (1) | the cover of b2048ba13abf530fe6efa5cb0cd1b245, the same randomizer; 2026-12-24 |
 | ddd92e35fa3a702b8fcf183a568458e5 | SM64 - Super Luigi 64 - The Flower Cup (v1.6) (usernamesarespiders) (Hack) | Joey64's own cover: its own title screen (own emulator capture of this exact md5) in Joey's N64 box template; 2026-12-24 |
-| de815e72755910aa3b1db632dd439706 | SM64 - Super Duper Bandy 64 (Hack) | Joey64's own cover: the base game's title screen (Super Mario 64, our own capture) in Joey's N64 box template (no usable art of its own; not the retail box); 2026-12-24 |
+| de815e72755910aa3b1db632dd439706 | SM64 - Super Duper Bandy 64 (Hack) | Joey64's own cover: a screenshot of the hack, romhacking.com super-duper-bandy-64 in Joey's N64 box template; 2026-12-24 |
 | e14e92bcc01d18129a4188fe676562ec | SM64 - Super Markus 64 - Mt. LPM (v1.0) (LETSPLAYMarkus Best of's) (Hack) | Joey64's own cover: the hack's title picture, romhacking.com super-markus-64 (a patch from romhacking.com or sm64romhacks.com builds this exact md5) in Joey's N64 box template; 2026-12-24 |
 | e5a536310ef9d25a343616168275ba3c | SM64 - The Picture of Bob-Omb Battlefield (Hack) | Joey64's own cover: the base game's title screen (Super Mario 64, our own capture) in Joey's N64 box template (no usable art of its own; not the retail box); 2026-12-24 |
 | f1c7e30ffbf8a55d7c92e2b1084459de | SM64 - Stupid Ball Z 2.5 - Remnant of Brown (v1.3) (MorningStorm64) (Hack) | Joey64's own cover: its own title screen (own emulator capture of this exact md5) in Joey's N64 box template; 2026-12-24 |
@@ -1407,14 +1407,14 @@ Joey64 reads `boxart/index.tsv` from the `release` branch (at most once a week) 
 | 41722362d8b0736408eac5c0ad4a81cb | SM64 - Gay Baby Jail the Prequel (Hack) | Joey64's own cover: its own title screen (own emulator capture of this exact md5) in Joey's N64 box template; 2026-12-24 |
 | 478588303d8314fc011c5eb9417ae7d4 | SM64 - DS64 (Hack) | Joey64's own cover: the base game's title screen (Super Mario 64, our own capture) in Joey's N64 box template (no usable art of its own; not the retail box); 2026-12-24 |
 | 51245f9dc0c4b43705f04b269c91f7ae | SM64 - My First ROM (Hack) | Joey64's own cover: its own title screen (own emulator capture of this exact md5) in Joey's N64 box template; 2026-12-24 |
-| 6b6394d9e1567e4b2569ad8092c5bd60 | SM64 - Nathan Bandy (Hack) | Joey64's own cover: the base game's title screen (Super Mario 64, our own capture) in Joey's N64 box template (no usable art of its own; not the retail box); 2026-12-24 |
+| 6b6394d9e1567e4b2569ad8092c5bd60 | SM64 - Nathan Bandy (Hack) | Joey64's own cover: a screenshot of the hack, romhacking.com nathan-bandy in Joey's N64 box template; 2026-12-24 |
 | 894681665810b36dec15ea325444e526 | SM64 - LATFR Rebooted Green Comet (v1.0b) (LinCrash) (Hack) | Joey64's own cover: its own title screen (own emulator capture of this exact md5) in Joey's N64 box template; 2026-12-24 |
 | 9f2a9801179be35563d6b176cf6b9265 | SM64 - Nathaniel Bandy's Revenge (Hack) | Joey64's own cover: the base game's title screen (Super Mario 64, our own capture) in Joey's N64 box template (no usable art of its own; not the retail box); 2026-12-24 |
 | a5a18420294ed1f1f1e6f523c8a8f339 | SM64 - Mario Odyssey (Sm64pie) (Hack) | Joey64's own cover: the base game's title screen (Super Mario 64, our own capture) in Joey's N64 box template (no usable art of its own; not the retail box); 2026-12-24 |
 | c93875b06c5f3436d77416ab70b2158e | SM64 - Nataniel Bendi Ground-Pounds the Sign (Hack) | Joey64's own cover: its own title screen (own emulator capture of this exact md5) in Joey's N64 box template; 2026-12-24 |
 | d71559a8876776278297728b2309bf66 | BK - Kurkoin Quest v0.3 | Joey64's own cover: N64-style box, TheGamesDB in Joey's N64 box template; 2026-12-24 |
 | d7ba627a6475b1ee874ac99c399e1600 | SM64 - Fun and Creative Halloween... 64 (Hack) | Joey64's own cover: its own title screen (own emulator capture of this exact md5) in Joey's N64 box template; 2026-12-24 |
-| de233aaacc2394bb36b16f6cad9e7099 | SM64 - Nathaniel Bandy vs the Globglogabgalab (Hack) | Joey64's own cover: the base game's title screen (Super Mario 64, our own capture) in Joey's N64 box template (no usable art of its own; not the retail box); 2026-12-24 |
+| de233aaacc2394bb36b16f6cad9e7099 | SM64 - Nathaniel Bandy vs the Globglogabgalab (Hack) | Joey64's own cover: a screenshot of the hack, romhacking.com nathaniel-bandy-vs-the-globglogabgalab in Joey's N64 box template; 2026-12-24 |
 | e218ec85f72ed172a7aa71c6a2021780 | SM64 - Fifteen (v1.0) (MorningStorm64) (Hack) | Joey64's own cover: the base game's title screen (Super Mario 64, our own capture) in Joey's N64 box template (no usable art of its own; not the retail box); 2026-12-24 |
 | e522b5cca0089538384010d8c5388b5f | SM64 - House Of Nightmares (Hack) | Joey64's own cover: a screenshot of the hack, romhacking.com house-of-nightmares-64 (a patch from romhacking.com or sm64romhacks.com builds this exact md5) in Joey's N64 box template; 2026-12-24 |
 | e6b83b190097aa6abe2fc9e5751b8853 | SM64 - Christmas (Hack) | Joey64's own cover: its own title screen (own emulator capture of this exact md5) in Joey's N64 box template; 2026-12-24 |
@@ -1579,7 +1579,7 @@ Joey64 reads `boxart/index.tsv` from the `release` branch (at most once a week) 
 | 54da913936a6ee5e42e6c77877a7f1ef | WWF WrestleMania 2000 SK Edition 1.1.z64 | Joey64's own cover: the base game's title screen (WWF WrestleMania 2000) in Joey's N64 box template (no usable art of its own; not the retail box); 2026-12-24 |
 | 77013346f962cef3c2197e1c15a79513 | x-men vs Street fighter | the cover of df10530c5c95083ff10efa30f0aac3f3, another version of the same game; 2026-12-24 |
 | 2a99df604b735dbaaa8432a630748f2b | Super Waluigi 64 1.1 | box art, not made by us (N64-style box, LaunchBox 410580), resized to 640x444; 2026-12-24 |
-| 9ced7fe34b8d2a73ae4f12c7030e8a6f | Wrestlemania 2K Neon Green | Joey64's own cover: the base game's title screen (WWF WrestleMania 2000) in Joey's N64 box template (no usable art of its own; not the retail box); 2026-12-24 |
+| 9ced7fe34b8d2a73ae4f12c7030e8a6f | Wrestlemania 2K Neon Green | Joey64's own cover: YouTube TBZZir76cJg, the mod's own picture in Joey's N64 box template; 2026-12-24 |
 | 84fb041aa1779094c5e682f2d9ec4801 | RTYI Demo TWO 1.01 | Joey64's own cover: YouTube XzqYcWbdhNQ, its logo in Joey's N64 box template; 2026-12-24 |
 | 1708e096772201a5cd6e085c79cb194c | Wide-Boy64 AGB (World) (v0.00b) (Beta) | Joey64's own cover: its own screen (own emulator capture of this exact md5) in Joey's N64 box template; 2026-12-24 |
 | dda13a5195451f84f472d1d7a6b5b8d4 | Megatextures (World) (Demo) (N64brew Game Jam 2023) (Aftermarket) (Unl) | Joey64's own cover: its own screen (own emulator capture of this exact md5) in Joey's N64 box template; 2026-12-24 |
