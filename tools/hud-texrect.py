@@ -78,7 +78,7 @@ R = {n: i for i, n in enumerate('zero at v0 v1 a0 a1 a2 a3 t0 t1 t2 t3 t4 t5 t6 
 def I(o, s, t, imm): return (o << 26) | (R[s] << 21) | (R[t] << 16) | (imm & 0xFFFF)
 def Rt(fn, s, t, d, sh=0): return (R[s] << 21) | (R[t] << 16) | (R[d] << 11) | (sh << 6) | fn
 
-# --- copy mode (2026-12-07, Joey "Yes, try it"): copy-mode rectangles (dsdx 4.0: Super Mario 64's counters, most of Mario
+# --- copy mode (2026-12-07): copy-mode rectangles (dsdx 4.0: Super Mario 64's counters, most of Mario
 # Kart 64's HUD) can't be scaled, so each one becomes a call to a small display list the cave writes into a ring buffer:
 # 1-cycle, bilinear, no perspective, combine TEXEL0 (what copy mode shows), XLU blend (texel alpha), the rect squeezed
 # (copy mode's lower-right edge is inclusive: +1 px), then the cycle type, filter, perspective, combine, render mode and
@@ -93,7 +93,7 @@ CP_STACK, CP_SEG, CP_FMUL, CP_CUR, CP_TPL, CP_DEF, CP_TAB, CP_BUF, CP_END = 0x80
 # The walk count sits at CP_BUF - 4. The ring stops 0x100 short of the top of RDRAM (462 slots; libultra's memory-size probe word sits at 0x807FFFFC).
 PIN_WALKS = 3
 TPL_CMDS = 16; SLOT = TPL_CMDS * 8; RECT, FCR = 6, 12     # slot command indexes: the rect, the combine put back
-# edge (2026-12-07, Joey: "Yeah" to a HUD pinned to the screen edges): the code outgrows 0x800, so everything above
+# edge (2026-12-07, a HUD pinned to the screen edges): the code outgrows 0x800, so everything above
 # moves up 0x800; CP_RA keeps the return address (the walk calls a subroutine), CP_ORT is set while a squeezed ortho
 # projection is loaded, CP_BOX holds the game's boxes (count, then x0<<16|x1, y0<<16|y1 in 10.2, k in 10.2, d in 16.16).
 def layout(edge):

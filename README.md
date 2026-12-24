@@ -78,7 +78,7 @@ It can also have:
 
 **Parts.** A widescreen or 60 fps code that a list splits into numbered parts ("Sixty Frames - fps1" to "- fps5",
 "Sixty Frames pt1" to "pt4") is joined into one cheat named without the number, codes in part order: every part
-must be on, and Joey64 offers each of these cheats as a version on its own (Banjo-Tooie (U), Joey 2026-11-29).
+must be on, and Joey64 offers each of these cheats as a version on its own (Banjo-Tooie (U), 2026-11-29).
 
 **Bulk lists.** libretro's bulk lists are left out and counted in `left_out`. A bulk list is more
 than 40 cheats whose names differ only in their numbers, for example Turok's 30,911 "Soldier #42"

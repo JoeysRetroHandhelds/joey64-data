@@ -3867,25 +3867,25 @@ gn NFL Quarterback Club 98 (Europe)
   81026CF4 3C07
   81026CF6 3FE3
 
-// Ports 2026-11-29 to hacks and other copies, checked against Joey's own gameplay states (X: Joey64 / RetroArch / M64Plus FZ
+// Ports 2026-11-29 to hacks and other copies, checked against our own gameplay states (X: Joey64 / RetroArch / M64Plus FZ
 // states; scratch portx.py): the parent's code words and the RAM around them found in the target's state, original words the same.
-// Not play-tested. Ports of Project64 codes (GPL-2.0-only) were taken out on 2026-11-30 (Joey: "Leave them out"): see docs/widescreen-research.md.
+// Not play-tested. Ports of Project64 codes (GPL-2.0-only) were taken out on 2026-11-30: see docs/widescreen-research.md.
 
 crc 03571182-892FD06D-C:45
 gn Pokemon Stadium 2 (USA)
  cn Widescreen 16:9
-  cd Show the picture at 16:9. Ported 2026-11-29 from Pokemon Stadium 2 (Europe), finder (probably fine 11-22) (ours): moved, fuzzy 24/24 in Joey's own gameplay state. Not play-tested on this game; widescreen play test 2026-11-30 on a 16:9 device (Odin 2 Portal, Retroid Pocket 5 or RG 55G1), code vs no code from a state: pass
+  cd Show the picture at 16:9. Ported 2026-11-29 from Pokemon Stadium 2 (Europe), finder (probably fine 11-22) (ours): moved, fuzzy 24/24 in our own gameplay state. Not play-tested on this game; widescreen play test 2026-11-30 on a 16:9 device (Odin 2 Portal, Retroid Pocket 5 or RG 55G1), code vs no code from a state: pass
   8103A6E8 3C07
   8103A6EA 3FE3
 
 crc C1711384-22415038-C:45
 gn Paper Mario - TTYD64
  cn Widescreen 16:9
-  cd Show the picture at 16:9. Found 2026-11-29 by the widescreen finder in Joey's own gameplay state (lui call site 8002D5CC); screened, not play-tested; widescreen play test 2026-11-30 on a 16:9 device (Odin 2 Portal, Retroid Pocket 5 or RG 55G1), code vs no code from a state: pass
+  cd Show the picture at 16:9. Found 2026-11-29 by the widescreen finder in our own gameplay state (lui call site 8002D5CC); screened, not play-tested; widescreen play test 2026-11-30 on a 16:9 device (Odin 2 Portal, Retroid Pocket 5 or RG 55G1), code vs no code from a state: pass
   8102D5C8 3C07
   8102D5CA 3FE3
 
-// Screened 2026-11-29 (Joey: "Yes, try mashing"): finder leads re-screened from in-play states made by a mashing run
+// Screened 2026-11-29: finder leads re-screened from in-play states made by a mashing run
 // (compat/jm-run.sh, then js-run.sh on the Odin 2 Portal, 16:9). In each shot the 3D scene keeps its 4:3 size and shows
 // more at the sides (Hor+), game alive. Ours. One screenshot each: needs the end-of-hunt play test.
 
@@ -3903,7 +3903,7 @@ gn WWF War Zone (USA)
   810E4A94 3C07
   810E4A96 3FE3
 
-// Screened 2026-11-30 (Joey: "Yes, add it"): the finder's new x0.75 projection hook (tools/widescreen-finder.py proj_hooks,
+// Screened 2026-11-30: the finder's new x0.75 projection hook (tools/widescreen-finder.py proj_hooks,
 // the way of Project64's Kirby 64 / F-Zero X codes: a jump to a 6-word cave at 0x800003A0 that scales the matrix's [0][0] by
 // 0.75), on the full run's attract states (compat/hk-run.sh, RG 55G1 + Odin 2 Portal, 16:9). Ours. One shot each: needs the
 // end-of-hunt play test. The cave at 0x800003A0 is assumed free (zero in every state looked at).
