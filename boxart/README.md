@@ -1223,3 +1223,4 @@ Joey64 reads `boxart/index.tsv` from the `release` branch (at most once a week) 
 | b5ae14c8973591df1edeb3aca59d9bc8 | SM64 - Twisted Adventures (v2.2) (Lincrash, SomeRussianMarioDude) | box art, not made by us (N64-style box, TheGamesDB 139277), resized to 640x444; 2026-12-24 |
 | 19ae7e5056c25477e94c060d55ae0dda | Super Luigi 64 | box art, not made by us (N64-style box, TheGamesDB 118237), resized to 640x444; 2026-12-24 |
 | b8d9edc42a0c58547469514b3b8e8234 | STAR ROAD LOADED ON RETROARCH | the cover of a9d7dc8b2f15070feed110b08fb7cfe8, the same game; 2026-12-24 |
+| f9190dbaf547d6d3f5f3569accf26061 | iQue Club (China) (v3) | Joey64's own cover: the iQue start-up logo, YouTube S4hynQP5sO8, video picture in Joey's N64 box template; 2026-12-24 |
