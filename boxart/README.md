@@ -1495,7 +1495,7 @@ Joey64 reads `boxart/index.tsv` from the `release` branch (at most once a week) 
 | b27bc09cbc8eca60fd3b1a0251a1d136 | smash_bros_temple_v1.0 | the cover of d8e6809c841cc4b6e0ff8beebc122a14, another version of the same game; 2026-12-24 |
 | ba7e3b48e2a47a7f87abd471943670fd | BK Gloomy Grove by SuperZambezi (BK Hack) | Joey64's own cover: the base game's title screen (Banjo-Kazooie) in our N64 box template (no usable art of its own; not the retail box); 2026-12-24 |
 | ba870e91036675c31b4ead494030b5cf | Wreck's Multi Pack (Customized Version) (GE Hack) | the cover of 1e9661d4206a34fcf93ebc631ffbed8c, the GoldenEye 007 title screen; keeps the base title; 2026-12-24 |
-| bd4577c27b5065789de7d72a2110a1ce | quest_for_cake_v0.1 | Joey64's own cover: the base game's title screen (Banjo-Kazooie) in our N64 box template (no usable art of its own; not the retail box); 2026-12-24 |
+| bd4577c27b5065789de7d72a2110a1ce | quest_for_cake_v0.1 | Joey64's own cover: the hack's own box picture, gamejolt.com game 493186 in our N64 box template; 2026-12-25 |
 | bed060ca767ed80154b8433a76ca3612 | cheatos_challenges_v1.0 | box art, not made by us (N64-style box, LaunchBox 447814), resized to 640x444; 2026-12-24 |
 | c2f0acdde436929801be783d5535b546 | GoldenEye 007 - Multi - Multi Pack by BMW (V7.2) (GE Hack) | the cover of 1e9661d4206a34fcf93ebc631ffbed8c, the GoldenEye 007 title screen; keeps the base title; 2026-12-24 |
 | c7b3edd7422bb247a008ab0ffd7549d1 | snow_glow_village_v1.0 | the cover of b79594de34304e41ad53968c078fc7b5, another version of the same game; 2026-12-24 |
@@ -1587,3 +1587,74 @@ Joey64 reads `boxart/index.tsv` from the `release` branch (at most once a week) 
 | 7e7b54bdc564b83ceb45fd9211ce3d2e | Bird Kart (World) (Demo 2) (Aftermarket) (Unl) | Joey64's own cover: its own screen (own emulator capture of this exact md5) in our N64 box template; 2026-12-24 |
 | ae76e243e554510f41f7d9afa05a4978 | Controller Kensa-ki NUS-yo N Cassette (Japan) (Test Program) | Joey64's own cover: its own screen (own emulator capture of this exact md5) in our N64 box template; 2026-12-24 |
 | b4e13ec6150e4e84a25cec4e879b25b5 | EEPROM & SRAM Erase Program (USA) (v1.2) (LodgeNet) | Joey64's own cover: its own screen (own emulator capture of this exact md5) in our N64 box template; 2026-12-24 |
+| 33cbc59786063285dc3c090e0ed312e3 | Randnet Disk | Joey64's own cover: the game's own 64DD box front, TheGamesDB 55883 in our N64 box template; 2026-12-25 |
+| c4c1b52f9c4469c6c747942891de3cfd | Star Fox Dinosaur Planet | the cover of 88df88da12e794599ed0969abc95ee21, a Dinosaur Planet title cover; 2026-12-25 |
+| 108ba6ebb074219852eef0319afecca1 | Hyper Street Fighter II (N64 Port) | Joey64's own cover: Hyper Street Fighter II (arcade) title screen, LaunchBox 103337 in our N64 box template; 2026-12-25 |
+| 8e603bce5d1a1186a44ddbc8ad9e892b | kin64-game | box art, not made by us (the porter's own box picture, uker.itch.io/kin64, straightened), resized to 640x444; 2026-12-25 |
+| 809b6e7c1489b6b0a8e1033d73f2b8e6 | Mario's Mask | the cover of 1d109f25dd952ca9f5edfedd69eece8f, another version of the same game; 2026-12-25 |
+| 6672a1ef35af89ae3313e224b3374edf | SM64 Royal Legacy Definitive Edition (v1.01) | the cover of 80539f447d8992e8452a4ab6f66fc30a, another version of the same game; 2026-12-25 |
+| 00e9b4169d708848bd54509fff2e89a1 | BK Lair Witch Project_1.1 PATCH | the cover of 3b0fec7a628cbcb629f778bbbecfc698, another version of the same game; 2026-12-25 |
+| 65c7435cf98c28df7eecc37b648a1b0c | Super Mario 64 Adventure 2 (Hotfix 7) | Joey64's own cover: its title screen, YouTube 270F9viUs9w in our N64 box template; 2026-12-25 |
+| 9f29a6daafecdb9fc221b40c791af0da | Paper Mario - Toadette | Joey64's own cover: the mod's title screen, acht05.itch.io/paper-mario-featuring-toadette in our N64 box template; 2026-12-25 |
+| 85097f311ff81e28f759f3e314bbb13a | Down.Bad.Edition.0.9.9.1 | the cover of 050d87684442ae88a80a7da895dcae25, another version of the same game; 2026-12-25 |
+| d27736c62c13b8c84ebf00206cedc021 | Paper Mario Randomizer (Beginner) | Joey64's own cover: the randomizer's own logo from pm64randomizer.com in our N64 box template; 2026-12-25 |
+| d2fcff676b77f516891d7b637785fbc8 | 007 - GoldenEye X | the cover of 435d75d07878d305293ec4d591b86303, another version of the same game; 2026-12-25 |
+| e3e176b5940c01882cfbb108ef7f3f44 | 007 - Super Mario Edition | the cover of 9792a65c286987ef0039414608ebb2bc, another version of the same game; 2026-12-25 |
+| 894f35febaab2ccfcfa7945a1f3b7644 | Abandoned Gardens | the cover of ccdd478e01d700445f4af624d00a7e36, another version of the same game; 2026-12-25 |
+| 7263a7a99db3bb386140e1b1b0f19f9a | Banjo-Kazooie - Bubbling Bog Brewery Redone | the cover of 7097af235680f8558b3491f0fbcecfe1, another version of the same game; 2026-12-25 |
+| 56e9f727eba405bc1625d008ee21ef15 | Banjo-Kazooie - Cut-Throat Coast | the cover of da4658583ad0e27b6f4c55665883a087, another version of the same game; 2026-12-25 |
+| 4f1698ced7ad211a7a848bfbbe3b0e16 | Banjo-Kazooie - Lair Witch Project | the cover of 3b0fec7a628cbcb629f778bbbecfc698, another version of the same game; 2026-12-25 |
+| aff0871f41c810a45ebe96ef3f754ffb | Banjo-Kazooie - Mini Game Madness | Joey64's own cover: the base game's title screen (Banjo-Kazooie) in our N64 box template (no art of this ROM's own found; not the retail box); 2026-12-25 |
+| fc81de1383aede3ab164eadf93510e29 | Banjo-Kazooie - Quest for Cake | Joey64's own cover: the hack's own box picture, gamejolt.com game 493186 in our N64 box template; 2026-12-25 |
+| 3ffb2901e2d69f93d35d18465f7072db | Banjo-Kazooie - Rare Relay - Riverside Ruins | Joey64's own cover: the hack's title picture, YouTube yE6XDCb8gyc in our N64 box template; 2026-12-25 |
+| b9273ca1dc91961338feeb9f8610db89 | Banjo-Kazooie - Snow Glow Village Remake | the cover of b79594de34304e41ad53968c078fc7b5, another version of the same game; 2026-12-25 |
+| f341d7740cb7232ea9d1f051ce1b23bc | Banjo-Kazooie - Stay at Home | the cover of bb98ff349a0016b9d68d51e34e1c7508, another version of the same game; 2026-12-25 |
+| 5c8d245bcce0ad7afca94dd1c828d2a8 | Banjo-Kazooie - The Corrupted Jiggys | box art, not made by us (the hack's own N64-style box, TheGamesDB 134288), resized to 640x444; 2026-12-25 |
+| 04ec274553dd8430af33984ebc63437b | Banjo-Speedie | Joey64's own cover: the hack's logo, YouTube nHXT-CfaOLs in our N64 box template; 2026-12-25 |
+| aec593af6338676a16e58557e6ade2a5 | Bullet Bill Simulator | box art, not made by us (the hack's own N64-style box, LaunchBox 410697), resized to 640x444; 2026-12-25 |
+| 9c960c8d8570678861beac373c313c8b | castoth | Joey64's own cover: a gameplay picture of the mod, YouTube EQJ6l16F2Ro in our N64 box template; 2026-12-25 |
+| 6b2ec3c7714dfecd8f5c657013252340 | Gesamt02 | the cover of 1e40caee6530444cc20b10b0ab01314d, the base game's title screen (no art of this ROM's own found); 2026-12-25 |
+| 47d7cdf23d48b8904b1089d29ba9ebc9 | Gezeiteninsel-v113-MIDI-8MB | the cover of 1e40caee6530444cc20b10b0ab01314d, the base game's title screen (no art of this ROM's own found); 2026-12-25 |
+| 57fb1c22d51b90a525d3f1c9b73ebe4d | Gezeiteninsel-v30c-Abenteuer | the cover of 1e40caee6530444cc20b10b0ab01314d, the base game's title screen (no art of this ROM's own found); 2026-12-25 |
+| 56b6810c8f774fbf2b35378560daac11 | LocationHunt | the cover of a36570b7acca0ac975c44c9376272572, the base game's title screen (no art of this ROM's own found); 2026-12-25 |
+| 7df7030c3e1297aab1425a681e719368 | Mario Kart 64 - Edmi Kart | Joey64's own cover: the hack's own picture, isai-games.itch.io/edmdi-kart-64 in our N64 box template; 2026-12-25 |
+| d62c602a17fd1c481971d3800a6dfb04 | Mario Kart 64 - Spring Extravaganza 2024 | Joey64's own cover: a picture of the hack, YouTube 5NBxNtIf1q8 in our N64 box template; 2026-12-25 |
+| 3b1aba230bc776bbcb7c189858114fdf | Mario Kart 64 - Spring Extravaganza 2025 | Joey64's own cover: a picture of the hack, YouTube mThFkoHqX98 in our N64 box template; 2026-12-25 |
+| 5e044f3fba0ecdc6cc2f348cef03459c | oot-custom-enemies-v797-lava-robot | the cover of a36570b7acca0ac975c44c9376272572, the base game's title screen (no art of this ROM's own found); 2026-12-25 |
+| eae950d42ab7f7ee3e580d93231e4fe3 | Star Fox 64 Conquest | Joey64's own cover: the mod's logo, YouTube yM-bRVEnWoI in our N64 box template; 2026-12-25 |
+| aa2c252dc7a5927bb213801cbc1b23d3 | Star Revenge 2 - To the Moon | the cover of f819a10f6b0e966549ea8b04da897ca1, another version of the same game; 2026-12-25 |
+| b8c902ab913f4f59083e3f35598ede51 | Super Luigi 64 | the cover of 19ae7e5056c25477e94c060d55ae0dda, the same game; 2026-12-25 |
+| 1d39f2a00654ecceeddd82891e49730e | Super Luigi 64 - And the Forest Ruins | the cover of 133770d2709d5c424d21940e71262530, another version of the same game; 2026-12-25 |
+| 08ac1eb17b67e8730daaca0da1b9a07c | Super Luigi 64 - And the Violet Stars | the cover of dad0568062f55f701f10049853a9a3a2, another version of the same game; 2026-12-25 |
+| 8e0cf275a9aca7a69bfc412be8427efc | Super Luigi 64 - Cursed Castles | the cover of c2cc0c75209e5606380ce55902f69d5e, another version of the same game; 2026-12-25 |
+| 03f6252c6b4a89b32439dccd8f513d89 | Super Luigi 64 - Dream 64 | Joey64's own cover: the hack's title screen, romhacking.com Dream-64 in our N64 box template; 2026-12-25 |
+| 35d6b324ad1c910b20e1919892720c4f | Super Luigi 64 - Plutonium 64 | the cover of a268fa501b2630672eda5cae3ec707a6, another version of the same game; 2026-12-25 |
+| cf433c7adcc005d39b509b1f143f7c6c | Super Luigi 64 - Star Road | Joey64's own cover: the hack's logo, YouTube iAH6WzV3LV4 in our N64 box template; 2026-12-25 |
+| fad61abb93c35e6bba788cbc77c00ef3 | Super Luigi 64 - Sunshine Secret Book 64 | the cover of d18eb3dcdf403b53c750cc95d5a6beef, another version of the same game; 2026-12-25 |
+| 99a5a3848699bd002e1636944c3da4eb | Super Luigi 64 - The Stolen Stars | Joey64's own cover: the hack's title screen, romhacking.com Super-Mario-The-Stolen-Stars in our N64 box template; 2026-12-25 |
+| d14363e8d460cf4c0247c197d9a97f31 | Super Mario 64 - Another Adventure | the cover of e4800b577b84773be3d05545d25ac628, another version of the same game; 2026-12-25 |
+| a17ada3a01f0889c40c6bd2cfd306115 | Super Mario 64 - Ceaseless Climb | Joey64's own cover: a picture of the hack, YouTube kZoabjAVy4w in our N64 box template; 2026-12-25 |
+| 1f28dd814959f89f8f6f179c878209b7 | Super Mario 64 - Dark Matter | the cover of 1c29ae323e7c933189b68bf476a36412, another version of the same game; 2026-12-25 |
+| 3b2d4f3d098901e3898105815a1b1ca8 | Super Mario 64 - Delightful Dioramas | the cover of 96d2a961c1b245f6b60e2029886e04cf, another version of the same game; 2026-12-25 |
+| 8b50a98d7dcd32738a367003550ac32a | Super Mario 64 - Dog Collab | the cover of 709a491d7550de07a6ba5368b7ee2def, another version of the same game; 2026-12-25 |
+| d175d869d7bd455a7324b60e5fd85f7e | Super Mario 64 - Dream 64 | Joey64's own cover: the hack's title screen, romhacking.com Dream-64 in our N64 box template; 2026-12-25 |
+| 03c144f6923490c71da12ff898f4cb39 | Super Mario 64 - Eureka | the cover of 4c865321f5e83384c327d46f7e8eded9, another version of the same game; 2026-12-25 |
+| db51d094135ecccc9c90299276663324 | Super Mario 64 - In the Dreamscape | Joey64's own cover: the hack's logo, romhacking.com mario-in-the-dreamscape in our N64 box template; 2026-12-25 |
+| a7b1b21a3795b2de8d1d72be06b9fe9e | Super Mario 64 - Into Bowser's Castle | the cover of d5841c83aa370b1815b9cce68236c0a9, another version of the same game; 2026-12-25 |
+| abea4b019292aba865ee390af8f2ef5e | Super Mario 64 - Mario in the Colorful Lands | Joey64's own cover: the hack's title screen, romhacking.com mario-in-the-colorful-lands in our N64 box template; 2026-12-25 |
+| 7935089e732daf871a55abbd98decf4e | Super Mario 64 - Meltdown | the cover of 656716f31d8185bc5564853f60ad4f95, another version of the same game; 2026-12-25 |
+| 90279d30da45cce1d0a956018177f3eb | Super Mario 64 - Monstrous Manor | the cover of 64f30b0e5660851ec70427443de9b641, another version of the same game; 2026-12-25 |
+| 40a64e8b02972e89f2ad663a6089c5ca | Super Mario 64 - Mystery of the Capsmith | the cover of b52f89bf2b21f66c657714bc270eb93b, another version of the same game; 2026-12-25 |
+| 4bcbe637ae3d7900f5c98d066fb55724 | Super Mario 64 - Odyssey 64 | box art, not made by us (the hack's own N64-style box, LaunchBox 93597), resized to 640x444; 2026-12-25 |
+| c693e5db110d61749b16f7e15061fbf3 | Super Mario 64 - Omega 64 | the cover of f87d6a9a0018fb018b3e43d62347f231, another version of the same game; 2026-12-25 |
+| 6484fa623caf0fc2594796914323d44f | Super Mario 64 - Royal Legacy Definitive Edition | the cover of 80539f447d8992e8452a4ab6f66fc30a, another version of the same game; 2026-12-25 |
+| be7cdcaa31e2822fd0fef25a790a9fc8 | Super Mario 64 - Serene Fusion | the cover of a8109bfdc63ee782d2955fb38f3b127a, another version of the same game; 2026-12-25 |
+| c38a2d4d5d0b5303190fe6f5933b7e07 | Super Mario 64 - Shining Stars 2 - Mirror Madness | the cover of 081ef2d508e532a760aec350f8530eaa, another version of the same game; 2026-12-25 |
+| 69276932dd00b771ee37a8f48cc8c5cb | Super Mario 64 - Super Mario 74 | the cover of 15d688de0d23bb437d95c358c635465f, another version of the same game; 2026-12-25 |
+| 2597f9c1f6f7811e198b7eb02c68ad16 | Super Mario 64 - Super Mario and the Koopa Power | Joey64's own cover: the hack's title screen, romhacking.com super-mario-and-the-koopa-power in our N64 box template; 2026-12-25 |
+| a550949d0921fa370a0f80781bfb2106 | Super Mario 64 - Super Show | box art, not made by us (the hack's own N64-style box, LaunchBox 410694), resized to 640x444; 2026-12-25 |
+| 8cff8e169be6429296f0e7fcf5de8fc8 | Super Mario 64 - Surge of Starlight | the cover of f0fda00624915655c4ac593d93c778b1, another version of the same game; 2026-12-25 |
+| f1a6f6a33718b3e2a28d3a1191540c47 | Super Mario 64 - The Mushroom Cup | the cover of b7ed4a99548ed70b68ef9c7ab8268bd4, another version of the same game; 2026-12-25 |
+| 3fb6def735ddefc16589f52ec73f417b | Super Mario 64 - The Stolen Stars | Joey64's own cover: the hack's title screen, romhacking.com Super-Mario-The-Stolen-Stars in our N64 box template; 2026-12-25 |
+| c4b227b839a66dadd6f47140872f852c | Super Mario 64 - Timeless Rendezvous | Joey64's own cover: its own title screen (own emulator capture of this exact md5) in our N64 box template; 2026-12-25 |
+| aea61cf80a20298f675fbcb12be89277 | Super Mario 64 - Tower of Delight | the cover of afd9e28ea5580d3a38e1f9f543d35e1a, another version of the same game; 2026-12-25 |
