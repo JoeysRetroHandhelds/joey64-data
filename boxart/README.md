@@ -1658,3 +1658,58 @@ Joey64 reads `boxart/index.tsv` from the `release` branch (at most once a week) 
 | 3fb6def735ddefc16589f52ec73f417b | Super Mario 64 - The Stolen Stars | Joey64's own cover: the hack's title screen, romhacking.com Super-Mario-The-Stolen-Stars in our N64 box template; 2026-12-25 |
 | c4b227b839a66dadd6f47140872f852c | Super Mario 64 - Timeless Rendezvous | Joey64's own cover: its own title screen (own emulator capture of this exact md5) in our N64 box template; 2026-12-25 |
 | aea61cf80a20298f675fbcb12be89277 | Super Mario 64 - Tower of Delight | the cover of afd9e28ea5580d3a38e1f9f543d35e1a, another version of the same game; 2026-12-25 |
+| 017e44a878fe97415da5f54faa956f41 | 6. Sub-Par Frankie 65 (PurpleStars) [a] | Joey64's own cover: the hack's title card from its trailer, YouTube x4_zIRn9ARg in our N64 box template; 2026-12-25 |
+| 17e61f95b4577cda593877ac6ffee83a | 2. Sub-Par Frankie 65 (OrangeStars) | the cover of 017e44a878fe97415da5f54faa956f41, another version of the same game; 2026-12-25 |
+| 30b3676444cb53a605bc8d51bfe45f74 | 9. Sub-Par Frankie 65 (PinkStars) [a] | the cover of 017e44a878fe97415da5f54faa956f41, another version of the same game; 2026-12-25 |
+| 33b9ecb43c1838f5040fed5d38198ff1 | 8. Sub-Par Frankie 65 (DarkGreenStars) | the cover of 017e44a878fe97415da5f54faa956f41, another version of the same game; 2026-12-25 |
+| 344e352d4ae07bd2955a59d9d4757b5e | 7. Sub-Par Frankie 65 (LightBlueStars) [a] | the cover of 017e44a878fe97415da5f54faa956f41, another version of the same game; 2026-12-25 |
+| 46a89257102e4beb4e89b2571e5f086a | 2. Sub-Par Frankie 65 (OrangeStars) [a] | the cover of 017e44a878fe97415da5f54faa956f41, another version of the same game; 2026-12-25 |
+| 4dcbba0db6a87105411da771ce0eedc1 | 1. Sub-Par Frankie 65 | the cover of 017e44a878fe97415da5f54faa956f41, another version of the same game; 2026-12-25 |
+| 50bd3d86cef6bdec008e9b6ed686bcf7 | 5. Sub-Par Frankie 65 (BlueStars) [a] | the cover of 017e44a878fe97415da5f54faa956f41, another version of the same game; 2026-12-25 |
+| 50e07a5885a31e802d26630a9dd9205a | 1. Sub-Par Frankie 65 (RedStars) | the cover of 017e44a878fe97415da5f54faa956f41, another version of the same game; 2026-12-25 |
+| 5d4f605336b44955f191192547fb6570 | 1. Sub-Par Frankie 65 (RedStars) [a] | the cover of 017e44a878fe97415da5f54faa956f41, another version of the same game; 2026-12-25 |
+| 866dc970a0ab34bec8a4b994eac9aaf3 | 3. Sub-Par Frankie 65 (YellowStars) | the cover of 017e44a878fe97415da5f54faa956f41, another version of the same game; 2026-12-25 |
+| 95d376434d711a47e2b0e4666f47b64b | 3. Sub-Par Frankie 65 (YellowStars) [a] | the cover of 017e44a878fe97415da5f54faa956f41, another version of the same game; 2026-12-25 |
+| ac0241e4e551a2f4d2d58e65f02c07fd | 5. Sub-Par Frankie 65 (BlueStars) | the cover of 017e44a878fe97415da5f54faa956f41, another version of the same game; 2026-12-25 |
+| b01c38940052785e9be5296627ed72b7 | 6. Sub-Par Frankie 65 (PurpleStars) | the cover of 017e44a878fe97415da5f54faa956f41, another version of the same game; 2026-12-25 |
+| ccfe9b880ed76345d87604ff478e7b09 | 7. Sub-Par Frankie 65 (LightBlueStars) | the cover of 017e44a878fe97415da5f54faa956f41, another version of the same game; 2026-12-25 |
+| cd203142d713a35988dca5922cddf1a2 | 4. Sub-Par Frankie 65 (GreenStars) [a] | the cover of 017e44a878fe97415da5f54faa956f41, another version of the same game; 2026-12-25 |
+| dc875dbc0afc8521b0e8ab9122ebe85a | 4. Sub-Par Frankie 65 (GreenStars) | the cover of 017e44a878fe97415da5f54faa956f41, another version of the same game; 2026-12-25 |
+| e8e076fbbc37b377467cf21e91526331 | 9. Sub-Par Frankie 65 (PinkStars) | the cover of 017e44a878fe97415da5f54faa956f41, another version of the same game; 2026-12-25 |
+| f09e07a87b9665c7aafe5af711c04086 | 8. Sub-Par Frankie 65 (DarkGreenStars) [a] | the cover of 017e44a878fe97415da5f54faa956f41, another version of the same game; 2026-12-25 |
+| 5bded603ea8e59aee3ee50b5df690ec0 | Emote Challenge 64 2 1.0.2 | Joey64's own cover: the hack's logo from its title screen (own emulator capture) in our N64 box template; 2026-12-25 |
+| b98c872c8f1f47e22e3d44469b90a061 | SM64 - Emote Challenge 2 (Casual Edition Final) (Tomatobird8, MBCollector672, Sibley) (Hack) | the cover of 5bded603ea8e59aee3ee50b5df690ec0, another version of the same game; 2026-12-25 |
+| 0420df84cf44dec25bfb9be90858f719 | SM64 - Emote Challenge 2 (Challenge Edition Final) (Tomatobird8, MBCollector672, Sibley) (Hack) | the cover of 5bded603ea8e59aee3ee50b5df690ec0, another version of the same game; 2026-12-25 |
+| 3df1646cc28c04133b3cb5eb143ae016 | Pips Porn Pack #2 (Prototype) | Joey64's own cover: a screen from the pack, n64squid.com pips-porn-pack in our N64 box template; 2026-12-25 |
+| 919a27c2abbea83ba996cee553227929 | Nacho 64 (World) (Auto Demo) (Unl) | Joey64's own cover: a screen from the demo, n64squid.com nacho-64 in our N64 box template; 2026-12-25 |
+| e529b3c207db945e9631faf231964cc7 | Wide-Boy64 CGB (World) (v1.02) | Joey64's own cover: a photo of the adapter, YouTube oNIBgZ_8lPA in our N64 box template; 2026-12-25 |
+| 61542f98eec5a618ff9a16cade967631 | Game Boy Emulator (Prototype) | Joey64's own cover: the name on a drawn background in our N64 box template; 2026-12-25 |
+| dbf04773ec2b8adf8a94db7e3e461138 | mupen64plus-bundle-osx64-2.5 | Joey64's own cover: the emulator's logo, mupen64plus.org in our N64 box template; 2026-12-25 |
+| 29e875c7ffa44ca629f2576cb47a1020 | czn-snes | Joey64's own cover: the name on a drawn background in our N64 box template; 2026-12-25 |
+| 6c36e6a39abbab3e9139e9ecbc67e569 | bb-gb | Joey64's own cover: the name on a drawn background in our N64 box template; 2026-12-25 |
+| 8bec4edfa1446859da896e4ebae8f925 | 3DS Model Conversion by Snake (PD) | Joey64's own cover: a screen from 3DS Exam by Snake, probably the same demo, n64squid.com 3ds-exam in our N64 box template; 2026-12-25 |
+| df6bc38c3d0c722dadd4eedb5dfce305 | 3DS Model Conversion by Snake (PD) [h1C] | the cover of 8bec4edfa1446859da896e4ebae8f925, another version of the same program; 2026-12-25 |
+| ec4458443fba0f09b8593ac5ed114c26 | 1964 Demo by Steb (PD) | Joey64's own cover: the name on a drawn background in our N64 box template; 2026-12-25 |
+| 6187390ebd5c6ae1fbee4827f3776747 | Super Mario RPG 64 (SM64) | Joey64's own cover: the name on a drawn background in our N64 box template; 2026-12-25 |
+| 7ddaa86b18b392d26ee83db7682cd0bf | Korg N64 v7.4_1 | Joey64's own cover: the name on a drawn background in our N64 box template; 2026-12-25 |
+| b5b7f970ef19b4320bee4d24fb6a0d04 | ControllerTest | Joey64's own cover: the name on a drawn background in our N64 box template; 2026-12-25 |
+| 1c824540ff23d2a1211e1e5dbe5e5e39 | Exspace [2020-02-09 - 21.07] [H] | Joey64's own cover: the name on a drawn background in our N64 box template; 2026-12-25 |
+| 1b4afa6dbfbae99f2d4d786ebc60004f | qscn(1.1.3) | Joey64's own cover: the name on a drawn background in our N64 box template; 2026-12-25 |
+| e99b42b5d9340bfa5e77568ceae22c44 | Deadpool | Joey64's own cover: the name on a drawn background in our N64 box template; 2026-12-25 |
+| 3780cec3e0e8a6f7819d7e79e5193c3f | 64dddump081 | Joey64's own cover: the name on a drawn background in our N64 box template; 2026-12-25 |
+| 9bdbbf95d70b3be5a1e85db47e1473d6 | 64dddump57 | the cover of 3780cec3e0e8a6f7819d7e79e5193c3f, another version of the same program; 2026-12-25 |
+| 66f934a552b7cc778afb5d64572c4695 | 64dddskviewer_041 | Joey64's own cover: the name on a drawn background in our N64 box template; 2026-12-25 |
+| dad286e7e68bdd1dff7577d921f1c1ec | leoulx | Joey64's own cover: the name on a drawn background in our N64 box template; 2026-12-25 |
+| a672703e55862e929d62d59773dfc09d | ipl4rom | Joey64's own cover: the Japanese 64DD start screen, YouTube JlHTSFLc5Gc in our N64 box template; 2026-12-25 |
+| d2f703430f81415775400f0efa9c181b | IPL4ROM Standalone (Japan) | the cover of a672703e55862e929d62d59773dfc09d, another version of the same program; 2026-12-25 |
+| 20df868f351dd794bf41b03b64fae9b7 | ipl_dump | Joey64's own cover: the name on a drawn background in our N64 box template; 2026-12-25 |
+| df2e53aec7d3c314235f7d8c33912851 | ipl_dump_01b | the cover of 20df868f351dd794bf41b03b64fae9b7, another version of the same program; 2026-12-25 |
+| cf76021b90d4975e37af5eb8ced9f326 | ipl_dump003 | the cover of 20df868f351dd794bf41b03b64fae9b7, another version of the same program; 2026-12-25 |
+| 26816a005d3c624220174a6bdc9e3540 | explo_1 | Joey64's own cover: the name on a drawn background in our N64 box template; 2026-12-25 |
+| e25eb3f455eb645e0899beed4b7099e9 | explo_2 | Joey64's own cover: the name on a drawn background in our N64 box template; 2026-12-25 |
+| 8fa439c47d57b4600d833199aa0375f4 | copos | Joey64's own cover: the name on a drawn background in our N64 box template; 2026-12-25 |
+| a5d37efacb230e832ac61dbd1ca9b8a7 | color | Joey64's own cover: the name on a drawn background in our N64 box template; 2026-12-25 |
+| 318dd0edcd56745580daba2ce0740267 | dragonfsdemo | Joey64's own cover: the name on a drawn background in our N64 box template; 2026-12-25 |
+| 9e39ad25a84d24ea00e9d565f5759df3 | eurocom | Joey64's own cover: the name on a drawn background in our N64 box template; 2026-12-25 |
+| c00cb0f85343bd93f672ece96b05ded7 | game | Joey64's own cover: the name on a drawn background in our N64 box template; 2026-12-25 |
+| c97afd383d88934eedb1778ec59f97d8 | _Nintendo 64 [T-En] Docs | Joey64's own cover: the name on a drawn background in our N64 box template; 2026-12-25 |
