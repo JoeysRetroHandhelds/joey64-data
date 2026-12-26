@@ -1713,3 +1713,149 @@ Joey64 reads `boxart/index.tsv` from the `release` branch (at most once a week) 
 | 9e39ad25a84d24ea00e9d565f5759df3 | eurocom | Joey64's own cover: the name on a drawn background in our N64 box template; 2026-12-25 |
 | c00cb0f85343bd93f672ece96b05ded7 | game | Joey64's own cover: the name on a drawn background in our N64 box template; 2026-12-25 |
 | c97afd383d88934eedb1778ec59f97d8 | _Nintendo 64 [T-En] Docs | Joey64's own cover: the name on a drawn background in our N64 box template; 2026-12-25 |
+| 6c1918857d0df65523a8a3635a2681d7 | DK 64 QOL | Joey64's own cover: Donkey Kong 64 title screen (LaunchBox 236) with the hack name (no art of its own found) in our N64 box template; 2026-12-26 |
+| 3185ebe058a403cfaab5425528e9e57d | Eternal Realm - v.1.0.1 | Joey64's own cover: its own title screen (own emulator capture of this exact md5) in our N64 box template; 2026-12-26 |
+| 9e590830f3ea097a003439aba8761626 | Killer-Instinct-ED-v2.5 | the cover of a66357dc4571dfc6eedf2578eea446b7, another version of the same game; 2026-12-26 |
+| d0bdf06f1838a1d0b9715aedadc5ea25 | Killer-Instinct-ED64 | the cover of a66357dc4571dfc6eedf2578eea446b7, another version of the same game; 2026-12-26 |
+| 1f1ac9c38a37cc85c5052e64c61d073d | King Boo's Revenge X - v.1.9 | Joey64's own cover: its own title screen (own emulator capture of this exact md5) in our N64 box template; 2026-12-26 |
+| 66e17360bf49692918956c37aad8598c | Lazy Town 64 - Custom Texture Tech Demo | Joey64's own cover: Super Mario 64 title screen with the hack name (no art of its own found) in our N64 box template; 2026-12-26 |
+| 411b7bd7e3b44fe448a05643953f08da | Legend Of Zelda  Project Beta Triforce   INGLES | Joey64's own cover: a picture from the mod's trailer, YouTube -kehj0S5_IM in our N64 box template; 2026-12-26 |
+| e528e80275545fffc12bb7b93419588e | Legend Of Zelda  Randomizer    INGLES | the cover of 1e4c0d33430890a8629f72fb99469301, the same randomizer; 2026-12-26 |
+| 84d52ae92c433b551a4c8089ee44f794 | Legend Of Zelda Dark Hyrule Fantasy   J   1.1   spanish | the cover of 33e1d4871fa0662c83b95d44e0eabf1e, another version of the same game; 2026-12-26 |
+| 80cf670fb59e70ca6309353c6dd8c020 | Legend Of Zelda Master Of Time   SUBT | the cover of 688d9e956cd406fade6cbe21bc033392, another version of the same game; 2026-12-26 |
+| 38fc8a9a9d4bd9d2030a000015f86957 | Legend Of Zelda Master Of Time   v2.3   INGLES | the cover of 688d9e956cd406fade6cbe21bc033392, another version of the same game; 2026-12-26 |
+| a4737c7052b351de42f95949bf67a606 | Legend Of Zelda Master Of Time spanish | the cover of 688d9e956cd406fade6cbe21bc033392, another version of the same game; 2026-12-26 |
+| 2877107a35d8bf9c5a7682b97f834acf | LeoLuster64 | Joey64's own cover: its own title screen (own emulator capture of this exact md5) in our N64 box template; 2026-12-26 |
+| 3a25f9539e4c7341bf261dd24799db1e | leoulx-blue | the cover of dad286e7e68bdd1dff7577d921f1c1ec, another version of the same program; 2026-12-26 |
+| 02ea01d653ab354043245e6626c31deb | Linear Hack 64 by someone2639 | Joey64's own cover: the hack's own screenshot, romhacking.com linear-hack-64 in our N64 box template; 2026-12-26 |
+| d871855de143059850d2aa68be8f19f7 | Lost Universe 1.5 Kappowser's Legacy v1.3 | Joey64's own cover: its own title screen (own emulator capture of this exact md5) in our N64 box template; 2026-12-26 |
+| affe67d8149b9746fdeef3637cc1f6fb | Lost Universe 1.5 v0.32 | Joey64's own cover: its own title screen (own emulator capture of this exact md5) in our N64 box template; 2026-12-26 |
+| 2314593a1e4c555e6982831c83e62b74 | Lost Universe 1.5 v0.75 | Joey64's own cover: its own title screen (own emulator capture of this exact md5) in our N64 box template; 2026-12-26 |
+| dfce22aceb1c9434ec30652910ba1054 | LoZ - Majora's Mask Item Randomizer (U) 2013-10-25 | the cover of f8bd194e927a7167b8c05c63d5c0fff6, the base game's title screen (no art of this ROM's own found); 2026-12-26 |
+| 38bccdb3d6000bc155232e2b5d1bf6c1 | LoZ Majora's Mask (Europe) Aroenai 5-2017 | the cover of f8bd194e927a7167b8c05c63d5c0fff6, the base game's title screen (no art of this ROM's own found); 2026-12-26 |
+| 0d7cac9495604305eca6f584f9170a00 | LoZ Majora's Mask (USA) Aroenai 5-2017 | the cover of f8bd194e927a7167b8c05c63d5c0fff6, the base game's title screen (no art of this ROM's own found); 2026-12-26 |
+| 2f4fde0a70cb4e00f5f1f2481bb48e05 | LoZ Majora's Mask GameCube Edition (USA) Aroenai 11-2016 | the cover of f8bd194e927a7167b8c05c63d5c0fff6, the base game's title screen (no art of this ROM's own found); 2026-12-26 |
+| 4c6091652ecce7395041d5f3c8c70c5f | LoZ Ocarina of Time (Europe) Aroenai 4-2017 | the cover of a36570b7acca0ac975c44c9376272572, the base game's title screen (no art of this ROM's own found); 2026-12-26 |
+| 72865550d8dade7cfa3a8d1b37f71b3d | LoZ Ocarina of Time (USA) Aroenai 4-2017 | the cover of a36570b7acca0ac975c44c9376272572, the base game's title screen (no art of this ROM's own found); 2026-12-26 |
+| 81b714aa8fb59991da5999544db17073 | LoZ Ocarina of Time (USA) GameCube Edition Aroenai 11-2016 | the cover of a36570b7acca0ac975c44c9376272572, the base game's title screen (no art of this ROM's own found); 2026-12-26 |
+| d2162a668234c211f690d6e5967c0c2f | LoZ Ocarina of Time - Master Quest (USA) Aroenai 4-2017 | the cover of 9e090d038cd65dda1556079a9d43687a, the base game's title screen (no art of this ROM's own found); 2026-12-26 |
+| 9632312019306647233cda6fce37b980 | LoZ Ocarina of Time - Play as Ganondorf (Hack) v1 XModxGodX | Joey64's own cover: a picture of the mod from its maker's video, YouTube HzU_d4e3aog in our N64 box template; 2026-12-26 |
+| 37b811fdb20de3bdb4057fb1db6cf9e0 | LoZ Ocarina of Time Master Quest (U) Gamecube Ozidual Fix v1 | the cover of 9e090d038cd65dda1556079a9d43687a, the base game's title screen (no art of this ROM's own found); 2026-12-26 |
+| c392472855ac917125c9db0181e282dd | LoZ Ocarina of Time Master Quest (USA) Aroenai 11-2016 | the cover of 9e090d038cd65dda1556079a9d43687a, the base game's title screen (no art of this ROM's own found); 2026-12-26 |
+| efe3d84862318bc892eb5236640e63ba | LoZ Ocarina of Time Master Quest (USA) Debug EditionAroenai 11-2016 | the cover of 9e090d038cd65dda1556079a9d43687a, the base game's title screen (no art of this ROM's own found); 2026-12-26 |
+| ecabe8c94a23650999b4fe8029647e39 | Luigi Adventure [Super Mario 64 hack] | Joey64's own cover: the hack's own screenshot, romhacking.com luigi-adventure in our N64 box template; 2026-12-26 |
+| 280c6b35a3ed7dd35f137686d557b2f5 | Luigi Before the Egg 64 (Update 1.1) | Joey64's own cover: the hack's own title screen (own emulator capture of version 1.1) in our N64 box template; 2026-12-26 |
+| a81bcce87ac53cf10152a0e544d7c915 | Luigi Before the Egg 64 Early-Access_Pre-Release | Joey64's own cover: the hack's own title screen (own emulator capture of version 1.1) in our N64 box template; 2026-12-26 |
+| efbdb263a253a5d31ae6cde872758a2e | Luigi Before the Egg 64 v1.0 | Joey64's own cover: the hack's own title screen (own emulator capture of version 1.1) in our N64 box template; 2026-12-26 |
+| e5302aebf4c5d71e56887a4817e325ac | Mahoney_Nintendo64-Vokalas_demo_14apr1999 | Joey64's own cover: the demo name on a drawn background (no art found) in our N64 box template; 2026-12-26 |
+| ee879f4ff50cd3c50a32e9320a92a3e6 | Mari0 64 | Joey64's own cover: a picture of the hack, YouTube UasZTHZlaaY in our N64 box template; 2026-12-26 |
+| 24938bc79eb7a7eb7a9fb8f36ed1fbcb | Mario 64 beta 4 | Joey64's own cover: Super Mario 64 title screen with the hack name (no art of its own found) in our N64 box template; 2026-12-26 |
+| 0b23afca161a2a9f53b12269514e9fdf | Mario 64 Default Dance 64 | Joey64's own cover: Super Mario 64 title screen with the hack name (no art of its own found) in our N64 box template; 2026-12-26 |
+| ca2d5d76e84c1642719a63aa2f49bdc2 | Mario 64 Now in 2d! | Joey64's own cover: Super Mario 64 title screen with the hack name (no art of its own found) in our N64 box template; 2026-12-26 |
+| afe13f380e99c3ff5a7499683e40de7f | Mario 64 oddysey mario parts | Joey64's own cover: Super Mario 64 title screen with the hack name (no art of its own found) in our N64 box template; 2026-12-26 |
+| 17bd7cb4996ec44c23b51bbad9848975 | Mario Escape from the Jail (v1.1) (TheGael95) | Joey64's own cover: its own title screen (own emulator capture of this exact md5) in our N64 box template; 2026-12-26 |
+| 83b906b978ce2abee23fdf9f100ad515 | Mario if he Real [Super Mario 64 hack] | Joey64's own cover: the hack's own screenshot, romhacking.com mario-if-he-real in our N64 box template; 2026-12-26 |
+| 9b95e9253f3177e8037790ef0a9e4907 | Mario Jump Quest 64 | Joey64's own cover: a picture of the hack, YouTube KWf5rKm9Le0 in our N64 box template; 2026-12-26 |
+| fab15db366c4dbc8f4d73e66c4322cb9 | Mario Kart 64 Hot_Potato_Battle-1.0-triclon | Joey64's own cover: a picture of the hack, YouTube Ql4ni27SBQs in our N64 box template; 2026-12-26 |
+| bc9402d036d3dd67dd2a37221d73ec77 | Mario Kart 64 Hot_Potato_Battle-1.1-triclon | Joey64's own cover: a picture of the hack, YouTube Ql4ni27SBQs in our N64 box template; 2026-12-26 |
+| 7d536bced50935420ff25205885c358a | Mario Mows His Lawn 64 | Joey64's own cover: a picture of the hack, YouTube Vv8iv8-CITo in our N64 box template; 2026-12-26 |
+| 215721d87fa08475e316e88b10ac50c2 | Mario on Indigo Island v1.1 (SM64 hack) | the cover of 2007203d27eb59214d8aa3ef0f30ca74, another version of the same game; 2026-12-26 |
+| 9ccf57050f952ee2b9ed7563e832c598 | Mario Party 64 1.03-MrComit | box art, not made by us (the hack's own N64-style box, LaunchBox 370437), resized to 640x444; 2026-12-26 |
+| 2372e385da2737f89b6a7403f080a665 | Mario under the Moat | Joey64's own cover: the hack's own screenshot, romhacking.com mario-under-the-moat in our N64 box template; 2026-12-26 |
+| ad405886e13d01fe959d6d932af03f2a | Mario vs Thanos 64 | Joey64's own cover: a picture of the hack, YouTube hOV2WpJYMek in our N64 box template; 2026-12-26 |
+| 2c20d31dcb205da967a292af7487c1dc | mario way home | Joey64's own cover: the hack's own screenshot, romhacking.com marios-way-home in our N64 box template; 2026-12-26 |
+| 86a95fe5f5c9a99e5aa2d731bc1bedc4 | Mario's amazing adventures 11 stars | Joey64's own cover: a picture of the hack, YouTube s4hMpkSCRfQ in our N64 box template; 2026-12-26 |
+| da133dfb0ece99904f0fe7efa2b8ed5a | Mario's Best Dream Demo  2.0 | Joey64's own cover: the hack's own screenshot, romhacking.com marios-best-dream in our N64 box template; 2026-12-26 |
+| 11d3c5224bd2a2e7fa41205f603c9e0d | Mario's Nightmare 64 (v1.2) (Ger) (SM64 Hack by Apioeus) (Updated by MarioCrash64) | the cover of c07e7331adf042e0616d9e91cb2da088, another version of the same game; 2026-12-26 |
+| 711d1064420d5e013673aaaee07323a5 | Mario's Vacation Course | the cover of ccc8d924dbcac4f98e654f26f69cca55, another version of the same game; 2026-12-26 |
+| b3450bfc635216bbe9347b0e168e32ae | MARIO64 (2019 ARG Release) | Joey64's own cover: Super Mario 64 title screen with the hack name (no art of its own found) in our N64 box template; 2026-12-26 |
+| d51748ee2183933a188a52c5d7418286 | mariohead | Joey64's own cover: the hack's own screenshot, romhacking.com giant-mario-head-64 in our N64 box template; 2026-12-26 |
+| e9ebe826c65d394a588227ed83d07e67 | Marios Lost World | Joey64's own cover: the hack's own screenshot, romhacking.com marios-lost-world in our N64 box template; 2026-12-26 |
+| 3530b3ff7ab9ce893701eb64c2d13809 | Marios Way Home | Joey64's own cover: the hack's own screenshot, romhacking.com marios-way-home in our N64 box template; 2026-12-26 |
+| c58a6ac84a27fb3d764e38630a5a9bbf | MarioWare 64 | Joey64's own cover: the hack's logo, YouTube IaIAGC7LLIo in our N64 box template; 2026-12-26 |
+| 2c1f71f56dbf80e1556ea4585ec181ee | Mechanical Madness 2 | Joey64's own cover: its own title screen (own emulator capture of this exact md5) in our N64 box template; 2026-12-26 |
+| 54931c360b7966f5a1a64a410c9e645c | Mechanical Madness 3 - New Bosses, New Adventures | Joey64's own cover: its own title screen (own emulator capture of this exact md5) in our N64 box template; 2026-12-26 |
+| fac088b1df4685f8cd22657f798771c7 | Mechanical Madness 64 | Joey64's own cover: a picture of the hack, YouTube 7_oixaZRJK4 in our N64 box template; 2026-12-26 |
+| 782b04cd8003bfd6945062e2cc0e9133 | Melee Falco 64 | Joey64's own cover: the hack's own screenshot, romhacking.com melee-falco--fox-64 in our N64 box template; 2026-12-26 |
+| 451e179a8a99f03dc76a974676e1177a | Melee Fox 64 | Joey64's own cover: the hack's own screenshot, romhacking.com melee-falco--fox-64 in our N64 box template; 2026-12-26 |
+| 14a5a59006d340a8cb613a666af5a0ce | Meme Run 64 | Joey64's own cover: the hack's logo, YouTube _vPFG_tUC-8 in our N64 box template; 2026-12-26 |
+| bd20912564fb8c725c1e8a81a849df1a | Mini Mario 64 (BOB) | Joey64's own cover: the hack's own screenshot, romhacking.com mini-mario-64-v101 in our N64 box template; 2026-12-26 |
+| f2ce7b7d2afb150cd882ca84b77a5655 | Mini Mario 64 1.0.1 | Joey64's own cover: the hack's own screenshot, romhacking.com mini-mario-64-v101 in our N64 box template; 2026-12-26 |
+| 529d11bbd7174f2f98c57e18dd771b97 | MJ's Touchy Fortress (SM64 Hack by Okikurume) | Joey64's own cover: a picture of the hack, YouTube zjGlq5S6IuY in our N64 box template; 2026-12-26 |
+| 2028e03cdc197f84d5668734a673d301 | MK64 A4 and co | Joey64's own cover: Mario Kart 64 title screen with the pack name (no pictures of this pack found) in our N64 box template; 2026-12-26 |
+| cdff9c84468ff65e996740e6d7e9fd90 | MK64 AIMachinesInvasion | Joey64's own cover: Mario Kart 64 title screen with the pack name (no pictures of this pack found) in our N64 box template; 2026-12-26 |
+| 2f19e0475702315a168145832417dab0 | MK64 AIMachinesInvasion Part2 | Joey64's own cover: Mario Kart 64 title screen with the pack name (no pictures of this pack found) in our N64 box template; 2026-12-26 |
+| 96efd4fed31d5f4bd90fef4949d97cac | MK64 BFalcon and co | Joey64's own cover: the hack's own drivers, YouTube 9UbOUfv42S4 in our N64 box template; 2026-12-26 |
+| c3e8b8026785c02072eb5328d30e1d53 | MK64 Birdo | Joey64's own cover: Mario Kart 64 title screen with the pack name (no pictures of this pack found) in our N64 box template; 2026-12-26 |
+| 06ee6d3cf4ddf8ad9fbc356a3143cde4 | MK64 Birdo and Tails | Joey64's own cover: Mario Kart 64 title screen with the pack name (no pictures of this pack found) in our N64 box template; 2026-12-26 |
+| 640f0e0473b0fbd36a9ec7e185b256f3 | MK64 Celica and co | Joey64's own cover: the hack's own drivers, YouTube _kHJ18TYS44 in our N64 box template; 2026-12-26 |
+| 219f6d1040fbd843a8c9c93af80a0dab | MK64 Corvette and co | Joey64's own cover: Mario Kart 64 title screen with the pack name (no pictures of this pack found) in our N64 box template; 2026-12-26 |
+| a1c732829f1bf32fff8a2e13a630e9e6 | MK64 Cultus and co | Joey64's own cover: Mario Kart 64 title screen with the pack name (no pictures of this pack found) in our N64 box template; 2026-12-26 |
+| ae5d4bb8750f5a1e501217f6b0b86e72 | MK64 DarkFistMan and co | Joey64's own cover: the hack's own drivers, YouTube I4ilceHK6To in our N64 box template; 2026-12-26 |
+| 922bfeb781abc3c8f7caa8309070719a | MK64 DeltaHF and co | Joey64's own cover: Mario Kart 64 title screen with the pack name (no pictures of this pack found) in our N64 box template; 2026-12-26 |
+| aac2b50021bb97c2211e2986df2a2d42 | MK64 DragonBird and co | Joey64's own cover: Mario Kart 64 title screen with the pack name (no pictures of this pack found) in our N64 box template; 2026-12-26 |
+| e069e3bc3a60420c051cc7c8ed43a58e | MK64 EspaceF1 and co | Joey64's own cover: Mario Kart 64 title screen with the pack name (no pictures of this pack found) in our N64 box template; 2026-12-26 |
+| 8e2dc07f920c5a9cf2f61a9cf947c44d | MK64 FalconMKII and co | Joey64's own cover: Mario Kart 64 title screen with the pack name (no pictures of this pack found) in our N64 box template; 2026-12-26 |
+| fae51702b2afa090516405aece201dc7 | MK64 FalconXR8 and co | Joey64's own cover: Mario Kart 64 title screen with the pack name (no pictures of this pack found) in our N64 box template; 2026-12-26 |
+| 8fa4dc346aebd4f95daf271793415e31 | MK64 FistMan and co | Joey64's own cover: Mario Kart 64 title screen with the pack name (no pictures of this pack found) in our N64 box template; 2026-12-26 |
+| 54ffdeff986b492c455b745d11d58f97 | MK64 Focus and co | Joey64's own cover: Mario Kart 64 title screen with the pack name (no pictures of this pack found) in our N64 box template; 2026-12-26 |
+| 1f6e792608f9e93ae3e46bb286668990 | MK64 FormulaTFGInvasion | Joey64's own cover: Mario Kart 64 title screen with the pack name (no pictures of this pack found) in our N64 box template; 2026-12-26 |
+| 719b3f7d863af3aa644c2d2dba7b1d04 | MK64 FTO and co | Joey64's own cover: Mario Kart 64 title screen with the pack name (no pictures of this pack found) in our N64 box template; 2026-12-26 |
+| e94fc00088788052f4855db8449715b5 | MK64 GrandDad and co | Joey64's own cover: Mario Kart 64 title screen with the pack name (no pictures of this pack found) in our N64 box template; 2026-12-26 |
+| b7228685ed04515ac2a5ddc39c3d2011 | MK64 GTASA Chars | Joey64's own cover: the hack's own character screen, YouTube GnUcVpZyDn8 in our N64 box template; 2026-12-26 |
+| a5989ec01753120187a77e03acda97a9 | MK64 HotViolet and co | Joey64's own cover: Mario Kart 64 title screen with the pack name (no pictures of this pack found) in our N64 box template; 2026-12-26 |
+| 79686422af68fb9461eda563445780f1 | MK64 Lancer and co | Joey64's own cover: Mario Kart 64 title screen with the pack name (no pictures of this pack found) in our N64 box template; 2026-12-26 |
+| 6252c4a0a39e131037d05c60fdda79bb | MK64 Latios and co | Joey64's own cover: the hack's own drivers, YouTube 6j7c_aNupGk in our N64 box template; 2026-12-26 |
+| d0c0920b3d82078ca7c0eb6153649742 | MK64 ListerStorm and co | Joey64's own cover: Mario Kart 64 title screen with the pack name (no pictures of this pack found) in our N64 box template; 2026-12-26 |
+| 56164fd3805f40bead168eee79b12e0d | MK64 Mazda6 and co | Joey64's own cover: Mario Kart 64 title screen with the pack name (no pictures of this pack found) in our N64 box template; 2026-12-26 |
+| 8e6dfab0d454bb1daed3cfee1a5b079a | MK64 Mustang and co | Joey64's own cover: the hack's own drivers, YouTube dSnR3GyLcr0 in our N64 box template; 2026-12-26 |
+| e037f36596adee06be3e6f74ba3f7054 | MK64 SaleenS7 and co | Joey64's own cover: Mario Kart 64 title screen with the pack name (no pictures of this pack found) in our N64 box template; 2026-12-26 |
+| a207aaddc319ca14e024795817a9d5f5 | MK64 ShelbyGT350R and co | Joey64's own cover: Mario Kart 64 title screen with the pack name (no pictures of this pack found) in our N64 box template; 2026-12-26 |
+| 372b3dfd45b0534bf116e339d1247ab7 | MK64 SparkMoon and co | Joey64's own cover: Mario Kart 64 title screen with the pack name (no pictures of this pack found) in our N64 box template; 2026-12-26 |
+| 3084b3ef5b6c1d3e951e6cd464874fb9 | MK64 SPhantom and co | Joey64's own cover: Mario Kart 64 title screen with the pack name (no pictures of this pack found) in our N64 box template; 2026-12-26 |
+| a25992e9fc673d512a8f311c98d3868a | MK64 Trueno and co | Joey64's own cover: Mario Kart 64 title screen with the pack name (no pictures of this pack found) in our N64 box template; 2026-12-26 |
+| 2d462ba4a2adacfd086dfc6b2e50e9c5 | MK64 VicViper and co | Joey64's own cover: Mario Kart 64 title screen with the pack name (no pictures of this pack found) in our N64 box template; 2026-12-26 |
+| 5754cce3109453af9d1b746829261f42 | MK64 Zembero and co | Joey64's own cover: Mario Kart 64 title screen with the pack name (no pictures of this pack found) in our N64 box template; 2026-12-26 |
+| 4df52e15edcb25f1e53e6c7869748a2e | MK64 ZTune and co | Joey64's own cover: Mario Kart 64 title screen with the pack name (no pictures of this pack found) in our N64 box template; 2026-12-26 |
+| 4e15ad3759c97942688f86c6ef3bd7fe | MKKronicles | box art, not made by us (the retail box of Mortal Kombat Trilogy, the game this prototype became), resized to 640x444; 2026-12-26 |
+| 79dd45743899cc74d97533be378d0232 | Mysterynoodler's Hack | Joey64's own cover: its own game screen (own emulator capture of this exact md5) in our N64 box template; 2026-12-26 |
+| aaecc52df0350708d257873815b7b6e5 | N64linux_1.0 | Joey64's own cover: the program running on a Nintendo 64, YouTube ZjG6_UY0ou4 in our N64 box template; 2026-12-26 |
+| 3418949c37aad2d5b904b5ffe0933faa | NFL Blitz 2019 (U) [1.01] | Joey64's own cover: the base game's title screen (NFL Blitz 2001; no art of this ROM's own found), YouTube dbsdZwm9trI in our N64 box template; 2026-12-26 |
+| 82ce85683923e8163b9255218e037ffc | NFL Blitz 2019 (U) [1.0] | Joey64's own cover: the base game's title screen (NFL Blitz 2001; no art of this ROM's own found), YouTube dbsdZwm9trI in our N64 box template; 2026-12-26 |
+| 1e59cde881c00d6e90c20521e54b969e | NFL Blitz 2020 | Joey64's own cover: a picture of the hack, YouTube i53SvTnE1yg in our N64 box template; 2026-12-26 |
+| 2758001d91d9b52f272c70d3aaf491d8 | NFL Blitz 2020-PS | Joey64's own cover: a picture of the hack, YouTube i53SvTnE1yg in our N64 box template; 2026-12-26 |
+| 3ca61adf44a965c44140441439d23e08 | NFL Blitz 26 V2 | box art, not made by us (the mod's own N64-style box, LaunchBox 426673), resized to 640x444; 2026-12-26 |
+| 671937c56955c3c3c55933dc3e47d07a | NFL Blitz 2K21 | Joey64's own cover: the base game's title screen (NFL Blitz 2000, LaunchBox 558; no art of this ROM's own found) in our N64 box template; 2026-12-26 |
+| 3eb095028c91bfa512b0e55886e9d846 | Night of Doom MASHUP V.1.1 | the cover of 71293ba94cb1031f60b59d541fe3c261, another version of the same game; 2026-12-26 |
+| 10ff2f232cf4361f137e3b4cd5896e00 | Nimpize's Adventure | Joey64's own cover: the mod's title screen, LaunchBox 420000 in our N64 box template; 2026-12-26 |
+| 341b3e496764576ab344be44299785d9 | Ninseum 64 | Joey64's own cover: the picture of its release video, YouTube Wc6MvrSEFVo, with the hack name in our N64 box template; 2026-12-26 |
+| ed535080023b2bf406d44e5290587cdd | NUD-4567-JPN_zoin | Joey64's own cover: the disk name on a drawn background (no art found) in our N64 box template; 2026-12-26 |
+| e8eb810d996e12cd6c47445f87a94c72 | NUD-DKDJ-JPN | box art, not made by us (the retail 64DD box, Kyojin no Doshin 1), resized to 640x444; 2026-12-26 |
+| 86be4c518df47dd83e70d398bdd475a8 | NUD-DKDJ-JPN_clean | box art, not made by us (the retail 64DD box, Kyojin no Doshin 1), resized to 640x444; 2026-12-26 |
+| be2844b8004e2f6e0180e513aa9bc55a | NUD-DKKJ-JPN_clean | box art, not made by us (the retail 64DD box, Kyojin no Doshin: Kaihou Sensen), resized to 640x444; 2026-12-26 |
+| da23ee561578b7dad77ed72728b46d30 | NUD-DMGJ-JPN | the cover of 16960a4e4651c0c9da7424a050a2c363, the same game; 2026-12-26 |
+| a41c77ba3136207bfeb3570335224f92 | NUD-DPGJ-JPN_clean | box art, not made by us (the retail 64DD box, Japan Pro Golf Tour 64), resized to 640x444; 2026-12-26 |
+| cdd6a52f4affaddcba4f8b6d8a7e3948 | NUD-DSCJ-JPN_clean | box art, not made by us (the retail 64DD box, SimCity 64), resized to 640x444; 2026-12-26 |
+| 177d038b51a9b9a8238c1ba172858803 | NUD-DSCJ-JPN_clean_oz | box art, not made by us (the retail 64DD box, SimCity 64), resized to 640x444; 2026-12-26 |
+| 21212168d71b12361f1fe29cfaba11fc | NUD-TEST-JPN | Joey64's own cover: the disk name on a drawn background (no art found) in our N64 box template; 2026-12-26 |
+| ef7692c90ee3256035af39e868637822 | OH2 The Betterer One | Joey64's own cover: its own title screen (own emulator capture of this exact md5) in our N64 box template; 2026-12-26 |
+| 00fff66e382bb1c776b23cfdf745e841 | Onward 0 | Joey64's own cover: the hack's own screenshot, romhacking.com super-mario-64-onward-0 in our N64 box template; 2026-12-26 |
+| 8ed85eff7f2d86a9e4e8818662471fb4 | Onward 1 | Joey64's own cover: the hack's own screenshot, romhacking.com super-mario-64-onward in our N64 box template; 2026-12-26 |
+| 0076474c4bb00d8cd5fc99f84c0815da | oot Master Knuckle | Joey64's own cover: Ocarina of Time title screen with the hack name (no art of its own found) in our N64 box template; 2026-12-26 |
+| a445d192c7b276fa5ccc5be47dc29c3e | OS64P | Joey64's own cover: the menu running on a Nintendo 64, YouTube S7d1jMNNzlM in our N64 box template; 2026-12-26 |
+| 7475889a54c505717588202d03e19693 | Pachinko 365 Debugs (Hack) v1.0 Zoinkity | Joey64's own cover: the base game's title screen (Pachinko 365 Nichi, LaunchBox 73092; no art of this ROM's own found) in our N64 box template; 2026-12-26 |
+| 440d35479d47abbe0b332680110a38ac | Paper Mario Master Quest Jr | the cover of 37668faf2c412a779038fd4cf840e084, another version of the same game; 2026-12-26 |
+| 24da05b7c1579224ebdcfb1089441ef0 | Paper Mario Sweet Expedition | the cover of 810e0f763319de19e66e2442cca04ea5, another version of the same game; 2026-12-26 |
+| a4d628ca36f94fb7a82a7051108b2d3b | Paper_Mario_Rando_4242706763 | the cover of d27736c62c13b8c84ebf00206cedc021, the same randomizer; 2026-12-26 |
+| 534fcb6a2b15d30ce3c8dfe5eab0c48d | SM64 The Green Stars | the cover of dfbe9b84c87f918b6024ee5f22f33fae, another version of the same game; 2026-12-26 |
+| 95e78bc308ea5d34e80c4b2561f1b8c8 | Super Mario 74 Extreme Edition - v.English Chaos 1.1 | the cover of ee7673685f78ab9a6990b4f36eea1df3, another version of the same game; 2026-12-26 |
+| 5cba3d27c97622ba6176f802efbca860 | Super Mario_ Integration of Fragments - v.1.3.5 | Joey64's own cover: its own title screen (own emulator capture of this exact md5) in our N64 box template; 2026-12-26 |
+| 82ff7a1df04af75a5ebeab8245e47cc2 | Vanilla MMR | the cover of f8bd194e927a7167b8c05c63d5c0fff6, the base game's title screen (no art of this ROM's own found); 2026-12-26 |
+| 37ae2c921335e9e791f8af548fd58670 | Star Fox 64 Survival (hack) | Joey64's own cover: a picture from the mod's trailer, YouTube 6Uvoytcyw04 in our N64 box template; 2026-12-26 |
+| 421463b72b2e817ef6d8201c7fa3632e | Super Mario and the Monstrous Manor (v1.1.1) | the cover of 64f30b0e5660851ec70427443de9b641, another version of the same game; 2026-12-26 |
+| 3f24e3742324c1061eef40ccb01ac977 | The Legend of Zelda - Majora's Mask - Masked Quest (v4.3.0) | the cover of 6686a2d6160c5471ec677ad2893c6394, another version of the same game; 2026-12-26 |
+| 823aa9d9fd94460cf62ecf3307ffe08b | The Legend of Zelda - Majora's Mask Redux | the cover of 3c92befdeb15dccaace26385283a4227, another version of the same game; 2026-12-26 |
+| ad1b472d69b5ec5d152528127a0dc095 | The Legend of Zelda - Ocarina of Time Redux (v2.2) | the cover of 3e5b13676efe1ea09bb2bdc045c302f8, another version of the same game; 2026-12-26 |
+| 07b6aa710adc5ec5dbdeccd7c46d15d3 | The legend of Zelda - Time Lost | box art, not made by us (the hack's own N64-style box, LaunchBox 434314), resized to 640x444; 2026-12-26 |
+| a67ab5fddd1aea3add2963352ca7d4f5 | The Legend Of Zelda Ocarina of Time - Gold Quest (v2.1) | the cover of 9e0dde295ceb0e82fbaa74aad99aefbb, another version of the same game; 2026-12-26 |
+| a6c6322382d1f51e0e16629d1c907be9 | The legend of Zelda's Birthday (v1.5) | the cover of 64115bc52c5ad23c019f7217f2431ec0, another version of the same game; 2026-12-26 |
