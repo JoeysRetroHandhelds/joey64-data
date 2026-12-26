@@ -1788,7 +1788,7 @@ Joey64 reads `boxart/index.tsv` from the `release` branch (at most once a week) 
 | 96efd4fed31d5f4bd90fef4949d97cac | MK64 BFalcon and co | Joey64's own cover: the hack's own drivers, YouTube 9UbOUfv42S4 in our N64 box template; 2026-12-26 |
 | c3e8b8026785c02072eb5328d30e1d53 | MK64 Birdo | Joey64's own cover: Mario Kart 64 title screen with the pack name (no pictures of this pack found) in our N64 box template; 2026-12-26 |
 | 06ee6d3cf4ddf8ad9fbc356a3143cde4 | MK64 Birdo and Tails | Joey64's own cover: Mario Kart 64 title screen with the pack name (no pictures of this pack found) in our N64 box template; 2026-12-26 |
-| 640f0e0473b0fbd36a9ec7e185b256f3 | MK64 Celica and co | Joey64's own cover: the hack's own drivers, YouTube _kHJ18TYS44 in our N64 box template; 2026-12-26 |
+| 640f0e0473b0fbd36a9ec7e185b256f3 | MK64 Celica and co | Joey64's own cover: Mario Kart 64 title screen with the pack name (no pictures of this pack found) in our N64 box template; 2026-12-26 |
 | 219f6d1040fbd843a8c9c93af80a0dab | MK64 Corvette and co | Joey64's own cover: Mario Kart 64 title screen with the pack name (no pictures of this pack found) in our N64 box template; 2026-12-26 |
 | a1c732829f1bf32fff8a2e13a630e9e6 | MK64 Cultus and co | Joey64's own cover: Mario Kart 64 title screen with the pack name (no pictures of this pack found) in our N64 box template; 2026-12-26 |
 | ae5d4bb8750f5a1e501217f6b0b86e72 | MK64 DarkFistMan and co | Joey64's own cover: the hack's own drivers, YouTube I4ilceHK6To in our N64 box template; 2026-12-26 |
