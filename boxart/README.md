@@ -1859,3 +1859,6 @@ Joey64 reads `boxart/index.tsv` from the `release` branch (at most once a week) 
 | 07b6aa710adc5ec5dbdeccd7c46d15d3 | The legend of Zelda - Time Lost | box art, not made by us (the hack's own N64-style box, LaunchBox 434314), resized to 640x444; 2026-12-26 |
 | a67ab5fddd1aea3add2963352ca7d4f5 | The Legend Of Zelda Ocarina of Time - Gold Quest (v2.1) | the cover of 9e0dde295ceb0e82fbaa74aad99aefbb, another version of the same game; 2026-12-26 |
 | a6c6322382d1f51e0e16629d1c907be9 | The legend of Zelda's Birthday (v1.5) | the cover of 64115bc52c5ad23c019f7217f2431ec0, another version of the same game; 2026-12-26 |
+| 394aa0f95aa65f6c11fbe93d648456f4 | LoZOoT - ZELDARUNE-Titan-Bossfight (Hack) | box art, not made by us (the hack's N64-style box, YouTube AM7b9MVaFNk), resized to 640x444; 2026-12-27 |
+| 8ffc4cc5916a488e19d214f484556945 | GoldenEye Peaches Castle | Joey64's own cover: a picture of the Peach's Castle level, YouTube nyKUOw_8yBA in our N64 box template; 2026-12-27 |
+| 1ccccdc1750b52c6677fa120e3b9a82f | Legend of Zelda Indigo | Joey64's own cover: its own title screen (own emulator capture of this exact md5) in our N64 box template; 2026-12-27 |
