@@ -196,6 +196,8 @@ PLAIN = [
     (re.compile(r'^USA \(NB[QX]E\): Overclock 2x / 4x play at Normal'), 'Overclock 2x and 4x run at Normal speed (USA version)'),
     (re.compile(r'^parallel-RSP waits for the CPU to resume'), 'The faster RSP waits for the game between its tasks'),
     (re.compile(r'^its audio tasks run on the RSP'), 'Its sound is made on the emulated RSP'),
+    (re.compile(r'^Widescreen is automatic widescreen'), 'Widescreen: turn it on in Joey64 only. The game\'s own 16:9 option isn\'t needed'),
+    (re.compile(r'^lit 3D models on the native RSP path'), 'The lighting of its 3D models runs on a faster path'),
 ]
 
 
@@ -211,7 +213,7 @@ def auto_wide(app):
         return {}, set()
     games = {}
     for m in re.finditer(r'val (\w+) = mapOf\((.*?)\n    \)', open(p, encoding='utf-8').read(), re.S):
-        if m.group(1) in ('RELEASE', 'THIN_TEXT', 'ROUGH_TEXT', 'BRIEF', 'UNOFFICIAL'):
+        if m.group(1) in ('RELEASE', 'THIN_TEXT', 'ROUGH_TEXT', 'BRIEF', 'PARTS_43', 'UNOFFICIAL'):
             for md5, name in re.findall(r'"([0-9a-f]{32})" to "([^"]*)"', m.group(2)):
                 games[md5.upper()] = (name, m.group(1))
     t = open(c, encoding='utf-8').read()
@@ -344,13 +346,13 @@ def main():
         else:
             g.update({'players': '', 'save': '', 'paks': [], 'ws': '', 'f60': False, 'exp': False})
             # No ROM in the library: a hack is known by its name, which the page may follow with who made it.
-            md5 = next((k for k, v in wide.items() if stem == v[0] or stem.startswith(v[0] + ' (')), '')
+            md5 = next((k for k, v in wide.items() if stem in (v[0], v[0].removesuffix(' (hack)')) or stem.startswith(v[0] + ' (')), '')
             if md5:
                 g['ws'] = 'auto'
         if md5 in wide:
             wide_seen.add(md5)
         if g['ws'] == 'auto':
-            group = {'THIN_TEXT': 'thin', 'ROUGH_TEXT': 'rough', 'BRIEF': 'brief'}.get(wide[md5][1])
+            group = {'THIN_TEXT': 'thin', 'ROUGH_TEXT': 'rough', 'BRIEF': 'brief', 'PARTS_43': 'parts'}.get(wide[md5][1])
             if group:
                 g['wsNote'] = group
             if md5 in wide_hc:
@@ -408,7 +410,15 @@ def main():
             g['type'] = g['type'] if g['type'] != 'Retail' else 'Hack'
         games.append(g)
 
-    games += notes_only(notes, seen)
+    by_hand = notes_only(notes, seen)
+    for g in by_hand:
+        md5 = next((k for k, v in wide.items() if g['name'] == v[0]), '')
+        if md5:
+            wide_seen.add(md5)
+            g['ws'] = 'auto'
+            if md5 in wide_hc:
+                g['wsHc'] = True
+    games += by_hand
     for md5 in set(wide) - wide_seen:
         print('automatic widescreen, not on the page:', wide[md5][0])
     for name in set(rel) - {g['name'] for g in games}:

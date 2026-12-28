@@ -147,7 +147,7 @@ SM64 Last Impact		Versions before 0.2.15 ran it on GLideN64 (its file select was
 SD Hiryuu no Ken Densetsu (Japan)	runs	Stopped after the main menu with the recompiler: pressing A at the prompt to swap in a Rumble Pak sent the game to a bad address (the game rewrites its own code, and the recompiler handled a coprocessor 2 instruction in a branch delay slot differently from the interpreter). Fixed in 0.2.16 in the core; checked on the KONKR Pocket Block and Retroid Pocket 5: the prompt now behaves as it does with the interpreter.	rp5,kb
 Racing Simulation 2 (Germany)		Before 0.2.16 it couldn't save: the game list gave it no save chip, though it reads and writes a 4 Kbit EEPROM. Fixed in 0.2.16 (checked on the Retroid Pocket Duo: the save is written).	duo
 Space Dynamites (Japan)		Before 0.2.16 its options weren't saved: the game list gave it no save chip, though it writes its options to a 4 Kbit EEPROM and reads them back. Fixed in 0.2.16 (checked on the Odin 3 Portal: a changed difficulty is kept after a restart).	o3p
-Smash Remix		Version 2.0.1 on Odin 3 Portal: a short C-Up tap gave Mario a lower jump than a hold. A one-player match against Link at Hyrule Castle reached the Continue screen after three stocks.
+Smash Remix		Automatic widescreen works in version 1.1.0. Version 2.0.1 on Odin 3 Portal: a short C-Up tap gave Mario a lower jump than a hold. A one-player match against Link at Hyrule Castle reached the Continue screen after three stocks.
 Sand City (World) (N64brew Game Jam 2023) (Aftermarket) (Unl)		The game ran at about 21 fps in a November 2026 check on the Anbernic RG477M with the interrupt fixes included in 0.2.9. Full gameplay remains unverified.	477
 Stunt Racer 64 (USA)		It could freeze about six seconds after the start in 0.2.2; fixed in 0.2.9. Much faster since 0.2.18.	duo,477,kb,duol
 World Driver Championship (USA)		It could freeze about six seconds after the start in 0.2.2; fixed in 0.2.9. Much faster since 0.2.18. The Retroid Pocket Duo Lite plays it at about 54 fps at 1x.	duo,477,kb,duol
@@ -269,3 +269,9 @@ Final Fantasy VII N64 Demo 1.0 (Homebrew)	runs	A fan-made demo that each player 
 BattleTryst (N64 Port) (Homebrew)	runs	Never drew a picture in earlier versions. Fixed in 0.3.0.	dds
 Pro Mahjong Kiwame 64 (Japan)		It stopped at its Controller Pak menu, so earlier versions ran it without the pak and without saves. Fixed in 0.3.0: it saves, and the save is there after a restart.	dds
 Jet Force Gemini (USA)		The characters' shadows could have hard edges on Mali devices. Fixed in 0.3.0.
+Paper Mario - The Thousand-Year Door 64 (hack)	runs	A fan-made romhack. Played with automatic widescreen on, and the picture looked right.
+Zelda 64 - Dawn & Dusk (hack)	runs	A fan-made romhack. Played with automatic widescreen on, and the picture looked right.
+Zelda - Sands of Time (hack)	runs	A fan-made romhack. Played with automatic widescreen on, and the picture looked right.
+Super Mario Land 64 (hack)	runs	A fan-made romhack. Played with automatic widescreen on, and the picture looked right.
+Shotgun Mario 64 (hack)	runs	A fan-made romhack. Played with automatic widescreen on, and the picture looked right.
+Banjo-Kazooie - The Gruntch (hack)	runs	A fan-made romhack. Played with automatic widescreen on, and the picture looked right.
