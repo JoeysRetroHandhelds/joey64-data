@@ -2,7 +2,8 @@
 
   python tools/picture-list.py --kind second-screen --list games.json --out second-screen
 
-games.json: {"<game code>": ["<name>", "<picture>", ...]}. The pictures are
+games.json: {"<game code>": ["<name>", "<picture>", ...]}. A picture past the
+usual ones is ["<label>", "<picture>"]. The pictures are
 made small (WebP) in <out>/img/, named after the game code.
 """
 import argparse, html, json, pathlib, re, unicodedata
@@ -47,7 +48,10 @@ games = sorted(json.loads(pathlib.Path(a.list).read_text(encoding="utf-8")).item
 cards, wanted = [], set()
 for code, (name, *pics) in games:
     figs = []
-    for (tag, label), src in zip(k["names"], pics, strict=True):
+    usual = len(k["names"])
+    shown = [(t, l, p) for (t, l), p in zip(k["names"], pics[:usual], strict=True)]
+    shown += [(f"more{i}", l, p) for i, (l, p) in enumerate(pics[usual:], 1)]
+    for tag, label, src in shown:
         im = Image.open(src).convert("RGB")
         w = k["width"]
         h = round(im.height * w / im.width)
@@ -93,7 +97,7 @@ main.wrap {{ padding-block: 20px 40px; display: flex; flex-direction: column; ga
 .game {{ padding: 14px; }}
 .game[hidden] {{ display: none; }}
 .game h2 {{ margin: 0 0 10px; font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }}
-.pics {{ display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; }}
+.pics {{ display: grid; grid-template-columns: repeat({len(k["names"])}, minmax(0, 1fr)); gap: 10px; }}
 figure {{ margin: 0; min-width: 0; }}
 img {{ display: block; width: 100%; height: auto; border-radius: 8px; background: var(--bar); }}
 figcaption {{ margin-top: 6px; font-size: 13px; color: var(--muted); }}
