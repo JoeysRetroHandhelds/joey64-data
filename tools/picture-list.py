@@ -15,7 +15,7 @@ KINDS = {
         "sub": "{n} games with a live page for the second screen",
         "names": [("title", "Title"), ("play", "In play")],
         "about": [
-            "On a handheld with two screens, Joey64 can show a live page for these games: maps, items, laps, health and more. The game's pictures and text on a page are read from your own copy of the game.",
+            "On a handheld with two screens, Joey64 can show a live page for these games: maps, items, laps, health and more. In some games the play page only shows in certain levels or matches so far. The game's pictures and text on a page are read from your own copy of the game.",
             "It is experimental and off by default. Turn it on in Settings › Video › Screens › Companion screen.",
             "The pages are made for the USA versions, or the Japanese version where the list says so. Other versions, and games that aren't here, leave the second screen as it is.",
         ],
