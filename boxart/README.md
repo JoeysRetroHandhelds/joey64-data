@@ -1862,3 +1862,21 @@ Joey64 reads `boxart/index.tsv` from the `release` branch (at most once a week) 
 | 394aa0f95aa65f6c11fbe93d648456f4 | LoZOoT - ZELDARUNE-Titan-Bossfight (Hack) | box art, not made by us (the hack's N64-style box, YouTube AM7b9MVaFNk), resized to 640x444; 2026-12-27 |
 | 8ffc4cc5916a488e19d214f484556945 | GoldenEye Peaches Castle | Joey64's own cover: a picture of the Peach's Castle level, YouTube nyKUOw_8yBA in our N64 box template; 2026-12-27 |
 | 1ccccdc1750b52c6677fa120e3b9a82f | Legend of Zelda Indigo | Joey64's own cover: its own title screen (own emulator capture of this exact md5) in our N64 box template; 2026-12-27 |
+| 0385aafc74b194358107b01c5f81f6e2 | 1875 | Joey64's own cover: Super Mario 64 title screen with the hack name (no art of its own found) in our N64 box template; 2026-12-28 |
+| e9fe48ee6d75d51aa209c00c990f0e3a | MyMarioParty2 | Joey64's own cover: the base game's title screen (Mario Party 2, libretro-thumbnails) (no art of this ROM's own found) in our N64 box template; 2026-12-28 |
+| 85c85aa5fe3b37e641493e9650f1db05 | MyMarioParty2 (1) | Joey64's own cover: the base game's title screen (Mario Party 2, libretro-thumbnails) (no art of this ROM's own found) in our N64 box template; 2026-12-28 |
+| 331940e45b06038de751ab93fb62a536 | MyMarioParty3_1 | the cover of 0e641878bbeb77c6212e6ded2a9d07d6, the base game's title screen (no art of this ROM's own found); 2026-12-28 |
+| 809eaa93ccd0df5bf7eaf95904e58a72 | MyMarioParty3_2 | the cover of 0e641878bbeb77c6212e6ded2a9d07d6, the base game's title screen (no art of this ROM's own found); 2026-12-28 |
+| 29e0b00ffc56d9815841c3ce26444fa1 | MyMarioParty3_3 | the cover of 0e641878bbeb77c6212e6ded2a9d07d6, the base game's title screen (no art of this ROM's own found); 2026-12-28 |
+| 57daaf9375bd403ac0b5f12ed77a4e39 | MyMarioParty3_4 | the cover of 0e641878bbeb77c6212e6ded2a9d07d6, the base game's title screen (no art of this ROM's own found); 2026-12-28 |
+| ed206c52f944c37b58e67fb3e09bd07f | MyMarioParty3_5 | the cover of 0e641878bbeb77c6212e6ded2a9d07d6, the base game's title screen (no art of this ROM's own found); 2026-12-28 |
+| ea2f4294218f0211a29104097d45d8a8 | MyMarioParty3_6 | the cover of 0e641878bbeb77c6212e6ded2a9d07d6, the base game's title screen (no art of this ROM's own found); 2026-12-28 |
+| 855666b2db4aa351faac403b2e9ae778 | Super Mario 64 - The Green Stars | the cover of dfbe9b84c87f918b6024ee5f22f33fae, another version of the same game; 2026-12-28 |
+| 7c93edf08954f2fa2c5e6bfb370659f9 | Super Mario 64 - Twisted Adventures | the cover of b5ae14c8973591df1edeb3aca59d9bc8, another version of the same game; 2026-12-28 |
+| ae36607f4baf19bbfe45186f8e46776a | Super Mario Blast Off! Demo | Joey64's own cover: its own title screen (own emulator capture of this exact md5) in our N64 box template; 2026-12-28 |
+| 258d5dec1402cf6020d60fb8114c5d14 | Super Mario Run 64 | Joey64's own cover: the hack's own screenshot, romhacking.com super-mario-run-64, with the hack name in our N64 box template; 2026-12-28 |
+| 6de1adf2723aadfcde0691bebdb62fb7 | Super Sonic Adventure 64 | Joey64's own cover: the hack's own screenshot, romhacking.com super-sonic-adventure-64, with the hack name in our N64 box template; 2026-12-28 |
+| 793f68b0a8f405d471e4d4f1baaac549 | NUD-EFZE-JPN_XPE_2 | the cover of f775dfc557f48720edba1920f3ea9f5b, the same game; 2026-12-28 |
+| 4250ff0265ad72fc798e6aba61cfcd0e | Turok 2 - Gore On Hack (hack) | Joey64's own cover: the base game's title screen (Turok 2, libretro-thumbnails) (no art of this ROM's own found) in our N64 box template; 2026-12-28 |
+| e53fb3feb71171d65cf727e53b5a3d98 | OoT V1.2 Bahasa Indonesia v17 | Joey64's own cover: the base game's title screen (Ocarina of Time v1.2, own emulator capture) (no art of this ROM's own found) in our N64 box template; 2026-12-28 |
+| 5f427cd08888214293a7fc9d082d9207 | 64GB Checker (Japan) (v1.05) (Test Program) | Joey64's own cover: a drawn name card (test program; no picture of it found) in our N64 box template; 2026-12-28 |
