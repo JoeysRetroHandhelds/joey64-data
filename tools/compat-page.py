@@ -205,6 +205,15 @@ def plain(what):
     return next((t for rx, t in PLAIN if rx.match(what)), what)
 
 
+# Romhacks the app and the test library name differently: the app's name -> the page's.
+HACK_NAMES = {
+    'Shotgun Mario 64 (hack)': 'Shotgun Mario 64 (v1.0.4)[Dan_GPTV]',
+    'Super Mario Land 64 (hack)': 'Super Mario Land 64 v1.1 (Super Mario 64 Hack)',
+    'Zelda - Sands of Time (hack)': 'Legend of Zelda, The - Sands of Time',
+    'Zelda 64 - Dawn & Dusk (hack)': 'Zelda 64 Dawn & Dusk',
+}
+
+
 def auto_wide(app):
     """Automatic widescreen's games in the app: MD5 -> (its name there, the group), and the MD5s it leaves at 4:3 in Hardcore."""
     d = os.path.join(app, 'app/src/main/java/com/joeysretro/joey64/video')
@@ -215,7 +224,7 @@ def auto_wide(app):
     for m in re.finditer(r'val (\w+) = mapOf\((.*?)\n    \)', open(p, encoding='utf-8').read(), re.S):
         if m.group(1) in ('RELEASE', 'THIN_TEXT', 'ROUGH_TEXT', 'BRIEF', 'PARTS_43', 'UNOFFICIAL'):
             for md5, name in re.findall(r'"([0-9a-f]{32})" to "([^"]*)"', m.group(2)):
-                games[md5.upper()] = (name, m.group(1))
+                games[md5.upper()] = (HACK_NAMES.get(name, name), m.group(1))
     t = open(c, encoding='utf-8').read()
     i = t.find('val CAMERA_GAMES')
     return games, {x.upper() for x in re.findall(r'"([0-9a-f]{32})" to', t[i:t.index('\n    )', i)])}
