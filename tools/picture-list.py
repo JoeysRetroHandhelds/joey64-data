@@ -17,6 +17,7 @@ KINDS = {
         "about": [
             "On a handheld with two screens, Joey64 can show a live page for these games: maps, items, laps, health and more. In some games the play page only shows in certain levels or matches so far. The game's pictures and text on a page are read from your own copy of the game.",
             "It is experimental and off by default. Turn it on in Settings › Video › Screens › Companion screen.",
+            "Some games have more pages, such as one for each level. The button under their pictures opens them.",
             "The versions under each name are the ones that have the page. Other versions, and games that aren't here, leave the second screen as it is.",
         ],
         "width": 480,
@@ -49,7 +50,7 @@ games = sorted(json.loads(pathlib.Path(a.list).read_text(encoding="utf-8")).item
 vers = json.loads(pathlib.Path(a.versions).read_text(encoding="utf-8")) if a.versions else {}
 cards, wanted = [], set()
 for code, (name, *pics) in games:
-    figs = []
+    figs, more = [], []
     usual = len(k["names"])
     shown = [(t, l, p) for (t, l), p in zip(k["names"], pics[:usual], strict=True)]
     shown += [(f"more{i}", l, p) for i, (l, p) in enumerate(pics[usual:], 1)]
@@ -61,9 +62,10 @@ for code, (name, *pics) in games:
         wanted.add(file)
         im.resize((w, h), Image.LANCZOS).save(out / "img" / file, quality=80, method=6)
         n = html.escape(name, quote=True)
-        figs.append(f'<figure><img src="img/{file}" width="{w}" height="{h}" loading="lazy" alt="{n}, {label.lower()}"><figcaption>{label}</figcaption></figure>')
+        (more if len(pics) - usual > 3 and tag.startswith("more") else figs).append(f'<figure><img src="img/{file}" width="{w}" height="{h}" loading="lazy" alt="{n}, {label.lower()}"><figcaption>{label}</figcaption></figure>')
+    fold = f'<details><summary>{len(more)} more pages</summary><div class="pics">{"".join(more)}</div></details>' if more else ""
     vline = f'<p class="vers">{html.escape(", ".join(vers[code]))}</p>' if code in vers else ""
-    cards.append(f'<li class="game panel" data-n="{html.escape(key(name), quote=True)}"><h2>{html.escape(name)}</h2>{vline}<div class="pics">{"".join(figs)}</div></li>')
+    cards.append(f'<li class="game panel" data-n="{html.escape(key(name), quote=True)}"><h2>{html.escape(name)}</h2>{vline}<div class="pics">{"".join(figs)}</div>{fold}</li>')
 for f in (out / "img").glob("*.webp"):
     if f.name not in wanted:
         f.unlink()
@@ -102,6 +104,13 @@ main.wrap {{ padding-block: 20px 40px; display: flex; flex-direction: column; ga
 .game[hidden] {{ display: none; }}
 .game h2 {{ margin: 0 0 10px; font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }}
 .pics {{ display: grid; grid-template-columns: repeat({len(k["names"])}, minmax(0, 1fr)); gap: 10px; }}
+details {{ margin-top: 12px; }}
+summary {{ min-height: 44px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--input-line); border-radius: 10px; font-size: 14px; font-weight: 600; color: var(--link); cursor: pointer; list-style: none; }}
+summary::-webkit-details-marker {{ display: none; }}
+details[open] summary {{ margin-bottom: 12px; }}
+.game:has(details[open]) {{ grid-column: 1 / -1; }}
+details .pics {{ grid-template-columns: repeat(auto-fill, minmax(min(46%, 200px), 1fr)); }}
+.game:has(details[open]) > .pics {{ max-width: 620px; }}
 figure {{ margin: 0; min-width: 0; }}
 img {{ display: block; width: 100%; height: auto; border-radius: 8px; background: var(--bar); }}
 figcaption {{ margin-top: 6px; font-size: 13px; color: var(--muted); }}
