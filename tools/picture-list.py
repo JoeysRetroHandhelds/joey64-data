@@ -17,7 +17,7 @@ KINDS = {
         "about": [
             "On a handheld with two screens, Joey64 can show a live page for these games: maps, items, laps, health and more. In some games the play page only shows in certain levels or matches so far. The game's pictures and text on a page are read from your own copy of the game.",
             "It is experimental and off by default. Turn it on in Settings › Video › Screens › Companion screen.",
-            "The pages are made for the USA versions, or the Japanese version where the list says so. Other versions, and games that aren't here, leave the second screen as it is.",
+            "The versions under each name are the ones that have the page. Other versions, and games that aren't here, leave the second screen as it is.",
         ],
         "width": 480,
     },
@@ -34,6 +34,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--kind", choices=KINDS, required=True)
 ap.add_argument("--list", required=True)
 ap.add_argument("--out", required=True)
+ap.add_argument("--versions", help="json: game code to the versions that have the page")
 a = ap.parse_args()
 k = KINDS[a.kind]
 root = pathlib.Path(__file__).resolve().parent.parent
@@ -45,6 +46,7 @@ def key(name):
     return re.sub(r"^the ", "", n)
 
 games = sorted(json.loads(pathlib.Path(a.list).read_text(encoding="utf-8")).items(), key=lambda g: key(g[1][0]))
+vers = json.loads(pathlib.Path(a.versions).read_text(encoding="utf-8")) if a.versions else {}
 cards, wanted = [], set()
 for code, (name, *pics) in games:
     figs = []
@@ -60,7 +62,8 @@ for code, (name, *pics) in games:
         im.resize((w, h), Image.LANCZOS).save(out / "img" / file, quality=80, method=6)
         n = html.escape(name, quote=True)
         figs.append(f'<figure><img src="img/{file}" width="{w}" height="{h}" loading="lazy" alt="{n}, {label.lower()}"><figcaption>{label}</figcaption></figure>')
-    cards.append(f'<li class="game panel" data-n="{html.escape(key(name), quote=True)}"><h2>{html.escape(name)}</h2><div class="pics">{"".join(figs)}</div></li>')
+    vline = f'<p class="vers">{html.escape(", ".join(vers[code]))}</p>' if code in vers else ""
+    cards.append(f'<li class="game panel" data-n="{html.escape(key(name), quote=True)}"><h2>{html.escape(name)}</h2>{vline}<div class="pics">{"".join(figs)}</div></li>')
 for f in (out / "img").glob("*.webp"):
     if f.name not in wanted:
         f.unlink()
@@ -85,6 +88,7 @@ a {{ color: var(--link); }}
 .band {{ background: var(--band); color: var(--band-fg); }}
 .band .wrap {{ padding-block: 20px; display: flex; align-items: center; gap: 18px; }}
 .mark {{ width: 48px; height: 48px; border-radius: 12px; background: var(--brand); color: var(--brand-fg); display: flex; align-items: center; justify-content: center; font-weight: 800; font-style: italic; font-size: 19px; flex: none; }}
+.vers {{ margin: -6px 0 10px; font-size: 13px; color: var(--muted); }}
 h1 {{ margin: 0; font-size: 26px; font-weight: 700; }}
 .band p {{ margin: 3px 0 0; font-size: 14px; color: var(--band-sub); }}
 main.wrap {{ padding-block: 20px 40px; display: flex; flex-direction: column; gap: 18px; }}
