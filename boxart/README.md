@@ -1880,3 +1880,6 @@ Joey64 reads `boxart/index.tsv` from the `release` branch (at most once a week) 
 | 4250ff0265ad72fc798e6aba61cfcd0e | Turok 2 - Gore On Hack (hack) | Joey64's own cover: the base game's title screen (Turok 2, libretro-thumbnails) (no art of this ROM's own found) in our N64 box template; 2026-12-28 |
 | e53fb3feb71171d65cf727e53b5a3d98 | OoT V1.2 Bahasa Indonesia v17 | Joey64's own cover: the base game's title screen (Ocarina of Time v1.2, own emulator capture) (no art of this ROM's own found) in our N64 box template; 2026-12-28 |
 | 5f427cd08888214293a7fc9d082d9207 | 64GB Checker (Japan) (v1.05) (Test Program) | Joey64's own cover: a drawn name card (test program; no picture of it found) in our N64 box template; 2026-12-28 |
+| 823dfa3414285939a44fd715413421f6 | Smash Remix 2.0.1 +EXTRA 0.6.0 | the cover of 606db1cbbfaa0549409a674af660a090, another version of the same hack; 2026-12-28 |
+| 2b2d6b295106c54216b7fc7a2f14346e | smashremix2.0.1 | the cover of b49d89a585d9fb46d88828805fcc13f2, another version of the same hack; 2026-12-28 |
+| 0cfda9ab8e7dee5b088385d2576369e6 | smashremix2.0.1-PAL60 | the cover of b49d89a585d9fb46d88828805fcc13f2, another version of the same hack; 2026-12-28 |
