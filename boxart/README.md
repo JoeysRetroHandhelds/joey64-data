@@ -1899,3 +1899,25 @@ Joey64 reads `boxart/index.tsv` from the `release` branch (at most once a week) 
 | 289647054c1998557dacb373e3e6e5b0 | OutRunTriplePack-V1.0 | box art, not made by us (fan-made N64-style box, YouTube By-UD4ZL6Xk), resized to 640x444; 2026-12-29 |
 | bb47c12d57392384e5fbea4c4d1b59d6 | sloptona64 | Joey64's own cover: the project's own logo, github.com/usb64/sloptona64 in our N64 box template; 2026-12-29 |
 | fd196bfef883f205670aec9fe4e3b1fc | Dolphin Controller Test (Japan) | Joey64's own cover: a drawn name card (test program; no picture of it found) in our N64 box template; 2026-12-29 |
+| d569bf9e2ea4607dd655cef36d255c68 | Mario Kart 64 - CPU Use Human Items (v2.8) | Joey64's own cover: Mario Kart 64 title screen with the hack name (no art of its own found) in our N64 box template; 2026-12-30 |
+| f15d14c5ef263efc685ae09bc4a54d81 | Super Mario Treasure World [v1.2.1] | Joey64's own cover: its own title screen (own emulator capture of this exact md5) in our N64 box template; 2026-12-30 |
+| 256564daf29311497917baaa14ed3f6d | Conker's Bad Fur Day FR1-3 | the cover of afe2400a7f239e693e20592c2a61e19f, the same game (translation); 2026-12-30 |
+| 0fd8b4097be42804418ce12ea96d42a4 | BK_Snapper_U_v0.362 | Joey64's own cover: Banjo-Kazooie title screen with the hack name (no art of its own found) in our N64 box template; 2026-12-30 |
+| 866e679c48444214d9246be3885e1f81 | Custom.Robo.Final.v1 | box art, not made by us (fan-made N64-style box, LaunchBox 16477), resized to 640x444; 2026-12-30 |
+| e2e47f1dec611111f4517fbc38f83ede | Diddy Smash Racing 0.8 | box art, not made by us (the hack's N64-style box, YouTube slW08LemqCQ), resized to 640x444; 2026-12-30 |
+| 2fcc6b26e6dd84c9b48932104053a8a3 | Mario Artist - Paint Studio Test Disk (Includes Gnat Attack - English Translated) | Joey64's own cover: the front of the 64DD box, LaunchBox 57945 in our N64 box template; 2026-12-30 |
+| 6a0693e6f8812267419ae9340974a98c | YA128 Attack of the Factory v1.0.1 | Joey64's own cover: its own title screen (own emulator capture of this exact md5) in our N64 box template; 2026-12-30 |
+| cd633354c7a787d4fd2af8a074243ac1 | Paprium | Joey64's own cover: the game's own cover art and logo (Mega Drive release), LaunchBox 146236 in our N64 box template; 2026-12-30 |
+| dbfe47bb62696857eefa7656601fc4ea | PMSN_1.1.0 | the cover of 1bb7e9a99fea5aa5a0c5fba2e340c36a, another version of the same game; 2026-12-30 |
+| 25099eeb13e4fb47e390087ef6a20cbc | Analogue Test Utility (NA) | Joey64's own cover: the program's own screen, n64squid.com in our N64 box template; 2026-12-30 |
+| a645dd16aca63bccd864898590efd48d | Giant Series 64 (Japan) (Preview 1) | box art, not made by us (fan-made N64-style box, LaunchBox 438464), resized to 640x444; 2026-12-30 |
+| b88065079eeb0faa1440f87cd67e0d04 | Hulkamania 64 - Beta 2 Hotfix | the cover of b462d28ff29e50a1781a90d875c049a3, another version of the same hack; 2026-12-30 |
+| e91f8d626f1f64edc5344d9aab606272 | In Your House There Goes the Neighborhood 1.1 (6) | box art, not made by us (the hack's N64-style box, YouTube -cT5cFJ9D5A), resized to 640x444; 2026-12-30 |
+| 70962169e8c374698d396ee7e57ca8e8 | Project Outsider X-Treme (USA) (v1.1) | the cover of ef27847515b9f239ee92f641902fb9af, another version of the same hack; 2026-12-30 |
+| 5337b8ac65e2f99378a5453eb76e263f | Virtual Pro Wrestling 2 - Nihon No Tsua (Japan) (Build 9.0) | box art, not made by us (fan-made N64-style box, LaunchBox 438453), resized to 640x444; 2026-12-30 |
+| 4281dd02f32538b2874ee2f566c22757 | Virtual Pro Wrestling 2 - Royal Road (Japan) | Joey64's own cover: the base game's title screen (Virtual Pro Wrestling 2, libretro-thumbnails) (no art of this ROM's own found) in our N64 box template; 2026-12-30 |
+| 2d47e37b8409917a63a56b080a50de89 | WCW Clash of Champions - Early Beta Preview | Joey64's own cover: WWF WrestleMania 2000 title screen with the hack name (no art of its own found) in our N64 box template; 2026-12-30 |
+| a54bdcacc962543118efafb4043342ce | WCW-nWo Starrcade 2.0 (USA) | the cover of 6c80e13ad5d7815194a13a718fa5f8c4, another version of the same hack; 2026-12-30 |
+| e49ec00a4fdb037820a8d4801c96fed7 | WWF No Mercy Plus V3 | the cover of 4aa811cf67bba152ca6f2505fe2dbcf3, another version of the same hack; 2026-12-30 |
+| 25fcc7c09e70b6be768f754b10cdb402 | Fatal Fury 64 | Joey64's own cover: a picture of the port, YouTube DHj6qoz1qRQ, with its name in our N64 box template; 2026-12-30 |
+| 0ad4b603345a1a935c1837b92a1b25cf | Samurai Showdown 2 64 | box art, not made by us (fan-made N64-style box, YouTube PJHNXLq76WM), resized to 640x444; 2026-12-30 |
