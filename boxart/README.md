@@ -1921,3 +1921,29 @@ Joey64 reads `boxart/index.tsv` from the `release` branch (at most once a week) 
 | e49ec00a4fdb037820a8d4801c96fed7 | WWF No Mercy Plus V3 | the cover of 4aa811cf67bba152ca6f2505fe2dbcf3, another version of the same hack; 2026-12-30 |
 | 25fcc7c09e70b6be768f754b10cdb402 | Fatal Fury 64 | Joey64's own cover: a picture of the port, YouTube DHj6qoz1qRQ, with its name in our N64 box template; 2026-12-30 |
 | 0ad4b603345a1a935c1837b92a1b25cf | Samurai Showdown 2 64 | box art, not made by us (fan-made N64-style box, YouTube PJHNXLq76WM), resized to 640x444; 2026-12-30 |
+| b991b1bf574a73e1d8ac5081b96d5d2d | Nintendo 64 Test Cartridge (USA) (v1.x) (Runtime) (Test Program) | the cover of 2e61a0218eb2407336104eac28431e44, another version of the same program; 2026-12-31 |
+| bc6cf4c5adff5e61f1a8c57cecb6a8f4 | 马力欧医生64 | box art, not made by us (the retail box, libretro-thumbnails, also used there for the Chinese iQue release), resized to 640x444; 2026-12-31 |
+| edfe7830e14d722cb6ef244a23f10566 | Gezeiteninsel-v121-Items-MIDI-8MB | the cover of 1e40caee6530444cc20b10b0ab01314d, the base game's title screen (no art of this ROM's own found); 2026-12-31 |
+| 049e288f8853aa5c2b2b43951f5e63a8 | Super Mario 64 - Trouble Town | box art, not made by us (the hack's N64-style box, LaunchBox 437869), resized to 640x444; 2026-12-31 |
+| e22e514b544e6256839f1c08338b5af8 | Super Mario 64 - Ztar Attack 2 - A Blast to the Past | the cover of d6cd75a7aaacf7cff33dc2670eb3cebb, another version of the same hack; 2026-12-31 |
+| 7f4ee2f91b93d529d96a670e58509049 | syeos enemy playground | Joey64's own cover: Ocarina of Time title screen with the hack name (no art of its own found) in our N64 box template; 2026-12-31 |
+| 6847ff689dc4efdeaf0a29af3a86e969 | Takua 64 | the cover of 63d412a8281eb379c563fa4e2fb3594e, another version of the same hack; 2026-12-31 |
+| f0a0cb45785e8fe98b813f12262ea848 | The Legend of Zelda - Sands of Time | the cover of 33273fb052fa8ea94410352a6ce52f8f, the same game; 2026-12-31 |
+| 0c162d2257d5df5dae673e613ef41b30 | The Legend of Zelda - Ultimate Trial funny | the cover of fd4b82d6f930681dd56d59007d9141ca, another version of the same game; 2026-12-31 |
+| 877b4b5958c946f9522fe7a7c64b2f80 | The Legend of Zelda - Ultimate Trial old | the cover of fd4b82d6f930681dd56d59007d9141ca, another version of the same game; 2026-12-31 |
+| 58fdaf81fd306b4560259bbb3b956f49 | UT Boss Test Fix | the cover of fd4b82d6f930681dd56d59007d9141ca, another version of the same game; 2026-12-31 |
+| c88d4a349ada58a6567d0036640cc3dd | Z_SM64 Lowpoly Mario | Joey64's own cover: Super Mario 64 title screen with the hack name (no art of its own found) in our N64 box template; 2026-12-31 |
+| 18c2b8c6258e2f26cf30b9d1dd1fe09a | Z_Zelda Majora's Mask (MM Adult Link) | Joey64's own cover: a picture of the mod, YouTube JZROjSnGj9c, with its name in our N64 box template; 2026-12-31 |
+| 08ce191307c62194ad05b6e7d83f3fd8 | Zelda 3Q DEMO 2018-11-24 | Joey64's own cover: the hack's logo, YouTube atlJRTV_s3Y in our N64 box template; 2026-12-31 |
+| 5ad38f6f14de94d96a2dd6ccc4d47162 | Zelda 3Q DEV 2021 | Joey64's own cover: the hack's logo, YouTube atlJRTV_s3Y in our N64 box template; 2026-12-31 |
+| 2904c23cb8e0fb0d71e8f7015b699430 | Zelda Strawberry 96 | Joey64's own cover: Ocarina of Time title screen with the hack name (no art of its own found) in our N64 box template; 2026-12-31 |
+| bbc2302fea98edc6db9980e4c3136300 | BAZR v2.0.1 | box art, not made by us (the hack's N64-style box, TheGamesDB 131810), resized to 640x444; 2026-12-31 |
+| d8d3e51fc3419c721703dbd37429a92d | Mario Kart Amped Up (v3.0.0) | the cover of a11c1237683ea3a36788ae10ff2fde33, another version of the same hack; 2026-12-31 |
+| ef9f9b7b3488a0e59aa9ed0f421a22b1 | Smash_Remix_1.4.1 | the cover of 5897fa6ee04cf442b07ec60c67e5edc1, another version of the same hack; 2026-12-31 |
+| 9779454f612d68b19d1041c7983a7ff2 | The Masca Festival (Asahi64 - hotfix1c) | the cover of 39ced6ea94833815057612ba4eb9eaa3, another version of the same hack; 2026-12-31 |
+| 44d89c350d8e3a9b0749a403839f6f62 | Banjo Kazooie Quest for Kurkoins | the cover of 1e4d9444d7fe87f7126d4aae9d20492e, another version of the same hack; 2026-12-31 |
+| 2437de2bdc086ed1e718eff7c36d940c | AM2R64 | Joey64's own cover: the game's title screen, LaunchBox 421008 in our N64 box template; 2026-12-31 |
+| 24caf03f9ea9408144ff2d0bd0575bca | Battletoads | Joey64's own cover: the arcade game's title screen, LaunchBox 8748 in our N64 box template; 2026-12-31 |
+| 0273e9ceda874c2051f30d0b827486f3 | Golden-Axe-Arcade-Double-Pack-V1.15 | box art, not made by us (fan-made N64-style box, YouTube m_0E6Xb0xPo), resized to 640x444; 2026-12-31 |
+| ffc3845736ace454d41a39162ff883ce | gunpey | Joey64's own cover: the game's own cover art (WonderSwan release), LaunchBox 27832 in our N64 box template; 2026-12-31 |
+| 528d35af5e312658be467f559ba29d3e | Kula World v1.0.1 | Joey64's own cover: the game's own cover art (PlayStation release), LaunchBox 9553 in our N64 box template; 2026-12-31 |
