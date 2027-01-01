@@ -1947,3 +1947,18 @@ Joey64 reads `boxart/index.tsv` from the `release` branch (at most once a week) 
 | 0273e9ceda874c2051f30d0b827486f3 | Golden-Axe-Arcade-Double-Pack-V1.15 | box art, not made by us (fan-made N64-style box, YouTube m_0E6Xb0xPo), resized to 640x444; 2026-12-31 |
 | ffc3845736ace454d41a39162ff883ce | gunpey | Joey64's own cover: the game's own cover art (WonderSwan release), LaunchBox 27832 in our N64 box template; 2026-12-31 |
 | 528d35af5e312658be467f559ba29d3e | Kula World v1.0.1 | Joey64's own cover: the game's own cover art (PlayStation release), LaunchBox 9553 in our N64 box template; 2026-12-31 |
+| e54fcb0b39a197b22c470d188fafb934 | Legend of Zelda, The - Majora's Mask 4th Day | Joey64's own cover: Majora's Mask title screen with the hack name (no art of its own found) in our N64 box template; 2027-01-01 |
+| 1412fce0ffc2e4ba8d836f5035d5975c | Mario Kart 64 Hootin' Time | the cover of e3dd77e788619cf6beeae5e66592df5d, another version of the same hack; 2027-01-01 |
+| 02535d25ab31aef1856c4c1fa2cb685f | smashremix_extra | the cover of 606db1cbbfaa0549409a674af660a090, another version of the same hack; 2027-01-01 |
+| 2f58edfd8561119e62438803a798837f | WWF No Mercy Ultimate | Joey64's own cover: part of the mod's poster, YouTube Q9CnpTP5KKg in our N64 box template; 2027-01-01 |
+| 2e5479bb0a7fab612145a64fcbde9bea | Mario's Mask | box art, not made by us (fan-made N64-style box, YouTube aRt2XGysLhU), resized to 640x444; 2027-01-01 |
+| 5914b934b5588f950b514ae68b9a0dea | Paper Mario 100% (PT-BR) By Mikaruzin | Joey64's own cover: the translator's own picture, YouTube 9_WsSSMctDE in our N64 box template; 2027-01-01 |
+| 95dd1805c67eaecfcec86c67e90a7cd7 | Robopon64_EN | the cover of 64b1802a39f5dce2c20e13719fb0b45f, another version of the same translation; 2027-01-01 |
+| 78f83525e0cc98641aeace37e3ff7f16 | 007 Golden Eye-ESP | the cover of 7ebd5bd7eaadf91d1d4e8d03ceb18417, the base game's title screen (translation, not the retail box); 2027-01-01 |
+| c73e93fd577ace08c2bcbf31c2b745a7 | OoTR_2192408_MY56FAY8BO | the cover of 1e4c0d33430890a8629f72fb99469301, the same randomizer; 2027-01-01 |
+| 20e21176ebb4e4081e3f8ef1d4b18744 | Street Fighter Zero 2 Alpha | Joey64's own cover: the arcade game's cover art, LaunchBox 34248 in our N64 box template; 2027-01-01 |
+| bb808d2d82a81c8e935f04609818daa0 | Hulkamania 64 - Beta 2 Release | the cover of b462d28ff29e50a1781a90d875c049a3, another version of the same hack; 2027-01-01 |
+| a466693fe08b67dbbca93974554e6990 | petrel | Joey64's own cover: the game's title screen, YouTube BgijZ5m1mII in our N64 box template; 2027-01-01 |
+| 5f4c01f0a2fbe705cf3911480d7f93f8 | OutRun Triple Pack (v1.3) | the cover of 289647054c1998557dacb373e3e6e5b0, another version of the same game; 2027-01-01 |
+| 20cc1103ff86787fab1eafaf3229850a | Final Fantasy VII | box art, not made by us (fan-made N64-style box, YouTube z2qAs5V1P-c), resized to 640x444; 2027-01-01 |
+| de45d775f9dd4b0f2d2b6a6c5a3d44d2 | Punch-Out!! Arcade Collection | Joey64's own cover: the arcade game's title screen with the collection's name, LaunchBox 8487 in our N64 box template; 2027-01-01 |
