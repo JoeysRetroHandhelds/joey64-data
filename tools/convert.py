@@ -13,7 +13,7 @@ name) and tools/project64.rdb (Project64's game list: names and internal names -
 place libretro's files, which are named after the game, not keyed by checksum (README: Placing
 libretro's files).
 """
-import difflib, glob, json, os, re, sys
+import difflib, glob, hashlib, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "sources")
@@ -32,6 +32,16 @@ SIXTY = re.compile(r"\b60 ?fps\b|\bsixty (frames|hack)|\bfifty frames|\b60 ?fram
 # 60 fps codes from other lists show only once checked by us (2026-12-16: imported ones were offered unchecked,
 # and some speed the game up or freeze). joey64/60fps-approved.tsv: source <tab> key <tab> cheat name, one a line.
 APPROVED_60 = os.path.join(JOEY, "60fps-approved.tsv")
+
+# Warnings added to other lists' cheats, which sources/ can't hold (update-sources.sh replaces it).
+# joey64/cheat-notes.tsv: source <tab> key <tab> cheat name <tab> note, one a line.
+NOTES = os.path.join(JOEY, "cheat-notes.tsv")
+
+
+def own_notes():
+    with open(NOTES, encoding="utf-8") as fh:
+        rows = [line.rstrip("\r\n").split("\t") for line in fh if line.strip()]
+    return {(src, key, name): note for src, key, name, note in rows}
 
 
 def approved_60():
@@ -431,7 +441,12 @@ def main():
         for f in glob.glob(os.path.join(DIST, "*", "*.json")) + glob.glob(os.path.join(DIST, "*.json")):
             os.remove(f)
     index = {}
+    # The app refreshes cached lists when the index changes. Counts alone miss
+    # edits to codes, options and notes. Hash the emitted UTF-8 in SOURCES order,
+    # then game key order, with one LF after each list.
+    lists_hash = hashlib.sha256()
     ok60 = approved_60()
+    notes = own_notes()
     for src, games in found.items():
         if not games:
             continue
@@ -444,11 +459,18 @@ def main():
                 g["cheats"] = [c for c in g["cheats"] if "60fps" not in c.get("flags", []) or (src, k, c["name"]) in ok60]
                 if not g["cheats"]:
                     continue
+            for c in g["cheats"]:
+                own = notes.pop((src, k, c["name"]), None)
+                if own:
+                    c["note"] = " ".join(filter(None, (c.get("note"), own)))
             out = {"source": src, "license": SOURCES[src], "key": k, "game": g["name"], "cheats": g["cheats"]}
             if g.get("left_out"):
                 out["left_out"] = g["left_out"]
-            with open(os.path.join(DIST, src, k + ".json"), "w", encoding="utf-8", newline="\n") as fh:
-                json.dump(out, fh, ensure_ascii=False, separators=(",", ":"))
+            data = json.dumps(out, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+            with open(os.path.join(DIST, src, k + ".json"), "wb") as fh:
+                fh.write(data)
+            lists_hash.update(data)
+            lists_hash.update(b"\n")
             e = index.setdefault(k, {"game": g["name"], "sources": {}})
             e["sources"][src] = len(g["cheats"])
             extras = sorted({f for c in g["cheats"] for f in c.get("flags", []) if f in ("widescreen", "60fps")})
@@ -459,10 +481,14 @@ def main():
         report.append(f"{src:12s} {len(games):5d} games {sum(len(g['cheats']) for g in games.values()):7d} cheats")
 
     with open(os.path.join(DIST, "index.json"), "w", encoding="utf-8", newline="\n") as fh:
-        json.dump({"format": 1, "games": dict(sorted(index.items()))}, fh, ensure_ascii=False, separators=(",", ":"))
+        json.dump({"format": 1, "games": dict(sorted(index.items())), "listsSha256": lists_hash.hexdigest()},
+                  fh, ensure_ascii=False, separators=(",", ":"))
+        fh.write("\n")
     report.append(f"index        {len(index):5d} keys; libretro: {len(unplaced)} files with no matching game, {left_out_total} bulk cheats left out")
     with open(os.path.join(ROOT, "tools", "unplaced-libretro.txt"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write("\n".join(unplaced) + "\n")
+    for src, k, name in notes:
+        report.append(f"joey64/cheat-notes.tsv: no cheat {name} in {src} {k}")
     print("\n".join(report))
 
 

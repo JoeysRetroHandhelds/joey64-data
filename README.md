@@ -34,8 +34,14 @@ Each source folder has a `SOURCE.md` with the commit it was copied from.
 
 `python tools/convert.py` writes `dist/`.
 
-- **`dist/index.json`:** `{"format": 1, "games": {key: {"game": name, "sources": {source: cheat count}, "extras"?: ["widescreen", "60fps"]}}}`.
+- **`dist/index.json`** contains `{"format": 1, "games": {key: {"game": name, "sources": {source: cheat count}, "extras"?: ["widescreen", "60fps"]}}, "listsSha256": digest}`.
 - **`dist/<source>/<key>.json`:** `{"source", "license", "key", "game", "cheats": [...], "left_out"?}`.
+
+`listsSha256` lets the app refresh cached lists when a code or note changes and the counts stay the same.
+It is the lowercase SHA-256 hex digest of the UTF-8 lists in `SOURCES` order, sorted by game key within
+each source, with one LF added after each list for hashing.
+
+`joey64/cheat-notes.tsv` adds a warning to another list's cheat: source, key, cheat name and note, tab separated.
 
 **Keys.** A key is the ROM header's two checksums and its country byte, `CRC1-CRC2-CC`
 (`3E5055B6-2E92DA52-45` is Mario Kart 64 (USA)). When no source gives the country, the key is
