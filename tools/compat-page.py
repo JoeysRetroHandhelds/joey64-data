@@ -245,19 +245,21 @@ def release_check(path):
 
 
 def notes_only(notes, seen):
-    """Rows for notes.tsv names no run or map row has: games checked by hand (a player's romhack, 2026-11-29: "we
-    should be marking all games and romhacks as we come across them"). Columns: name, status, note, and optionally
-    the device keys it was checked on (comma-separated, as DEVICES)."""
+    """Rows for titles outside the test library. The optional fifth column describes the evidence,
+    including automatic play reports for titles that have not had a hand check."""
     rows = []
     for stem, nt in notes.items():
         if stem in seen:
             continue
         nm = parse_name(stem)
         on = [d for d in (nt[2].split(',') if len(nt) > 2 else []) if d in DEVICES]
+        evidence = nt[3] if len(nt) > 3 else ''
+        if not evidence:
+            evidence = 'Checked by hand on ' + ', '.join(DEVICES[d]['name'] for d in on) + '.' if on else 'Checked by hand.'
         rows.append({'name': stem, 'title': nm['title'], 'region': nm['region'], 'tags': nm['tags'], 'langs': nm['langs'],
                      'type': nm['type'], 'bad': nm['bad'], 'on': on, 'set': [], 'iss': [], 'players': '', 'save': '',
                      'paks': [], 'ws': '', 'f60': False, 'exp': False, 'status': nt[0] or 'notyet',
-                     'ev': 'Checked by hand on ' + ', '.join(DEVICES[d]['name'] for d in on) + '.' if on else 'Checked by hand.',
+                     'ev': evidence,
                      **({'note': nt[1]} if len(nt) > 1 and nt[1] else {})})
     return rows
 

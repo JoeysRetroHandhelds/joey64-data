@@ -271,3 +271,83 @@ Pro Mahjong Kiwame 64 (Japan)		It stopped at its Controller Pak menu, so earlier
 Jet Force Gemini (USA)		The characters' shadows could have hard edges on Mali devices. Fixed in 0.3.0.
 Paper Mario - The Thousand-Year Door 64 (hack)	runs	A fan-made romhack. Played with automatic widescreen on, and the picture looked right.
 Banjo-Kazooie - The Gruntch (hack)	runs	A fan-made romhack. Played with automatic widescreen on, and the picture looked right.
+AM2R64 (Homebrew)	starts	One launch on 0.3.1 stalled before sound or a usable picture appeared. Other launches got past startup.		An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+Azumanga Daioh Kart 64 (Mario Kart 64 hack)	starts			An automatic play report recorded at least 60 frames. Gameplay remains unverified.
+B3313 - Unabandoned (Super Mario 64 hack)	starts			An automatic play report recorded at least 60 frames. Gameplay remains unverified.
+Banjo-Kazooie (Brazilian Portuguese translation) (Hack)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+Banjo-Kazooie - The Nightbear Before Christmas (Hack)	starts			An automatic play report recorded at least 60 frames. Gameplay remains unverified.
+Banjo-Kazooie 4 - Quest for Kurkoins (v1.1) (Hack)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+Conker's Bad Fur Day (Brazilian Portuguese translation) (v1.01) (Hack)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+Conker's Bad Fur Day (Spanish translation) (Hack)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+Donkey Kong 64 - Tag Anywhere (Hack)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+Doraemon - Nobita and the Three Spirit Stones (English translation) (Hack)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+F-Zero ZX Overdrive (Hack)	starts			An automatic play report recorded at least 60 frames. Gameplay remains unverified.
+GBJ Kingdom (Super Mario 64 hack)	starts			A startup check showed a picture with this hack.
+GoldenEye 007 - Unlock Everything (v1.0) (Hack)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+Gumball Kart 64 (v1.0) (Hack)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+Harvest Moon 64 - 5x Slow Time (v1.0) (Hack)	starts			An automatic play report recorded at least 60 frames. Gameplay remains unverified.
+Hero of Law (v1.21) (Ocarina of Time hack)	starts		duol	The game reached the language selection screen. This check did not cover gameplay.
+Hi Pai Paradise (Aleck 64 port) (Homebrew)	starts			An automatic play report recorded at least 60 frames. Gameplay remains unverified.
+Hi Pai Paradise 2 (Aleck 64 port) (Homebrew)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+Horned God Temple (Ocarina of Time hack)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+ISS64 2018 (Hack)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+Kaminari no Gotoku Choukousoku Igo (Proto)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+Killer Instinct 64 (Homebrew port)	starts			An automatic play report recorded at least 60 frames. Gameplay remains unverified.
+Korg N64 (v7.4_1) (Homebrew)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+Krazy Racers 64 (Hack)	starts		rp5	The game displayed a picture during a startup check.
+Let's Go by Train! 64 (Densha de Go! 64 English translation) (Hack)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+Mario Artist - Polygon Studio (Japan)	starts	The controller stick moved the hand pointer on the Retroid Pocket 5. The editor was not tested.	rp5	64DD startup and pointer check on the Retroid Pocket 5.
+Mario Kart 64 (Brazilian Portuguese translation) (v1.0) (Hack)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+Mario Kart 64 - Hootin' Time (v1.2) (Hack)	starts			An automatic play report recorded at least 60 frames. Gameplay remains unverified.
+Mario in the Multiverse (Hack)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+Mario's Mask (Majora's Mask hack)	starts		rp5	The game displayed a picture during a startup check.
+Mortal Kombat Trilogy (Secret characters unlocked) (Hack)	starts		rp5	The unlocked version displayed a picture during a startup check.
+NFL Blitz - Silver Special Edition (Hack)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+NFL Blitz 2027 (Hack)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+N_Street (Super Mario 64 hack)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+Nihon Pro Golf Tour 64 (Japan) [b]	starts	The 64DD disk image is marked as a bad dump. The menus advanced, but play on the course was not verified.	duo,o2p,o3p	The Retroid Pocket Duo and Odin 3 Portal reached menus. The Odin 2 Portal showed the opening sequence.
+OutRun Triple Pack (v1.0) (Homebrew)	starts			An automatic play report recorded at least 60 frames. Gameplay remains unverified.
+PMD - The Forest of Shadows (Warp fix) (Super Mario 64 hack)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+Paper Mario (Brazilian Portuguese translation) (Hack)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+Paper Mario - Master Quest Jr. (Hack)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+Pokemon Stadium Legacy (Hack)	starts			An automatic play report recorded at least 60 frames. Gameplay remains unverified.
+Return to Yoshi's Island 64 (Super Mario 64 hack)	starts	A session also ended unexpectedly.		An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+Robopon 64 (English translation) (Hack)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+Slasher Kart 64 (Hack)	starts			An automatic play report recorded at least 60 frames. Gameplay remains unverified.
+Sloptona64 (Homebrew)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+Smash Remix - Project Galleon (Hack)	starts	A session also ended unexpectedly.		An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+Smash Remix 2.0.1 +EXTRA 0.6.0 (hack)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+Smash Remix Extra con Sandia Agrio (Hack)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+Star Revenge 1.5 - Star Takeover Redone (Super Mario 64 hack)	starts			An automatic play report recorded at least 60 frames. Gameplay remains unverified.
+Super Cream 64 TGF (v6) (Hack)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+Super Luigi 64 - The Flower Cup (v1.6) (Super Mario 64 hack)	starts			An automatic play report recorded at least 60 frames. Gameplay remains unverified.
+Super Mario 64 (iQue) (China)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+Super Mario 64 - Decades Later (v1.1h2) (Hack)	starts			An automatic play report recorded at least 60 frames. Gameplay remains unverified.
+Super Mario 64 - Eureka (v1.1) (Hack)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+Super Mario 64 - Multiplayer Splitscreen (Hack)	starts			An automatic play report recorded at least 60 frames. Gameplay remains unverified.
+Super Mario 64 - Rumble Pak Edition (Shindou patch) (Hack)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+Super Mario 64 - Sonic Edition Plus (v2.2.2) (Hack)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+Super Mario 64 - The Power Star (Hack)	starts			An automatic play report recorded at least 60 frames. Gameplay remains unverified.
+Super Mario 64 - Usamune (v1.93u) (Hack)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+Super Mario 64 Remake (v2.0) (Hack)	starts			An automatic play report recorded at least 60 frames. Gameplay remains unverified.
+Super Mario 74 - Ten Years After (v3.74) (Super Mario 64 hack)	starts			An automatic play report recorded at least 60 frames. Gameplay remains unverified.
+Super Real Mahjong VS (Aleck 64 port) (Homebrew)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+SuperAshton64 (Hack)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+The Legend of Zelda - Curse of the Forgotten (Hack)	starts			An automatic play report recorded at least 60 frames. Gameplay remains unverified.
+The Legend of Zelda - Master of Time (Revisited v1.4.2) (Hack)	starts			An automatic play report recorded at least 60 frames. Gameplay remains unverified.
+The Legend of Zelda - Ocarina of Time (Brazilian Portuguese translation) (Hack)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+The Legend of Zelda - Ocarina of Time (Spanish translation) (Hack)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+The Legend of Zelda - Ocarina of Time - Gold Quest (v2.1) (Hack)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+The Legend of Zelda - Ocarina of Time Redux (v2.2) (Hack)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+The Legend of Zelda - Redux e Master Quest (Brazilian Portuguese) (Hack)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+The Legend of Zelda - Ultimate Trial (v1.12) (Hack)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+The Soul of Legends (Hack)	starts			An automatic play report recorded at least 60 frames. Gameplay remains unverified.
+Untitled Goose-64 (Homebrew)	starts		rp5	The game displayed a picture during a startup check.
+Urupes (Super Mario 64 hack)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+Vivid Dolls (Aleck 64 port) (Homebrew)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+WWF Backlash (Preview 5) (Hack)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+WWF Hulkamania 64 (Beta 2) (Hack)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+WWF Prime Time Wrestling (v1.2) (WrestleMania 2000 hack)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+WWF Saturday Night's Main Event (USA) (v1.0) (Hack)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+Wave Race 64 - Rumble Pak Edition (Hack)	starts			An automatic play report recorded at least 600 frames in a session lasting a minute or more. Gameplay remains unverified.
+Wolf64 (Demo) (Homebrew)	starts		rp5	The demo displayed a picture during a startup check.
