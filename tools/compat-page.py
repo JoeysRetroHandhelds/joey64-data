@@ -281,6 +281,7 @@ def main():
     own16, exppak = app_lists(a.app)
     wide, wide_hc = auto_wide(a.app)
     wide_seen = set()
+    comp = {r[0]: r[1] for r in tsv(os.path.join(HERE, 'compat', 'companion.tsv')) if len(r) > 1 and not r[0].startswith('#')}
     rel_build, rel = release_check(os.path.join(HERE, 'compat', 'release-check.tsv'))
     gamedb = json.load(open(a.gamedb, encoding='utf-8'))['games']
     notes = {r[0]: r[1:] for r in tsv(os.path.join(HERE, 'compat', 'notes.tsv')) if r and not r[0].startswith('#')}
@@ -430,6 +431,9 @@ def main():
             if md5 in wide_hc:
                 g['wsHc'] = True
     games += by_hand
+    for g in games:
+        if g['name'] in comp:
+            g['comp'] = comp[g['name']]
     for md5 in set(wide) - wide_seen:
         print('automatic widescreen, not on the page:', wide[md5][0])
     for name in set(rel) - {g['name'] for g in games}:

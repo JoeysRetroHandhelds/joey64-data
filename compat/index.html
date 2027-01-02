@@ -193,6 +193,10 @@ main.wrap { padding-block: 20px 40px; display: flex; flex-direction: column; gap
       <p><strong>Automatic</strong> (experimental, since 0.2.19): Joey64 shows more at the sides, while the HUD (lives, timers, maps) stays centered. Turn it on in Settings › Video › Widescreen. <strong>Own 16:9 mode</strong>: the game has the option itself. <strong>Code</strong>: a widescreen code is in Cheats; menus and text can look stretched with it.</p>
     </div>
     <div class="panel">
+      <h2>Companion Screen</h2>
+      <p>A live page for your game on a second screen, or below the game in portrait: maps, items, laps, health and more (experimental, on by default since 0.4.0). <a href="../second-screen/">Every game that has one, with pictures</a></p>
+    </div>
+    <div class="panel">
       <h2>Test devices</h2>
       <p id="devs">Adreno 8xx: Odin 3 Portal, Odin 3. Adreno 7xx: Odin 2 Portal, Retroid Pocket Duo, Anbernic RG DDS, TRIMUI TG4070. Adreno 6xx: Retroid Pocket 5, Retroid Pocket Duo Lite, Anbernic RG 55G1, Anbernic RG 47G1, Mangmi AIR X Pro. Mali: Retroid Pocket Flip, Anbernic RG477M, Anbernic RG 476H, Anbernic RG353P, KONKR Pocket Block. No game files are hosted here.</p>
     </div>
@@ -214,7 +218,7 @@ main.wrap { padding-block: 20px 40px; display: flex; flex-direction: column; gap
 
   var STATUS = { runs: 'Runs', starts: 'Starts', broken: 'Broken', notyet: 'Not checked yet', notgame: 'Not a game' };
   var TYPES = ['Retail', 'Beta', 'Demo', 'Homebrew', 'Hack', 'Cheat cart', 'Other'];
-  var HAS = [['auto', 'Automatic widescreen'], ['ws', 'Any widescreen'], ['f60', '60 fps code'], ['rumble', 'Rumble Pak'], ['tpak', 'Transfer Pak'], ['exp', 'Needs Expansion Pak'], ['want', 'Help wanted']];
+  var HAS = [['auto', 'Automatic widescreen'], ['ws', 'Any widescreen'], ['f60', '60 fps code'], ['rumble', 'Rumble Pak'], ['tpak', 'Transfer Pak'], ['exp', 'Needs Expansion Pak'], ['comp', 'Companion Screen'], ['want', 'Help wanted']];
   var S = { q: '', region: '', sort: 'az', status: '', gpu: '', type: '', has: {}, open: '', limit: 100 };
   var D = null;
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -231,6 +235,7 @@ main.wrap { padding-block: 20px 40px; display: flex; flex-direction: column; gap
     if (S.has.rumble && g.paks.indexOf('Rumble Pak') < 0) return false;
     if (S.has.tpak && g.paks.indexOf('Transfer Pak') < 0) return false;
     if (S.has.exp && !g.exp) return false;
+    if (S.has.comp && !g.comp) return false;
     if (S.has.want && !g.want) return false;
     if (S.q) { var h = (g.title + ' ' + g.name).toLowerCase(); if (h.indexOf(S.q) < 0) return false; }
     return true;
@@ -325,6 +330,7 @@ main.wrap { padding-block: 20px 40px; display: flex; flex-direction: column; gap
     var extras = widescreen(g);
     if (g.f60) extras.push('A 60 fps code is in Cheats.');
     if (extras.length) out.push(box('Widescreen and 60 fps', esc(extras.join(' '))));
+    if (g.comp) out.push(box('Companion Screen', 'Has a live page for a second screen, or for below the game in portrait. <a href="../second-screen/#' + esc(g.comp) + '">See its pictures</a>'));
     out.push(box('Copy', esc(g.name) + (g.langs ? '<br>Languages: ' + esc(g.langs) : '')));
     return out.join('');
   }
