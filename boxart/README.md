@@ -1962,3 +1962,8 @@ Joey64 reads `boxart/index.tsv` from the `release` branch (at most once a week) 
 | 5f4c01f0a2fbe705cf3911480d7f93f8 | OutRun Triple Pack (v1.3) | the cover of 289647054c1998557dacb373e3e6e5b0, another version of the same game; 2027-01-01 |
 | 20cc1103ff86787fab1eafaf3229850a | Final Fantasy VII | box art, not made by us (fan-made N64-style box, YouTube z2qAs5V1P-c), resized to 640x444; 2027-01-01 |
 | de45d775f9dd4b0f2d2b6a6c5a3d44d2 | Punch-Out!! Arcade Collection | Joey64's own cover: the arcade game's title screen with the collection's name, LaunchBox 8487 in our N64 box template; 2027-01-01 |
+| 992e11148fde8f7b5e5a48c3160a1f4e | Legend of Zelda, The - Ocarina of Time - Widescreen Redux | the cover of 3e5b13676efe1ea09bb2bdc045c302f8, another version of the same hack; 2027-01-02 |
+| f2c113aee7fa5a234e2de2a38e95e7e3 | SM64 - Mario and Yoshi | box art, not made by us (N64-style box, LaunchBox 409850), resized to 640x444; 2027-01-02 |
+| bd7885259cd60856d50974d879a662b9 | Super Goku 64 (USA) | Joey64's own cover: the game's own gameplay (own emulator capture of this exact md5) in our N64 box template; 2027-01-02 |
+| d661b4d6ce5f66182190f51db5a77a70 | Paper Mario Widescreen Patch | the cover of 2b210d3e17bc135730614f0ca5ddea42, the base game's title screen (widescreen patch, not the retail box); 2027-01-02 |
+| c45b445de1b25119cdd211a79ca8f23c | Mario Kart 64 - Amped Up | the cover of a11c1237683ea3a36788ae10ff2fde33, another version of the same hack; 2027-01-02 |
